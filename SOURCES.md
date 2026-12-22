@@ -10,14 +10,14 @@ Paywalled standards are listed in STANDARDS.md, not here, unless a free preview 
 
 | Key | Source | Mode | Used for |
 |---|---|---|---|
-| ISO226-2023 | ISO 226:2023 "Acoustics — Normal equal-loudness-level contours", 3rd ed. 2023-03. Catalogue page https://www.iso.org/standard/83117.html and public preview (foreword, scope, contents) | snippet | HM-010, HM-012 |
+| ISO226-2023 | ISO 226:2023 "Acoustics — Normal equal-loudness-level contours", 3rd ed. 2023-03. Catalogue page https://www.iso.org/standard/83117.html and public preview (foreword, scope, contents) | snippet | HM-010…012 |
 | SUZUKI2024 | Suzuki, Takeshima, Kurakata: "Revision of ISO 226 'Normal Equal-Loudness-Level Contours' from 2003 to 2023 edition: The background and results", Acoust. Sci. & Tech. 45(1), 1–8, 2024. https://doi.org/10.1250/ast.e23.66 (abstract only; PDF blocked for robots) | fetched (abstract) | HM-012 |
 | ISO532-3 | ISO 532-3:2023 catalogue page https://www.iso.org/standard/69856.html; ISO/CD 532-3 page https://www.iso.org/standard/90816.html | snippet | HM-060, HM-061 |
 | ECMA418 | Ecma International, ECMA-418 standard page (lists "4th edition, June 2025") https://ecma-international.org/?p=12540 | snippet | HM-070 |
 | ECMA418-2-4 | ECMA-418-2, 4th edition, June 2025, "Psychoacoustic metrics for ITT equipment — Part 2 (methods for describing human perception based on the Sottek Hearing Model)". https://ecma-international.org/wp-content/uploads/ECMA-418-2_4th_edition_june_2025.pdf | fetched | HM-030, HM-042, HM-070…074, HM-121, HM-124 |
 | LOTINGA2025 | Lotinga, Torjussen, Felix Greco: "Verified implementations of the Sottek psychoacoustic Hearing Model standardised sound quality metrics (ECMA-418-2 loudness, tonality and roughness)", Forum Acusticum 2025. https://dael.euracoustics.org/confs/fa2025/data/articles/000951.pdf | snippet | HM-075 |
 | BS1770-5 | Recommendation ITU-R BS.1770-5 (11/2023) "Algorithms to measure audio programme loudness and true-peak audio level". https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1770-5-202311-I!!PDF-E.pdf ; status page https://www.itu.int/rec/R-REC-BS.1770-5-202311-I | fetched | HM-080, HM-081, AU-100 ff. |
-| R128-V5 | EBU R 128, Version 5, November 2023. https://tech.ebu.ch/docs/r/r128.pdf | fetched | HM-083 |
+| R128-V5 | EBU R 128, Version 5, November 2023. https://tech.ebu.ch/docs/r/r128.pdf | fetched | HM-083, AU-101, LP-045 |
 | T3341-V4 | EBU Tech 3341, V4, November 2023 "Loudness metering: 'EBU Mode' metering to supplement EBU R 128". https://tech.ebu.ch/docs/tech/tech3341.pdf | fetched | HM-084, AU-101 |
 | T3342-V4 | EBU Tech 3342, V4, November 2023 "Loudness Range". https://tech.ebu.ch/docs/tech/tech3342.pdf | fetched | HM-085 |
 | VOELK2015 | Völk, F.: "Updated analytical expressions for critical bandwidth and critical-band rate", DAGA 2015. https://pub.dega-akustik.de/DAGA_2015/data/articles/000054.pdf | fetched | HM-024, HM-025, HM-026 |
@@ -28,17 +28,17 @@ Paywalled standards are listed in STANDARDS.md, not here, unless a free preview 
 | OWN-CODE | Our own plugin code (private). The revision it was read from is recorded in the private project notes | code | HM-011, HM-017, HM-020, HM-072, HM-082, SP-013, LP-007 |
 | WIKI-LOC | Wikipedia "Sound localization". https://en.wikipedia.org/wiki/Sound_localization | fetched | SP-001, SP-002, SP-004…006, SP-012 |
 | WIKI-PREC | Wikipedia "Precedence effect" (Wallach 1949, Haas 1951, Litovsky 1999 cited there). https://en.wikipedia.org/wiki/Precedence_effect | fetched | SP-050, SP-051 |
-| BROWNDUDA1998 | Brown, C. P., Duda, R. O.: "A Structural Model for Binaural Sound Synthesis", IEEE Trans. Speech and Audio Processing 6(5), 476–488, 1998. https://escholarship.org/content/qt0cr9d23p/qt0cr9d23p_noSplash_c6f0ae8be6c4003ba4f479c6ef3d369b.pdf (text read; equations and tables did not survive extraction) | fetched | SP-010, SP-011, SP-014…016 |
+| BROWNDUDA1998 | Brown, C. P., Duda, R. O.: "A Structural Model for Binaural Sound Synthesis", IEEE Trans. Speech and Audio Processing 6(5), 476–488, 1998. https://escholarship.org/content/qt0cr9d23p/qt0cr9d23p_noSplash_c6f0ae8be6c4003ba4f479c6ef3d369b.pdf (text read; equations and tables did not survive extraction) | fetched | SP-010, SP-011, SP-013…016 |
 | BROWNDUDA-PAT | US patent 8,270,616 quoting the Brown–Duda head-shadow filter, α(θ) = 1.05 + 0.95·cos(…·180°/150°) and time constant a/(2c) | snippet | SP-013 |
 | ROMBLOM2018 | Romblom, D., Bahu, H.: "A Revision and Objective Evaluation of the 1-Pole 1-Zero Spherical Head Shadowing Filter", AES Conf. 2018. https://aes.org/publications/elibrary-page/?id=19696 (abstract) | fetched (abstract) | SP-010 |
-| WIKI-NLA | Wikipedia "Nonlinear acoustics" (B/A table, Westervelt/Burgers description). https://en.wikipedia.org/wiki/Nonlinear_acoustics | fetched | DP-AIR-020 |
-| IASA-TC04 | IASA TC-04 "Guidelines on the Production and Preservation of Digital Audio Objects", 5.4.10 Replay Equalisation (table of tape equalisation standards). https://www.iasa-web.org/node/490 | snippet | DP-TAPE-002 |
+| WIKI-NLA | Wikipedia "Nonlinear acoustics" (B/A table, Westervelt/Burgers description). https://en.wikipedia.org/wiki/Nonlinear_acoustics | fetched | DP-AIR-020, BC-206 |
+| IASA-TC04 | IASA TC-04 "Guidelines on the Production and Preservation of Digital Audio Objects", 5.4.10 Replay Equalisation (table of tape equalisation standards). https://www.iasa-web.org/node/490 | snippet | DP-TAPE-002, DP-TAPE-003 |
 | ESP-P247 | Elliott Sound Products, Project 247 (tape EQ time constants and corner frequencies). https://www.sound-au.com/project247.htm | snippet | DP-TAPE-002 |
 | R2R-NABIEC | reeltoreel.nl knowledge base "NAB vs. IEC". https://www.reeltoreel.nl/knowledgebase/books/audio/page/nab-vs-iec | snippet | DP-TAPE-002, DP-TAPE-003 |
 | TVTECH-CAL | TV Technology: "Calibration tapes for analog audio recording" (J. McKnight). https://www.tvtechnology.com/miscellaneous/calibration-tapes-for-analog-audio-recording | snippet | DP-TAPE-003 |
 | UML-TAPEEQ | UMass Lowell course notes "Tape Recorder Equalization Standards". https://faculty.uml.edu/dthibodeau/78-470/TOPICS/Tape%20Recorder%20Equalization%20Standards.pdf | snippet | DP-TAPE-003 |
 | LEHTONEN2012 | Lehtonen, Pekonen, Välimäki: "Audibility of aliasing distortion in sawtooth signals and its implications for oscillator algorithm design", J. Acoust. Soc. Am. 132(4), 2721–2733, 2012 (abstract). https://www.pubmed.gov/23039464/ | snippet | AU-001 |
-| LISKI2021 | Liski, Mäkivirta, Välimäki: "Audibility of Group-Delay Equalization", IEEE/ACM TASLP 29, 2189–2201, 2021 (open access). https://acris.aalto.fi/ws/portalfiles/portal/66449704/Audibility_of_Group_Delay_Equalization.pdf ; abstract https://aaltodoc.aalto.fi/items/720fa641-5c7f-44d9-9405-43aa254687c4 | snippet | AU-040, AU-042 |
+| LISKI2021 | Liski, Mäkivirta, Välimäki: "Audibility of Group-Delay Equalization", IEEE/ACM TASLP 29, 2189–2201, 2021 (open access). https://acris.aalto.fi/ws/portalfiles/portal/66449704/Audibility_of_Group_Delay_Equalization.pdf ; abstract https://aaltodoc.aalto.fi/items/720fa641-5c7f-44d9-9405-43aa254687c4 | snippet | AU-040, AU-042, AU-046 |
 | LISKI2018 | Liski, Mäkivirta, Välimäki: "Audibility of Loudspeaker Group-Delay Characteristics", AES Convention 144, paper 10008, 2018 (abstract). https://www.aes.org/e-lib/browse.cfm?elib=19404 | snippet | AU-041 |
 | STENFELT2005 | Stenfelt, Goode: "Bone-conducted sound: physiological and clinical aspects", Otology & Neurotology 26(6), 1245–1261, 2005 (abstract). https://research.chalmers.se/en/publication/?id=106625 | snippet | BC-010 |
 | STENFELT1999 | Stenfelt: "Hearing by Bone Conduction. Physical and Physiological Aspects", doctoral thesis, Chalmers 1999 (abstract). https://research.chalmers.se/en/publication/918 | snippet | BC-012 |
@@ -98,12 +98,12 @@ only the site is given here; re-find the page before quoting it.
 | PSYWERTE-PKG | "Psychoakustik-Schwellenwerte", collection of the owner (2026-12-22, another session), with its own source list. Not published here | package | HM-005, HM-146, HM-167, SP-112, SP-113 |
 | EUDIR-2003-10 | Directive 2003/10/EC of 6 February 2003 (noise at work), Articles 2 and 3 in the official UK copy (text frozen at the end of 2020). https://www.legislation.gov.uk/eudr/2003/10/article/3/data.htm?view=plain and https://www.legislation.gov.uk/eudr/2003/10/section/I | fetched | HH-001, HH-002 |
 | NIOSH-REL | CDC/NIOSH "Understand Noise Exposure". https://www.cdc.gov/niosh/noise/prevent/understand.html | fetched | HH-004 |
-| NIOSH-98-126 | NIOSH Criteria for a Recommended Standard: Occupational Noise Exposure (Publication 98-126, 1998). https://stacks.cdc.gov/view/cdc/6376/cdc_6376_DS1.pdf (first third read: foreword, risk figures, Table 1-1); the OSHA example of 2 hours at 100 dB(A) from a search excerpt | fetched (first third) | HH-004, HH-005 |
+| NIOSH-98-126 | NIOSH Criteria for a Recommended Standard: Occupational Noise Exposure (Publication 98-126, 1998). https://stacks.cdc.gov/view/cdc/6376/cdc_6376_DS1.pdf (first third read: foreword, risk figures, Table 1-1); the OSHA example of 2 hours at 100 dB(A) from a search excerpt | fetched (first third) | HH-004 |
 | WHO-ITU-2019 | "Safe listening devices and systems: a WHO-ITU standard", World Health Organization and ITU, 2019. https://itu.int/en/ITU-D/Digital-Inclusion/Documents/Safe_listening_standard.pdf | fetched | HH-006 |
 | LEPRELL2012 | Le Prell et al.: "Digital music exposure reliably induces temporary threshold shift in normal-hearing human subjects", Ear & Hearing 33(6), e44–e58, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3480981 | fetched (first 100 000 of 154 972 characters) | HH-020 |
 | NETFLIX-MIX | Netflix "Sound Mix Specifications & Best Practices v1.5" and related Netflix partner pages. https://backlothelp.netflix.com/hc/en-us/articles/360001794307-Netflix-Sound-Mix-Specifications-Best-Practices-v1-5 (search excerpts on 2026-12-22; the address redirected later the same day) | snippet | LP-002 |
 | EBU-TREV274 | Hoeg, Christensen, Walker: "Subjective assessment of audio quality – the means and methods within the EBU", EBU Technical Review, Winter 1997 (summarises EBU Tech 3276, 2nd edition). https://tech.ebu.ch/files/live/sites/tech/files/shared/techreview/trev_274-hoeg.pdf | fetched (formula sign garbled in extraction) | LP-004 |
-| MPLUGS-3276 | MeterPlugs: "Ideal studio listening levels" (states the EBU Tech 3276 result of 82 dB(A) for stereo and the −18 dBFS pink-noise procedure). https://www.meterplugs.com/blog/2017/02/10/ideal-studio-listening-levels.html | snippet | LP-004 |
+| MPLUGS-3276 | MeterPlugs: "Ideal studio listening levels" (states the EBU Tech 3276 result of 82 dB(A) for stereo and the −18 dBFS pink-noise procedure). https://www.meterplugs.com/blog/2017/02/10/ideal-studio-listening-levels.html | snippet | LP-003, LP-004 |
 | EBU-LOUDNESS | EBU loudness page (test set v5.0, reference listening level signal). https://tech.ebu.ch/loudness | snippet | LP-004 |
 | R128-HIST | EBU R 128, edition of June 2014 (https://tech.ebu.ch/docs/r/r128-2014.pdf) and version 4 of 2020 (https://tech.ebu.ch/docs/r/r128v4_0.pdf); revision history on the title page of version 5 (https://tech-qual.ebu.ch/files/live/sites/tech/files/shared/r/r128v5_0.pdf, excerpt) | fetched | LP-045 |
 | SPOTIFY-LN | Spotify for Artists: "Loudness normalization on Spotify". https://support.spotify.com/artists/article/loudness-normalization/ (read 2026-12-22) | fetched | LP-042 |
@@ -151,3 +151,27 @@ only the site is given here; re-find the page before quoting it.
 
 LISKI2021 (listed under run 1) was fetched again in run 2 for AU-042 and AU-046; MOORE-HB was fetched twice (by the run itself and by its verifier).
 All fetches go through a summarising tool: no page was seen verbatim. Tables, signs and exponents taken from them are marked in `GAPS.md` section 2 where they matter.
+
+## Audit of 2026-12-22 (after run 2)
+
+| Key | Source | Mode | Used for |
+|---|---|---|---|
+| CELESTION-V30 | Celestion Vintage 30 specification sheets of the manufacturer: https://celestion.com/productpdf.php?id=888 and a copy at https://cdn.shopify.com/s/files/1/0543/2003/8061/files/Celestion_Vintage_30.pdf | snippet | DP-SPK-010 |
+| CELESTION-G12M | Celestion G12M Greenback specification sheet (25 W model), copy at https://www.farnell.com/datasheets/1783017.pdf ; Heritage G12M (20 W): https://celestion.com/product-brochure-pdf.php?id=906 | snippet | DP-SPK-010 |
+| EMINENCE-1258 | Eminence Legend 1258 product page https://eminence.com/collections/legend-guitar-series/products/legend_1258 ; magnet weight on a dealer page https://reverb.com/item/5214136-eminence-legend-1258-12-speaker-8-ohm-75w | snippet | DP-SPK-010 |
+| EMINENCE-SWAMP | Eminence Swamp Thang specification sheets: 8 Ω https://www.fullcompass.com/common/files/22139-SWAMPTHANGSpecSheet.pdf , 16 Ω https://r2.gear4music.com/media/42/427443/download_427443.pdf | snippet | DP-SPK-010 |
+| JENSEN-P12Q | Jensen P12Q specification sheet, copy at https://www.fullcompass.com/common/files/29321-JensenLoudspeakersP12QSpecSheet.pdf | snippet | DP-SPK-010 |
+| JENSEN-P12R | Jensen P12R specification sheet https://cdn.shopify.com/s/files/1/0543/2003/8061/files/Specification_Sheet_-_P12R___Jensen_Loudspeakers.pdf | snippet | DP-SPK-010 |
+| JENSEN-C12N | Jensen C12N specification sheet https://cdn.shopify.com/s/files/1/0543/2003/8061/files/Specification_Sheet_-_C12N___Jensen_Loudspeakers.pdf | fetched | DP-SPK-010 |
+| LSDB | loudspeakerdatabase.com, a third-party database of driver parameters (pages of the Jensen P12R), https://loudspeakerdatabase.com/Jensen/P12R | snippet | DP-SPK-010 |
+| MIX-MEYERMORAN | Mix magazine, column on the Meyer & Moran study ("The Emperor's New Sampling Rate"), https://www.mixonline.com/recording/emperors-new-sampling-rate-365968 | snippet | HM-221 |
+| HARTMANN2014 | Hartmann, W. M., Macaulay, E. J.: "Anatomical limits on interaural time differences: an ecological perspective", Frontiers in Neuroscience 8:34, 2014. https://www.frontiersin.org/articles/10.3389/fnins.2014.00034/full | snippet | SP-011 |
+| MSU-DISPERS | JASA paper on dispersion in head-related transfer functions (received 2002-11-22, accepted 2003-05-21), copy on a university page https://web.pa.msu.edu/acoustics/dispers.pdf ; authors not visible in the excerpt | snippet | SP-011 |
+| GENORMA-532-3 | Standards catalogue entry "ISO/DIS 532-3" (stage 40.00, DIS registered, 2026-11-10), https://genorma.com/en/standards/iso-dis-532-3 | snippet | HM-060 |
+| IEC61672-CAT | Catalogue abstract of IEC 61672-1:2013 (states that this second edition replaces a first edition of 2002), https://shop.standards.ie/en-ie/standards/iec-61672-1-2013-562078_saig_iec_iec_1281780 | snippet | HM-090 |
+| REAPER-DL | REAPER download page https://www.reaper.fm/download.php (offered v7.86 on 2026-12-22) | snippet | GD-040 |
+| ISO3382-1-DIS | ISO page of ISO/DIS 3382-1 https://www.iso.org/standard/85701.html and the catalogue entry https://genorma.com/en/standards/iso-dis-3382-1 | snippet | — (STANDARDS.md) |
+
+Re-opened in the audit: KYRIAKOU2015-T3 (the table page was fetched; it does list air with 0.04 Np/(m·MHz), see BC-202) and BROWNDUDA1998 (stored copy; shoulder echo 0.35 ms and 13 cm as printed).
+Status pages seen in search results only: ECMA-418 (ECMA418), ITU-R BS.1770-5 (BS1770-5), EBU R 128 V5 (R128-V5), ISO/CD 532-3 (ISO532-3).
+

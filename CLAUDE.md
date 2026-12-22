@@ -14,6 +14,7 @@ format and the evidence grades. These rules apply to any session that **edits** 
    Do not reproduce tables from paywalled standards; state where the table lives and what it contains.
 6. **Tables are generated.** Change `tools/generate_tables.py`, run it, commit script and output together.
    Run `python3 tools/verify.py`, `python3 tools/lint.py` and `python3 tools/check_ledger.py` before every commit; all must pass.
+   A GitHub Action (`.github/workflows/checks.yml`) repeats them on every push; a red run means: fix it before anything else.
 7. **Contested stays contested.** If sources disagree, record both and grade X; put the disagreement in `GAPS.md`.
 8. **Ask before pushing.** The user's working rules apply: show the plan once, get one OK, then do it and verify.
 9. Update `CHANGELOG.md` and the "last research run" date in every file you touched. The changelog must list the IDs whose

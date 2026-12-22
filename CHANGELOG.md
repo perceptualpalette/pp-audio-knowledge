@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-22 — audit after run 2 (owner's request: check all data)
+
+Not a research run. Every entry was read once against the model's own knowledge, 111 stated numbers were recomputed independently
+of `tools/ppk.py` (110 agree, the remaining pair of numbers is printed like that in its source), 18 items were looked up, and the
+findings were corrected with the owner's OK. Grade C and L entries stay unverified (GAPS.md section 10).
+State after the audit: 503 entries (A 31, B 91, P 5, E 44, L 73, C 242, X 17).
+
+### Changed facts or grades (cite-relevant)
+
+- DP-SPK-010: grade L → B. The resonance frequencies of two loudspeakers belonged to their 16 Ω versions without saying so
+  (Eminence Swamp Thang: 97 Hz with 8 Ω, 113 Hz with 16 Ω; Jensen C12N: 113 Hz with 8 Ω, 110 Hz with 16 Ω). The entry and
+  `data/guitar_speakers.csv` now give every figure with its impedance version; the magnet weight of the Legend 1258 was added.
+- BC-202: the row "air" was removed from `data/tissue_acoustic.csv` and the reason added to the entry (the figure of the cited
+  table contradicts DP-AIR-010 by a factor of several hundred at 1 MHz).
+- HM-221: 276 of 554 trials, 49.82% (the legacy digest's 49.5% was wrong); that clause is now grade B.
+- SP-011: the clause with the low- and high-frequency limits of the sphere, grade C → B (two sources). SP-114, which is computed
+  from it, keeps its grade B and is now covered by the rule for computed numbers.
+- HM-060: the second edition of ISO 532-3 has moved on from the committee draft according to one catalogue (STANDARDS.md).
+- HM-090: the first edition of IEC 61672-1 is of 2002, not 2003.
+- GD-040: a newer version exists; the version facts of GD-040…045 are marked as short-lived.
+
+### Structure and tools
+
+- INDEX.md: 35 entries could not be reached from any task row (among them AU-151, HM-201, SP-080, SP-081, SP-100); five rows were
+  added and four widened. Every entry is reachable now.
+- SOURCES.md: 15 sources of the audit added; the "Used for" column corrected in eight rows.
+- STANDARDS.md: ISO 532-3, IEC 61672-1 and ISO 3382-1 updated; a note on what was re-confirmed.
+- `tools/lint.py`: two new checks (every entry reachable from INDEX.md; the "Used for" column of SOURCES.md matches the entries).
+- `.github/workflows/checks.yml`: the three check scripts and the table generator run on every push (owner's decision of 2026-12-22).
+- GAPS.md: new section 10 (what the audit did and what it leaves open).
+
 ## 2026-12-22 — research run 2 (two research packages of the owner taken over; repository made fit for public visibility)
 
 Decisions of the owner on 2026-12-22: take both packages over into this base; take over the design rules and the

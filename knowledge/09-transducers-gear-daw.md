@@ -1,6 +1,6 @@
 # 09 — Headphones, loudspeaker research, crossovers, amplifiers, REAPER
 
-Last research run: 2026-10-30 (legacy digest, migrated 2026-12-22 without new research).
+Last research run: 2026-10-30 (legacy digest, migrated 2026-12-22 without new research; GD-040 re-checked on 2026-12-22).
 Grades: **L** (unrecorded source, 2026-10-30), **C** (textbook background), **X** (contested / vendor only).
 Guitar loudspeakers and their nonlinear physics are in `03-device-physics.md` (DP-SPK-001 ff.). REAPER facts go stale quickly;
 each carries its check date.
@@ -30,7 +30,7 @@ each carries its check date.
 
 ## REAPER (checked 2026-10-30; re-check before quoting)
 
-- **GD-040** [L] Version 7.84 was released 2026-10-28.
+- **GD-040** [L] Version 7.84 was released 2026-10-28. [B] On 2026-12-22 the download page offered 7.86: the version facts in GD-040…045 age within weeks. Src: REAPER-DL.
 - **GD-041** [L] Licence: $60 discounted (personal use, businesses under $20k/yr revenue, education/non-profit); $225 commercial; includes upgrades through v8.99; 60-day full evaluation.
 - **GD-042** [L] Platforms: Windows (x64, arm64ec beta), macOS 10.5–26 universal, Linux x86_64 / aarch64 / armv7l.
 - **GD-043** [L] Portable install via an installer checkbox; hold Ctrl at start-up to skip the scan for new VSTs.

@@ -33,7 +33,7 @@ to the few entries that matter. Do not read the whole repository.
 | `STANDARDS.md` | Every standard we rely on: current edition, status, date checked, free or paywalled |
 | `SOURCES.md` | Bibliography; only sources actually opened, with access date and access mode |
 | `GAPS.md` | Open gaps, contested items, standards that would have to be bought |
-| `tools/` | `ppk.py` (formulas), `generate_tables.py`, `verify.py` (numeric self-checks), `lint.py` (IDs, references, source keys, known private patterns), `check_ledger.py` with `ledger/` (which imported value went into which entry) |
+| `tools/` | `ppk.py` (formulas), `generate_tables.py`, `verify.py` (numeric self-checks), `lint.py` (IDs, references, source keys and the source list, index coverage, known private patterns), `check_ledger.py` with `ledger/` (which imported value went into which entry) |
 | `LIESMICH.md` | German overview for the owner |
 
 ## Entry format

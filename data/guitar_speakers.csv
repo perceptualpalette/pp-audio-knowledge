@@ -1,8 +1,14 @@
-model,magnet,magnet_weight_oz,power_w,sensitivity_db_1w_1m,fs_hz,voice_coil_in,usable_range,grade,entry
-Celestion Vintage 30,ceramic,50,60,100,75,1.75,70 Hz-5 kHz,L,DP-SPK-010
-Celestion G12M Greenback,ceramic,35,25,98,75,1.75,,L,DP-SPK-010
-Eminence Legend 1258,ferrite,,75,100.1,94,1.5,80 Hz-4 kHz,L,DP-SPK-010
-Eminence Swamp Thang,ferrite,59,150,102.3,113,2,,L,DP-SPK-010
-Jensen P12Q,alnico,11,40,92-96,86-90,1.26,,L,DP-SPK-010
-Jensen P12R,alnico,7,25,94,77-80,0.98,,L,DP-SPK-010
-Jensen C12N,ferrite,29,50,98,110,1.5,,L,DP-SPK-010
+model,impedance_ohm,magnet,magnet_weight_oz,power_w,sensitivity_db_1w_1m,fs_hz,voice_coil_in,usable_range,grade,source,entry,note
+Celestion Vintage 30,8 or 16,ceramic,50,60,100,75,1.75,70 Hz-5 kHz,B,CELESTION-V30,DP-SPK-010,sheet lists both versions together
+Celestion G12M Greenback,8 or 16,ceramic,35,25,98,75,1.75,75 Hz-5 kHz,B,CELESTION-G12M,DP-SPK-010,sheet lists both versions together
+Eminence Legend 1258,8,ferrite,34,75,100.1,94,1.5,80 Hz-4 kHz,B,EMINENCE-1258,DP-SPK-010,voice-coil diameter from a dealer page only
+Eminence Swamp Thang,8,ferrite,59,150,102,97,2,70 Hz-4 kHz,B,EMINENCE-SWAMP,DP-SPK-010,
+Eminence Swamp Thang,16,ferrite,59,150,102,113,2,70 Hz-5 kHz,B,EMINENCE-SWAMP,DP-SPK-010,
+Jensen P12Q,8,alnico,10.5,40,94.4,90.5,1.26,,B,JENSEN-P12Q,DP-SPK-010,
+Jensen P12Q,16,alnico,10.5,40,96.1,90.0,1.26,,B,JENSEN-P12Q,DP-SPK-010,
+Jensen P12Q,32,alnico,10.5,40,92.3,85.6,1.26,,B,JENSEN-P12Q,DP-SPK-010,rated power 50 W in another version of the sheet
+Jensen P12R,8,alnico,7,25,93.7,80,0.98,,B,JENSEN-P12R; LSDB,DP-SPK-010,fs from a third-party database
+Jensen P12R,16,alnico,7,25,94,77,0.98,,B,JENSEN-P12R; LSDB,DP-SPK-010,fs from a third-party database
+Jensen C12N,4,ceramic,29,50,98.4,113.3,1.5,,B,JENSEN-C12N,DP-SPK-010,
+Jensen C12N,8,ceramic,29,50,97.7,113,1.5,,B,JENSEN-C12N,DP-SPK-010,
+Jensen C12N,16,ceramic,29,50,97.5,110,1.5,,B,JENSEN-C12N,DP-SPK-010,

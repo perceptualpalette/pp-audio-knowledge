@@ -1,6 +1,6 @@
 # INDEX — start here
 
-Single source of audio knowledge for Perceptual Palette. Research runs 1 and 2: 2026-12-22. This repository is public: general knowledge only.
+Single source of audio knowledge for Perceptual Palette. Research runs 1 and 2 and an audit: 2026-12-22. This repository is public: general knowledge only.
 **How to use it in a session:** find your task below, read only the listed entries (they are one line each), cite their IDs in
 your plan, SPEC text, commit message and code comments. Then check `GAPS.md` section 5 (topics this repository does not cover yet). Deviations between this knowledge and our own code, and the plugin map, are in the private project notes; their location is stated in the CLAUDE.md of the repository you work in. If it is not stated there, ask the owner before you rely on an entry for existing code.
 Explain the entries you rely on to the user in the language of their message, with an example.
@@ -16,20 +16,21 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | choose a frequency scale or band layout (ERB, Bark, mel, ECMA) | HM-020…030 · `data/erb_bands.csv`, `data/bark_bands.csv`, `data/ecma418_2_bands.csv` |
 | build or use an auditory filterbank | HM-040…044 |
 | measure or match loudness, write a detector, build automatic gain matching or a loudness-matched bypass | HM-050…054, HM-060…063, HM-070…075, HM-080…088, DR-007, DR-012, LP-047 · `data/k_weighting.json` |
-| apply equal-loudness contours or a hearing threshold | HM-010…017 |
+| apply equal-loudness contours or a hearing threshold, need the basics (range, decibels, spread between people) | HM-001…005, HM-010…017 |
 | apply a frequency weighting (A, C, K, 468) | HM-081, HM-082, HM-090…092 · `data/weighting_curves.csv` |
 | reason about masking (what may be hidden, what will be exposed) | HM-100…108 |
 | describe "rough", "harsh", "pumping", "bright", "tonal" in numbers | HM-120…127 |
 | pick attack/release/integration/window times | HM-053, HM-104, HM-140…144, DP-COMP-001…004, DP-COMP-020 |
 | judge whether a level or pitch change is noticeable | HM-160…167, AU-150 |
 | judge whether a gap, a modulation or a timing difference is noticeable | HM-140…148, HM-005 |
+| reason about what is heard as one object or as several (grouping, streams) | HM-200, HM-201, HM-148 |
 | widen, pan, decorrelate, set a Haas or early-reflection delay, make something mono-compatible | SP-050…060, SP-006 |
 | render over headphones, set ITD/ILD, model a head | SP-001…018, SP-030…034, SP-070…073, SP-113, SP-114, AU-006 · `data/itd_spherical_head.csv` |
-| need a spatial threshold (smallest audible angle, movement, echo threshold) | SP-110…114, SP-060, SP-082, SP-002…004 |
+| need a spatial threshold (smallest audible angle, movement, echo threshold) or binaural unmasking | SP-110…114, SP-060, SP-080…082, HM-106, SP-002…004 |
 | model air (temperature, humidity, distance, high level) | DP-AIR-001…023 · `data/air_absorption_db_per_100m.csv` |
-| design reverb, measure an impulse response | DP-ROOM-001…031 |
+| design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101 |
 | model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv` |
-| model a tube stage or a guitar amplifier | DP-TUBE-001…013, DP-XFMR-005, DP-SPK-030 |
+| model a tube stage or a guitar amplifier | DP-TUBE-001…014, DP-XFMR-005, DP-SPK-030 |
 | model a transformer or a preamp | DP-XFMR-001…006, DP-ELEC-001…005 |
 | model tape | DP-TAPE-001…033 · `data/tape_equalisation.csv` |
 | design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
@@ -38,6 +39,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | decide on oversampling and anti-aliasing | AU-001…006, DP-VA-003 |
 | decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…025, AU-040…046, AU-060…063, PL-021 |
 | decide whether latency matters | AU-080…084 |
+| mix wet and dry or run parallel paths (alignment, comb filtering, leakage) | AU-044, AU-151, AU-004, AU-005, AU-083 |
 | set a ceiling, measure true peak, dither, handle denormals and DC | AU-100…113 |
 | smooth parameters, switch modes without clicks | AU-140…142 |
 | run a listening comparison | AU-200, AU-201, LP-047 |
@@ -54,7 +56,10 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | touch ultrasound (airborne, transducers, parametric speakers, medical) | BC-100…212 · `data/tissue_acoustic.csv` |
 | need electrical properties of tissue or current thresholds | BC-300…306 · `data/tissue_electrical.csv` |
 | are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves) | NE-020…025, BC-063 |
+| are tempted by a high-resolution, ultrasonic-hearing or jitter claim | HM-220…222, AU-120, AU-121 |
+| need background on the auditory pathway or on brain findings | NE-001…009 |
 | synchronise sound with picture or touch | CM-001…004, BC-062 |
+| touch other crossmodal effects (synaesthesia, speech and vision, sound and taste) | CM-005…011 |
 | need the current edition of a standard | `STANDARDS.md` |
 | work on a specific plugin or module of ours | the plugin map in the private project notes (not in this public repository) |
 | design a limiter or true-peak-safe clipper | AU-100…103, then `GAPS.md` section 5 (**mostly not covered yet**) |

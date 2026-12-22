@@ -1,6 +1,6 @@
 # Gaps, open checks and contested items
 
-State after research run 2 (2026-12-22). This file is the honest remainder: what the knowledge base does **not** yet know or has
+State after research run 2 and the audit of 2026-12-22. This file is the honest remainder: what the knowledge base does **not** yet know or has
 not verified. Work it down in later runs; delete a line only when the corresponding entry has been upgraded.
 
 ## 1. Deviations between this knowledge and our code
@@ -27,7 +27,7 @@ A session that works on our code must read that list there; sections 2–9 below
 4. Masking slopes (HM-100, HM-101); Zwicker specific-loudness formula (HM-062).
 5. Distortion and latency thresholds (AU-020…024, AU-080…082), spectral JNDs (AU-150, AU-151).
 6. Hearing-threshold formula and age statistics (HM-015, HM-016); temporal-processing constants (HM-140…144).
-7. Loudspeaker physics numbers (DP-SPK-002, -003, -024, -032) and all legacy "L" speaker data (DP-SPK-010…031).
+7. Loudspeaker physics numbers (DP-SPK-002, -003, -024, -032) and the legacy "L" speaker data (DP-SPK-011…031; DP-SPK-010 was checked at the manufacturers' sheets on 2026-12-22, section 10).
 8. Spatial: panning and trading values (SP-052…054), coherence JNDs (SP-057), externalisation factors (SP-070).
 9. Ultrasound exposure limits, medical output limits, electrical thresholds (BC-101, BC-102, BC-210, BC-305): quote only from the current standard.
 10. Noise-exposure limits and dose rules (HH-001…009, BC-071): quote only from the current legal text or standard, never from this file, in anything a user will read.
@@ -116,3 +116,20 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 | Onset asynchrony | under 1 ms detectable | 20–40 ms segregate a partial (HM-201) | two different questions; both kept (HM-148) |
 | Audibility of small level changes | "broadband changes below about 0.5 dB are practically inaudible" (evaluation text of the second package) | 0.2–0.5 dB already bias a comparison (AU-200); broad spectral changes of 0.25–0.5 dB are audible to trained listeners (AU-150) | not taken over |
 | ACGIH infrasound limit, band range | 1–80 Hz | — | 1–100 Hz in the one source seen; open (BC-071) (V) |
+
+## 10. Audit of 2026-12-22 (after run 2): what it did and what it leaves open
+
+- Every entry was read once against the model's own knowledge, and 111 stated numbers were recomputed independently of `tools/ppk.py`
+  (110 agree; the 0.35 ms and 13 cm of SP-016 are both printed in the paper and differ by about 1 cm of path). That is a consistency
+  check, **not** source verification: grade C and L entries stay what they are.
+- Looked up that day and corrected: DP-SPK-010 (two rows had carried the resonance of the 16 Ω version without saying so), HM-221,
+  SP-011, the status of three standards (STANDARDS.md), GD-040; the air row of `data/tissue_acoustic.csv` was removed (BC-202).
+- Left open by it: the voice-coil diameter of the Legend 1258 and the 102.3 dB of the Swamp Thang (dealer page or third-party database only);
+  the resonance of the P12R per version (third-party database only); the rated power of the 32 Ω P12Q (40 W in one version of the sheet, 50 W in another);
+  the authors of the second source of SP-011 (not visible in the excerpt).
+- Share of entries with a source (grade A, B or P) per file: 01 50%, 02 43%, 03 10%, 04 24%, 05 26%, 06 50%, 07 0%, 08 0%, 09 4%.
+  Device physics is the part that design work leans on most and that is sourced least: verify it first (section 3, items 1–3 and 7).
+- Ideas for data that the base does not hold yet (complete driver parameter sets per impedance version, cabinet dimensions, tape and
+  transformer data sheets, digitised tube curves, HRTF and headphone measurement databases, modulation-detection thresholds over rate,
+  just-noticeable differences of control parameters, studies of timbre words, reference values from open implementations of the loudness
+  models) were proposed to the owner on 2026-12-22; what is taken up is decided per research run.

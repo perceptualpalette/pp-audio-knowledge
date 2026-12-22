@@ -1,6 +1,6 @@
 # 02 — Spatial hearing
 
-Last research run: 2026-12-22 (run 2). Grades: see README.md. Source keys: SOURCES.md.
+Last research run: 2026-12-22 (run 2; audit of the same day). Grades: see README.md. Source keys: SOURCES.md.
 
 Table: `data/itd_spherical_head.csv`.
 
@@ -19,7 +19,7 @@ Table: `data/itd_spherical_head.csv`.
 ## B. Interaural time difference and spherical-head models
 
 - **SP-010** [B] Woodworth (ray-tracing, frequency-independent) ITD for a rigid sphere and a distant source: `ITD = (a/c)·(θ + sin θ)`, θ = azimuth in radians. For a = 8.75 cm, c = 343 m/s: 656 µs at 90°. Valid above ≈ 2 kHz. Src: ROMBLOM2018, BROWNDUDA1998. Computed by `tools/verify.py`.
-- **SP-011** [A] At low frequencies the interaural delay of a sphere is larger than the ray-tracing value, by up to about 50% (Kuhn 1977). Src: BROWNDUDA1998. [C] Limits for a rigid sphere: low-frequency `ITD = 3·(a/c)·sin θ`, high-frequency phase delay `2·(a/c)·sin θ`. Compared with Woodworth (SP-010) the low-frequency ITD is 50% larger near the median plane (3θ vs 2θ) and 17% larger at 90° (3 vs 2.57 times a/c): 765 µs instead of 656 µs for a = 8.75 cm.
+- **SP-011** [A] At low frequencies the interaural delay of a sphere is larger than the ray-tracing value, by up to about 50% (Kuhn 1977). Src: BROWNDUDA1998. [B] Limits of the diffraction solution for a rigid sphere: low-frequency `ITD = 3·(a/c)·sin θ` (763 µs at 90° in the source, for its own head radius and speed of sound), and a high-frequency limit of two thirds of it, `2·(a/c)·sin θ`. Src: HARTMANN2014, MSU-DISPERS. Compared with Woodworth (SP-010) the low-frequency ITD is 50% larger near the median plane (3θ vs 2θ) and 17% larger at 90° (3 vs 2.57 times a/c): 765 µs instead of 656 µs for a = 8.75 cm.
 - **SP-012** [B] Quoted "maximum ITD" values differ by definition: ≈ 626 µs (straight line between ears 21.5 cm apart), 656 µs (Woodworth, a = 8.75 cm), ≈ 680 µs [L], 765 µs (low-frequency sphere limit, a = 8.75 cm), up to ≈ 800 µs in measurements on real heads. Src: WIKI-LOC. Always state which one is meant.
 - **SP-013** [B] Brown & Duda (1998) head-shadow filter: `H(ω, θ) = (1 + j·α(θ)·ω/(2ω0)) / (1 + j·ω/(2ω0))`, ω0 = c/a (time constant a/(2c)), `α(θ) = (1 + αmin/2) + (1 − αmin/2)·cos(θ/θmin·180°)` with αmin = 0.1, θmin = 150° → α = 1.05 + 0.95·cos(1.2·θ); θ measured from the ear axis. DC gain 0 dB; high-frequency gain = α: +6 dB facing the ear (α = 2), −20 dB at 150° (α = 0.1). The minimum sits at 150°, not 180°, because a sphere has a "bright spot" opposite the source. Src: BROWNDUDA-PAT, BROWNDUDA1998, OWN-CODE.
 - **SP-014** [A] Brown & Duda defaults: head radius 8.75 cm, c ≈ 343 m/s, which puts the filter's normalised frequency c/(2πa) at ≈ 624 Hz; ear-canal entrances at ±100°. Src: BROWNDUDA1998.

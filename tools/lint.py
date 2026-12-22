@@ -4,6 +4,8 @@
 - every entry ID is unique and carries exactly one leading grade from the README
 - every referenced entry ID exists (also both ends of a range like HM-020…030)
 - every source key used after 'Src:' is defined in SOURCES.md
+- the 'Used for' column of SOURCES.md names exactly the entries that mention the key
+- every entry can be reached from a task row of INDEX.md
 - no generic references such as 'DP-MIC' without a number
 - a few known patterns of private identifiers (this repository is public); product names only through an optional deny list
   kept outside the repository (environment variable PPK_DENYLIST)
@@ -61,6 +63,52 @@ def main():
                     key = key.strip().split(" ")[0].rstrip(".")
                     if re.fullmatch(r"[A-Z0-9][A-Z0-9.\-]+", key) and key not in keys:
                         problems.append(f"{name}: source key {key} not in SOURCES.md")
+
+    # every entry must be reachable from a task row of INDEX.md (added after the audit of 2026-12-22)
+    def expand(text):
+        out = set()
+        for m in re.finditer(r"(?<![A-Z0-9\-])(" + ID + r")(?:(?:…|\.\.\.)(?:-?)(\d{3}))?", text):
+            first = m.group(1)
+            if first not in defined:
+                continue
+            if m.group(2):
+                prefix, lo, hi = first[:-3], int(first[-3:]), int(m.group(2))
+                out |= {k for k in defined if k[:-3] == prefix and lo <= int(k[-3:]) <= hi}
+            else:
+                out.add(first)
+        return out
+
+    index_rows = [l for l in open(os.path.join(ROOT, "INDEX.md"), encoding="utf-8")
+                  if l.startswith("| ") and not l.startswith("| If you are about to")]
+    reachable = set()
+    for row in index_rows:
+        reachable |= expand(row)
+    for key in sorted(set(defined) - reachable):
+        problems.append(f"INDEX.md: entry {key} is not reachable from any task row")
+
+    # the 'Used for' column of SOURCES.md must name exactly the entries that mention the key
+    entry_text, current = {}, None
+    for path in files:
+        for line in open(path, encoding="utf-8"):
+            m = re.match(r"- \*\*(" + ID + r")\*\* ", line)
+            if m:
+                current = m.group(1)
+                entry_text[current] = line
+            elif current and line.startswith("  ") and line.strip():
+                entry_text[current] += line
+            else:
+                current = None
+    for line in sources.splitlines():
+        m = re.match(r"\| ([A-Z0-9][A-Z0-9.\-]+) \|.*\|([^|]*)\|\s*$", line)
+        if not m or m.group(1) == "Key":
+            continue
+        key, listed = m.group(1), expand(m.group(2))
+        pat = re.compile(r"(?<![A-Z0-9.\-])" + re.escape(key) + r"(?![A-Z0-9\-])")
+        citing = {k for k, text in entry_text.items() if pat.search(text)}
+        for k in sorted(citing - listed):
+            problems.append(f"SOURCES.md: {key} is used by {k}, which its 'Used for' column does not list")
+        for k in sorted(listed - citing):
+            problems.append(f"SOURCES.md: {key} lists {k}, which does not mention the key")
 
     # this repository is public: private identifiers must not come back
     private = re.compile(r"\bpp-(?!audio-knowledge\b)[a-z]+(?:-[a-z]+)+|\bPP[A-Z][A-Za-z]+\.h\b|\bpp::|core-\d\.\d\.\d`|[A-Z]+_RAHMEN|\bE\d{2,3} \(")
