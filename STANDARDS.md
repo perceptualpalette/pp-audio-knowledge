@@ -57,6 +57,14 @@ Paywalled standards were never read in full; only catalogue pages and free previ
 
 Search results of that day: the ECMA-418 page still names the 4th edition (June 2025); ITU-R BS.1770-5 is listed as in force; the document history of EBU R 128 ends with V5 (November 2023). Rows changed above: ISO 532-3, IEC 61672-1, ISO 3382-1. The status of a draft moves within weeks: confirm it on the publisher's page before quoting.
 
+## Checked on 2026-12-22 in run 3 (stage 1)
+
+| Standard | Edition and status | Access | Used by |
+|---|---|---|---|
+| SMPTE RP 155 — Reference level for digital audio systems | RP 155-2004 (revision of RP 155-1997); read | free PDF | DP-COMP-022 |
+| AES6 — Measurement of weighted peak flutter | AES6-2008 (r2012); preview only | paywalled | DP-TAPE-030 |
+| ITU-R BS.1116, listening-room clauses | read in BS.1116-1 (10/1997); the edition in force is BS.1116-3 and was not compared for these clauses | free PDF | DP-ROOM-021 |
+
 ## Recalled, not yet confirmed
 
 | Standard | Edition as recalled | Entries |
@@ -69,7 +77,7 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 | ITU-R BS.1387 — PEAQ | BS.1387-2 | AU-025 |
 | ITU-R BT.1359 — Audio/video timing | BT.1359-1 (1998) | CM-001 |
 | EBU R37, ATSC IS-191 — lip-sync tolerances | — | CM-002 |
-| EBU R68, SMPTE RP 155 — alignment levels | — | DP-COMP-022, LP-004 |
+| EBU R68 — alignment level | — | DP-COMP-022, LP-004 |
 | IEC 60268-10 / -17 — PPM and VU meters | — | DP-COMP-021 |
 | IEC 60479-1 — Effects of current on human beings | 2018 (title seen in a catalogue listing; status not opened) | BC-305 |
 | IEC 60601-1 — Medical electrical equipment, leakage currents | 3rd edition with amendments | BC-305 |

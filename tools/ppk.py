@@ -134,6 +134,33 @@ def air_absorption_db_per_m(f, t_c=20.0, rh=50.0, p_kpa=101.325):   # DP-AIR-010
                             + (T / T0) ** -2.5 * (0.01275 * math.exp(-2239.1 / T) / (fro + f * f / fro)
                                                   + 0.1068 * math.exp(-3352.0 / T) / (frn + f * f / frn)))
 
+def shock_distance_m(spl_db, f, beta=1.2, rho=1.204, c=343.0):   # DP-AIR-021, plane wave, sine of level spl_db (rms re 20 uPa)
+    p0 = 20e-6 * 10.0 ** (spl_db / 20.0) * math.sqrt(2.0)
+    return rho * c ** 3 / (beta * 2.0 * math.pi * f * p0)
+
+def goldberg_number(spl_db, f, t_c=20.0, rh=50.0):     # DP-AIR-023: attenuation length over shock distance
+    alpha_np = air_absorption_db_per_m(f, t_c, rh) / 8.686
+    return 1.0 / (alpha_np * shock_distance_m(spl_db, f))
+
+def rh_of_max_absorption(f, t_c=20.0):                 # DP-AIR-011: relative humidity (%) at which absorption peaks
+    return max((air_absorption_db_per_m(f, t_c, rh / 10.0), rh / 10.0) for rh in range(5, 1000))[1]
+
+# ---------------------------------------------------------------- loudspeakers (DP-SPK)
+
+def ts_small_signal(mms_kg, cms_m_per_n, re_ohm, bl_tm, qms):     # DP-SPK-001: fs, Qes, Qts from the lumped parameters
+    fs = 1.0 / (2.0 * math.pi * math.sqrt(mms_kg * cms_m_per_n))
+    qes = 2.0 * math.pi * fs * mms_kg * re_ohm / bl_tm ** 2
+    return fs, qes, qes * qms / (qes + qms)
+
+def impedance_peak_ohm(re_ohm, qms, qes):              # DP-SPK-002: impedance at resonance in free air
+    return re_ohm * (1.0 + qms / qes)
+
+def closed_box_fc(fs, vas, vb):                        # DP-SPK-032: system resonance in a sealed box (same units for vas, vb)
+    return fs * math.sqrt(1.0 + vas / vb)
+
+def amp_load_imprint_db(z_ohm, z_mid_ohm, rout_ohm):   # DP-SPK-030: level at impedance z relative to the mid-band minimum
+    return 20.0 * math.log10(z_ohm / (z_ohm + rout_ohm)) - 20.0 * math.log10(z_mid_ohm / (z_mid_ohm + rout_ohm))
+
 # ---------------------------------------------------------------- spatial hearing (SP)
 
 def itd_woodworth(theta_deg, a=0.0875, c=343.0):      # SP-010, high-frequency (ray) ITD, seconds

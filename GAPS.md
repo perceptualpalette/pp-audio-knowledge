@@ -18,16 +18,17 @@ A session that works on our code must read that list there; sections 2–9 below
 - Saberi & Perrott 1990 (SP-112) was read from a scan: the fastest velocity (320°/s in the abstract, 230°/s in the method section as extracted) and the vertical optimum are uncertain.
 - No fetched page was seen verbatim (summarising tool). For every A or B number that becomes a constant or a test threshold, open the source yourself.
 - Moore's handbook chapter (MOORE-HB) was read through a summarising fetch and only in its first half; re-read the page before a threshold becomes a test value.
+- Run 3, stage 1: the agents read their sources through a text-extraction tool that drops or garbles formulas and tables. Seen only in an equivalent form, in garbled form or as worked examples: the small-signal formulas of DP-SPK-001, the state equations of DP-SPK-024, the hysteresis equation of DP-XFMR-003, the resonator formula of DP-ROOM-005, the EBU part of DP-ROOM-021, the level tables behind DP-TAPE-004.
 
 ## 3. Grade C numbers that a SPEC or a test would lean on (verify first, highest value first)
 
-1. Tube models: the unverified parameter sets (DP-TUBE-014); rectifier drops and sag time constants (DP-TUBE-011).
-2. Tape: bias frequency, loss formulas, head-bump scaling, Dolby A band edges (DP-TAPE-010…033). Maximum-output and saturation data were deliberately not entered; they must come from data sheets.
-3. Compressor time constants not yet confirmed: vari-mu, diode bridge, PWM (DP-COMP-012, DP-COMP-014, DP-COMP-015).
+1. Tubes and transformers: checked at sources in run 3, stage 1 (section 11). The plate-current parameter sets are fits to published curves, not measurements; the supply sag figures are one worked example (DP-TUBE-011). DP-XFMR-005 keeps grade C.
+2. Tape: checked at sources in run 3, stage 1. Maximum-output and saturation figures come from one data sheet (DP-TAPE-011); every other tape type needs its own sheet.
+3. Compressors: the time constants of vari-mu, diode-bridge and PWM designs (DP-COMP-012, DP-COMP-014, DP-COMP-015) now rest on reviews and makers' notes (grade B), not on service documents. DP-COMP-004 and DP-COMP-020 keep grade C.
 4. Masking slopes (HM-100, HM-101); Zwicker specific-loudness formula (HM-062).
 5. Distortion and latency thresholds (AU-020…024, AU-080…082), spectral JNDs (AU-150, AU-151).
 6. Hearing-threshold formula and age statistics (HM-015, HM-016); temporal-processing constants (HM-140…144).
-7. Loudspeaker physics numbers (DP-SPK-002, -003, -024, -032) and the legacy "L" speaker data (DP-SPK-011…031; DP-SPK-010 was checked at the manufacturers' sheets on 2026-12-22, section 10).
+7. Loudspeakers: DP-SPK-020 (magnets), DP-SPK-025 (cone breakup) and DP-SPK-033 (near field) were not reached in run 3; DP-SPK-032 keeps grade C except for its closed-box formula; DP-SPK-021 stays contested. Small-signal data beyond the manufacturers' sheets come from a third-party database (DP-SPK-011).
 8. Spatial: panning and trading values (SP-052…054), coherence JNDs (SP-057), externalisation factors (SP-070).
 9. Ultrasound exposure limits, medical output limits, electrical thresholds (BC-101, BC-102, BC-210, BC-305): quote only from the current standard.
 10. Noise-exposure limits and dose rules (HH-001…009, BC-071): quote only from the current legal text or standard, never from this file, in anything a user will read.
@@ -88,6 +89,8 @@ Standards not opened: ITU-R BS.1387, ISO 3382-2, ISO 389-3, IEC 60479-1 status, 
 A/B entries not re-opened by the verifier: HM-010, HM-012, HM-061, HM-075, SP-010, BC-012, BC-015, BC-301, DP-AIR-020.
 `tools/verify.py` checks DP-AIR-010 at nominal instead of exact mid-band frequencies and against two of the six table rows only.
 
+Run 3, stage 1: see section 11. Verified there and no longer open from the run-1 list above: DP-TUBE-014, DP-TAPE-021, DP-AIR-020.
+
 ## 9. Differences between the imported packages and this base (run 2, 2026-12-22)
 
 Each row was decided as shown; the ledger in `tools/ledger/` records the table values one by one. Rows marked (V) were settled by the verifier of run 2 at the source.
@@ -133,3 +136,20 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   transformer data sheets, digitised tube curves, HRTF and headphone measurement databases, modulation-detection thresholds over rate,
   just-noticeable differences of control parameters, studies of timbre words, reference values from open implementations of the loudness
   models) were proposed to the owner on 2026-12-22; what is taken up is decided per research run.
+
+## 11. Research run 3, stage 1 (2026-12-22): device physics checked at sources
+
+- Four research agents checked 86 of the 94 entries of file 03 that had no source, clause by clause (296 clauses: 171 confirmed,
+  74 partly, 8 wrong, 43 not found). 82 entries changed (CHANGELOG.md); 80% of the entries of file 03 now carry grade A or B.
+- Not reached (search and fetch budget used up): DP-SPK-020, DP-SPK-025, DP-SPK-033, DP-MIC-003, DP-MIC-004, DP-ROOM-003,
+  DP-ROOM-020, DP-ELEC-005.
+- Looked for, nothing usable found, grade kept: DP-XFMR-005, DP-COMP-004, DP-COMP-020, DP-ELEC-001, DP-VA-006, DP-ROOM-002,
+  DP-MIC-002 (its cardioid clause was corrected by calculation). Partly sourced with the entry's grade kept at C: DP-SPK-032,
+  DP-BBD-004, DP-ELEC-003.
+- 46 entries of grade A or B contain a clause tagged [C] or [L]: that clause was looked for and not found, for example the
+  15 dB attributed to shorting rings (DP-SPK-023), an output impedance of 4–6 Ω (DP-SPK-030), 3 dB as the typical thermal
+  compression (DP-SPK-022), the Eyring formula (DP-ROOM-001). The entry's grade holds only for the clauses before that tag.
+- Grade A in this stage means that an agent fetched the primary document (data sheet, paper, recommendation) and read the clause
+  there, through the extraction tool named in section 2: DP-TAPE-004, DP-TAPE-011, DP-COMP-001, DP-COMP-002, DP-VA-005,
+  DP-ROOM-010, DP-ROOM-021 and single clauses of DP-TUBE-006, DP-TUBE-014, DP-SPK-011, DP-SPK-024, DP-COMP-022.
+- Not yet done when this section was written: the independent spot check of these changes by a second agent.

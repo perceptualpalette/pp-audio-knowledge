@@ -1,5 +1,61 @@
 # Changelog
 
+## 2026-12-22 — research run 3, stage 1, part 1 (device physics checked at sources)
+
+Owner's decision of 2026-12-22: verify the entries of file 03 that had no source first, with up to four research agents in parallel.
+Four agents checked 86 of those 94 entries clause by clause (296 clauses: 171 confirmed, 74 partly, 8 wrong, 43 not found in a
+source); the main session read every proposed text before taking it over. 82 entries changed; 80% of the entries of file 03
+now carry grade A or B (before: 10%). Not yet done at the time of this entry: the independent spot check by a second agent.
+State after this part: A 38, B 160, P 5, E 44, L 58, C 181, X 17 — 503 entries.
+
+### Corrected facts (cite-relevant)
+
+- DP-XFMR-003: the differential equation of the Jiles–Atherton model was wrong and is replaced by the published form.
+- DP-XFMR-001: "6 dB per octave" describes flux and magnetising current, not distortion; the distortion of a nickel core rises by
+  about 12 dB per octave downward. DP-XFMR-004: self-resonance of valve output transformers between about 50 kHz and several hundred kHz.
+- DP-TAPE-011: at 15 ips the saturation output at 10 and 16 kHz lies only about 2 and 5 dB below the mid-band maximum; the figure of
+  about 10 dB belongs to 7.5 ips. The values of one manufacturer's data sheet are entered (grade A).
+- DP-TAPE-004: the 185 nWb/m level is defined at 700 Hz; the German "320 nWb/m" corresponds to about 290 nWb/m by the later
+  measurement (about +4 dB). DP-TAPE-032: a 24-track on 2-inch tape is about 0.037 in wide, the 16-track is about 2.8 dB quieter.
+  DP-TAPE-021: the worked example of the spacing loss (10.9 dB) now states both lengths.
+- DP-COMP-002: time constant and 10–90% rise time differ by ln 9 ≈ 2.2. DP-COMP-021: fall-back times of the two PPM types.
+  DP-COMP-022: SMPTE RP 155 fixes only the digital reference of −20 dBFS.
+- DP-AIR-023: "Γ ≪ 1 at musical levels" was wrong; the Gol'dberg number is about 0.08 / 0.26 / 0.8 / 2.6 at 80 / 90 / 100 / 110 dB SPL
+  (1 kHz). DP-AIR-011: the humidity of maximum absorption and the rise with frequency are now computed values (`tools/verify.py`).
+- DP-ROOM-031: the mode-density rule is 0.15 modes per Hz for T60 = 1 s (delay length ≥ 0.15·T60·fs), not about 3 per Hz.
+  DP-ROOM-021: the limits 0.2–0.4 s belong to EBU Tech 3276, not to ITU-R BS.1116. DP-ROOM-006: 115/W is the centre of the step.
+- DP-SPK-030: output impedance of valve output stages at the 8 Ω tap: over 100 Ω without feedback, about 8 Ω with 12 dB of feedback;
+  the imprint of the loudspeaker's impedance curve is therefore about +5 to +15 dB (computed), not +2 to +6 dB.
+- DP-SPK-011: all values belong to the 16 Ω version; the entry now says which of them are on the manufacturer's sheet and which
+  come from a third-party database. DP-SPK-012: spread recomputed from DP-SPK-010 (9.7 dB; 8.3 dB among the 8 Ω versions).
+- DP-SPK-022, DP-SPK-023, DP-SPK-031: figures and frequency dependences reworded after the sources; what was not found
+  (among others the 15 dB of shorting rings and a limit of 200 Hz) is tagged inside the entries.
+- DP-MIC-002: at low frequencies a cardioid has about 6 dB less proximity boost than a figure-of-eight, not half the dB value
+  (derived from the entry's own formula; no source found, grade stays C).
+- DP-TUBE-004: the triode and pentode models of Koren do contain a simple grid-current path. DP-TUBE-006: worked example recomputed
+  (gain 61.5, input capacitance about 105 pF, bypass corner 156 Hz). DP-TUBE-014: the origin of two parameter sets was found.
+- DP-BBD-004: a published variable-rate model added. DP-VA-003: an author's name corrected (Le Bivic). DP-VA-005: the figures of the
+  paper per model (grade A).
+
+### All entries whose text or grade changed (old → new grade of the entry)
+
+- L → B: DP-AIR-001, DP-AIR-002, DP-ROOM-001, DP-ROOM-004, DP-ROOM-005, DP-ROOM-030, DP-SPK-011, DP-SPK-012, DP-SPK-022, DP-SPK-023, DP-SPK-026…031
+- C → B: DP-AIR-003, DP-AIR-004, DP-AIR-011, DP-AIR-020…023, DP-ROOM-006, DP-ROOM-011, DP-ROOM-031, DP-SPK-001…003, DP-SPK-024, DP-MIC-001, DP-TUBE-001, DP-TUBE-004…014, DP-XFMR-001…004, DP-XFMR-006, DP-TAPE-001, DP-TAPE-010, DP-TAPE-012…032, DP-COMP-003, DP-COMP-012, DP-COMP-014, DP-COMP-015, DP-COMP-021, DP-COMP-022, DP-BBD-001…003, DP-ELEC-002, DP-ELEC-004, DP-VA-001…003
+- L → A: DP-ROOM-010, DP-VA-005
+- C → A: DP-ROOM-021, DP-TAPE-004, DP-TAPE-011, DP-COMP-001, DP-COMP-002
+- C → C: DP-SPK-032, DP-MIC-002, DP-XFMR-005, DP-COMP-020, DP-BBD-004, DP-ELEC-003
+
+A clause tagged [C] or [L] inside an entry of grade A or B was looked for and not found; 46 entries have such a clause.
+
+### Structure and tools
+
+- SOURCES.md: 109 sources of this stage (new section); the "Used for" column recomputed.
+- `tools/ppk.py`: shock distance, Gol'dberg number, humidity of maximum absorption, small-signal loudspeaker formulas, impedance
+  peak, closed-box resonance, load imprint of an amplifier's output impedance. `tools/verify.py`: 160 checks (before: 106).
+- `tools/lint.py`: product names that look like entry IDs (two tape machines) and source keys with more than three digits are no
+  longer mistaken for entry references.
+- STANDARDS.md: SMPTE RP 155, AES6 and the listening-room clauses of ITU-R BS.1116. GAPS.md: section 3 updated, new section 11.
+
 ## 2026-12-22 — audit after run 2 (owner's request: check all data)
 
 Not a research run. Every entry was read once against the model's own knowledge, 111 stated numbers were recomputed independently

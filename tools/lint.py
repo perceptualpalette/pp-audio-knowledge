@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 GRADES = set("ABPELCX")
 ID = r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}"
-NOT_IDS = {"IS-191"}   # ATSC IS-191 is a standard name
+NOT_IDS = {"IS-191", "AG-440", "TC-260"}   # names that look like entry IDs: ATSC IS-191 (a standard), Ampex AG-440 and Sony TC-260 (tape machines)
 
 
 def main():
@@ -45,7 +45,7 @@ def main():
     for path in files + [p for p in others if os.path.exists(p)]:
         name = os.path.relpath(path, ROOT)
         text = open(path, encoding="utf-8").read()
-        for m in re.finditer(r"\b(" + ID + r")(?:(?:…|\.\.\.)(?:-?)(\d{3}))?", text):
+        for m in re.finditer(r"\b(" + ID + r")(?!\d)(?:(?:…|\.\.\.)(?:-?)(\d{3}))?", text):   # (?!\d): "UA-33609" is a source key, not an entry
             first = m.group(1)
             if first in NOT_IDS:
                 continue
