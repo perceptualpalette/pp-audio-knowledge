@@ -1,0 +1,38 @@
+# Runs the checks of this repository on every push (owner's decision of 2026-12-22).
+# Deliberately uses no third-party action: plain git and the Python that the runner already has.
+# The optional deny list of private names (PPK_DENYLIST) is kept outside this public repository and is not used here.
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  knowledge-base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch this commit
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth}" fetch -q --depth 1 origin "${GITHUB_SHA}"
+          git checkout -q FETCH_HEAD
+          git log -1 --oneline
+      - name: Numeric self-checks (tools/verify.py)
+        run: python3 tools/verify.py
+      - name: Structure, references, sources, index coverage (tools/lint.py)
+        run: python3 tools/lint.py
+      - name: Take-over ledger (tools/check_ledger.py)
+        run: python3 tools/check_ledger.py
+      - name: Generated tables are up to date
+        run: |
+          python3 tools/generate_tables.py
+          git diff --exit-code -- data
