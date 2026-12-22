@@ -29,7 +29,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | need a spatial threshold (smallest audible angle, movement, echo threshold) or binaural unmasking | SP-110…114, SP-060, SP-080…082, HM-106, SP-002…004 |
 | model air (temperature, humidity, distance, high level) | DP-AIR-001…023 · `data/air_absorption_db_per_100m.csv` |
 | design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101 |
-| model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv` |
+| model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv`, `data/speaker_drivers.csv` |
 | model a tube stage or a guitar amplifier | DP-TUBE-001…014, DP-XFMR-005, DP-SPK-030 |
 | model a transformer or a preamp | DP-XFMR-001…006, DP-ELEC-001…005 |
 | model tape | DP-TAPE-001…033 · `data/tape_equalisation.csv` |

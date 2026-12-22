@@ -206,6 +206,31 @@ def main():
     check("DP-ROOM-006", "baffle step for a 0.61 m baffle (Hz)", 115 / 0.61, 190, 2)
     check("DP-ROOM-031", "delay length for 0.15 modes per Hz, fs 50 kHz, T60 1 s (samples)", 0.15 * 1.0 * 50000, 7500, 1e-9)
 
+    # --- collected driver table (DP-SPK-013) and its agreement with the small table of DP-SPK-010
+    import csv, re, statistics
+    data = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+    drv = list(csv.DictReader(open(os.path.join(data, "speaker_drivers.csv"), encoding="utf-8", newline="")))
+    der = list(csv.DictReader(open(os.path.join(data, "speaker_drivers_derived.csv"), encoding="utf-8", newline="")))
+    small = list(csv.DictReader(open(os.path.join(data, "guitar_speakers.csv"), encoding="utf-8", newline="")))
+    check("DP-SPK-013", "rows of the driver table", len(drv), 262, 0)
+    check("DP-SPK-013", "makes in the driver table", len(set(d["brand"] for d in drv)), 11, 0)
+    keys = ("fs_hz", "re_ohm", "qms", "qes", "qts", "vas_l", "mms_g", "cms_mm_per_n", "bl_tm", "sd_cm2")
+    check("DP-SPK-013", "rows with a complete small-signal set", sum(1 for d in drv if all(d[k] for k in keys)), 77, 0)
+    check("DP-SPK-013", "rows flagged as inconsistent", sum(1 for d in der if d["flag"]), 4, 0)
+    devs = [abs(v) for d in drv for v in ppk.driver_recomputed(d)[1].values()]
+    check("DP-SPK-013", "median disagreement inside the published sets (%)", 100 * statistics.median(devs), 0.5, 0.5)
+    matched = 0
+    for srow in small:
+        brand, model = srow["model"].split(" ", 1)
+        for imp in srow["impedance_ohm"].split(" or "):
+            hit = [d for d in drv if d["brand"] == brand and re.sub(r"-(4|8|16)$", "", d["model"]) == model
+                   and d["impedance_ohm"] == imp and d["nominal_diameter_in"] == "12"]
+            if len(hit) == 1 and abs(float(hit[0]["fs_hz"]) - float(srow["fs_hz"])) <= 0.1 \
+                    and abs(float(hit[0]["sensitivity_db_1w_1m"]) - float(srow["sensitivity_db_1w_1m"])) <= 0.35 \
+                    and float(hit[0]["rated_power_w"]) == float(srow["power_w"]) and float(hit[0]["voice_coil_in"]) == float(srow["voice_coil_in"]):
+                matched += 1
+    check("DP-SPK-010", "impedance versions of guitar_speakers.csv found with equal figures in speaker_drivers.csv", matched, 15, 0)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

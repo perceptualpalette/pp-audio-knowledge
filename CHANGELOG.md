@@ -47,6 +47,12 @@ State after this part: A 38, B 160, P 5, E 44, L 58, C 181, X 17 — 503 entries
 
 A clause tagged [C] or [L] inside an entry of grade A or B was looked for and not found; 46 entries have such a clause.
 
+### New
+
+- DP-SPK-013 with `data/speaker_drivers.csv` (262 rows, 11 makes, collected by research agents from the makers' pages and
+  sheets) and the generated `data/speaker_drivers_derived.csv` (impedance peak, closed-box values, self-consistency of each
+  published parameter set). The existing small table of DP-SPK-010 is contained in it with equal figures.
+
 ### Structure and tools
 
 - SOURCES.md: 109 sources of this stage (new section); the "Used for" column recomputed.

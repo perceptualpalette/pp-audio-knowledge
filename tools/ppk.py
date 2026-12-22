@@ -158,6 +158,34 @@ def impedance_peak_ohm(re_ohm, qms, qes):              # DP-SPK-002: impedance a
 def closed_box_fc(fs, vas, vb):                        # DP-SPK-032: system resonance in a sealed box (same units for vas, vb)
     return fs * math.sqrt(1.0 + vas / vb)
 
+def closed_box_qtc(qts, vas, vb):                      # DP-SPK-032: total Q in a sealed box
+    return qts * math.sqrt(1.0 + vas / vb)
+
+def vas_litres(sd_cm2, cms_mm_per_n):                  # DP-SPK-001: Vas = gamma * P0 * Sd^2 * Cms (gamma * P0 = 141 855 Pa)
+    return 141855.0 * (sd_cm2 * 1e-4) ** 2 * (cms_mm_per_n * 1e-3) * 1e3
+
+DRIVER_TOLERANCE = {"qts": 0.04, "fs": 0.05, "qes": 0.10, "vas": 0.10}   # DP-SPK-013: allowed disagreement of a published set
+
+def driver_recomputed(row):
+    """Recomputes the parts of a published small-signal set from each other. row: dict of data/speaker_drivers.csv."""
+    def f(k):
+        try:
+            return float(row[k])
+        except (ValueError, KeyError):
+            return None
+    out = {}
+    if f("qes") and f("qms"):
+        out["qts"] = f("qes") * f("qms") / (f("qes") + f("qms"))
+    if f("mms_g") and f("cms_mm_per_n"):
+        out["fs"] = 1.0 / (2.0 * math.pi * math.sqrt(f("mms_g") * 1e-3 * f("cms_mm_per_n") * 1e-3))
+    if f("fs_hz") and f("mms_g") and f("re_ohm") and f("bl_tm"):
+        out["qes"] = 2.0 * math.pi * f("fs_hz") * f("mms_g") * 1e-3 * f("re_ohm") / f("bl_tm") ** 2
+    if f("sd_cm2") and f("cms_mm_per_n"):
+        out["vas"] = vas_litres(f("sd_cm2"), f("cms_mm_per_n"))
+    published = {"qts": f("qts"), "fs": f("fs_hz"), "qes": f("qes"), "vas": f("vas_l")}
+    dev = {k: out[k] / published[k] - 1.0 for k in out if published[k]}
+    return out, dev
+
 def amp_load_imprint_db(z_ohm, z_mid_ohm, rout_ohm):   # DP-SPK-030: level at impedance z relative to the mid-band minimum
     return 20.0 * math.log10(z_ohm / (z_ohm + rout_ohm)) - 20.0 * math.log10(z_mid_ohm / (z_mid_ohm + rout_ohm))
 

@@ -100,6 +100,35 @@ def itd_table():
     write_csv("itd_spherical_head.csv", ["azimuth_deg", "itd_hf_us_a8.75cm", "itd_lf_us_a8.75cm"], rows)
 
 
+def speaker_drivers_derived():
+    """Derived from the collected table data/speaker_drivers.csv (DP-SPK-013): impedance peak, closed-box values, self-consistency."""
+    rows = []
+    with open(os.path.join(DATA, "speaker_drivers.csv"), encoding="utf-8", newline="") as fh:
+        for d in csv.DictReader(fh):
+            def f(k):
+                try:
+                    return float(d[k])
+                except ValueError:
+                    return None
+            rec, dev = ppk.driver_recomputed(d)
+            zpk = ppk.impedance_peak_ohm(f("re_ohm"), f("qms"), f("qes")) if f("re_ohm") and f("qms") and f("qes") else None
+            box = []
+            for vb in (25.0, 50.0, 100.0):
+                if f("fs_hz") and f("qts") and f("vas_l"):
+                    box += [f"{ppk.closed_box_fc(f('fs_hz'), f('vas_l'), vb):.1f}", f"{ppk.closed_box_qtc(f('qts'), f('vas_l'), vb):.2f}"]
+                else:
+                    box += ["", ""]
+            if zpk is None and not rec and not any(box):
+                continue
+            flag = "; ".join(f"{k} {100 * dev[k]:+.0f}%" for k in ("qts", "fs", "qes", "vas") if k in dev and abs(dev[k]) > ppk.DRIVER_TOLERANCE[k])
+            rows.append([d["brand"], d["model"], d["nominal_diameter_in"], d["impedance_ohm"], "" if zpk is None else f"{zpk:.1f}"] + box
+                        + [f"{rec[k]:.3g}" if k in rec else "" for k in ("qts", "fs", "qes", "vas")] + [flag])
+    write_csv("speaker_drivers_derived.csv",
+              ["brand", "model", "nominal_diameter_in", "impedance_ohm", "z_peak_free_air_ohm",
+               "fc_hz_25l", "qtc_25l", "fc_hz_50l", "qtc_50l", "fc_hz_100l", "qtc_100l",
+               "qts_recomputed", "fs_recomputed_hz", "qes_recomputed", "vas_recomputed_l", "flag"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -109,3 +138,4 @@ if __name__ == "__main__":
     k_weighting_json()
     air_absorption()
     itd_table()
+    speaker_drivers_derived()

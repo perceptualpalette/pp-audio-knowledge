@@ -152,4 +152,12 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 - Grade A in this stage means that an agent fetched the primary document (data sheet, paper, recommendation) and read the clause
   there, through the extraction tool named in section 2: DP-TAPE-004, DP-TAPE-011, DP-COMP-001, DP-COMP-002, DP-VA-005,
   DP-ROOM-010, DP-ROOM-021 and single clauses of DP-TUBE-006, DP-TUBE-014, DP-SPK-011, DP-SPK-024, DP-COMP-022.
+- Driver table (DP-SPK-013), collected in the same stage and stopped before its budget was used. Not read at all: Peavey, JBL,
+  Avatar, Panama, Scumback. Seen by name only, no figures (rows left out of the table): Weber (28 models of one series; eight
+  further series unopened), Vox and Boss (four models each; no driver parameters published), six ToneSpeak versions. Partial:
+  Eminence (12-inch guitar models only), Jensen (ten 8-, 10- and 15-inch models with power and voice coil only; 26 rows without Qes),
+  Fane (one series), WGS (the 8-, 10- and 15-inch models with size and power only), Tone Tubby (impedance, magnet and power only),
+  Mojotone (titles of search results only), Electro-Voice (one model, not confirmed as current), Hesu (one model).
+  Flagged as inconsistent in the derived table: Fane Ascension N30 8 Ω (fs -6%); Jensen Falcon 50 (12 inch) 8 Ω (vas -17%); ToneSpeak (Misco) Austin 1250 8 Ω (fs +5%; vas -11%); WGS Reaper HP 4 or 8 or 16 Ω (qes -13%). One figure differs from DP-SPK-010: the maker's page of the 16 Ω
+  Swamp Thang gives 102.3 dB where the small table has 102 dB.
 - Not yet done when this section was written: the independent spot check of these changes by a second agent.
