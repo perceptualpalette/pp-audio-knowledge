@@ -1,0 +1,83 @@
+# INDEX — start here
+
+Single source of audio knowledge for Perceptual Palette. Research runs 1 and 2: 2026-12-22. This repository is public: general knowledge only.
+**How to use it in a session:** find your task below, read only the listed entries (they are one line each), cite their IDs in
+your plan, SPEC text, commit message and code comments. Then check `GAPS.md` section 5 (topics this repository does not cover yet). Deviations between this knowledge and our own code, and the plugin map, are in the private project notes; their location is stated in the CLAUDE.md of the repository you work in. If it is not stated there, ask the owner before you rely on an entry for existing code.
+Explain the entries you rely on to the user in the language of their message, with an example.
+
+**Trust levels** (full definition in README.md): **A** primary source read in full · **B** secondary source, abstract or excerpt · **P** our own code or measurement ·
+**E** our engineering rule · **L** legacy, source not recorded · **C** textbook recall, unchecked · **X** contested.
+A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOORE-HB, re-open the source before a number becomes a test threshold (`GAPS.md` sections 2 and 3). C/L are the working default; verify before a number becomes a constant in SPEC, tests or code. X: only with the user's explicit decision.
+
+## By task
+
+| If you are about to … | read |
+|---|---|
+| choose a frequency scale or band layout (ERB, Bark, mel, ECMA) | HM-020…030 · `data/erb_bands.csv`, `data/bark_bands.csv`, `data/ecma418_2_bands.csv` |
+| build or use an auditory filterbank | HM-040…044 |
+| measure or match loudness, write a detector, build automatic gain matching or a loudness-matched bypass | HM-050…054, HM-060…063, HM-070…075, HM-080…088, DR-007, DR-012, LP-047 · `data/k_weighting.json` |
+| apply equal-loudness contours or a hearing threshold | HM-010…017 |
+| apply a frequency weighting (A, C, K, 468) | HM-081, HM-082, HM-090…092 · `data/weighting_curves.csv` |
+| reason about masking (what may be hidden, what will be exposed) | HM-100…108 |
+| describe "rough", "harsh", "pumping", "bright", "tonal" in numbers | HM-120…127 |
+| pick attack/release/integration/window times | HM-053, HM-104, HM-140…144, DP-COMP-001…004, DP-COMP-020 |
+| judge whether a level or pitch change is noticeable | HM-160…167, AU-150 |
+| judge whether a gap, a modulation or a timing difference is noticeable | HM-140…148, HM-005 |
+| widen, pan, decorrelate, set a Haas or early-reflection delay, make something mono-compatible | SP-050…060, SP-006 |
+| render over headphones, set ITD/ILD, model a head | SP-001…018, SP-030…034, SP-070…073, SP-113, SP-114, AU-006 · `data/itd_spherical_head.csv` |
+| need a spatial threshold (smallest audible angle, movement, echo threshold) | SP-110…114, SP-060, SP-082, SP-002…004 |
+| model air (temperature, humidity, distance, high level) | DP-AIR-001…023 · `data/air_absorption_db_per_100m.csv` |
+| design reverb, measure an impulse response | DP-ROOM-001…031 |
+| model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv` |
+| model a tube stage or a guitar amplifier | DP-TUBE-001…013, DP-XFMR-005, DP-SPK-030 |
+| model a transformer or a preamp | DP-XFMR-001…006, DP-ELEC-001…005 |
+| model tape | DP-TAPE-001…033 · `data/tape_equalisation.csv` |
+| design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
+| build a chorus, BBD or modulated delay | DP-BBD-001…004, AU-006, AU-142 |
+| choose a virtual-analogue or neural modelling method, validate a model | DP-VA-001…006, IN-001…004 |
+| decide on oversampling and anti-aliasing | AU-001…006, DP-VA-003 |
+| decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…025, AU-040…046, AU-060…063, PL-021 |
+| decide whether latency matters | AU-080…084 |
+| set a ceiling, measure true peak, dither, handle denormals and DC | AU-100…113 |
+| smooth parameters, switch modes without clicks | AU-140…142 |
+| run a listening comparison | AU-200, AU-201, LP-047 |
+| set or state a monitoring level, calibrate a room, relate dBFS to dB SPL | HM-087, LP-001…008 |
+| quote a streaming or broadcast loudness target, reason about dynamics | LP-040…046, HM-080…085 |
+| show a noise dose, a level warning or a break hint; quote an exposure limit | HH-001…011, HH-021, DR-013, LP-020, LP-046, HM-087, HM-090, BC-071, BC-102 (**limits only from the current legal text**) |
+| reason about listening fatigue, annoyance, risk groups, what the ear itself does to a signal | HH-020…025, HH-040…042, HM-180…184 |
+| compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…073, GD-004 |
+| choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…014, DR-020…027 |
+| classify a process as natural, plausible or DSP-only (proposal, grade E) | PL-001…021 |
+| work with instruments, voice, pickups, synthesis | IN-001…101 |
+| quote headphone/loudspeaker research, crossovers, REAPER facts | GD-001…048 |
+| touch bone conduction, own-voice sound, occlusion, haptics, infrasound | BC-010…071 |
+| touch ultrasound (airborne, transducers, parametric speakers, medical) | BC-100…212 · `data/tissue_acoustic.csv` |
+| need electrical properties of tissue or current thresholds | BC-300…306 · `data/tissue_electrical.csv` |
+| are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves) | NE-020…025, BC-063 |
+| synchronise sound with picture or touch | CM-001…004, BC-062 |
+| need the current edition of a standard | `STANDARDS.md` |
+| work on a specific plugin or module of ours | the plugin map in the private project notes (not in this public repository) |
+| design a limiter or true-peak-safe clipper | AU-100…103, then `GAPS.md` section 5 (**mostly not covered yet**) |
+| do STFT/spectral processing, crossovers, multiband splitting, time-stretching | **not covered yet**: `GAPS.md` section 5; say so to the user instead of improvising numbers |
+
+## Files
+
+`knowledge/01-hearing-models-scales.md` (HM) · `02-spatial-hearing.md` (SP) · `03-device-physics.md` (DP) · `04-dsp-artifact-audibility.md` (AU) ·
+`05-body-conduction-ultrasound-tissue.md` (BC) · `06-hearing-health-listening-practice.md` (HH, LP) · `07-auditory-neuroscience-crossmodal.md` (NE, CM) ·
+`08-instruments-synthesis.md` (IN) · `09-transducers-gear-daw.md` (GD) · `10-design-rules-process-plausibility.md` (PL, DR; proposals) ·
+`data/` (tables) · `tools/ppk.py` (the formulas as code) · `tools/verify.py` (numeric self-checks).
+
+Constants that live in our own code (the ISO 226:2023 parameter table) are referenced, not copied.
+
+## Ten reminders (pointers only: cite the entries, never this list)
+
+1. Equal RMS is not equal loudness; a wider spectrum is louder (HM-052). BS.1770 is a weighted level meter, not a loudness model (HM-086).
+2. A psychoacoustic model needs a playback-level anchor (HM-087); without one, results are only relative.
+3. One sample of wet/dry misalignment costs 3 dB at fs/4 in a 50% mix (AU-044).
+4. Sample peak is not true peak (3 dB for an fs/4 sine; AU-102); a 4× detector still under-reads by up to 0.69 dB (AU-100); a ceiling set before down-sampling does not hold after it (AU-103).
+5. How much aliasing suppression is needed depends on pitch and masking, not on one number (AU-001, AU-002).
+6. Linear phase at low frequencies means long pre-ringing; only ≈ 5 ms before a transient is safely masked (AU-060, AU-061).
+7. Group-delay differences below ≈ 0.5 ms were inaudible even with impulses (AU-040).
+8. ITD below ≈ 1.5 kHz dominates direction; nothing gives direction below ≈ 80 Hz (SP-001, SP-006, SP-072).
+9. A side signal added as +S/−S cancels in mono; delay-based widening combs (SP-055, SP-056).
+10. 4 Hz modulation is the most noticeable fluctuation, 70 Hz the roughest (HM-121, HM-124).

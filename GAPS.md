@@ -1,0 +1,118 @@
+# Gaps, open checks and contested items
+
+State after research run 2 (2026-12-22). This file is the honest remainder: what the knowledge base does **not** yet know or has
+not verified. Work it down in later runs; delete a line only when the corresponding entry has been upgraded.
+
+## 1. Deviations between this knowledge and our code
+
+Kept in the private project notes since 2026-12-22 (this repository is public and describes no private code).
+A session that works on our code must read that list there; sections 2–9 below are about the knowledge itself.
+
+## 2. Read by machine extraction only: re-read the original before coding
+
+- ECMA-418-2 clause 5.1.7 nonlinearity (threshold/exponent table) and clause 8 exponent function e(z): our extraction was garbled (HM-073, HM-074).
+- Brown & Duda 1998: equations and Tables I/II (pinna reflection coefficients, delays) did not survive extraction; SP-013 rests on a patent's quotation and on the constants in our code.
+- Traunmüller's critical-bandwidth formula (as a function of z): extraction ambiguous; not entered.
+- ISO 226:2023: range of validity per frequency and the status of the 100-phon contour (HM-013 is recalled from the 2003 edition).
+- EBU Tech 3276 listening-level formula (LP-004): the sign was lost in extraction of the EBU Technical Review; minus and the ±0.25 dB tolerance were then read in Recommendation ITU-R BS.1116-1 (an edition of 1997). The Tech 3276 PDF itself could not be opened, and the BS.1116 edition in force was not compared.
+- Saberi & Perrott 1990 (SP-112) was read from a scan: the fastest velocity (320°/s in the abstract, 230°/s in the method section as extracted) and the vertical optimum are uncertain.
+- No fetched page was seen verbatim (summarising tool). For every A or B number that becomes a constant or a test threshold, open the source yourself.
+- Moore's handbook chapter (MOORE-HB) was read through a summarising fetch and only in its first half; re-read the page before a threshold becomes a test value.
+
+## 3. Grade C numbers that a SPEC or a test would lean on (verify first, highest value first)
+
+1. Tube models: the unverified parameter sets (DP-TUBE-014); rectifier drops and sag time constants (DP-TUBE-011).
+2. Tape: bias frequency, loss formulas, head-bump scaling, Dolby A band edges (DP-TAPE-010…033). Maximum-output and saturation data were deliberately not entered; they must come from data sheets.
+3. Compressor time constants not yet confirmed: vari-mu, diode bridge, PWM (DP-COMP-012, DP-COMP-014, DP-COMP-015).
+4. Masking slopes (HM-100, HM-101); Zwicker specific-loudness formula (HM-062).
+5. Distortion and latency thresholds (AU-020…024, AU-080…082), spectral JNDs (AU-150, AU-151).
+6. Hearing-threshold formula and age statistics (HM-015, HM-016); temporal-processing constants (HM-140…144).
+7. Loudspeaker physics numbers (DP-SPK-002, -003, -024, -032) and all legacy "L" speaker data (DP-SPK-010…031).
+8. Spatial: panning and trading values (SP-052…054), coherence JNDs (SP-057), externalisation factors (SP-070).
+9. Ultrasound exposure limits, medical output limits, electrical thresholds (BC-101, BC-102, BC-210, BC-305): quote only from the current standard.
+10. Noise-exposure limits and dose rules (HH-001…009, BC-071): quote only from the current legal text or standard, never from this file, in anything a user will read.
+11. Clauses whose grade B still rests only on the owner's research packages (source mode `package`, not re-opened): the H.870 editions in HH-006, the third study in HH-024, the EN 50332-1/-2 clause of HH-007, the appended clause of HM-182, the dynamic-range clause of HM-005, the 1000 Hz clause of HM-146, the interval clause of HM-167. LP-043 rests on third-party pages, not on the services themselves.
+12. Numbers the verifier of run 2 looked for and did not find in a source (grade C): 79 or 82 dB weighting (LP-002), K-12 (LP-003), 78 dB(A) for five channels (LP-004), peaks of 139 dB SPL (LP-021), crest-factor and loudness-range ranges (LP-040), the 8–12 dB loudness-war figure (LP-041), true-peak limit of AES TD1008 and the TD1004 window (LP-044), ATSC A/85 tolerance (LP-045), 40 hours in EN 50332-3 (HH-007), 120 dB peak for children and 118 dB limiters (HH-008), the ear canal alone (HM-183), Mills' numbers beyond "about 1° in front" (SP-111), 0–5 dB for deep fits (BC-020), BC-021, BC-065, BC-066, the band range of the ACGIH limit (BC-071).
+
+## 4. Contested or weak (grade X): never present as established
+
+HM-051 (10 dB per loudness doubling as a universal rule) · HM-220 (hypersonic effect) · HM-221 / AU-120 (high-resolution playback audibility) ·
+NE-004 (human phase-locking limit) · NE-008 (oscillator entrainment) · NE-022 (binaural-beat efficacy) · NE-023 (40 Hz stimulation) · NE-025 (hidden hearing loss in humans) ·
+SP-058 (low-frequency decorrelation and envelopment) · AU-045 (absolute polarity) · DP-SPK-021 (alnico "sag" by demagnetisation) · DP-ROOM-040 (frontier acoustics) ·
+IN-021 (Stradivari explanations) · IN-044 (electric tonewood) · GD-008 (MEMS speaker claims) ·
+BC-018 (soft-tissue conduction weight) · BC-019 (mechanism of ultrasonic hearing) · BC-061 (spike-timing pitch of vibration) · BC-063 (vibroacoustic therapy) ·
+BC-101 (adequacy of ultrasound limits) · LP-020 (the "missing 6 dB" of headphone listening) · BC-211 (LIPUS) · BC-212 (ultrasonic neuromodulation) · BC-301 (skull/brain conductivity ratio).
+
+## 5. Not covered yet
+
+- Spectral (STFT) processing artefacts: musical noise, transient smearing, window/hop trade-offs, phase-vocoder phasiness (needed for spectral compressors and loudness detectors).
+- Time-stretch and pitch-shift artefacts; formant preservation.
+- Limiter and clipper design: look-ahead, release shaping, true-peak limiting algorithms, clip-and-filter iteration (only AU-103 so far).
+- Crossovers and multiband splitting (filter types, summation, band linking), general filter-design practice, parameter scaling and control laws.
+- Noise-shaped dither curves; word-length handling in hosts.
+- Speech-intelligibility and hearing-loss models (STI, sEPSM, Cambridge hearing-loss simulation).
+- Reverberation perception in depth (mixing time, echo density thresholds, modulation in tails).
+- Externalisation and HRTF-individualisation literature (only recalled, SP-070); Ambisonics and object-based rendering.
+- State of neural modelling after 2020 (DP-VA-005 is legacy plus recall; the field moves quickly).
+- Licensing and availability of reference implementations (ISO 532-3 source code, ECMA-418-2 implementations, libebur128).
+- Wind and brass instrument physics; frontier acoustics (both already thin in the legacy digest).
+- Quantitative bone-conduction data (transfer functions, own-voice ratios): only abstracts were read.
+- Model-specific hardware data are not recorded here.
+- Conversion of headphone levels to free-field or diffuse-field equivalents (ISO 11904), needed for any dose display on headphones: only named (LP-020).
+- A measured comparison of minimum-phase and linear-phase impulse responses for narrow bass filters against backward masking (the demonstration that PL-021 and AU-060 ask for).
+
+## 6. Sources that could not be read in run 1
+
+- J-STAGE full text of the ISO 226 revision review (blocked for robots): only the abstract.
+- dafx.de paper archive (not reachable): Chowdhury 2019 tape model, Yeh papers, Holters & Parker BBD model.
+- normankoren.com was read later by the verification agent (DP-TUBE-002, DP-TUBE-003).
+- Wikipedia formulas are images and were not captured; tables and text were.
+- JASA, JAES, IEEE full texts behind paywalls: abstracts and open-access copies only.
+- Run 2: paywalled or blocked and therefore not read: ISO 1999:2013 (catalogue abstract only), EN 50332-1/-2/-3 (preview of part 3 only), EN IEC 62368-1, ISO 11904, ATSC A/85, the full texts of AES TD1008 and AES77, of ITU-T H.870 (2018 and 03/2022) and of the ICNIRP statement of 2024; the consolidated EUR-Lex text of Directive 2003/10/EC; the EBU Tech 3276 PDF itself. Two addresses recorded in SOURCES.md redirected later the same day (NETFLIX-MIX, AES-13428).
+- Run 2: abstract or excerpt only: Perrott & Saberi 1990, Flanagan, Moore & Stone 2005, Bolanowski et al. 1988, Hjortkjær & Walther-Hansen 2014, Chandler & Grantham 1992; read in part: Le Prell 2012, the NIOSH criteria document, Moore's handbook chapter (first half), Croghan's thesis. Never opened: Mills 1958, Shaw 1974, Fligor & Cox 2004 itself, Vickers 2010, Katz's own text on the K-System, Killion 1988.
+
+## 7. Known weak spots of the legacy digest
+
+- Corrected on 2026-12-22 after verification: BC-070 (infrasound thresholds were off by up to 12 dB), GD-003 (the two Olive correlations are not conflicting), GD-006 (wave-field-synthesis spacing), HM-221 (percentage).
+- CM-001: lip-sync values were read on a vendor page, not in ITU-R BT.1359-1.
+- All remaining "L" entries: the 2026-10-30 run did not record which source a number came from.
+
+## 8. Checked by the verification agents and still unverified
+
+Run 2: see section 3, items 11 and 12. Run 1:
+
+HM-062 (textbook specific-loudness formula; the standard uses another parameterisation) · HM-092 (+12.2 dB at 6.3 kHz) · SP-013 (αmin = 0.1, θmin = 150° not legible in the paper copy; they rest on a patent quotation and on our code) ·
+SP-017 (regression coefficients, paywalled) · SP-052 (panning laws, not searched) · DP-TUBE-014 (12AT7 and EL34 parameter sets) · DP-TAPE-021 (thickness- and gap-loss formulas) ·
+AU-081 (thresholds per instrument) · AU-110 (attribution) · AU-121 (figure for test tones) · BC-305 (body impedance, leakage limits) · GD-003 (r = 0.86).
+Standards not opened: ITU-R BS.1387, ISO 3382-2, ISO 389-3, IEC 60479-1 status, current catalogue status of ISO 532-1/-2 and ISO 9613-1.
+A/B entries not re-opened by the verifier: HM-010, HM-012, HM-061, HM-075, SP-010, BC-012, BC-015, BC-301, DP-AIR-020.
+`tools/verify.py` checks DP-AIR-010 at nominal instead of exact mid-band frequencies and against two of the six table rows only.
+
+## 9. Differences between the imported packages and this base (run 2, 2026-12-22)
+
+Each row was decided as shown; the ledger in `tools/ledger/` records the table values one by one. Rows marked (V) were settled by the verifier of run 2 at the source.
+
+| Topic | Package | This base | Decision |
+|---|---|---|---|
+| Infrasound threshold | "above 120 dB below 4 Hz" | 107 dB at 4 Hz, ≈ 112 dB at 3 Hz (BC-070, sources read in run 1) | not taken over; 120 dB is reached only near 2 Hz |
+| EBU R 128 tolerance | ±0.5 LU, ±1 LU live | ±1.0 LU where exact normalisation is impractical, ±0.2 LU measurement error (HM-083) | ±0.5 LU belongs to the 2014 edition and is superseded (LP-045) (V) |
+| Group-delay thresholds of Blauert & Laws | 3.2 / 2 / 1 / 1.5 / 2 ms | 3.2 / 2.1 / 0.9 / 1.3 / 1.9 ms (AU-042) | the package's values are the usual rounding; unrounded values kept |
+| Level JND of a 1 kHz tone at 80 dB SL | 0.3 dB (handbook chapter read) | 0.5 dB (recalled) | 0.3 dB adopted with its method named; 0.5 dB kept as the figure of another method (HM-160) |
+| Output limits of personal music players | 85 and 100 dB(A) "from Decision 2009/490/EC" | — | the Decision holds neither figure (it says 80 dB(A) for 40 h and 89 dB(A) for 5 h per week); 85 and 100 dB(A) come from an amendment to the product standards (HH-007) (V) |
+| "50 dB for infant sleep machines" | advice for the machines | — | it is a limit for nurseries, used as yardstick in a study of such machines (HH-008) (V) |
+| Threshold shift after 4 h of music | "typically 5–15 dB at 4 kHz", recovery in 1–2 days | — | mean 6.3 ± 3.9 dB, range 0–13 dB; within 2 dB the next day, complete after one week (HH-020) (V) |
+| Binaural masking level difference with pulse trains | listed among normal-hearing thresholds | — | the study is on cochlear-implant users with electrical stimulation (SP-082) (V) |
+| Loudness war | RMS level of pop CDs up ≈ 8–12 dB (Vickers 2010) | — | not found in a source; the one analysis read gives roughly 5 dB since the 1970s and a 3 dB lower crest factor (LP-041) (V) |
+| K-System | "Katz later suggested ≈ 77 dB for small rooms" | — | 77 dB is the K-14 calibration itself; a room-size table from another source is recorded instead (LP-003) (V) |
+| Portable players, reference of the level | diffuse-field equivalent | — | two secondary sources say free-field equivalent (LP-021) (V) |
+| AES TD1008, mixed content | −17 LUFS | −18 LUFS for "assorted" content | both stand in the document for different cases: −18 for assorted on-demand content, −17 for mixed-format and sports streams (LP-044) (V) |
+| True-peak advice of one streaming service | "contradictory (−1 or −2 dBTP)" | — | not contradictory: −1 dBTP in general, −2 dBTP for masters louder than −14 LUFS (LP-042) |
+| Echo threshold after build-up | 15–25 ms | — | confirmed (SP-060) (V) |
+| Echo threshold for speech and music | 30–50 ms | 40–50 ms for speech, 80–100 ms for music (SP-050, another secondary source) | **not reconciled**; both ranges stand, SP-060 says so. The 30–50 ms of the cited paper are stimulus delays, not a measured threshold |
+| "Critical bandwidth" at 1420 Hz | 250–300 Hz | ERB 178 Hz, Zwicker–Terhardt 214 Hz | all three kept as different definitions (HM-054) |
+| Tactile channels | Meissner 5–50 Hz, Pacinian 40–500 Hz | 2–40 Hz, 40–400 Hz (legacy) | both ranges kept as approximate; best sensitivity about 30 Hz and about 300 Hz from an abstract (BC-061) (V) |
+| Occlusion effect | up to 20–30 dB shallow, 0–5 dB deep | — | a source read gives more for a shallow seal (about 34–38 dB at 200 Hz); the package's figures kept as unverified (BC-020) (V) |
+| Variation of headphone response between people | ±5–10 dB above ≈ 2 kHz | above ≈ 6 kHz (SP-034) | both unverified; LP-024 names both |
+| Onset asynchrony | under 1 ms detectable | 20–40 ms segregate a partial (HM-201) | two different questions; both kept (HM-148) |
+| Audibility of small level changes | "broadband changes below about 0.5 dB are practically inaudible" (evaluation text of the second package) | 0.2–0.5 dB already bias a comparison (AU-200); broad spectral changes of 0.25–0.5 dB are audible to trained listeners (AU-150) | not taken over |
+| ACGIH infrasound limit, band range | 1–80 Hz | — | 1–100 Hz in the one source seen; open (BC-071) (V) |

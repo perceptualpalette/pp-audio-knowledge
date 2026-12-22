@@ -1,0 +1,114 @@
+# Changelog
+
+## 2026-12-22 — research run 2 (two research packages of the owner taken over; repository made fit for public visibility)
+
+Decisions of the owner on 2026-12-22: take both packages over into this base; take over the design rules and the
+classification of processes as well (as grade E); keep the repository public and keep private project details out of it.
+State after the run: 503 entries (A 31, B 90, P 5, E 44, L 74, C 242, X 17).
+
+### New
+
+- `knowledge/06-hearing-health-listening-practice.md`: HH-001…011 (noise dose and limits), HH-020…025 (threshold shift, fatigue,
+  annoyance), HH-040…042 (risk groups), LP-001…008 (monitoring level and calibration), LP-020…025 (headphones versus
+  loudspeakers), LP-040…047 (loudness and dynamics in practice).
+- `knowledge/10-design-rules-process-plausibility.md`, grade E throughout: PL-001…003, PL-010…014, PL-020, PL-021 (classification
+  of processes, artefacts, phase), DR-001…014 (design rules), DR-020…027 (deterministic failure cases).
+- New entries in existing files: HM-005, HM-054, HM-108, HM-145…148, HM-166, HM-167, HM-183, HM-184; SP-060, SP-082, SP-110…114;
+  AU-046; BC-020, BC-021, BC-065, BC-066, BC-071, BC-102.
+- `tools/ledger/2026-12-22-run2-packages.csv` and `tools/check_ledger.py`: each of the 122 values of the two package tables is
+  mapped to the entries that now hold it (120) or carries the reason why it was not taken over (2).
+- `tools/verify.py` now holds 106 checks (new: dose arithmetic, sound exposure, listening level, ITD per degree, bandwidth
+  definitions at 1420 Hz; a comment says which of them rest on published figures). `tools/lint.py` rejects a few known patterns
+  of private identifiers and can read a deny list kept outside the repository.
+
+### Changed facts or grades in existing entries (cite-relevant)
+
+- HM-160: level JND of a 1 kHz tone at 80 dB SL is 0.3 dB (Riesz's data as quoted in a handbook chapter), grade C → B; the
+  former 0.5 dB is kept as the figure of another method.
+- Grade C → B after reading a handbook chapter: HM-142, HM-143, HM-163 (now with numbers and direction).
+  Grade L → B: SP-003 (book excerpt opened by the verifier).
+- Clauses added with their own grade: HM-053 (meter windows are not the ear's integration time), HM-104, HM-182, NE-004, AU-042, BC-061.
+- HM-087 and HM-088 are now pointers to LP-001…005 and LP-042…045. BC-015 points to BC-020 for the size of the effect.
+- SP-010: the second example radius was removed (also from `data/itd_spherical_head.csv`). SP-015: the statement about one
+  specific implementation became a general DSP remark with the same numbers.
+- The source key of our own code is now `OWN-CODE` (HM-011, HM-017, HM-020, HM-072, HM-082, SP-013).
+
+### Reworded without change of fact
+
+HM-011, HM-013, HM-017, HM-044, HM-072, HM-075, HM-082, HM-086, HM-165, SP-006, SP-014, SP-017, SP-055, SP-056, SP-058, SP-059, SP-070, SP-071,
+SP-073, DP-AIR-001, DP-AIR-004, DP-AIR-010, DP-AIR-012, DP-AIR-022, DP-AIR-023, DP-SPK-021, DP-TUBE-007, DP-XFMR-006, DP-TAPE-004,
+DP-TAPE-022, DP-TAPE-030, DP-COMP-010, DP-COMP-020, DP-COMP-022, DP-BBD-003, DP-ELEC-005, AU-003, AU-004, AU-005, AU-044, AU-062,
+AU-111, AU-113, AU-141, AU-142. Project-specific files and checks are no longer part of this repository.
+
+### Review on 2026-12-22 (critic agent without web; verifier agent with 30 searches and about 90 page fetches) and what it changed
+
+Both agents ran on the first commit of run 2; the entries listed under "New" above are stated as they are after these corrections.
+
+- Wrong as first written and corrected: SP-060 (echo threshold after build-up is 15–25 ms, not 10–25 ms); HH-007 (the Commission
+  Decision holds neither 85 nor 100 dB(A): it sets 80 dB(A) for 40 h and 89 dB(A) for 5 h per week; the two familiar figures
+  come from an amendment to the product standards); SP-082 (the values are from cochlear-implant users, not normal hearing);
+  HH-008 (50 dB is a limit for nurseries, not for the machines); HH-005 (printed formula now matches the code);
+  SP-114 (now names both ITD models: 8.9 and 13.4 µs per degree).
+- Sharpened from an opened source: HH-020 (mean shift 6.3 ± 3.9 dB, range 0–13 dB), HH-024, LP-001 (C → A), LP-003, LP-004
+  (minus sign and ±0.25 dB confirmed in ITU-R BS.1116-1; 73 dB(C) procedure of EBU Tech 3343), LP-021, LP-041 (C → B; the
+  8–12 dB figure was not found), LP-043, LP-044, LP-045 (B → A), HH-002 (B → A), HH-003, HH-004, HM-163, HM-183 (C → B),
+  SP-111, SP-112, BC-020, BC-061, BC-071, BC-102, DR-010.
+- From the critic: HH-011 added (a prose statement of the package that the ledger did not cover); DR-013 and HH-005 now say that a
+  channel insert cannot know the listening level and that the reference for 100% dose is a product decision; DR-012, LP-047,
+  LP-022, LP-023, LP-024, LP-040, LP-007, PL-001, PL-013, HM-005 reworded; SP-060 states the unreconciled difference to SP-050;
+  routing rows in `INDEX.md` extended; `GAPS.md` section 9 extended to 22 rows.
+- Left open on purpose: splitting PL-010…014 into one entry per process (suggested by the critic; nothing cites them yet).
+- Decided by the owner after the review: no licence (all rights reserved, see README.md), and the Git history of this
+  repository was restarted with the state after run 2.
+
+### Other files
+
+- `GAPS.md`: section 1 is now a pointer; section 3 lists what still rests on the packages alone and what the verifier could not
+  find; new section 9 lists where the packages and this base differed and how each case was decided.
+- `STANDARDS.md`: new block "checked in run 2" (13 rows); EBU Tech 3276 and AES TD1008 moved from "recalled" to "checked".
+- `SOURCES.md`: 52 sources of run 2, new access mode `package`. `INDEX.md`: new task rows for files 06 and 10 and for thresholds.
+  `README.md`, `CLAUDE.md`, `LIESMICH.md`: public status, new rules 12 and 13.
+
+## 2026-12-22 — research run 1 (repository created)
+
+- Repository skeleton, entry format, evidence grades (README.md, CLAUDE.md).
+- Migrated the owner's earlier audio digest of 2026-10-30 into numbered entries (grade L).
+- New research: hearing models and scales, spatial hearing, device physics, audibility of DSP artefacts,
+  body conduction / ultrasound / tissue. See the per-file headers for what was verified in sources.
+
+### Review on 2026-12-22 (critic agent, read-only) and the resulting changes
+
+- Grades tightened: **A** now requires the fetched full text of a primary source; abstracts and search excerpts are **B**.
+  New grades **P** (our own code or measurement) and **E** (engineering rule).
+- Regraded A → B: HM-010, HM-012, HM-024, HM-025, HM-061, HM-070, HM-074, SP-016, DP-TAPE-002, AU-001, AU-040, AU-041, AU-042, BC-010.
+  Regraded to P: HM-011, HM-017, HM-082, AU-005. Regraded to E: HM-044, HM-086, DP-SPK-040, DP-VA-004, AU-002, AU-003, AU-004, AU-062.
+- Content corrected: AU-002 (meaning of the Lehtonen figures), AU-004, AU-006 (linear interpolation image lobe is −26 dB, not −13 dB),
+  AU-102 (fs/4 case is not an upper bound), HM-144 (Glasberg & Moore time constants), HM-161 (2–5 Hz), HM-083 (tolerances),
+  SP-055, SP-056 (mono compatibility comes from ±S cancellation, quadrature keeps the channels level-balanced), DP-VA-003 (ADAA),
+  BC-111, BC-120, BC-305 and the header of file 05 (no number defines a safe exposure).
+- New entries: AU-103 (a ceiling set before down-sampling does not hold after it), HM-165 (Shepard tones).
+- GAPS.md: status column decided/open; one new deviation between knowledge and code (moved to the private project notes in run 2); new uncovered topics.
+- INDEX.md: "Ten facts" replaced by pointers; routing rows for topics that are not covered.
+- New `tools/lint.py`.
+
+### Verification on 2026-12-22 (verifier agent, read-only, 32 searches, pages fetched from its own results)
+
+- Scripts pass; every formula in `tools/ppk.py` was read against its entry: no error found. The ISO 9613-1 implementation reproduces
+  all six rows of ISO 9613-2:1996 Table 2.
+- Confirmed against the fetched source: HM-080, HM-081, HM-083…085, HM-024…026, HM-030, HM-042, HM-070…074, HM-121, HM-124, SP-014,
+  SP-016, SP-050, SP-051, AU-001, AU-040…042, AU-100, AU-101, DP-TAPE-002, BC-010, BC-202, BC-300 and the Wikipedia-based SP entries.
+- Upgraded after confirmation: HM-015, HM-029, HM-040, HM-090, HM-102, HM-103, HM-125 (C → B); HM-070, SP-016 (→ A);
+  DP-TUBE-002, DP-TUBE-003 (C → A, primary article read); DP-AIR-010, DP-AIR-012, DP-COMP-010, DP-COMP-011, DP-COMP-013, DP-TAPE-033,
+  AU-081, AU-082, AU-121, BC-101, BC-210, BC-305, GD-003 (→ B); BC-070 (L → B, rewritten).
+- Corrected content: HM-125 (three sharpness weightings were mixed), HM-027 (ERB percentages), HM-092 (numbers back to C), HM-124,
+  HM-221, AU-006, AU-042 (Blauert & Laws values, attributions), AU-081, AU-100, AU-121, DP-TUBE-006 (Miller capacitance),
+  DP-COMP-013 (dbx release rate, SSL steps), DP-TAPE-003, DP-TAPE-033 (Dolby A), DP-SPK-020, BC-070 (infrasound thresholds),
+  BC-101, BC-210, BC-211, GD-003, GD-006.
+- New entry: DP-TUBE-014 (parameter sets that are not in Koren's article).
+- STANDARDS.md: ISO 9613-2 is now 2024 edition 2 (1996 withdrawn); ISO 7029:2017 has Amd 1:2024; ISO 3382-1 is under revision;
+  several ITU-R, AES, DIN and ECMA editions moved to "checked".
+- Still unverified after the check: GAPS.md section 8.
+
+### 2026-12-22, later
+
+- The full reports of both agents were filed (kept privately since run 2). No entry changed.

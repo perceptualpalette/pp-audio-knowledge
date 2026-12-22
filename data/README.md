@@ -1,0 +1,16 @@
+# data/
+
+| File | Origin | Entries |
+|---|---|---|
+| `erb_bands.csv` | generated (`tools/generate_tables.py`) | HM-020, HM-021 |
+| `bark_bands.csv` | generated; band edges from Zwicker 1961 | HM-023…026 |
+| `ecma418_2_bands.csv` | generated | HM-030 |
+| `weighting_curves.csv` | generated (A, C, K weighting; threshold in quiet) | HM-015, HM-081, HM-090 |
+| `k_weighting.json` | generated; 48 kHz coefficients are literal BS.1770-5 values | HM-081, HM-082 |
+| `air_absorption_db_per_100m.csv` | generated (ISO 9613-1 formula) | DP-AIR-010 |
+| `itd_spherical_head.csv` | generated | SP-010, SP-011 |
+| `guitar_speakers.csv` | literature values, hand-written (legacy grade L) | DP-SPK-010 |
+| `tape_equalisation.csv` | literature values, hand-written | DP-TAPE-002 |
+| `tissue_acoustic.csv`, `tissue_electrical.csv` | literature values, hand-written | BC-200 ff., BC-300 ff. |
+
+Constants that already live in our own code (ISO 226:2023 parameter table) or in a free standard (ECMA-418-2 ear-filter coefficients) are deliberately **not** copied here.

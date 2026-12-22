@@ -1,0 +1,173 @@
+"""Shared formulas of the knowledge base. Each function names the entry ID it implements.
+
+Pure Python 3, standard library only. Imported by generate_tables.py and verify.py.
+"""
+import cmath
+import math
+
+# ---------------------------------------------------------------- hearing models and scales (HM)
+
+def erb_hz(f):                      # HM-020
+    return 24.7 * (4.37 * f / 1000.0 + 1.0)
+
+def erb_number(f):                  # HM-021
+    return 21.4 * math.log10(4.37 * f / 1000.0 + 1.0)
+
+def erb_number_to_hz(e):            # HM-021
+    return (10.0 ** (e / 21.4) - 1.0) * 1000.0 / 4.37
+
+BARK_EDGES = [20, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700,
+              3150, 3700, 4400, 5300, 6400, 7700, 9500, 12000, 15500]            # HM-023
+BARK_CENTRES = [50, 150, 250, 350, 450, 570, 700, 840, 1000, 1170, 1370, 1600, 1850, 2150, 2500, 2900,
+                3400, 4000, 4800, 5800, 7000, 8500, 10500, 13500]
+
+def bark_zwicker_terhardt(f):       # HM-024
+    k = f / 1000.0
+    return 13.0 * math.atan(0.76 * k) + 3.5 * math.atan((k / 7.5) ** 2)
+
+def cbw_zwicker_terhardt(f):        # HM-024
+    k = f / 1000.0
+    return 25.0 + 75.0 * (1.0 + 1.4 * k * k) ** 0.69
+
+def bark_traunmueller(f):           # HM-025
+    return 26.81 * f / (1960.0 + f) - 0.53
+
+def bark_traunmueller_inv(z):       # HM-025 (algebraic inverse)
+    return 1960.0 * (z + 0.53) / (26.28 - z)
+
+def bark_voelk(f):                  # HM-026
+    return 32.12 * (1.0 - (1.0 + (f / 873.47) ** 1.18) ** -0.4)
+
+def bark_voelk_inv(z):              # HM-026
+    return 873.47 * ((32.12 / (32.12 - z)) ** 2.5 - 1.0) ** (1.0 / 1.18)
+
+def cbw_voelk(f):                   # HM-026
+    k = f / 1000.0
+    return cbw_zwicker_terhardt(f) * (1.0 - 1.0 / ((38.73 * k) ** 2 + 1.0))
+
+def mel_htk(f):                     # HM-028
+    return 2595.0 * math.log10(1.0 + f / 700.0)
+
+def mel_slaney(f):                  # HM-028
+    f_sp = 200.0 / 3.0
+    if f < 1000.0:
+        return f / f_sp
+    return 1000.0 / f_sp + math.log(f / 1000.0) / (math.log(6.4) / 27.0)
+
+def greenwood_hz(x, A=165.4, a=2.1, K=0.88):   # HM-029, x = fraction of length from the apex
+    return A * (10.0 ** (a * x) - K)
+
+ECMA_DF0, ECMA_C = 81.9289, 0.1618  # HM-030
+
+def ecma_centre_hz(z):              # HM-030
+    return ECMA_DF0 / ECMA_C * math.sinh(ECMA_C * z)
+
+def ecma_bandwidth_hz(z):           # HM-030
+    return math.sqrt(ECMA_DF0 ** 2 + (ECMA_C * ecma_centre_hz(z)) ** 2)
+
+def threshold_quiet_terhardt(f):    # HM-015, dB SPL
+    k = f / 1000.0
+    return 3.64 * k ** -0.8 - 6.5 * math.exp(-0.6 * (k - 3.3) ** 2) + 1.0e-3 * k ** 4
+
+def a_weighting_db(f):              # HM-090
+    f2 = f * f
+    ra = (12194.0 ** 2 * f2 * f2) / ((f2 + 20.6 ** 2) * math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194.0 ** 2))
+    return 20.0 * math.log10(ra) + 2.00
+
+def c_weighting_db(f):              # HM-090
+    f2 = f * f
+    rc = (12194.0 ** 2 * f2) / ((f2 + 20.6 ** 2) * (f2 + 12194.0 ** 2))
+    return 20.0 * math.log10(rc) + 0.06
+
+K48_STAGE1 = ([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.69065929318241, 0.73248077421585])   # HM-081
+K48_STAGE2 = ([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621])
+
+K_PROTO = dict(shelf_f0=1681.974450955533, shelf_gain_db=3.999843853973347, shelf_q=0.7071752369554196,
+               hp_f0=38.13547087602444, hp_q=0.5003270373238773)                                                  # HM-082
+
+def k_weighting_coeffs(fs):         # HM-082: any sampling rate
+    p = K_PROTO
+    K = math.tan(math.pi * p["shelf_f0"] / fs)
+    vh = 10.0 ** (p["shelf_gain_db"] / 20.0)
+    vb = vh ** 0.4996667741545416
+    q = p["shelf_q"]
+    a0 = 1.0 + K / q + K * K
+    s1 = ([(vh + vb * K / q + K * K) / a0, 2.0 * (K * K - vh) / a0, (vh - vb * K / q + K * K) / a0],
+          [1.0, 2.0 * (K * K - 1.0) / a0, (1.0 - K / q + K * K) / a0])
+    K = math.tan(math.pi * p["hp_f0"] / fs)
+    q = p["hp_q"]
+    a0 = 1.0 + K / q + K * K
+    s2 = ([1.0, -2.0, 1.0], [1.0, 2.0 * (K * K - 1.0) / a0, (1.0 - K / q + K * K) / a0])
+    return s1, s2
+
+def biquad_mag_db(b, a, f, fs):
+    z = cmath.exp(-2j * math.pi * f / fs)
+    h = (b[0] + b[1] * z + b[2] * z * z) / (a[0] + a[1] * z + a[2] * z * z)
+    return 20.0 * math.log10(abs(h))
+
+def k_weighting_db(f, fs=48000.0):
+    s1, s2 = k_weighting_coeffs(fs)
+    return biquad_mag_db(*s1, f, fs) + biquad_mag_db(*s2, f, fs)
+
+def iso226_spl(af, lu, tf, ln, ar=0.300, tr=2.4):   # HM-011
+    x = (4.0e-10) ** (ar - af) * (10.0 ** (ar * ln / 10.0) - 10.0 ** (ar * tr / 10.0)) + 10.0 ** (af * (tf + lu) / 10.0)
+    return 10.0 / af * math.log10(x) - lu
+
+THIRD_OCT = [10, 12.5, 16, 20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000,
+             1250, 1600, 2000, 2500, 3150, 4000, 5000, 6300, 8000, 10000, 12500, 16000, 20000]
+
+# ---------------------------------------------------------------- air (DP-AIR)
+
+def speed_of_sound(t_c):            # DP-AIR-001, dry air, m/s
+    return 331.3 * math.sqrt(1.0 + t_c / 273.15)
+
+def air_absorption_db_per_m(f, t_c=20.0, rh=50.0, p_kpa=101.325):   # DP-AIR-010, ISO 9613-1 formula
+    """Pure-tone atmospheric absorption coefficient in dB/m."""
+    T = t_c + 273.15
+    T0, T01, pr = 293.15, 273.16, 101.325
+    pa = p_kpa / pr
+    psat = pr * 10.0 ** (-6.8346 * (T01 / T) ** 1.261 + 4.6151)
+    h = rh * (psat / pr) / pa                                   # molar concentration of water vapour, %
+    fro = pa * (24.0 + 4.04e4 * h * (0.02 + h) / (0.391 + h))
+    frn = pa * (T / T0) ** -0.5 * (9.0 + 280.0 * h * math.exp(-4.170 * ((T / T0) ** (-1.0 / 3.0) - 1.0)))
+    return 8.686 * f * f * (1.84e-11 / pa * (T / T0) ** 0.5
+                            + (T / T0) ** -2.5 * (0.01275 * math.exp(-2239.1 / T) / (fro + f * f / fro)
+                                                  + 0.1068 * math.exp(-3352.0 / T) / (frn + f * f / frn)))
+
+# ---------------------------------------------------------------- spatial hearing (SP)
+
+def itd_woodworth(theta_deg, a=0.0875, c=343.0):      # SP-010, high-frequency (ray) ITD, seconds
+    th = math.radians(theta_deg)
+    return a / c * (th + math.sin(th))
+
+def itd_low_frequency(theta_deg, a=0.0875, c=343.0):  # SP-011, low-frequency limit (Kuhn), seconds
+    return 3.0 * a / c * math.sin(math.radians(theta_deg))
+
+
+def itd_slope_per_degree(theta_deg, a=0.0875, c=343.0):   # SP-114, derivative of the Woodworth ITD, seconds per degree
+    return (a / c) * (1.0 + math.cos(math.radians(theta_deg))) * math.pi / 180.0
+
+
+def itd_lf_slope_per_degree(theta_deg, a=0.0875, c=343.0):   # SP-114, derivative of the low-frequency ITD (SP-011)
+    return 3.0 * (a / c) * math.cos(math.radians(theta_deg)) * math.pi / 180.0
+
+
+def pa_to_db(p_pa):                   # HH-005, level re 20 uPa
+    return 20.0 * math.log10(p_pa / 20e-6)
+
+
+def dose_percent(level_dba, hours, criterion=85.0, exchange=3.0, base_hours=8.0):   # HH-005
+    """Noise dose in percent. exchange=3 is the equal-energy rule (EU, NIOSH); exchange=5 with criterion=90 is OSHA."""
+    return 100.0 * (hours / base_hours) * 2.0 ** ((level_dba - criterion) / exchange)
+
+
+def permitted_hours(level_dba, criterion=85.0, exchange=3.0, base_hours=8.0):       # HH-005
+    return base_hours / 2.0 ** ((level_dba - criterion) / exchange)
+
+
+def sound_exposure_pa2h(level_dba, hours):   # HH-006, A-weighted sound exposure in Pa^2 h
+    return (20e-6 * 10.0 ** (level_dba / 20.0)) ** 2 * hours
+
+
+def ebu_listening_level(n_channels):  # LP-004, dB(A) per loudspeaker
+    return 85.0 - 10.0 * math.log10(n_channels)

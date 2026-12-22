@@ -1,0 +1,8 @@
+model,magnet,magnet_weight_oz,power_w,sensitivity_db_1w_1m,fs_hz,voice_coil_in,usable_range,grade,entry
+Celestion Vintage 30,ceramic,50,60,100,75,1.75,70 Hz-5 kHz,L,DP-SPK-010
+Celestion G12M Greenback,ceramic,35,25,98,75,1.75,,L,DP-SPK-010
+Eminence Legend 1258,ferrite,,75,100.1,94,1.5,80 Hz-4 kHz,L,DP-SPK-010
+Eminence Swamp Thang,ferrite,59,150,102.3,113,2,,L,DP-SPK-010
+Jensen P12Q,alnico,11,40,92-96,86-90,1.26,,L,DP-SPK-010
+Jensen P12R,alnico,7,25,94,77-80,0.98,,L,DP-SPK-010
+Jensen C12N,ferrite,29,50,98,110,1.5,,L,DP-SPK-010

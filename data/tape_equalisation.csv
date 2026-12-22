@@ -1,0 +1,7 @@
+speed_ips,speed_cm_s,standard,also_known_as,lf_time_constant_us,hf_time_constant_us,lf_corner_hz,hf_corner_hz,grade,entry
+30,76.2,AES,IEC2,inf,17.5,,9095,B,DP-TAPE-002
+15,38.1,IEC1,CCIR / DIN,inf,35,,4547,B,DP-TAPE-002
+15,38.1,NAB,IEC2,3180,50,50.0,3183,B,DP-TAPE-002
+7.5,19.05,IEC1,CCIR / DIN studio,inf,70,,2274,B,DP-TAPE-002
+7.5,19.05,NAB,IEC2,3180,50,50.0,3183,B,DP-TAPE-002
+3.75,9.5,NAB,IEC2,3180,90,50.0,1768,B,DP-TAPE-002

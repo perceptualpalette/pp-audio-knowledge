@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Generate every formula-based table in data/. Run from anywhere: python3 tools/generate_tables.py
+
+Tables that hold literature values (not formulas) are written by hand and listed in data/README.md.
+"""
+import csv
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ppk  # noqa: E402
+
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+
+
+def write_csv(name, header, rows):
+    path = os.path.join(DATA, name)
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(header)
+        w.writerows(rows)
+    print(f"wrote {name}: {len(rows)} rows")
+
+
+def erb_bands():
+    """HM-021. Bands between integer ERB numbers, 20 Hz .. 20 kHz."""
+    edges = [20.0]
+    k = int(ppk.erb_number(20.0)) + 1
+    while ppk.erb_number_to_hz(k) < 20000.0:
+        edges.append(ppk.erb_number_to_hz(k))
+        k += 1
+    edges.append(20000.0)
+    rows = []
+    for i in range(len(edges) - 1):
+        lo, hi = edges[i], edges[i + 1]
+        mid = ppk.erb_number_to_hz(0.5 * (ppk.erb_number(lo) + ppk.erb_number(hi)))
+        rows.append([i + 1, f"{ppk.erb_number(lo):.3f}", f"{lo:.2f}", f"{mid:.2f}", f"{hi:.2f}", f"{ppk.erb_hz(mid):.2f}"])
+    write_csv("erb_bands.csv", ["band", "erb_number_low", "f_low_hz", "f_centre_hz", "f_high_hz", "erb_at_centre_hz"], rows)
+
+
+def bark_bands():
+    """HM-023 .. HM-026."""
+    rows = []
+    for i in range(24):
+        lo, hi, fc = ppk.BARK_EDGES[i], ppk.BARK_EDGES[i + 1], ppk.BARK_CENTRES[i]
+        rows.append([i + 1, lo, fc, hi, hi - lo, f"{ppk.bark_zwicker_terhardt(hi):.3f}", f"{ppk.bark_traunmueller(hi):.3f}",
+                     f"{ppk.bark_voelk(hi):.3f}", f"{ppk.cbw_zwicker_terhardt(fc):.1f}", f"{ppk.cbw_voelk(fc):.1f}",
+                     f"{ppk.erb_hz(fc):.1f}"])
+    write_csv("bark_bands.csv",
+              ["band", "f_low_hz", "f_centre_hz", "f_high_hz", "bandwidth_hz_zwicker1961", "z_at_high_edge_zwicker_terhardt",
+               "z_at_high_edge_traunmueller", "z_at_high_edge_voelk", "cbw_at_centre_zwicker_terhardt_hz",
+               "cbw_at_centre_voelk_hz", "erb_at_centre_hz"], rows)
+
+
+def ecma_bands():
+    """HM-030: the 53 bands of the Sottek hearing model."""
+    rows = [[i, f"{0.5 * i:.1f}", f"{ppk.ecma_centre_hz(0.5 * i):.2f}", f"{ppk.ecma_bandwidth_hz(0.5 * i):.2f}"] for i in range(1, 54)]
+    write_csv("ecma418_2_bands.csv", ["band", "z_bark_hms", "f_centre_hz", "bandwidth_hz"], rows)
+
+
+def weighting_curves():
+    """HM-081/082/090: A, C and K weighting at the 1/3-octave frequencies; threshold in quiet HM-015."""
+    rows = []
+    for f in ppk.THIRD_OCT:
+        rows.append([f, f"{ppk.a_weighting_db(f):.2f}", f"{ppk.c_weighting_db(f):.2f}", f"{ppk.k_weighting_db(f):.2f}",
+                     f"{ppk.threshold_quiet_terhardt(f):.1f}" if f >= 20 else ""])
+    write_csv("weighting_curves.csv", ["f_hz", "a_weighting_db", "c_weighting_db", "k_weighting_db_48k",
+                                       "threshold_in_quiet_terhardt_db_spl"], rows)
+
+
+def k_weighting_json():
+    out = {"entry": "HM-081, HM-082", "source": "ITU-R BS.1770-5 Table 1 and 2 (48 kHz); analogue prototype as in libebur128",
+           "fs_48000": {"stage1_shelf": {"b": ppk.K48_STAGE1[0], "a": ppk.K48_STAGE1[1]},
+                        "stage2_rlb_highpass": {"b": ppk.K48_STAGE2[0], "a": ppk.K48_STAGE2[1]}},
+           "analogue_prototype": ppk.K_PROTO, "derived": {}}
+    for fs in (44100, 88200, 96000, 176400, 192000, 352800, 384000, 768000):
+        s1, s2 = ppk.k_weighting_coeffs(float(fs))
+        out["derived"][str(fs)] = {"stage1_shelf": {"b": s1[0], "a": s1[1]}, "stage2_rlb_highpass": {"b": s2[0], "a": s2[1]}}
+    with open(os.path.join(DATA, "k_weighting.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    print("wrote k_weighting.json")
+
+
+def air_absorption():
+    """DP-AIR-010: ISO 9613-1 pure-tone absorption, dB per 100 m, sea-level pressure."""
+    freqs = [63, 125, 250, 500, 1000, 2000, 4000, 8000, 12500, 16000, 20000]
+    rows = []
+    for t in (-20, -10, 0, 10, 20, 30, 40):
+        for rh in (10, 20, 30, 50, 70, 90):
+            rows.append([t, rh, f"{ppk.speed_of_sound(t):.1f}"] + [f"{100.0 * ppk.air_absorption_db_per_m(f, t, rh):.3f}" for f in freqs])
+    write_csv("air_absorption_db_per_100m.csv", ["temp_c", "rel_humidity_pct", "c_dry_air_m_s"] + [f"{f}_hz" for f in freqs], rows)
+
+
+def itd_table():
+    """SP-010/011: ITD of a rigid sphere of radius 8.75 cm, ray-tracing (high-frequency) and low-frequency limit."""
+    rows = []
+    for th in range(0, 91, 10):
+        rows.append([th, f"{1e6 * ppk.itd_woodworth(th):.0f}", f"{1e6 * ppk.itd_low_frequency(th):.0f}"])
+    write_csv("itd_spherical_head.csv", ["azimuth_deg", "itd_hf_us_a8.75cm", "itd_lf_us_a8.75cm"], rows)
+
+
+if __name__ == "__main__":
+    os.makedirs(DATA, exist_ok=True)
+    erb_bands()
+    bark_bands()
+    ecma_bands()
+    weighting_curves()
+    k_weighting_json()
+    air_absorption()
+    itd_table()

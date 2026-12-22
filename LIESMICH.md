@@ -1,0 +1,43 @@
+# LIESMICH (Überblick für den Eigentümer)
+
+Dieses Repo ist die einzige Quelle für Audio-Wissen der Perceptual-Palette-Arbeit. Der Inhalt ist auf Englisch
+(Entscheidung vom 22.12.2026); diese Datei erklärt nur, wie du ihn prüfst.
+
+**Das Repo ist öffentlich** (Entscheidung vom 22.12.2026). Es enthält deshalb nur allgemeines Wissen. Alles, was deinen
+privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Notizen und nicht hier.
+
+**Lizenz:** keine (Entscheidung vom 22.12.2026). Alle Rechte vorbehalten; andere dürfen lesen und verlinken, aber nicht weiterverwenden.
+
+## Wo fange ich an?
+
+- `INDEX.md`: Wegweiser „Aufgabe → Einträge". Das lesen Code-Sessions zuerst.
+- `knowledge/`: das Wissen, ein Eintrag pro Zeile mit fester Nummer (z. B. `HM-081`).
+  - 01 Hörmodelle und Skalen · 02 räumliches Hören · 03 Physik der Geräte · 04 Hörbarkeit von DSP-Fehlern ·
+    05 Körperschall, Ultraschall, Gewebe · 06 Gehörschutz, Abhörpegel, Lautheit in der Praxis ·
+    07 Hirnforschung · 08 Instrumente · 09 Geräte und REAPER · 10 Design-Regeln und Einordnung der Prozesse (nur Empfehlungen).
+- `GAPS.md`: was noch fehlt oder ungeprüft ist; Abschnitt 9 zeigt, wo deine beiden Pakete und der Bestand sich widersprochen haben und wie entschieden wurde.
+- `STANDARDS.md`: Normen mit Ausgabe; getrennt nach „geprüft" und „nur erinnert".
+- `tools/ledger/`: Tabelle, welcher Wert aus deinen Paketen in welchem Eintrag gelandet ist.
+
+## Wie lese ich die Belegstufen?
+
+| Stufe | Bedeutung | Darf in SPEC und Tests? |
+|---|---|---|
+| A | Primärquelle im Volltext gelesen (Norm, Originalarbeit, Gesetzestext, Seite des Anbieters) | ja |
+| B | verlässliche Sekundärquelle, nur Kurzfassung/Suchauszug der Primärquelle, oder aus deinen Paketen übernommen und dort gelesen | ja |
+| P | Projekt-Tatsache: aus unserem eigenen Code oder unserer eigenen Messung | steht schon im Code |
+| E | technische Empfehlung, kein Beleg | nein, ist Meinung |
+| L | Altbestand vom 30.10.2026, Quelle damals nicht notiert | erst nach Prüfung |
+| C | Lehrbuchwissen aus dem Modell, nicht gegen eine Quelle geprüft | erst nach Prüfung |
+| X | strittig oder nur Herstellerangabe | nur mit deiner ausdrücklichen Entscheidung |
+
+Die meisten Einträge sind C. Das ist Absicht: lieber ehrlich „ungeprüft" als eine Stufe, die nicht stimmt.
+Die Zeile „DSP:" in einem Eintrag ist eine technische Empfehlung, kein Beleg.
+Grenzwerte (Lärm, Ultraschall) in den Dateien 05 und 06 sind nur zur Orientierung: vor jeder Verwendung im Produkt aus dem aktuellen Gesetzes- oder Normtext nehmen.
+
+## Was wird geprüft?
+
+- `python3 tools/verify.py`: rechnet Formeln und abgeleitete Zahlen nach (ERB, Bark, A-/K-Bewertung, Luftabsorption, ITD, Lärmdosis …).
+- `python3 tools/lint.py`: prüft Nummern, Querverweise, Quellenschlüssel und einige bekannte Muster privater Bezeichner (Produktnamen nur mit einer Sperrliste, die außerhalb des Repos liegt).
+- `python3 tools/check_ledger.py`: jeder der 122 Werte aus deinen beiden Paketen hat einen Eintrag oder einen notierten Grund.
+- Was sich je Lauf geändert hat: `CHANGELOG.md`.

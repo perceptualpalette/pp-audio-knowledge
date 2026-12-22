@@ -1,0 +1,12 @@
+tissue,conductivity_s_per_m_below_1khz,note,original_reference,grade,source,entry
+cerebrospinal fluid,1.8,body temperature,Baumann et al. 1997,B,HUANG2016-T1,BC-300
+blood,0.67,,Geddes and Baker 1967,B,HUANG2016-T1,BC-300
+scalp / skin (whole layer),0.43,layer average; outer stratum corneum is 0.0002-0.002,Holdefer et al. 2006,B,HUANG2019-T1; FRONT-T1,BC-300; BC-301
+muscle,0.16,anisotropic,Geddes and Baker 1967,B,HUANG2019-T1,BC-300
+white matter (along fibres),1.2,anisotropic,Geddes and Baker 1967,B,HUANG2019-T1,BC-300
+white matter (across fibres),0.12,anisotropic,Geddes and Baker 1967,B,HUANG2019-T1,BC-300
+grey matter,0.10,,Gabriel et al. 1996,B,HUANG2016-T1,BC-300
+fat,0.025,,Gabriel et al. 1996,B,HUANG2016-T1,BC-300
+cancellous bone,0.0214,,Akhtari et al. 2002,B,HUANG2016-T1,BC-300
+cortical bone,0.00552,,Akhtari et al. 2002,B,HUANG2016-T1,BC-300
+stratum corneum,0.0002-0.002,dominates electrode contact impedance,de Santis et al. 2015,B,FRONT-T1,BC-301
