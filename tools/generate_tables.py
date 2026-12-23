@@ -110,7 +110,7 @@ def speaker_drivers_derived():
                     return float(d[k])
                 except ValueError:
                     return None
-            rec, dev = ppk.driver_recomputed(d)
+            rec = ppk.driver_recomputed(d)[0]
             zpk = ppk.impedance_peak_ohm(f("re_ohm"), f("qms"), f("qes")) if f("re_ohm") and f("qms") and f("qes") else None
             box = []
             for vb in (25.0, 50.0, 100.0):
@@ -120,7 +120,7 @@ def speaker_drivers_derived():
                     box += ["", ""]
             if zpk is None and not rec and not any(box):
                 continue
-            flag = "; ".join(f"{k} {100 * dev[k]:+.0f}%" for k in ("qts", "fs", "qes", "vas") if k in dev and abs(dev[k]) > ppk.DRIVER_TOLERANCE[k])
+            flag = "; ".join(ppk.driver_flags(d))
             rows.append([d["brand"], d["model"], d["nominal_diameter_in"], d["impedance_ohm"], "" if zpk is None else f"{zpk:.1f}"] + box
                         + [f"{rec[k]:.3g}" if k in rec else "" for k in ("qts", "fs", "qes", "vas")] + [flag])
     write_csv("speaker_drivers_derived.csv",

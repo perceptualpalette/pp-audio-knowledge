@@ -51,7 +51,7 @@ A clause tagged [C] or [L] inside an entry of grade A or B was looked for and no
 
 ### New
 
-- DP-SPK-013 with `data/speaker_drivers.csv` (262 rows, 11 makes, collected by research agents from the makers' pages and
+- DP-SPK-013 with `data/speaker_drivers.csv` (349 rows, 13 makes, collected by research agents from the makers' pages and
   sheets) and the generated `data/speaker_drivers_derived.csv` (impedance peak, closed-box values, self-consistency of each
   published parameter set). The existing small table of DP-SPK-010 is contained in it with equal figures.
 

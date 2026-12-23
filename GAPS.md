@@ -152,13 +152,20 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 - Grade A in this stage means that an agent fetched the primary document (data sheet, paper, recommendation) and read the clause
   there, through the extraction tool named in section 2: DP-TAPE-004, DP-TAPE-011, DP-COMP-001, DP-COMP-002, DP-VA-005,
   DP-ROOM-010, DP-ROOM-021 and single clauses of DP-TUBE-006, DP-TUBE-014, DP-SPK-011, DP-SPK-024, DP-COMP-022.
-- Driver table (DP-SPK-013), collected in the same stage and stopped before its budget was used. Not read at all: Peavey, JBL,
-  Avatar, Panama, Scumback. Seen by name only, no figures (rows left out of the table): Weber (28 models of one series; eight
-  further series unopened), Vox and Boss (four models each; no driver parameters published), six ToneSpeak versions. Partial:
-  Eminence (12-inch guitar models only), Jensen (ten 8-, 10- and 15-inch models with power and voice coil only; 26 rows without Qes),
-  Fane (one series), WGS (the 8-, 10- and 15-inch models with size and power only), Tone Tubby (impedance, magnet and power only),
-  Mojotone (titles of search results only), Electro-Voice (one model, not confirmed as current), Hesu (one model).
-  Flagged as inconsistent in the derived table: Fane Ascension N30 8 Ω (fs -6%); Jensen Falcon 50 (12 inch) 8 Ω (vas -17%); ToneSpeak (Misco) Austin 1250 8 Ω (fs +5%; vas -11%); WGS Reaper HP 4 or 8 or 16 Ω (qes -13%). One figure differs from DP-SPK-010: the maker's page of the 16 Ω
+- Driver table (DP-SPK-013) after two collections (2026-12-22 and 2026-12-23). Nothing found or not confirmed: JBL (no current
+  driver for guitar or bass guitar found), Avatar and Panama (no driver data found), Electro-Voice (one model; its product pages
+  redirect, so it is not confirmed as current), Vox and Boss (no driver parameters published; four models each seen by name).
+  Makers that publish little: Weber (no resonance, sensitivity or small-signal data; 32 models seen by name only and left out; most
+  series unopened), Scumback (no resonance; power versions only in the notes), Celestion (guitar drivers without small-signal sets;
+  Re of the Heritage G12M (55 Hz), magnet weight of the F12-X200 and the sheet of the BL10-100X still missing). Partial: Eminence
+  (several 10- and 12-inch and bass models missing), Jensen (some Jet 10-inch models; five rows carry two readings of the voice-coil
+  diameter, 1 in and 0.98 in), WGS (nine pages of 8-, 10- and 15-inch models unread; the maker does not say which impedance version
+  its parameter set describes), ToneSpeak (New Orleans, the 8- and 10-inch models and all 16 Ω versions; its sheets were read as
+  dealer copies and print Cms with one digit), Mojotone (several rows from search-result titles only), Fane (one series), Hesu (one
+  model), Peavey (sheets read from stored copies; whether each model is still sold was not checked). Tone Tubby: a second reading
+  of the tables on the maker's shop page returned small-signal values with evident copying errors between rows (identical sets for
+  different sizes) and was left out; the rows keep impedance, magnet and power only, and each product page has to be read by itself.
+  Flagged as inconsistent in the derived table: Jensen Falcon 50 (12 inch) 8 Ω (vas -17%); Peavey 1208-8 SPS BWX 8 Ω (fs +6%); Peavey 1508-8 SPS BWX 8 Ω (fs +8%; vas -15%); Peavey 1203-4 BW 4 Ω (Re is 1.30 of the nominal impedance); Peavey 1203-8 BW 8 Ω (fs +9%; qes -15%); WGS Veteran (qes +12%); WGS Reaper HP 4 or 8 or 16 Ω (qes -13%). One figure differs from DP-SPK-010: the maker's page of the 16 Ω
   Swamp Thang gives 102.3 dB where the small table has 102 dB.
 - Cabinet table (DP-SPK-034), collected on 2026-12-23 with a small budget per group; most rows rest on a single page. Hardly
   covered: famous discontinued cabinets (3 rows in all) and combos (18 rows of 7 makes; no back type for the Fender combos).

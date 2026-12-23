@@ -184,7 +184,27 @@ def driver_recomputed(row):
         out["vas"] = vas_litres(f("sd_cm2"), f("cms_mm_per_n"))
     published = {"qts": f("qts"), "fs": f("fs_hz"), "qes": f("qes"), "vas": f("vas_l")}
     dev = {k: out[k] / published[k] - 1.0 for k in out if published[k]}
-    return out, dev
+
+    def u(k):                       # relative half step of a printed figure: "0.1" can stand for 0.05 to 0.15
+        s = (row.get(k) or "").strip()
+        dec = len(s.split(".")[1]) if "." in s else 0
+        return 0.5 * 10.0 ** -dec / abs(float(s)) if f(k) else 0.0
+    unc = {"qts": u("qes") + u("qms") + u("qts"), "fs": 0.5 * (u("mms_g") + u("cms_mm_per_n")) + u("fs_hz"),
+           "qes": u("fs_hz") + u("mms_g") + u("re_ohm") + 2.0 * u("bl_tm") + u("qes"), "vas": 2.0 * u("sd_cm2") + u("cms_mm_per_n") + u("vas_l")}
+    return out, dev, {k: unc[k] for k in dev}
+
+
+def driver_flags(row):
+    """Flags of a row of data/speaker_drivers.csv: disagreement beyond tolerance plus rounding, Re far from the nominal impedance."""
+    _, dev, unc = driver_recomputed(row)
+    flags = [f"{k} {100 * dev[k]:+.0f}%" for k in ("qts", "fs", "qes", "vas") if k in dev and abs(dev[k]) > DRIVER_TOLERANCE[k] + unc[k]]
+    try:
+        ratio = float(row["re_ohm"]) / float(row["impedance_ohm"])
+        if not 0.55 <= ratio <= 1.05:
+            flags.append(f"Re is {ratio:.2f} of the nominal impedance")
+    except (ValueError, KeyError):
+        pass
+    return flags
 
 def amp_load_imprint_db(z_ohm, z_mid_ohm, rout_ohm):   # DP-SPK-030: level at impedance z relative to the mid-band minimum
     return 20.0 * math.log10(z_ohm / (z_ohm + rout_ohm)) - 20.0 * math.log10(z_mid_ohm / (z_mid_ohm + rout_ohm))

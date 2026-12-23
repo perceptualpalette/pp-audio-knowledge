@@ -212,11 +212,11 @@ def main():
     drv = list(csv.DictReader(open(os.path.join(data, "speaker_drivers.csv"), encoding="utf-8", newline="")))
     der = list(csv.DictReader(open(os.path.join(data, "speaker_drivers_derived.csv"), encoding="utf-8", newline="")))
     small = list(csv.DictReader(open(os.path.join(data, "guitar_speakers.csv"), encoding="utf-8", newline="")))
-    check("DP-SPK-013", "rows of the driver table", len(drv), 262, 0)
-    check("DP-SPK-013", "makes in the driver table", len(set(d["brand"] for d in drv)), 11, 0)
+    check("DP-SPK-013", "rows of the driver table", len(drv), 349, 0)
+    check("DP-SPK-013", "makes in the driver table", len(set(d["brand"] for d in drv)), 13, 0)
     keys = ("fs_hz", "re_ohm", "qms", "qes", "qts", "vas_l", "mms_g", "cms_mm_per_n", "bl_tm", "sd_cm2")
-    check("DP-SPK-013", "rows with a complete small-signal set", sum(1 for d in drv if all(d[k] for k in keys)), 77, 0)
-    check("DP-SPK-013", "rows flagged as inconsistent", sum(1 for d in der if d["flag"]), 4, 0)
+    check("DP-SPK-013", "rows with a complete small-signal set", sum(1 for d in drv if all(d[k] for k in keys)), 144, 0)
+    check("DP-SPK-013", "rows flagged as inconsistent", sum(1 for d in der if d["flag"]), 7, 0)
     devs = [abs(v) for d in drv for v in ppk.driver_recomputed(d)[1].values()]
     check("DP-SPK-013", "median disagreement inside the published sets (%)", 100 * statistics.median(devs), 0.5, 0.5)
     matched = 0
