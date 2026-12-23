@@ -270,9 +270,13 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 ## 14. Amplifier modelling guide (2026-12-23)
 
 - The ratings of DP-AMP-030 are judgement. No study was found that compares all methods on one amplifier for sound, feel and load.
-- One amplifier only so far. For the Fender 5F6-A and the Vox AC30 no factory drawing was read in this run.
+- The worked example covers one amplifier; the building blocks (DP-AMP-055…083) cover more, but only six amplifiers are complete from makers' drawings read in this run. The grade B rows (Mesa, Soldano, Peavey, ENGL, Ampeg) come from the owner's earlier reading: re-open the drawing before coding. The Soldano values come from a redrawn schematic.
+- Not read or missing: Peavey 5150 network at the input of the tone stack; ENGL preamp stages; Mesa Mark phase inverter and power stage; bias voltages of 5150 and SLO; Peavey Invective (no official schematic found); Orange, Laney, Ampeg preamps.
+- Tapers of controls are printed on few drawings. The curves of DP-AMP-061 assume linear treble and middle and logarithmic bass where nothing is printed.
+- EF86: no model set checked; the gain in DP-AMP-057 is an estimate. Published 12AX7 sets fail near cut-off (DP-AMP-056).
+- The cathode voltage printed for the phase inverter of the Fender 5F6-A (34 V) does not fit the printed plate voltages.
 - No operating voltages, transformer data or supply resistance for the Marshall 2204 (DP-AMP-041); no value was assumed.
 - Read as abstract or excerpt only: PAIVA2011, EICHAS2017, EICHAS2018. The push-pull paper of Macak & Schimmel (DAFx-11, with output
   transformer and loudspeaker) was found but its text could not be opened; it is the most useful next source for DP-AMP-034 and DP-AMP-035.
-- Computed here and checked in `tools/verify.py`, not read in a source: all figures of DP-AMP-021 (filters), DP-AMP-023, DP-AMP-042, DP-AMP-043, DP-AMP-044.
+- Computed here and checked in `tools/verify.py`, not read in a source: all figures of DP-AMP-021 (filters), DP-AMP-023, DP-AMP-042, DP-AMP-043, DP-AMP-044, DP-AMP-055, DP-AMP-061, DP-AMP-064.
 - The papers were read through a summarising tool: re-read the original before a figure of DP-AMP-012…016 becomes a requirement.

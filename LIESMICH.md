@@ -15,7 +15,8 @@ privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Noti
   - 01 Hörmodelle und Skalen · 02 räumliches Hören · 03 Physik der Geräte · 04 Hörbarkeit von DSP-Fehlern ·
     05 Körperschall, Ultraschall, Gewebe · 06 Gehörschutz, Abhörpegel, Lautheit in der Praxis ·
     07 Hirnforschung · 08 Instrumente · 09 Geräte und REAPER · 10 Design-Regeln und Einordnung der Prozesse (nur Empfehlungen) ·
-    11 Anleitung vom Werksschaltplan zum Amp in DSP (Klang, Spielgefühl, Latenz).
+    11 Anleitung vom Werksschaltplan zum Amp in DSP (Klang, Spielgefühl, Latenz),
+       dazu ein Baukasten aus Vorstufenröhren, Klangregelungen, Phasendrehern und Endstufen mit Rezepten für gängige Amps.
 - `GAPS.md`: was noch fehlt oder ungeprüft ist; Abschnitt 9 zeigt, wo deine beiden Pakete und der Bestand sich widersprochen haben und wie entschieden wurde.
 - `STANDARDS.md`: Normen mit Ausgabe; getrennt nach „geprüft" und „nur erinnert".
 - `tools/ledger/`: Tabelle, welcher Wert aus deinen Paketen in welchem Eintrag gelandet ist.

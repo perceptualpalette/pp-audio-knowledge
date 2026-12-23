@@ -5,6 +5,7 @@ Tables that hold literature values (not formulas) are written by hand and listed
 """
 import csv
 import json
+import math
 import os
 import sys
 
@@ -259,6 +260,71 @@ def tube_loads():
                                  "load_definition", "pout_w", "thd_pct", "doubt"], rows)
 
 
+def amp_table(name):
+    with open(os.path.join(DATA, name), encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def taper(name, default):   # resistance fraction of a control at 5: half of the track (linear) or 10 % (logarithmic)
+    return 0.1 if (name or default) == "log" else 0.5
+
+
+def amp_tone_stack_curves():
+    """Response of every row of data/amp_tone_stacks.csv with all controls at 5, and the range of each control (DP-AMP-061)."""
+    out = []
+    grid = [20.0 * 1000.0 ** (k / 400.0) for k in range(401)]
+    for r in amp_table("amp_tone_stacks.csv"):
+        t, b, m = taper(r["taper_treble"], "lin"), taper(r["taper_bass"], "log"), taper(r["taper_middle"], "lin")
+        g = lambda f, t=t, b=b, m=m: ppk.tone_stack_db(f, r, t, b, m)
+        level, notch = min((g(f), f) for f in grid if 100 < f < 5000)
+        fixed = r["middle"] == "fixed"
+        out.append([r["id"], t, b, "" if fixed else m] + [f"{g(f):.1f}" for f in (50, 100, 200, 400, 800, 1600, 3200, 6400, 10000)]
+                   + [f"{notch:.0f}", f"{level:.1f}", f"{g(100, b=0.0):.1f}", f"{g(100, b=1.0):.1f}", f"{g(5000, t=0.0):.1f}", f"{g(5000, t=1.0):.1f}"]
+                   + (["", ""] if fixed else [f"{g(500, m=0.0):.1f}", f"{g(500, m=1.0):.1f}"]))
+    write_csv("amp_tone_stack_curves.csv", ["id", "treble_fraction", "bass_fraction", "middle_fraction"]
+              + [f"db_{f}hz" for f in (50, 100, 200, 400, 800, 1600, 3200, 6400, 10000)]
+              + ["notch_hz", "notch_db", "bass_0_db_100hz", "bass_10_db_100hz", "treble_0_db_5khz", "treble_10_db_5khz", "middle_0_db_500hz", "middle_10_db_500hz"], out)
+
+
+# best published set per type at the data-sheet points (DP-TUBE-016): type -> (tube name, author) in data/tube_model_sets.csv
+PREAMP_SETS = {"12AX7": ("7025", "Koren"), "12AT7": ("12AT7", "Reefman"), "12AY7": ("12AY7", "Reefman"), "12AU7": ("12AU7", "Koren")}
+
+
+def preamp_set(kind):
+    tube, author = PREAMP_SETS[kind]
+    for d in amp_table("tube_model_sets.csv"):
+        if d["family"] == kind and d["tube"] == tube and author in d["author"] and d["model_family"].startswith("koren_triode"):
+            return ppk.model_parameters(d["parameters"]), 0.5 if d["model_family"].endswith("half_scale") else 1.0
+    raise KeyError(kind)
+
+
+def amp_preamp_tubes():
+    """The same two stages with four tube types (DP-AMP-055), 300 V supply."""
+    out = []
+    for kind in PREAMP_SETS:
+        parameters, scale = preamp_set(kind)
+        for ra, rk in ((100e3, 1500.0), (220e3, 1800.0)):
+            q = ppk.triode_operating_point(parameters, scale, 300.0, ra, rk)
+            rp = q["ra_kohm"] * 1e3
+            full, bare = ppk.triode_stage_gain(q["mu"], rp, ra), ppk.triode_stage_gain(q["mu"], rp, ra, rk)
+            out.append([kind, f"{ra:.0f}", f"{rk:.0f}", f"{q['ia_ma']:.2f}", f"{q['plate_v']:.0f}", f"{q['cathode_v']:.2f}", f"{q['mu']:.0f}", f"{q['gm_ma_per_v']:.2f}",
+                        f"{q['ra_kohm']:.0f}", f"{full:.0f}", f"{20 * math.log10(full):.1f}", f"{20 * math.log10(bare):.1f}", f"{rp * ra / (rp + ra) / 1e3:.0f}"])
+    write_csv("amp_preamp_tubes.csv", ["tube", "ra_load_ohm", "rk_ohm", "ia_ma", "plate_v", "cathode_v", "mu", "gm_ma_per_v", "rp_kohm", "gain_bypassed",
+                                       "gain_bypassed_db", "gain_unbypassed_db", "output_impedance_kohm"], out)
+
+
+def amp_stage_check():
+    """Computed against printed voltages of makers' drawings (DP-AMP-056)."""
+    out = []
+    for r in amp_table("amp_stage_voltages.csv"):
+        parameters, scale = preamp_set(r["tube"])
+        q = ppk.triode_operating_point(parameters, scale, float(r["supply_v"]), float(r["ra_ohm"]), float(r["rk_ohm"]), int(r["triodes_on_rk"]))
+        out.append([r["stage"], r["tube"], r["plate_v"], f"{q['plate_v']:.0f}", f"{100 * (q['plate_v'] / float(r['plate_v']) - 1):.0f}",
+                    r["cathode_v"], f"{q['cathode_v']:.2f}", f"{100 * (q['cathode_v'] / float(r['cathode_v']) - 1):.0f}"])
+    write_csv("amp_stage_check.csv", ["stage", "tube", "plate_v_printed", "plate_v_computed", "plate_dev_pct", "cathode_v_printed", "cathode_v_computed",
+                                      "cathode_dev_pct"], out)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -273,3 +339,6 @@ if __name__ == "__main__":
     cabinets_estimated()
     tube_model_check()
     tube_loads()
+    amp_tone_stack_curves()
+    amp_preamp_tubes()
+    amp_stage_check()

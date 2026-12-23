@@ -23,6 +23,12 @@
 | `tube_loads.csv` | generated from `tube_datasheet_points.csv`: rows that print a load and an output power | DP-XFMR-008 |
 | `output_transformers.csv`, `studio_transformers.csv` | transformer makers' data sheets and pages, collected 2026-12-23, one row per model | DP-XFMR-007, DP-XFMR-009 |
 | `amp_circuit_values.csv` | component values read from makers' own amplifier drawings, one row per part with designator, drawing and issue; so far the Marshall 2204 | DP-AMP-040 |
+| `amp_tone_stacks.csv`, `amp_phase_inverters.csv`, `amp_power_stages.csv` | building blocks: values from amplifier drawings, one row per circuit with drawing, grade, mode and doubt; same `id` in all three | DP-AMP-060, DP-AMP-070, DP-AMP-075 |
+| `amp_recipes.csv` | preamp stages and block ids per amplifier, and what is missing | DP-AMP-080 |
+| `amp_stage_voltages.csv` | operating voltages printed on makers' drawings | DP-AMP-056 |
+| `amp_tone_stack_curves.csv` | generated from `amp_tone_stacks.csv`: response with controls at 5, notch, range of each control | DP-AMP-061 |
+| `amp_preamp_tubes.csv` | generated: four triode types in the same two stages | DP-AMP-055 |
+| `amp_stage_check.csv` | generated: computed against printed voltages | DP-AMP-056 |
 | `tape_equalisation.csv` | literature values, hand-written | DP-TAPE-002 |
 | `tissue_acoustic.csv`, `tissue_electrical.csv` | literature values, hand-written | BC-200 ff., BC-300 ff. |
 

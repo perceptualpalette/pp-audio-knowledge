@@ -2,14 +2,15 @@
 
 ## 2026-12-23 — guide: from an official schematic to an amplifier in DSP
 
-Requested by the owner on 2026-12-23. 542 entries (A 56, B 236, P 5, E 63, L 49, C 116, X 17). No existing entry changed its content or grade.
+Requested by the owner on 2026-12-23. 561 entries (A 60, B 243, P 5, E 71, L 49, C 116, X 17). No existing entry changed its content or grade.
 
 ### Added
 
-- `knowledge/11-amp-modelling-guide.md`: DP-AMP-001, DP-AMP-002, DP-AMP-010…017, DP-AMP-020…023, DP-AMP-030…037, DP-AMP-040…045, DP-AMP-050.
+- `knowledge/11-amp-modelling-guide.md`: DP-AMP-001, DP-AMP-002, DP-AMP-010…017, DP-AMP-020…023, DP-AMP-030…037, DP-AMP-040…045, DP-AMP-050, and the building blocks DP-AMP-055…058 (preamp tubes), DP-AMP-060…065 (tone stacks), DP-AMP-070…072 (phase inverters), DP-AMP-075, DP-AMP-076 (power stages), DP-AMP-080…083 (recipes).
+- `data/amp_tone_stacks.csv` (15 circuits), `amp_phase_inverters.csv` (13), `amp_power_stages.csv` (14), `amp_recipes.csv` (11 amplifiers), `amp_stage_voltages.csv` (7 stages); generated: `amp_tone_stack_curves.csv`, `amp_preamp_tubes.csv`, `amp_stage_check.csv`.
 - `data/amp_circuit_values.csv`: 61 component values of the Marshall 2204, read from two factory drawings.
-- `tools/ppk.py`: triode stage gain, RC corner, group delay of a Kaiser-designed filter, tone-stack response. `tools/verify.py`: 31 checks.
-- 9 source rows; `GAPS.md` section 14; index rows. File 03 states the exception for circuit values of the worked example.
+- `tools/ppk.py`: triode stage gain, RC corner, group delay of a Kaiser-designed filter, tone-stack response for three topologies, operating point of a triode stage. `tools/verify.py`: checks for every computed figure, and tube models against printed voltages.
+- 17 source rows; `GAPS.md` section 14; index rows. File 03 states the exception for circuit values of the worked example.
 
 ## 2026-12-23 — research run 3, stage 3 (hearing), part 1: entries checked at sources
 

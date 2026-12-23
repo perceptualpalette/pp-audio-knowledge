@@ -295,43 +295,72 @@ def kaiser_group_delay_s(atten_db, transition_hz, fs):   # AU-061, DP-AMP-021: g
     return (atten_db - 8.0) / (2.285 * 2 * math.pi * transition_hz / fs) / 2.0 / fs
 
 
-def tone_stack_db(f, treble, bass, middle, c_treble, c_bass, c_middle, r_slope, r_treble, r_bass, r_middle, r_load):
-    """DP-AMP-043: treble/bass/middle stack driven by an ideal source, solved by nodal analysis. Controls are resistance fractions 0...1.
-    Nodes: 0 top of treble, 1 wiper (output), 2 treble/bass junction, 3 slope node, 4 bass/middle junction, 5 middle wiper."""
+def network_db(f, parts, out, r_source=0.0):
+    """Level at node `out` of a passive network driven by 1 V behind r_source (nodal analysis). DP-AMP-043, DP-AMP-061.
+    parts: (kind, node, node, value) with kind 'R' or 'C'; nodes are names, 'in' is the driven node, 'gnd' is ground."""
     s = 2j * math.pi * f
-    n = 6
-    y = [[0j] * (n + 1) for _ in range(n)]     # last column: currents from the 1 V source
-
-    def branch(a, b, g):                       # b = None: to ground
-        y[a][a] += g
-        if b is not None:
-            y[b][b] += g
-            y[a][b] -= g
-            y[b][a] -= g
-
-    def pot(r):
-        return 1.0 / max(r, 1e-2)
-
-    for node, g in ((0, s * c_treble), (3, 1.0 / r_slope)):
-        y[node][node] += g
-        y[node][n] += g
-    branch(0, 1, pot(r_treble * (1 - treble)))
-    branch(1, 2, pot(r_treble * treble))
-    branch(1, None, 1.0 / r_load)
-    branch(3, 2, s * c_bass)
-    branch(2, 4, pot(r_bass * bass))
-    branch(3, 5, s * c_middle)
-    branch(4, 5, pot(r_middle * (1 - middle)))
-    branch(5, None, pot(r_middle * middle))
+    names = sorted({n for _, a, b, _ in parts for n in (a, b)} - {"gnd"})
+    idx = {n: i for i, n in enumerate(names)}
+    n = len(names)
+    y = [[0j] * (n + 1) for _ in range(n)]
+    for kind, a, b, v in parts:
+        g = 1.0 / max(v, 1e-2) if kind == "R" else s * v
+        for p, q in ((a, b), (b, a)):
+            if p != "gnd":
+                y[idx[p]][idx[p]] += g
+                if q != "gnd":
+                    y[idx[p]][idx[q]] -= g
+    gs = 1.0 / max(r_source, 1e-3)
+    y[idx["in"]][idx["in"]] += gs
+    y[idx["in"]][n] += gs
     for col in range(n):                       # Gauss-Jordan with pivoting
         piv = max(range(col, n), key=lambda r: abs(y[r][col]))
         y[col], y[piv] = y[piv], y[col]
-        y[col] = [v / y[col][col] for v in y[col]]
+        d = y[col][col]
+        y[col] = [v / d for v in y[col]]
         for r in range(n):
-            if r != col:
+            if r != col and y[r][col] != 0:
                 k = y[r][col]
                 y[r] = [v - k * w for v, w in zip(y[r], y[col])]
-    return 20 * math.log10(abs(y[1][n]))
+    return 20 * math.log10(abs(y[idx[out]][n]))
+
+
+def tone_stack_parts(topology, t, b, m, r_slope, c_t, c_b, c_m, r_t, r_b, r_m, r_load, middle_fixed=False):
+    """Parts list of a tone stack (DP-AMP-061). t, b, m = resistance fractions 0...1, i.e. after the taper of the control."""
+    if topology == "hiwatt":                   # further fixed parts as on the drawing of 1995 (DP-AMP-062)
+        return [("C", "in", "a", 1000e-12), ("C", "a", "tt", c_t), ("R", "a", "j", 220e3), ("R", "tt", "w", r_t * (1 - t)), ("R", "w", "j", r_t * t),
+                ("R", "j", "mt", 22e3), ("R", "mt", "d", r_m * m), ("C", "mt", "d", 1000e-12), ("R", "d", "gnd", r_b * b),
+                ("R", "in", "s", r_slope), ("C", "s", "d", c_b), ("C", "s", "gnd", c_m), ("R", "w", "gnd", r_load)]
+    parts = [("C", "in", "tt", c_t), ("R", "in", "s", r_slope), ("R", "tt", "w", r_t * (1 - t)), ("R", "w", "j", r_t * t), ("R", "w", "gnd", r_load),
+             ("C", "s", "j", c_b), ("R", "j", "k", r_b * b)]
+    if topology == "top_boost":                # wiper of the bass control on the junction of c_m and the fixed resistor; other end grounded
+        return parts + [("C", "s", "k", c_m), ("R", "k", "gnd", r_m), ("R", "k", "gnd", r_b * (1 - b))]
+    if middle_fixed:
+        return parts + [("C", "s", "k", c_m), ("R", "k", "gnd", r_m)]
+    return parts + [("R", "k", "mw", r_m * (1 - m)), ("C", "s", "mw", c_m), ("R", "mw", "gnd", r_m * m)]
+
+
+def tone_stack_db(f, row, t, b, m, r_source=None):
+    """Level of a row of data/amp_tone_stacks.csv relative to the unloaded driving stage."""
+    v = lambda k: float(row[k])
+    parts = tone_stack_parts(row["topology"], t, b, m, v("r_slope_ohm"), v("c_treble_f"), v("c_bass_f"), v("c_middle_f"), v("r_treble_ohm"),
+                             v("r_bass_ohm"), v("r_middle_ohm"), v("r_load_ohm"), row["middle"] == "fixed")
+    return network_db(f, parts, "w", v("r_source_ohm") if r_source is None else r_source)
+
+
+def triode_operating_point(parameters, scale, supply, ra, rk, triodes_on_rk=1):   # DP-AMP-055: plate and cathode voltage, small-signal values
+    lo, hi = 0.0, supply / ra
+    for _ in range(80):
+        i = (lo + hi) / 2
+        vk = i * triodes_on_rk * rk
+        if supply - i * ra - vk > 0 and koren_point(parameters, supply - i * ra - vk, -vk, scale=scale)["ia_ma"] / 1e3 > i:
+            lo = i
+        else:
+            hi = i
+    vk = lo * triodes_on_rk * rk
+    point = koren_point(parameters, supply - lo * ra - vk, -vk, scale=scale)
+    point.update(plate_v=supply - lo * ra, cathode_v=vk)
+    return point
 
 
 def analog_group_delay_s(zeros, poles, w):   # AU-043: group delay in s of a rational transfer function at w (rad/s)
