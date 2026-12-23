@@ -209,7 +209,7 @@ def tube_model_check():
     if not (os.path.exists(pts_path) and os.path.exists(sets_path)):
         return
     with open(pts_path, encoding="utf-8", newline="") as fh:
-        points = [d for d in csv.DictReader(fh) if d["operation"].startswith("characteristics")]
+        points = [d for d in csv.DictReader(fh) if d["operation"].startswith("characteristics") and "push-pull" not in d["operation"]]   # push-pull rows give the currents of two tubes
     with open(sets_path, encoding="utf-8", newline="") as fh:
         sets = [d for d in csv.DictReader(fh) if d["model_family"] in ("koren_triode", "koren_triode_half_scale", "koren_pentode")]
 
