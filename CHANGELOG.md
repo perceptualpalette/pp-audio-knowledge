@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-23 — tube table supplemented after stage 2
+
+Operating points that were read after the stage were taken over with the owner's OK. 513 entries, grades unchanged.
+
+### Changed
+
+- DP-TUBE-015: `data/tube_datasheet_points.csv` has 233 rows instead of 226. New: five rows of the 6550A (two single-tube
+  and three push-pull columns) and two characteristics rows of the EF86, from two tube databases that do not name the sheets
+  behind them. The characteristics row of the EL84 now carries its grid and screen voltage and its screen current (same sheet,
+  read again). The rows of the Svetlana sheet carry the tube name 6550C, and its two fixed-bias rows a remark: their bias is
+  22.5 V more negative than the 6550A row at the same voltages, so they are not operating points of a 6550.
+- DP-XFMR-008: `data/tube_loads.csv` (generated) has 71 rows instead of 66; its 6550 examples are named 6550C.
+- DP-TUBE-016 is unchanged in its figures: `data/tube_model_check.csv` still holds 53 comparisons. Its generator now leaves out
+  data-sheet rows that give the currents of two tubes (no such row had been used).
+- `tools/verify.py`: checks for the new rows (the printed cathode resistor of the EF86 gives the printed bias; the bias
+  difference between 6550C and 6550A; why the push-pull rows of the 6550A must be two-tube figures).
+- `GAPS.md` section 12: no original sheet of the 6550 was read.
+
 ## 2026-12-23 — research run 3, stage 2 (device data tables)
 
 Owner's decisions of 2026-12-23: collect the published data of tapes, tape machines, tubes and transformers with research agents;

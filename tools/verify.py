@@ -278,7 +278,15 @@ def main():
     sm911 = [float(d["value"]) for d in tapes if d["tape"] == "SM 911" and d["sheet"] == "EMTEC/BASF data sheet" and d["speed_ips"] == "15" and d["quantity"] == "sol" and d["frequency_hz"] == "10000"]
     check("DP-TAPE-011", "SOL of SM 911 at 10 kHz, 15 ips, as read again in stage 2 (dB)", sm911[0], 10.5, 1e-9)
     check("DP-TAPE-035", "rows of the machine table", len(mach), 172, 0)
-    check("DP-TUBE-015", "rows of the tube table", len(pts), 226, 0)
+    check("DP-TUBE-015", "rows of the tube table", len(pts), 233, 0)
+    ef86 = [d for d in pts if d["family"] == "EF86" and d["operation"].startswith("characteristics") and d["vg2_v"]]
+    for d in ef86:   # the printed cathode resistor must give the printed grid bias: (Ia + Ig2) * Rk = -Vg1
+        check("DP-TUBE-015", f"EF86 at {d['vg1_v']} V: bias from the printed cathode resistor (V)", (float(d["ia_ma"]) + float(d["ig2_ma"])) * float(d["rk_ohm"]) / 1000, -float(d["vg1_v"]), 0.01)
+    check("DP-TUBE-015", "EF86 characteristics rows with screen voltage", len(ef86), 2, 0)
+    c6550 = {d["vg1_v"] for d in pts if d["tube"] == "6550C" and d["vg1_v"] and d["va_v"] == "600"}
+    a6550 = {d["vg1_v"] for d in pts if d["tube"] == "6550A" and d["va_v"] == "600"}
+    check("DP-TUBE-015", "bias of the 6550C minus bias of the 6550A at 600 V plate, 300 V screen (V)", float(min(c6550)) - float(min(a6550)), -22.5, 1e-9)
+    check("DP-TUBE-015", "6550A at 600 V: idle plate dissipation if the 100 mA were one tube (W); the limit is 42 W", 600 * 0.100, 60, 1e-9)
     check("DP-TUBE-015", "tube types", len({d["family"] for d in pts}), 28, 0)
     check("DP-TUBE-016", "published sets", len(sets), 36, 0)
     check("DP-TUBE-016", "comparisons of model and data sheet", len(chk), 53, 0)
@@ -289,7 +297,7 @@ def main():
     check("DP-TUBE-016", "its amplification factor there; the sheets print 100", k7025["mu"], 100, 3)
     check("DP-TUBE-002", "spice_number reads the suffixes of a model file", ppk.spice_number("2K") + ppk.spice_number("0.9P") * 1e12, 2000.9, 1e-6)
     check("DP-XFMR-007", "models in the output-transformer table", len(table("output_transformers.csv")), 97, 0)
-    check("DP-XFMR-008", "rows with load and power", len(table("tube_loads.csv")), 66, 0)
+    check("DP-XFMR-008", "rows with load and power", len(table("tube_loads.csv")), 71, 0)
     check("DP-XFMR-009", "models in the studio-transformer table", len(table("studio_transformers.csv")), 43, 0)
 
     print()

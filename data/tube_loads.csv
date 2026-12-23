@@ -1,10 +1,15 @@
 family,tube,sheet_maker,operation,connection,va_v,vg2_v,vg1_v,rk_ohm,load_ohm,load_definition,pout_w,thd_pct,doubt
 5881,5881,JJ Electronic,"characteristics class A1, push-pull",pentode,270,270,-17.5,,5000,plate-to-plate,17.5,,
 5881,5881,JJ Electronic,"characteristics class A1, single tube",pentode,250,250,-14,,2500,single tube,6.7,,column headings read as single tube / push-pull; Ia 63 mA differs from the usual 6L6 family figure
-6550,6550,Svetlana,"push-pull class AB1, cathode bias",tetrode,400,310,,140,5000,plate-to-plate,40,0.7,
-6550,6550,Svetlana,"push-pull class AB1, cathode bias",ultralinear,450,,,400,4000,plate-to-plate,70,2.4,
-6550,6550,Svetlana,"push-pull class AB1, fixed bias",triode connected,450,450,-65,,4000,plate-to-plate,30,1.5,
-6550,6550,Svetlana,"push-pull class AB1, fixed bias",tetrode,600,300,-55,,5000,plate-to-plate,100,3.0,
+6550,6550C,Svetlana,"push-pull class AB1, cathode bias",tetrode,400,310,,140,5000,plate-to-plate,40,0.7,
+6550,6550C,Svetlana,"push-pull class AB1, cathode bias",ultralinear,450,,,400,4000,plate-to-plate,70,2.4,
+6550,6550C,Svetlana,"push-pull class AB1, fixed bias",triode connected,450,450,-65,,4000,plate-to-plate,30,1.5,sheet of the 6550C: grid bias far more negative than a database row for the 6550A lists for the same idle current (-32.5 V at 600 V plate and 300 V screen); not an operating point of a 6550
+6550,6550C,Svetlana,"push-pull class AB1, fixed bias",tetrode,600,300,-55,,5000,plate-to-plate,100,3.0,sheet of the 6550C: grid bias far more negative than a database row for the 6550A lists for the same idle current (-32.5 V at 600 V plate and 300 V screen); not an operating point of a 6550
+6550,6550A,not named (tube database),single-ended class A,tetrode,250,250,-14.0,,1500,single tube,12.5,,"database row, the data sheet behind it is not named"
+6550,6550A,not named (tube database),single-ended class A,tetrode,400,225,-16.5,,3000,single tube,20.0,,"database row, the data sheet behind it is not named"
+6550,6550A,not named (tube database),"push-pull class AB1, two tubes, fixed bias",tetrode,400,270,-23.0,,3500,plate-to-plate,60,0.6,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (400 V x 170 mA = 68 W)"
+6550,6550A,not named (tube database),"push-pull class AB1, two tubes, fixed bias",tetrode,450,310,-29.5,,3500,plate-to-plate,77,1.5,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (450 V x 150 mA = 67.5 W)"
+6550,6550A,not named (tube database),"push-pull class AB1, two tubes, fixed bias",tetrode,600,300,-32.5,,5000,plate-to-plate,100,3.0,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (600 V x 100 mA = 60 W)"
 6L6GC,6L6GC,Ei (Nis),"push-pull class A1, two tubes",pentode,250,250,-16,,5000,plate-to-plate,14.5,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
 6L6GC,6L6GC,Ei (Nis),"push-pull class A1, two tubes",pentode,270,270,-17.5,,5000,plate-to-plate,17.5,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
 6L6GC,6L6GC,Ei (Nis),"push-pull class AB1, two tubes",pentode,360,270,-22.5,,6600,plate-to-plate,26.5,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"

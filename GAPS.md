@@ -206,7 +206,10 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   scan text, and the speed assignment of three of its response rows is unresolved; two ATR-100 figures are contested between
   secondary pages; head-gap lengths and Dolby HX Pro were found nowhere. Eight rows with inferred labels were left out.
 - Tubes: no data sheet that was read states where grid current starts; a rectifier's voltage drop only for the 5U4GB; weak sources
-  for 5879, EF86, 6SL7, 6SJ7 and 5751; no GE or RCA sheet of the 6L6GC (the sheet used carries the ratings of the older 6L6, and
+  for 5879, EF86, 6SL7, 6SJ7 and 5751 (the characteristics of the EF86 and the operating points of the 6550A come from tube
+  databases that do not name their sheets); no original Tung-Sol or GE sheet of the 6550 was read, and the sheet of the 6550C that
+  was read prints a bias 22.5 V more negative than the 6550A rows at the same voltages and idle current, so it gives no operating
+  points for a 6550; no GE or RCA sheet of the 6L6GC (the sheet used carries the ratings of the older 6L6, and
   its single-ended point of 16.5 W contradicts 6.5 W elsewhere); KT88 and KT66 from garbled scans (the distortion of two KT88 rows
   was left out); 5881, KT77 and 7027A from one current maker only; the limits of the 7591 differ between sources. Differences
   between makers: amplification factor and plate resistance of the 12AY7 (40 and 22.8 kΩ against 44 and 25 kΩ), output
