@@ -266,3 +266,13 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 - Computed here and checked in `tools/verify.py`, not read in a source: the group delays of AU-043 (bell filters, Butterworth
   high-pass), the percentages of HM-027, the conversions of HM-144, the under-weighting of HM-091, the ratios of HM-105, the
   2.10 dB of AU-103, the 35 Hz of AU-113.
+
+## 14. Amplifier modelling guide (2026-12-23)
+
+- The ratings of DP-AMP-030 are judgement. No study was found that compares all methods on one amplifier for sound, feel and load.
+- One amplifier only so far. For the Fender 5F6-A and the Vox AC30 no factory drawing was read in this run.
+- No operating voltages, transformer data or supply resistance for the Marshall 2204 (DP-AMP-041); no value was assumed.
+- Read as abstract or excerpt only: PAIVA2011, EICHAS2017, EICHAS2018. The push-pull paper of Macak & Schimmel (DAFx-11, with output
+  transformer and loudspeaker) was found but its text could not be opened; it is the most useful next source for DP-AMP-034 and DP-AMP-035.
+- Computed here and checked in `tools/verify.py`, not read in a source: all figures of DP-AMP-021 (filters), DP-AMP-023, DP-AMP-042, DP-AMP-043, DP-AMP-044.
+- The papers were read through a summarising tool: re-read the original before a figure of DP-AMP-012…016 becomes a requirement.

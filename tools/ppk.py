@@ -283,6 +283,57 @@ def tube_family(name):
 
 # ---------------------------------------------------------------- spatial hearing (SP)
 
+def triode_stage_gain(mu, ra, r_load, rk_unbypassed=0.0):   # DP-TUBE-006, DP-AMP-042: unloaded common-cathode stage
+    return mu * r_load / (r_load + ra + rk_unbypassed * (mu + 1))
+
+
+def rc_hz(r, c):                      # DP-AMP-042, DP-AMP-044: corner frequency of one resistor and one capacitor
+    return 1.0 / (2 * math.pi * r * c)
+
+
+def kaiser_group_delay_s(atten_db, transition_hz, fs):   # AU-061, DP-AMP-021: group delay of one linear-phase filter
+    return (atten_db - 8.0) / (2.285 * 2 * math.pi * transition_hz / fs) / 2.0 / fs
+
+
+def tone_stack_db(f, treble, bass, middle, c_treble, c_bass, c_middle, r_slope, r_treble, r_bass, r_middle, r_load):
+    """DP-AMP-043: treble/bass/middle stack driven by an ideal source, solved by nodal analysis. Controls are resistance fractions 0...1.
+    Nodes: 0 top of treble, 1 wiper (output), 2 treble/bass junction, 3 slope node, 4 bass/middle junction, 5 middle wiper."""
+    s = 2j * math.pi * f
+    n = 6
+    y = [[0j] * (n + 1) for _ in range(n)]     # last column: currents from the 1 V source
+
+    def branch(a, b, g):                       # b = None: to ground
+        y[a][a] += g
+        if b is not None:
+            y[b][b] += g
+            y[a][b] -= g
+            y[b][a] -= g
+
+    def pot(r):
+        return 1.0 / max(r, 1e-2)
+
+    for node, g in ((0, s * c_treble), (3, 1.0 / r_slope)):
+        y[node][node] += g
+        y[node][n] += g
+    branch(0, 1, pot(r_treble * (1 - treble)))
+    branch(1, 2, pot(r_treble * treble))
+    branch(1, None, 1.0 / r_load)
+    branch(3, 2, s * c_bass)
+    branch(2, 4, pot(r_bass * bass))
+    branch(3, 5, s * c_middle)
+    branch(4, 5, pot(r_middle * (1 - middle)))
+    branch(5, None, pot(r_middle * middle))
+    for col in range(n):                       # Gauss-Jordan with pivoting
+        piv = max(range(col, n), key=lambda r: abs(y[r][col]))
+        y[col], y[piv] = y[piv], y[col]
+        y[col] = [v / y[col][col] for v in y[col]]
+        for r in range(n):
+            if r != col:
+                k = y[r][col]
+                y[r] = [v - k * w for v, w in zip(y[r], y[col])]
+    return 20 * math.log10(abs(y[1][n]))
+
+
 def analog_group_delay_s(zeros, poles, w):   # AU-043: group delay in s of a rational transfer function at w (rad/s)
     """Sum over the poles minus sum over the zeros of sigma / (sigma^2 + (w - w0)^2), with a root at -sigma + j*w0.
     Zeros at the origin add nothing; a zero in the right half-plane adds delay (all-pass)."""

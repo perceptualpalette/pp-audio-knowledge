@@ -325,6 +325,54 @@ def main():
     check("DP-XFMR-008", "rows with load and power", len(table("tube_loads.csv")), 71, 0)
     check("DP-XFMR-009", "models in the studio-transformer table", len(table("studio_transformers.csv")), 43, 0)
 
+    # --- DP-AMP: modelling guide (file 11)
+    amp = {d["designator"]: d for d in table("amp_circuit_values.csv") if d["model"] == "2204"}
+    val = lambda k: float(amp[k]["value_si"])  # noqa: E731
+    check("DP-AMP-040", "rows of the 2204", len(amp), 61, 0)
+    db = lambda x: 20 * math.log10(x)  # noqa: E731
+    check("DP-AMP-042", "V1a gain in the bass (dB)", db(ppk.triode_stage_gain(100, 62.5e3, val("R4"), val("R1"))), 27.2, 0.05)
+    check("DP-AMP-042", "V1a gain, cathode bypassed (dB)", db(ppk.triode_stage_gain(100, 62.5e3, val("R4"))), 35.8, 0.05)
+    check("DP-AMP-042", "V1a lower corner (Hz)", ppk.rc_hz(val("R1"), val("C1")), 87, 0.5)
+    check("DP-AMP-042", "V1a upper corner (Hz)", ppk.rc_hz(val("R1"), val("C1")) * ppk.triode_stage_gain(100, 62.5e3, val("R4")) / ppk.triode_stage_gain(100, 62.5e3, val("R4"), val("R1")), 232, 0.5)
+    check("DP-AMP-042", "V1b gain (dB)", db(ppk.triode_stage_gain(100, 62.5e3, val("R7"), val("R6"))), 18.6, 0.05)
+    check("DP-AMP-042", "V2a gain (dB)", db(ppk.triode_stage_gain(100, 62.5e3, val("R12"), val("R9"))), 32.2, 0.05)
+    check("DP-AMP-042", "C8 lower corner (Hz)", ppk.rc_hz(val("R10"), val("C8")), 720, 1)
+    check("DP-AMP-042", "C8 upper corner (Hz)", ppk.rc_hz(val("R10") / 2, val("C8")), 1441, 1)
+    stack = lambda f, t, b, m: ppk.tone_stack_db(f, t, b, m, val("C10"), val("C11"), val("C12"), val("R15"), val("VR3"), val("VR5"), val("VR4"), val("VR2"))  # noqa: E731
+    check("DP-AMP-043", "tone stack at 100 Hz (dB)", stack(100, .5, .1, .5), -4.5, 0.05)
+    check("DP-AMP-043", "tone stack at the notch, 710 Hz (dB)", stack(710, .5, .1, .5), -9.5, 0.05)
+    check("DP-AMP-043", "tone stack at 5 kHz (dB)", stack(5000, .5, .1, .5), -4.8, 0.05)
+    check("DP-AMP-043", "notch with middle at zero, 850 Hz (dB)", stack(850, .5, .1, 0), -15.7, 0.05)
+    check("DP-AMP-043", "very high frequency: C10 passes the source to the top of the treble control (dB)", stack(5e7, 1, .1, .5), 0.0, 0.05)
+    check("DP-AMP-044", "C7 time constant (ms)", val("C7") * (val("R10") + val("R11")) * 1e3, 21, 0.4)
+    check("DP-AMP-044", "power-tube coupling time constant (ms)", val("C14") * val("R24") * 1e3, 4.8, 0.05)
+    check("DP-AMP-044", "power-tube coupling corner (Hz)", ppk.rc_hz(val("R24"), val("C14")), 33, 0.2)
+    check("DP-AMP-044", "feedback divider (dB)", db(val("R23") / (val("R22") + val("R23"))), -27, 0.05)
+    check("DP-AMP-044", "presence corner (Hz)", ppk.rc_hz(val("R22") * val("R23") / (val("R22") + val("R23")), val("C17")), 355, 1)
+    gd = ppk.kaiser_group_delay_s(100, 8000, 384000)
+    check("DP-AMP-021", "taps of one linear-phase filter", 2 * gd * 384000, 308, 1)
+    check("DP-AMP-021", "linear phase, both filters (ms)", 2 * gd * 1e3, 0.80, 0.005)
+    check("DP-AMP-021", "linear phase, both filters (samples at 48 kHz)", 2 * gd * 48000, 38, 0.5)
+    # elliptic low-pass, order 10, 0.1 dB to 20 kHz, 100 dB from 28 kHz (analogue prototype designed with SciPy, roots in rad/s)
+    half = [complex(-39324.7, 25718.2), complex(-31044.1, 70757.7), complex(-20023.0, 101890.1), complex(-10531.9, 119651.1), complex(-3217.7, 127402.2)]
+    poles = half + [p.conjugate() for p in half]
+    zeros = [1j * w * sg for w in (880355.5, 315447.2, 215035.5, 180518.2, 168321.2) for sg in (1, -1)]
+
+    def ell_db(f):
+        s, h = 2j * math.pi * f, 1.0
+        for z, p in zip(zeros, poles):
+            h *= abs((s - z) / z) / abs((s - p) / p)
+        return db(h)
+    ripple = [ell_db(f) for f in range(20, 20001, 20)]
+    check("DP-AMP-021", "elliptic filter: ripple to 20 kHz (dB)", max(ripple) - min(ripple), 0.1, 0.005)
+    check("DP-AMP-021", "elliptic filter: worst rejection from 28 kHz (dB) is at least 100", min(-ell_db(f) for f in range(28000, 400000, 50)) >= 99.85, 1, 0)   # relative to DC, which lies 0.1 dB below the pass-band peaks
+    for f, ms in ((1000, 0.10), (10000, 0.13), (20000, 0.69)):
+        check("DP-AMP-021", f"minimum phase, both filters at {f} Hz (ms)", 2e3 * ppk.analog_group_delay_s(zeros, poles, 2 * math.pi * f), ms, 0.006)
+    check("DP-AMP-022", "half a sample at 384 kHz (us)", 0.5 / 384000 * 1e6, 1.3, 0.01)
+    check("DP-AMP-023", "one sample at 20 kHz, 48 kHz rate (degrees)", 360 * 20 / 48, 150, 1e-9)
+    check("DP-AMP-023", "one sample at 20 kHz, 384 kHz rate (degrees)", 360 * 20 / 384, 19, 0.3)
+    check("DP-AMP-023", "one sample at 50 kHz, 384 kHz rate (degrees)", 360 * 50 / 384, 47, 0.2)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

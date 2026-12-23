@@ -189,7 +189,7 @@ The agents' full reports with every clause, verdict and address are kept in the 
 | CARDARILLI2009 | Cardarilli, Re, Di Carlo: "Improved large-signal model for vacuum triodes", IEEE ISCAS 2009, Taipei, pp. 3006–3009 (bibliographic record). https://researchr.org/publication/CardarilliRC09/authors | fetched (record only) | DP-TUBE-004 |
 | DEMPWOLF2011 | Dempwolf, Zölzer: "A physically-motivated triode model for circuit simulations", Proc. DAFx-11, Paris, 2011 (archive record with abstract). https://dafx.de/paper-archive/details/MGMeIyM6_9oAzOgKCuzEqw | fetched (abstract) | DP-TUBE-004 |
 | COHEN-HELIE2010 | Cohen, Hélie: "Measures and parameter estimation of triodes for the real-time simulation of a multi-stage guitar preamplifier", AES 129th Convention, paper 8219, 2010. https://aes.org/publications/elibrary-page/?id=15641 | fetched (abstract) | DP-TUBE-004 |
-| PAKARINEN-YEH2009 | Pakarinen, Yeh: "A review of digital techniques for modeling vacuum-tube guitar amplifiers", Computer Music Journal 33(2), 85–100, 2009 (copy). https://www.effectrode.com/wp-content/uploads/2018/08/a_review_of_digital_techniques_for_modeling_guitar_amplifiers.pdf | fetched | DP-TUBE-005, DP-TUBE-009, DP-TUBE-010, DP-XFMR-005 |
+| PAKARINEN-YEH2009 | Pakarinen, Yeh: "A review of digital techniques for modeling vacuum-tube guitar amplifiers", Computer Music Journal 33(2), 85–100, 2009 (copy). https://www.effectrode.com/wp-content/uploads/2018/08/a_review_of_digital_techniques_for_modeling_guitar_amplifiers.pdf | fetched | DP-TUBE-005, DP-TUBE-009, DP-TUBE-010, DP-XFMR-005, DP-AMP-011, DP-AMP-017 |
 | GE-12AX7 | General Electric, 12AX7 data sheet ET-T509B, 6-53 (scan). https://w140.com/tekwiki/images/5/5e/GE_12AX7_data_sheet.pdf | fetched | DP-TUBE-006 |
 | BLENCOWE-CGS | The Valve Wizard (M. Blencowe), book chapter PDF "Common Gain Stage". https://mail.valvewizard.co.uk/Common_Gain_Stage.pdf | fetched | DP-TUBE-005, DP-TUBE-006 |
 | BLENCOWE-DCCF | The Valve Wizard, "DC-coupled cathode follower". https://valvewizard.co.uk/dccf.html | fetched | DP-TUBE-008 |
@@ -401,3 +401,17 @@ The agents' full reports with every clause, verdict and address are kept in the 
 | BUECKLEIN1981 | R. Bücklein, JAES 29(3), 1981. https://www.aes.org/e-lib/browse.cfm?elib=10291 | fetched (abstract) | AU-150 |
 | AES-14032 | "On the Audibility of Comb Filter Distortions" (AES). https://www.aes.org/e-lib/browse.cfm?elib=14032 | fetched (abstract) | AU-151 |
 | SENGPIEL-SONE | E. Sengpiel: calculator page for sone and phon (personal site of a sound-engineering lecturer; weak source). https://sengpielaudio.com/calculatorSonephon.htm | fetched | HM-050 |
+
+## Amplifier modelling guide (2026-12-23)
+
+| Key | Source | Mode | Used for |
+|---|---|---|---|
+| YEH-2010 | D. T. Yeh, J. S. Abel, J. O. Smith, "Automated Physical Modeling of Nonlinear Audio Circuits for Real-Time Audio Effects — Part I: Theoretical Development", IEEE Trans. Audio, Speech and Language Processing 18(3), 2010. https://ccrma.stanford.edu/~dtyeh/papers/yeh10_taslp.pdf | fetched | DP-AMP-010 |
+| MACAK2011 | J. Macak, J. Schimmel, "Real-Time Guitar Preamp Simulation Using Modified Blockwise Method and Approximations", EURASIP Journal on Advances in Signal Processing 2011, 629309. https://asp-eurasipjournals.springeropen.com/track/pdf/10.1155/2011/629309.pdf | fetched | DP-AMP-012, DP-AMP-013 |
+| MACAK2010 | J. Macak, J. Schimmel, "Real-Time Guitar Tube Amplifier Simulation Using an Approximation of Differential Equations", Proc. DAFx-10, Graz, 2010 (copy). https://scispace.com/pdf/real-time-guitar-tube-amplifier-simulation-using-an-2r8q2vlxn6.pdf | fetched | DP-AMP-014 |
+| PAIVA2011 | R. C. D. de Paiva, J. Pakarinen, V. Välimäki, M. Tikander, "Real-Time Audio Transformer Emulation for Virtual Tube Amplifiers", EURASIP Journal on Advances in Signal Processing 2011, 347645. https://link.springer.com/content/pdf/10.1155%2F2011%2F347645.pdf | snippet (abstract) | DP-AMP-011 |
+| EICHAS2018 | F. Eichas, U. Zölzer, "Virtual Analog Modeling of Guitar Amplifiers with Wiener-Hammerstein Models", DAGA 2018. https://pub.dega-akustik.de/DAGA_2018/data/articles/000008.pdf | snippet | DP-AMP-015 |
+| EICHAS2017 | F. Eichas, S. Möller, U. Zölzer, "Block-oriented Gray Box Modeling of Guitar Amplifiers", DAFx-17, Edinburgh, 2017. https://dafx.de/paper-archive/details/Vbz-fSagQBocRJGPBog3qA | snippet (abstract) | DP-AMP-015 |
+| WRIGHT-2020 | A. Wright, E.-P. Damskägg, L. Juvela, V. Välimäki, "Real-Time Guitar Amplifier Emulation with Deep Learning", Applied Sciences 10(3), 766, 2020. https://acris.aalto.fi/ws/portalfiles/portal/41964332/Real_time_guitar_amplifier_emulation.pdf | fetched | DP-AMP-016 |
+| HOLTERS2019 | M. Holters, "Antiderivative Antialiasing for Stateful Systems", Proc. DAFx-19, Birmingham, 2019. https://www.hsu-hh.de/ant/wp-content/uploads/sites/699/2020/10/DAFx2019_paper_4.pdf | fetched | DP-AMP-022 |
+| MARSHALL-2204-DRAWINGS | Jim Marshall Products Ltd, factory drawings "2204 STD Preamp" (issue 4, 19-5-88) and "2204 STD Output Stage & PSU" (issue 2, June 1989), copies on a schematic archive. https://www.drtube.com/schematics/marshall/2204prem.gif ; https://www.drtube.com/schematics/marshall/2204pwrm.gif | viewed as images | DP-AMP-040, DP-AMP-041 |

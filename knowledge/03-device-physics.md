@@ -4,7 +4,7 @@ Last research run: 2026-12-23 (run 3, stage 2: data tables of tapes, tape machin
 Verified in sources: 80% of the entries carry grade A or B. Inside such an entry a clause tagged [C] or [L] was looked for and
 not found; the entry's grade holds only for the clauses before that tag. What was not reached is listed in GAPS.md section 11.
 The ISO 9613-1 absorption formula is checked numerically against the octave-band table of ISO 9613-2 (`tools/verify.py`).
-Model-specific circuit data live with the respective projects, not here. This file holds the transferable physics.
+Model-specific circuit data live with the respective projects, not here; exception: the worked example of file 11, read from the maker's drawings. This file holds the transferable physics.
 
 Sections: AIR · ROOM · SPK (loudspeakers, guitar cabinets) · MIC · TUBE · XFMR (transformers) · TAPE · COMP (compressors) ·
 BBD (bucket-brigade/modulation effects) · ELEC (general electronics) · VA (virtual-analogue and neural modelling methods).

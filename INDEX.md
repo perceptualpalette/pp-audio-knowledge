@@ -31,11 +31,12 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101 |
 | model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv`, `data/speaker_drivers.csv`, `data/cabinets.csv` |
 | model a tube stage or a guitar amplifier | DP-TUBE-001…016, DP-XFMR-005, DP-XFMR-007, DP-XFMR-008, DP-SPK-030 · `data/tube_datasheet_points.csv`, `data/tube_model_sets.csv`, `data/tube_model_check.csv` |
+| build a guitar or bass amplifier in DSP from its schematic; choose between realistic sound, realistic playing feel and 0 ms latency | DP-AMP-001…050 (start with DP-AMP-002, DP-AMP-030, DP-AMP-037) · `data/amp_circuit_values.csv` |
 | model a transformer or a preamp | DP-XFMR-001…009, DP-ELEC-001…005 · `data/output_transformers.csv`, `data/studio_transformers.csv` |
 | model tape | DP-TAPE-001…035 · `data/tape_equalisation.csv`, `data/tapes.csv`, `data/tape_machines.csv` |
 | design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
 | build a chorus, BBD or modulated delay | DP-BBD-001…004, AU-006, AU-142 |
-| choose a virtual-analogue or neural modelling method, validate a model | DP-VA-001…006, IN-001…004 |
+| choose a virtual-analogue or neural modelling method, validate a model | DP-VA-001…006, DP-AMP-010…017, IN-001…004 |
 | decide on oversampling and anti-aliasing | AU-001…006, DP-VA-003 |
 | decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…025, AU-040…046, AU-060…063, PL-021 |
 | decide whether latency matters | AU-080…084 |
@@ -69,7 +70,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 
 `knowledge/01-hearing-models-scales.md` (HM) · `02-spatial-hearing.md` (SP) · `03-device-physics.md` (DP) · `04-dsp-artifact-audibility.md` (AU) ·
 `05-body-conduction-ultrasound-tissue.md` (BC) · `06-hearing-health-listening-practice.md` (HH, LP) · `07-auditory-neuroscience-crossmodal.md` (NE, CM) ·
-`08-instruments-synthesis.md` (IN) · `09-transducers-gear-daw.md` (GD) · `10-design-rules-process-plausibility.md` (PL, DR; proposals) ·
+`08-instruments-synthesis.md` (IN) · `09-transducers-gear-daw.md` (GD) · `10-design-rules-process-plausibility.md` (PL, DR; proposals) · `11-amp-modelling-guide.md` (DP-AMP-001…050; mostly proposals) ·
 `data/` (tables) · `tools/ppk.py` (the formulas as code) · `tools/verify.py` (numeric self-checks).
 
 Constants that live in our own code (the ISO 226:2023 parameter table) are referenced, not copied.

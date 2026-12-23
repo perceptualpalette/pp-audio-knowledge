@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-23 — guide: from an official schematic to an amplifier in DSP
+
+Requested by the owner on 2026-12-23. 542 entries (A 56, B 236, P 5, E 63, L 49, C 116, X 17). No existing entry changed its content or grade.
+
+### Added
+
+- `knowledge/11-amp-modelling-guide.md`: DP-AMP-001, DP-AMP-002, DP-AMP-010…017, DP-AMP-020…023, DP-AMP-030…037, DP-AMP-040…045, DP-AMP-050.
+- `data/amp_circuit_values.csv`: 61 component values of the Marshall 2204, read from two factory drawings.
+- `tools/ppk.py`: triode stage gain, RC corner, group delay of a Kaiser-designed filter, tone-stack response. `tools/verify.py`: 31 checks.
+- 9 source rows; `GAPS.md` section 14; index rows. File 03 states the exception for circuit values of the worked example.
+
 ## 2026-12-23 — research run 3, stage 3 (hearing), part 1: entries checked at sources
 
 Owner's decision of 2026-12-23: check the entries of files 01, 02 and 04 that had no source. Four research agents checked 99 entries

@@ -22,6 +22,7 @@
 | `tube_model_check.csv` | generated: every set in Koren's form evaluated at the data-sheet points of its type | DP-TUBE-016 |
 | `tube_loads.csv` | generated from `tube_datasheet_points.csv`: rows that print a load and an output power | DP-XFMR-008 |
 | `output_transformers.csv`, `studio_transformers.csv` | transformer makers' data sheets and pages, collected 2026-12-23, one row per model | DP-XFMR-007, DP-XFMR-009 |
+| `amp_circuit_values.csv` | component values read from makers' own amplifier drawings, one row per part with designator, drawing and issue; so far the Marshall 2204 | DP-AMP-040 |
 | `tape_equalisation.csv` | literature values, hand-written | DP-TAPE-002 |
 | `tissue_acoustic.csv`, `tissue_electrical.csv` | literature values, hand-written | BC-200 ff., BC-300 ff. |
 
