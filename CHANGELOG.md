@@ -5,7 +5,9 @@
 Owner's decision of 2026-12-22: verify the entries of file 03 that had no source first, with up to four research agents in parallel.
 Four agents checked 86 of those 94 entries clause by clause (296 clauses: 171 confirmed, 74 partly, 8 wrong, 43 not found in a
 source); the main session read every proposed text before taking it over. 82 entries changed; 80% of the entries of file 03
-now carry grade A or B (before: 10%). Not yet done at the time of this entry: the independent spot check by a second agent.
+now carry grade A or B (before: 10%). An independent spot check by a second agent on 2026-12-23 compared 16 entries, 18 driver rows and 13 cabinet rows with the pages
+(39 searches, 50 fetches): 41 agree, 6 agree in part (a field not returned, rounding, unlabelled axes), none differs. It led to
+the `axes` marks of 13 further cabinet rows and to notes in three table rows.
 State after this stage: 505 entries (A 38, B 162, P 5, E 44, L 58, C 181, X 17).
 
 ### Corrected facts (cite-relevant)

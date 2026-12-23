@@ -174,4 +174,10 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   or 4x12); Barefaced (no plywood thickness); Hesu (B810 not read; one height label doubtful; its pages show two weights);
   Engl (E412XXL not read). Marked in the derived table for an unusual outer volume: Blackstar HTV-112 MK III, BluGuitar NanoCab
   (two rows), Peavey PVH 212, Peavey invective.412; check there whether the published figures describe the cabinet or its packaging.
-- Not yet done when this section was written: the independent spot check of these changes by a second agent.
+- Spot check by a second agent on 2026-12-23 (16 entries, 18 driver rows, 13 cabinet rows against the pages): 41 agree, 6 agree in
+  part, none differs. Not reached: seven cabinet rows (Fender, PRS, BluGuitar, Hughes & Kettner, Zilla Cabs, Revv, Soldano) and
+  single clauses (the manual figure of the Vox V212C, Re and Qts of DP-SPK-011, parts of DP-VA-005, DP-ELEC-003, DP-BBD-001,
+  DP-TUBE-006 and the EBU part of DP-ROOM-021). Its remarks, not followed up yet: the current revision of the TL07x data sheet is
+  said to print a higher typical slew rate (20 V/µs) than the revision cited in DP-ELEC-003, so re-read it before using the figure;
+  the maker's page of the Tone Tubby Humboldt Ceramic holds sensitivity, resonance and frequency range that the driver table lacks;
+  the sheet of the Peavey invective.412 does not say whether its dimensions are those of the product or of the packed product.

@@ -240,7 +240,8 @@ def main():
     check("DP-SPK-034", "rows with a wall thickness", sum(1 for d in cab if d["wall_thickness_mm"]), 31, 0)
     check("DP-SPK-034", "rows with an internal volume", sum(1 for d in cab if d["internal_volume_l"]), 0, 0)
     check("DP-SPK-034", "rows read on the maker's own page", sum(1 for d in cab if d["source_kind"] == "maker"), 123, 0)
-    check("DP-SPK-034", "rows with assumed axes", sum(1 for d in cab if d["axes"] == "assumed"), 16, 0)
+    check("DP-SPK-034", "rows with assumed axes", sum(1 for d in cab if d["axes"] == "assumed"), 29, 0)
+    check("DP-SPK-034", "rows with doubtful axis labels", sum(1 for d in cab if d["axes"] == "doubtful"), 2, 0)
     for cfg, want in (("1x12", (445, 521, 279, 13, 64)), ("2x12", (559, 740, 305, 26, 127)), ("4x12", (762, 760, 358, 43, 206))):
         g = [d for d in cab if d["application"] == "guitar" and d["type"] == "cabinet" and d["configuration"] == cfg and (d["brand"], d["model"]) in cder]
         for k, w in zip(("height_mm", "width_mm", "depth_mm", "weight_kg"), want):
