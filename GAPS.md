@@ -162,7 +162,7 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   diameter, 1 in and 0.98 in), WGS (nine pages of 8-, 10- and 15-inch models unread; the maker does not say which impedance version
   its parameter set describes), ToneSpeak (New Orleans, the 8- and 10-inch models and all 16 Ω versions; its sheets were read as
   dealer copies and print Cms with one digit), Mojotone (several rows from search-result titles only), Fane (one series), Hesu (one
-  model), Peavey (sheets read from stored copies; whether each model is still sold was not checked). Tone Tubby: a second reading
+  model), Peavey (sheets read from stored copies; the 1203 is discontinued, and its sheet and the maker's web page print different parameter sets; three models were seen as still sold, the others not checked). Tone Tubby: a second reading
   of the tables on the maker's shop page returned small-signal values with evident copying errors between rows (identical sets for
   different sizes) and was left out; the rows keep impedance, magnet and power only, and each product page has to be read by itself.
   Flagged as inconsistent in the derived table: Jensen Falcon 50 (12 inch) 8 Ω (vas -17%); Peavey 1208-8 SPS BWX 8 Ω (fs +6%); Peavey 1508-8 SPS BWX 8 Ω (fs +8%; vas -15%); Peavey 1203-4 BW 4 Ω (Re is 1.30 of the nominal impedance); Peavey 1203-8 BW 8 Ω (fs +9%; qes -15%); WGS Veteran (qes +12%); WGS Reaper HP 4 or 8 or 16 Ω (qes -13%). One figure differs from DP-SPK-010: the maker's page of the 16 Ω
@@ -188,3 +188,4 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   said to print a higher typical slew rate (20 V/µs) than the revision cited in DP-ELEC-003, so re-read it before using the figure;
   the maker's page of the Tone Tubby Humboldt Ceramic holds sensitivity, resonance and frequency range that the driver table lacks;
   the sheet of the Peavey invective.412 does not say whether its dimensions are those of the product or of the packed product.
+- Second spot check on 2026-12-23 (17 rows of the second driver collection against the makers' pages and sheets): all agree; its remarks are in the notes of the rows.

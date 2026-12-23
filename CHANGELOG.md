@@ -8,7 +8,10 @@ source); the main session read every proposed text before taking it over. 82 ent
 now carry grade A or B (before: 10%). An independent spot check by a second agent on 2026-12-23 compared 16 entries, 18 driver rows and 13 cabinet rows with the pages
 (39 searches, 50 fetches): 41 agree, 6 agree in part (a field not returned, rounding, unlabelled axes), none differs. It led to
 the `axes` marks of 13 further cabinet rows and to notes in three table rows.
-State after this stage: 505 entries (A 38, B 162, P 5, E 44, L 58, C 181, X 17).
+A second collection on 2026-12-23 enlarged the driver table from 262 to 349 rows (13 makes); one maker's second reading was left
+out because of copying errors between rows (GAPS.md section 11). A second spot check of 17 of the new rows found no differing value.
+The consistency flags of the derived driver table now allow for the rounding of the printed figures.
+State after this stage: 506 entries (A 38, B 162, P 5, E 45, L 58, C 181, X 17).
 
 ### Corrected facts (cite-relevant)
 
@@ -66,7 +69,7 @@ A clause tagged [C] or [L] inside an entry of grade A or B was looked for and no
 
 - SOURCES.md: 109 sources of this stage (new section); the "Used for" column recomputed.
 - `tools/ppk.py`: shock distance, Gol'dberg number, humidity of maximum absorption, small-signal loudspeaker formulas, impedance
-  peak, closed-box resonance, load imprint of an amplifier's output impedance. `tools/verify.py`: 190 checks (before: 106), among them the consistency of the two collected tables.
+  peak, closed-box resonance, load imprint of an amplifier's output impedance. `tools/verify.py`: 197 checks (before: 106), among them the consistency of the two collected tables.
 - `tools/lint.py`: product names that look like entry IDs (two tape machines) and source keys with more than three digits are no
   longer mistaken for entry references.
 - STANDARDS.md: SMPTE RP 155, AES6 and the listening-room clauses of ITU-R BS.1116. GAPS.md: section 3 updated, new section 11.
