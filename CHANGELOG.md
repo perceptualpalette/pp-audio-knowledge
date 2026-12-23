@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-23 — follow-up of the open check points of research run 3, stage 3
+
+Requested by the owner on 2026-12-23. Three re-check agents (read-only; 109 searches, 165 page reads) went through what the verification of
+the stage had not reached (`GAPS.md` section 19). State: 601 entries (A 81, B 266, P 5, E 72, L 47, C 113, X 17).
+
+### Changed (content, grade or both)
+
+- Entries: AU-009, AU-026, AU-040, AU-047, AU-048, AU-064, AU-081, AU-122, AU-123, AU-126, AU-154, DP-TUBE-016, HM-160, SP-011.
+- Grade B to A: AU-040, AU-081, AU-122, AU-123 (the full papers were read again; figures the same in two or more passes).
+- Corrected at the source: AU-009 (no 6 dB for ADAA near the Nyquist frequency in the note), AU-040 and AU-047 (one narrow group-delay peak at a time;
+  negative peaks only slightly more audible), AU-081 (conditions; drums and keyboard are the exception; the paper's air path of a wedge is longer than
+  the distance allows), AU-122 (units tested), AU-123 (test signals), AU-126 (the patent reports a listening test), AU-154 and AU-064 (what the
+  sources do not state), HM-160 (range of the fit, basis of the later figure), SP-011 (Kuhn's abstract added, new key KUHN1977).
+- DP-TUBE-016: the twelve worked-out points were recomputed by a second reader; the entry now says that the model is evaluated at voltages that follow
+  from the sheet's currents, and where the models settle when the printed circuit is solved with their own currents; one row's +32 % depends on where
+  its screen is fed from. `tools/generate_tables.py`: the text of three derivations (`DERIVED_POINTS`); `data/tube_model_check.csv` regenerated
+  (column `derived_from` of three rows; no figure changed).
+- `data/perception_catalogue.csv`: the two listener groups of one thesis exchanged back (eight rows; ten listeners per group), the listeners of one
+  row corrected, conditions completed in the rows of four sources (Lester & Boley; Schacknow & Raab; Moore, Glasberg & Peters; ten Hoopen and
+  others), doubts cleared where a second reading confirmed a table, authors, year and title of 20 addresses completed, one historical figure moved
+  from tier `weak` to `secondary` with a second source. `data/modulation_thresholds.csv`: one carrier
+  corrected, two notes.
+- `SOURCES.md`: JESTEADT1977 and KUHN1977 added; LESTER2007, NIELSEN2003, US9661438, VICANEK-AA, MOORE2016, LISKI2021, KORHOLA2008, MSU-DISPERS,
+  MIT-KEMAR, PERCEPTION-CATALOGUE and AUTOEQ-DATA completed.
+- `GAPS.md`: section 19 (this follow-up); section 16 (what the measurement sources state on the use of their data); section 17 (the settled
+  currents); section 15 (tables no longer doubtful).
+- `tools/verify.py`: the settled currents of the twelve worked-out tube points, the conversion of Weber fractions in dB into level steps, the air
+  path of a wedge, the ratio of the low-frequency ITD to Woodworth's formula.
+
 ## 2026-12-23 — Ampeg SVT and B-15-N: factory drawings read
 
 Requested by the owner on 2026-12-23. 601 entries (A 77, B 270, P 5, E 72, L 47, C 113, X 17).

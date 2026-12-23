@@ -221,7 +221,8 @@ DERIVED_POINTS = {
     ("EL34", "Ei (Nis)", "push-pull class AB, two tubes", "375", "", "130"):
         dict(rk_tubes=2, plate=355.0, to_ground=True, rg2_ohm=470.0,
              basis="cathode bias; resistor taken as shared by both tubes (half of the 260 ohm per tube that another maker prints for this "
-                   "point); plate 355 V to ground as printed; screen = supply - 470 ohm * screen current of both tubes - cathode voltage"),
+                   "point); plate 355 V to ground as printed; screen = supply - 470 ohm * screen current of both tubes - cathode voltage (the screen is taken "
+                   "as fed from the 375 V supply; fed from the 355 V of the plate side the model would give 78 mA instead of 99 mA)"),
     ("EL34", "Mullard", "push-pull, two tubes, cathode bias", "375", "", "260"):
         dict(rk_tubes=1, plate="supply", rg2_ohm=470.0,
              basis="cathode bias, resistor per tube as printed; plate = supply - cathode voltage (drop in the transformer ignored); "
@@ -232,10 +233,10 @@ DERIVED_POINTS = {
                    "screen = supply - 1 kohm * screen current of both tubes - cathode voltage"),
     ("EL34", "Mullard", "push-pull, two tubes, cathode bias, Rk bypassed", "430", "", "440"):
         dict(rk_tubes=1, plate=400.0,
-             basis="cathode bias, resistor per tube (cathode voltage 30.8 V = supply 430 V - printed plate voltage 400 V); plate 400 V as printed"),
+             basis="cathode bias, resistor per tube: cathode voltage 30.8 V = 440 ohm * 70 mA (the supply of 430 V less the printed plate voltage of 400 V gives 30 V); plate 400 V as printed"),
     ("EL34", "Mullard", "push-pull, two tubes, cathode bias, Rk unbypassed", "430", "", "440"):
         dict(rk_tubes=1, plate=400.0,
-             basis="cathode bias, resistor per tube (cathode voltage 30.8 V = supply 430 V - printed plate voltage 400 V); plate 400 V as printed"),
+             basis="cathode bias, resistor per tube: cathode voltage 30.8 V = 440 ohm * 70 mA (the supply of 430 V less the printed plate voltage of 400 V gives 30 V); plate 400 V as printed"),
     ("EL34", "Mullard", "single-ended class A", "250", "", "106"):
         dict(rk_tubes=1, plate="printed", basis="cathode bias; plate and screen voltage as printed; grid voltage = -(plate + screen current) * 106 ohm"),
     ("EL34", "Mullard", "single-ended class A", "300", "", "190"):

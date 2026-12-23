@@ -317,11 +317,12 @@ A verification agent compared 110 catalogue rows from 15 sources, 12 modulation 
   Weber fraction of duration: 0.18–0.19 for students (pooled with vision) against the ≈ 0.06 that HM-147 implies at 1 s · typical flutter of professional tape
   machines: 0.03 % in a vendor's text against the 0.02 % of DP-TAPE-030 · fitted head radius 11.5 cm against 8.75 cm (SP-035; settled by the verification: a fit of Woodworth's formula to low-frequency ITDs; another paper uses 8.5 cm for
   the manikin) · gain change of one equaliser band: 3.5–7 dB measured against the unverified 0.25–0.5 dB of AU-150 (another task, other listeners).
-- **Marked doubtful in the tables, re-read before use:** the level-discrimination table of Schacknow & Raab (its figures are 10·log ΔI/I, not level steps);
-  the mistuned-harmonic table of Moore, Glasberg & Peters (the value for harmonic 6 is probably garbled); the two listener groups of one thesis on frequency
-  discrimination (labels possibly swapped: the musicians come out worse); minimum audible angles of one study (units lost in the extraction); the table per
-  instrument behind AU-081; the vibration thresholds of one study; the converter and codec tables behind AU-122 and AU-123; the preference shares behind
-  GD-004 (not tied to one test in the text read).
+- **Marked doubtful in the tables, re-read before use:** minimum audible angles of one study (units lost in the extraction); the vibration thresholds
+  of one study; the preference shares behind GD-004 (not tied to one test in the text read). Read again on 2026-12-23 and no longer doubtful
+  (section 19): the level-discrimination table of Schacknow & Raab (its figures are 10·log ΔI/I, not level steps, as the table says); the
+  mistuned-harmonic table of Moore, Glasberg & Peters (harmonic 6 is printed as 0.29 %); the two listener groups of one thesis on frequency
+  discrimination (the labels of its table are exchanged; the rows now follow its raw data: the musicians are the better group); the table per
+  instrument behind AU-081; the converter and codec tables behind AU-122 and AU-123.
 - **Not found** (searched, no usable figure):
   - Sound: measured frequency difference limens as a table over frequency, level and duration (only the model of HM-169); fundamental-frequency limens of
     the classic kind for low resolved harmonics; just-noticeable change of spectral tilt, of a shelving filter, of bandwidth or Q and of the spectral centroid;
@@ -379,14 +380,25 @@ what it found is corrected (section 18). The tables can be reproduced with the c
   several revisions, and 29 curves are filed under two names by their source (eight sources; counted once per group); on-ear models are filed under over-ear; differences
   between units, between seatings and between rigs are inside the figures; raw curves contain the ear simulator, so the medians of the groups are not
   target curves; three bands only, nothing above 10 kHz, nothing on distortion, isolation or leakage.
-- **Terms of the measurement providers: one was read, the others were not.** The project that gathers the curves states a licence for its code and none for the
+- **Terms of the measurement providers: looked up on 2026-12-23, as far as they could be reached.** The project that gathers the curves states a licence for its code and none for the
   measurements. This repository holds three level differences per curve and percentiles, no curves; `data/headphone_models.csv` names models and sources.
   The owner decided on 2026-12-23 to publish that table as well.
   The terms of use of one of the sources (Rtings, page rtings.com/company/terms-of-use, read on 2026-12-23) allow personal, non-commercial use and
   exclude systematic downloading to build a data base and the reproduction of the material; 795 of the 6815 curves and 106 of the 646 rows of
   `data/headphone_models.csv` come from that source (column `source`); the script's option `--without` produces both tables without a source.
-  A mirror of the index page of another source (oratory1990) states no terms and says that part of its curves come from other measurers. The terms of
-  the other sources were not looked up.
+  The other 21 sources were looked up the same day by a re-check agent (35 searches, 40 pages; facts only, no legal assessment):
+  oratory1990: two mirrors of its wiki pages show nothing on licence, copying or reuse and say that part of its curves come from other measurers;
+  a third party quotes, in issue 1101 of the collection's repository, a line of that source saying that unlicensed commercial use is prohibited
+  (the page the line comes from was not reached). Innerfidelity (now on the site of a magazine): the page read states nothing on reuse; the terms
+  of use of its publisher were not reached. Headphone.com Legacy: the general terms of the present headphones.com site forbid reproducing or
+  copying any part of its service without written permission, and scraping; which page published the legacy set of the collection is not settled.
+  Eleven sources publish through one graph-tool platform (Super Review, Kuulokenurkka, Auriculares Argentina, RikudouGoku, DHRME, Fahryst, Kazi,
+  Harpo, Jaytiss, ToneDeafMonk, Regan Cipher): no terms were found on the pages reached, which is weak evidence, because those pages draw their
+  content by script and only their static text was seen; no common terms of the platform for measurement data were found. Not reached: HypetheSonics,
+  kr0mka, Filk, freeryder05, Bakkwatan, Hi End Portable, Ted's Squig Hoard. The maintainer of the collection wrote in that issue (2026-11-11), as
+  the summarising tool returned it, that he does not own the measurement data and cannot give permission to distribute them, and that in his view
+  the owners of the data have no claim on results computed from them, while others may disagree; two later issues that ask about permission for
+  commercial reuse had no answer from him in the copies read.
 - **Still not found or not done:** the same unit measured on several rigs; the spread between units of one model; re-seating figures for on-ear models;
   responses measured on people for the five makers; a check of the group medians against published target curves.
 
@@ -403,8 +415,14 @@ comparisons at rows that print a cathode resistor or a screen resistor instead o
   output transformer is ignored; for one row the cathode resistor is taken as shared by both tubes, because another maker prints twice its value per
   tube for the same point; for the resistance-coupled EF86 the printed 250 V are taken as the supply. A point near cut-off (deep class AB) answers one
   volt of grid voltage or a few volts of screen voltage with tens of percent of current, so these comparisons are coarser than those at printed
-  voltages. A self-biased stage also corrects part of a model's error by itself (more current gives more bias); the current at which each model
-  would settle in the printed circuit was not worked out. Two rows of the triode-connected EL84 and two fixed-bias rows of the EL34 were left out
+  voltages. The voltages of these points follow from the currents printed on the sheet, and the model is
+  evaluated at them; the stage is not solved. Solved with the model's own currents (same recipes; `tools/verify.py`, and the own program of a second
+  reader gave the same figures), the eight cathode-biased points settle at −4 to +18.5 % of the sheet's plate current instead of −47 to +32 %: the
+  resistor corrects part of a model's error, because more current gives more bias. The three points with a printed grid voltage and a screen
+  resistor that carries current move the other way, from +14…+20 % to +29…+31 %, because the model's screen current is too small and its screen
+  voltage therefore too high. The +32 % of one row (supply 375 V, 355 V printed for the plate side) assumes that its screen is fed from the supply;
+  fed from the plate side it would read +3 %. The text of the derivation of the two triode-connected rows said that 30.8 V is the difference of the
+  two printed voltages; it is resistor times current (the difference is 30 V), and the text is corrected. Two rows of the triode-connected EL84 and two fixed-bias rows of the EL34 were left out
   because the row does not say whether the resistor is shared (for the EL84 the comparison would read −65 % or +200 %).
 - **Most of the new points come from sheets with a remark in `doubt`**: the points of the 6550 from a tube database that does not name its sheet, nine
   of the eleven points of the 6L6GC from a sheet whose ratings are those of an older type, the points of the KT88 from a scan whose columns are
@@ -425,7 +443,7 @@ One verification agent, read-only, with 42 searches and 45 pages read (each page
   HM-149, HM-150, HM-168, AU-150, NE-010, SP-002, SP-003, SP-074 (conditions and numbers of listeners), AU-064 and AU-125 (one clause each), AU-049
   (listeners), DP-TUBE-016 (three qualifications), SP-035 (the clause marked X is now read), SP-019 (grade), SP-036 and SP-075 (averaging, band means,
   wording; the tables were produced again), bibliographic details of eleven sources.
-- **Not reached, still unverified:** the table behind AU-081 (24 rows) and the fit behind HM-160 (their addresses were not returned by a search);
+- **Not reached at the time (followed up the same day, section 19):** the table behind AU-081 (24 rows) and the fit behind HM-160 (their addresses were not returned by a search);
   MSU-DISPERS and Kuhn's paper of 1977; the sampling rate in KORHOLA2008; the entries AU-009, AU-026, AU-047, AU-050, AU-122, AU-123, AU-126, AU-154;
   every row of tier `weak` or `excerpt`; the three tables marked doubtful in section 15; the terms of the measurement sources other than the one named
   in section 16; the version number of the package that ships the manikin data.
@@ -434,4 +452,32 @@ One verification agent, read-only, with 42 searches and 45 pages read (each page
   figures), GD-028 (the filter itself), DP-TUBE-016 (rows worked out step by step) and, when the measurements are at hand, for the two evaluations
   (`tools/verify.py` runs the scripts again if the environment variables PPK_KEMAR_FILE and PPK_HEADPHONE_DIR point to the data).
 - **The worked-out tube points of part 5 were added while the verification ran** and were not seen by it; they were worked out a second time with
-  another tool by the main session only.
+  another tool by the main session only. A second reader has recomputed them since (section 19).
+
+## 19. Follow-up of the open check points of stage 3 (2026-12-23)
+
+Requested by the owner. Three re-check agents on a smaller model, read-only, each with a fixed list: together 109 searches and 165 page reads
+(every page through the summarising tool, so "confirmed" means: as returned). The main session read every proposed change before it was applied.
+
+- **Confirmed.** All 24 rows of the table behind AU-081 and the fit behind HM-160 (against the abstract of the original); AU-026, AU-048, AU-050,
+  AU-064 and AU-154 clause by clause, AU-065 but for one clause; the level-discrimination table of Schacknow & Raab (all 24 figures); the mistuned-harmonic table of
+  Moore, Glasberg & Peters (all rows; harmonic 6 as printed); 17 of the 18 rows of tier `excerpt` against the abstracts of their works (they stay
+  `excerpt`: no full text was read); the rows of ten Hoopen and others and one row of Ohlmann & Kollmeier; all twelve worked-out rows of the tube model
+  check, with a program of the agent's own.
+- **Corrected.** AU-009 (the note has no 6 dB for ADAA near the Nyquist frequency); AU-040 and AU-047 (one narrow group-delay peak at a time, not a
+  peak over 500 Hz–4 kHz; negative peaks only slightly more audible); AU-081 (conditions, the exception of drums and keyboard, the air path of a
+  wedge, which the paper gives too long); AU-122 (the units tested; a conference paper); AU-123 (the test signals); AU-126 (the patent does report a
+  listening test); HM-160 (range of the fit; what the later figure rests on); the two listener groups of the thesis on frequency discrimination (eight
+  rows: the labels of its table are exchanged; ten listeners per group, not twenty); the listeners of one row (line 122); conditions in the rows of
+  Schacknow & Raab, of ten Hoopen and others and of Ohlmann & Kollmeier; authors, year and title for 20 of the 22 addresses that lacked them; the
+  text of three derivations of the tube model check (section 17).
+- **New.** What Kuhn's abstract says (SP-011); the currents at which the tube models settle in the printed circuits (DP-TUBE-016, section 17); what
+  the measurement sources state on the use of their data (section 16); a second source for one historical distortion figure (catalogue line 61).
+- **Still not reached.** The source MSU-DISPERS of SP-011 (a bot-protection page; authors and title still unknown) and the text of Kuhn's paper (only
+  its abstract, which names no range of angles for its ratio); Miller's figure of 1947 in HM-160 (second-hand); the sampling rate and the number of
+  headphone listeners of KORHOLA2008 (not found in the thesis); the head-position clause of AU-065; the table per signal of LISKI2021; the full texts
+  behind the rows of tier `excerpt`; a better source for the 24 catalogue rows that remain in tier `weak` (for one, line 60, an article of 1957
+  gives other figures for the same study; two, lines 114 and 142, are an author's own informal observations, not looked at again); the year of one conference paper and the authors of one
+  poster; 7 of the 21 measurement sources, the scripted content of the pages of 11 others, and the terms of one publisher.
+- **How far "confirmed" goes.** Long tables were transcribed by the summarising tool. Where a grade rose to A (AU-040, AU-081, AU-122, AU-123), the
+  full paper was fetched and its figures came back the same in two or more passes.

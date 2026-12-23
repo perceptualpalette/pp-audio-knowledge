@@ -137,6 +137,8 @@ def main():
     # --- SP
     check("SP-010", "Woodworth ITD at 90 deg, a = 8.75 cm (us)", 1e6 * ppk.itd_woodworth(90), 656, 1)
     check("SP-011", "low-frequency ITD at 90 deg, a = 8.75 cm (us)", 1e6 * ppk.itd_low_frequency(90), 765, 1)
+    for az, want in ((1, 1.5), (90, 1.17)):       # 3 sin / (angle + sin): the ratio of the low-frequency limit to Woodworth's formula
+        check("SP-011", f"low-frequency limit over Woodworth at {az} deg", 3 * math.sin(math.radians(az)) / (math.radians(az) + math.sin(math.radians(az))), want, 0.005)
 
 
     # --- run 2 (2026-12-22): dose, monitoring level, thresholds.
@@ -402,6 +404,40 @@ def main():
     k7025 = ppk.koren_point(ppk.model_parameters("MU=103.44;EX=1.245;KG1=1515.4;KP=903.23;KVB=99.2;VCT=0.50"), 250.0, -2.0)
     check("DP-TUBE-016", "Koren 2001 7025 set at 250 V, -2 V (mA); the sheets print 1.2", k7025["ia_ma"], 1.2, 0.01)
     check("DP-TUBE-016", "its amplification factor there; the sheets print 100", k7025["mu"], 100, 3)
+    # DP-TUBE-016: the twelve circuits with worked-out voltages, solved with the model's own currents (the recipes of the table; a damped fixed
+    # point: the voltages follow from the currents through the printed resistors, the currents from the model at these voltages)
+    import generate_tables as recipes
+    settled = {"cathode bias": [], "screen resistor": []}
+    for s in table("tube_model_sets.csv"):
+        if s["model_family"] not in ("koren_triode", "koren_triode_half_scale", "koren_pentode"):
+            continue
+        p, as_pentode = ppk.model_parameters(s["parameters"]), s["model_family"] == "koren_pentode"
+        scale = 0.5 if s["model_family"] == "koren_triode_half_scale" else 1.0
+        for d in table("tube_datasheet_points.csv"):
+            key = (d["family"], d["sheet_maker"], d["operation"], d["va_v"], d["vg1_v"], d["rk_ohm"])
+            triode_row = d["element"] == "triode" or d["connection"].lower() in ("triode", "triode connected")
+            if d["family"] != s["family"] or key not in recipes.DERIVED_POINTS or as_pentode == triode_row:
+                continue
+            tubes = 2 if "two tubes" in d["operation"] or "currents are for two tubes" in d["note"] else 1
+            ia, ig2 = float(d["ia_ma"]), float(d["ig2_ma"] or 0.0)        # of all tubes of the row; the start is the sheet
+            for _ in range(3000):
+                va, vg2, vg1, _text = recipes.derived_point(dict(d, ia_ma=repr(ia), ig2_ma=repr(ig2) if as_pentode else ""), tubes)
+                m = ppk.koren_point(p, va, vg1, vg2 if as_pentode else None, scale)
+                ia, ig2 = ia + 0.05 * (m["ia_ma"] * tubes - ia), ig2 + 0.05 * (m.get("ig2_ma", 0.0) * tubes - ig2)
+            settled["cathode bias" if d["rk_ohm"] else "screen resistor"].append(100.0 * (ia / float(d["ia_ma"]) - 1.0))
+    check("DP-TUBE-016", "worked-out points with a cathode resistor, solved with the model's own currents", len(settled["cathode bias"]), 8, 0)
+    check("DP-TUBE-016", "their plate current against the sheet: smallest deviation (%)", min(settled["cathode bias"]), -4.4, 0.1)
+    check("DP-TUBE-016", "the same: largest deviation (%)", max(settled["cathode bias"]), 18.5, 0.1)
+    with_screen_resistor = sorted(settled["screen resistor"])
+    check("DP-TUBE-016", "worked-out points with a printed grid voltage and a screen resistor, solved likewise", len(with_screen_resistor), 4, 0)
+    check("DP-TUBE-016", "the one with a screen resistor of 0 ohm stays where the table has it (%)", with_screen_resistor[0], 15.2, 0.1)
+    check("DP-TUBE-016", "the three whose resistor carries current: smallest deviation (%)", with_screen_resistor[1], 28.8, 0.1)
+    check("DP-TUBE-016", "the same: largest deviation (%)", with_screen_resistor[3], 31.4, 0.1)
+    el34 = ppk.model_parameters([x for x in table("tube_model_sets.csv") if x["family"] == "EL34" and x["model_family"] == "koren_pentode"][0]["parameters"])
+    shared_v = 130.0 * (150.0 + 23.0) / 1000.0            # one cathode resistor of 130 ohm for both tubes of that row
+    plate_side = ppk.koren_point(el34, 355.0 - shared_v, -shared_v, 355.0 - 470.0 * 23.0 / 1000.0 - shared_v)["ia_ma"]
+    check("DP-TUBE-016", "EL34 row with a supply of 375 V and 355 V at the plate side: plate current if the screen were fed from the plate side (%)",
+          100.0 * (plate_side / 75.0 - 1.0), 3.5, 0.1)
     check("DP-TUBE-002", "spice_number reads the suffixes of a model file", ppk.spice_number("2K") + ppk.spice_number("0.9P") * 1e12, 2000.9, 1e-6)
     check("DP-XFMR-007", "models in the output-transformer table", len(table("output_transformers.csv")), 97, 0)
     check("DP-XFMR-008", "rows with load and power", len(table("tube_loads.csv")), 71, 0)
@@ -495,7 +531,7 @@ def main():
     check("HM-168", "rows with a tier outside the five defined ones", sum(1 for d in cat + mod + tim if d["tier"] not in tiers), 0, 0)
     check("HM-168", "rows from abstracts or search excerpts that are not marked excerpt or weak", sum(1 for d in cat + mod + tim if d["mode"] == "snippet" and d["tier"] not in ("excerpt", "weak")), 0, 0)
     check("HM-168", "catalogue rows without figure, address, mode or date", sum(1 for d in cat if not (d["value"] or d["value_low"] or d["value_high"]) or not d["source_url"].startswith("http") or d["mode"] not in ("fetched", "snippet") or not d["accessed"]), 0, 0)
-    check("HM-168", "catalogue rows of tier weak (never for a constant)", sum(1 for d in cat if d["tier"] == "weak"), 25, 0)
+    check("HM-168", "catalogue rows of tier weak (never for a constant)", sum(1 for d in cat if d["tier"] == "weak"), 24, 0)
     known = set()
     kdir = os.path.join(data, "..", "knowledge")
     for name in os.listdir(kdir):
@@ -529,6 +565,8 @@ def main():
     for sl, want in ((20, 1.25), (40, 0.93), (60, 0.69), (80, 0.50)):
         check("HM-160", f"level step from dI/I = 0.463*(I/I0)^-0.072 at {sl} dB SL (dB)", ppk.level_dl_db_jesteadt(sl), want, 0.005)
     check("HM-160", "level step for dI/I = 0.1 (dB)", 10 * math.log10(1.1), 0.41, 0.005)
+    for weber_db, want in ((-1.5, 2.3), (-11.6, 0.29)):      # the extremes of a table that prints 10 log(dI/I)
+        check("HM-160", f"level step for 10 log(dI/I) = {weber_db} dB (dB)", 10 * math.log10(1 + 10 ** (weber_db / 10)), want, 0.03 if want > 1 else 0.005)
     check("HM-160", "coefficient of the quoted fit as it stands in the catalogue", one("level_jnd", unit="coefficient a"), 0.463, 1e-9)
     # HM-149: headline figures as they stand in the catalogue
     check("HM-149", "tempo change noticed with six intervals (%)", one("tempo_jnd", other_condition="6 intervals per sequence", unit="%"), 3, 1e-9)
@@ -570,6 +608,8 @@ def main():
     fair = [float(d["value"]) for d in cat if d["quantity"] == "monitoring_latency_tolerance" and "rated fair" in d["statistic"]]
     check("AU-081", "rows 'still rated good' (six instruments, two kinds of monitor)", len(good), 12, 0)
     check("AU-081", "largest delay still rated good (ms)", max(good), 27, 1e-9)
+    for feet, want in ((4, 3.6), (6, 5.3)):                  # the paper prints 4.5 and 6.75 ms for these distances
+        check("AU-081", f"air path of {feet} ft at 343 m/s (ms)", 1000 * feet * 0.3048 / 343.0, want, 0.06)
     check("AU-081", "smallest and largest delay still rated fair, summed (ms)", min(fair) + max(fair), 46, 1e-9)
     # AU-044: low-frequency group delay of a second-order all-pass, and the 35 us of the listening test
     check("AU-044", "all-pass 1 kHz, Q 1: group delay near 0 Hz against 2/(w0*Q) (us)", 1e6 * ppk.allpass2_group_delay_s(1.0, 1000, 1.0), 1e6 * 2 / (2 * math.pi * 1000), 0.01)
