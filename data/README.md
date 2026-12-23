@@ -14,6 +14,7 @@
 | `speaker_drivers_derived.csv` | generated from `speaker_drivers.csv` (impedance peak, closed-box values, self-consistency of each set) | DP-SPK-013, DP-SPK-001, DP-SPK-002, DP-SPK-032 |
 | `cabinets.csv` | makers' pages and manuals (some dealer pages), collected by research agents on 2026-12-23, one row per cabinet or combo; address, kind of source, mode and date per row | DP-SPK-034 |
 | `cabinets_derived.csv` | generated from `cabinets.csv` (outer volume, outer volume per driver, weight per litre, unusual sizes marked) | DP-SPK-034 |
+| `cabinets_estimated.csv` | generated ESTIMATE from `cabinets.csv`: inner dimensions as outer dimensions minus twice the published wall thickness, gross internal volume, first axial modes; assumptions in the entry | DP-SPK-035 |
 | `tape_equalisation.csv` | literature values, hand-written | DP-TAPE-002 |
 | `tissue_acoustic.csv`, `tissue_electrical.csv` | literature values, hand-written | BC-200 ff., BC-300 ff. |
 

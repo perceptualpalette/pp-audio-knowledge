@@ -250,6 +250,20 @@ def main():
     wpl = [float(d["weight_per_litre_kg"]) for d in cder.values() if d["weight_per_litre_kg"]]
     check("DP-SPK-034", "median weight per litre of outer volume (kg/l)", statistics.median(wpl), 0.20, 0.006)
 
+    # --- estimated internal cabinet dimensions (DP-SPK-035)
+    est = list(csv.DictReader(open(os.path.join(data, "cabinets_estimated.csv"), encoding="utf-8", newline="")))
+    check("DP-SPK-035", "rows with an estimate", len(est), 30, 0)
+    shares = [float(d["est_inner_to_outer_volume"]) for d in est]
+    check("DP-SPK-035", "median share of the gross internal in the outer volume (%)", 100 * statistics.median(shares), 80, 0.6)
+    check("DP-SPK-035", "smallest share (%)", 100 * min(shares), 70, 0.6)
+    check("DP-SPK-035", "largest share (%)", 100 * max(shares), 85, 0.6)
+    check("DP-SPK-035", "rows with a matched driver", sum(1 for d in est if d["driver_matched"]), 0, 0)
+    ppc = [d for d in cab if d["brand"] == "Orange" and d["model"] == "PPC412"][0]
+    inner = [float(ppc[k]) - 2 * float(ppc["wall_thickness_mm"]) for k in ("height_mm", "width_mm", "depth_mm")]
+    row = [d for d in est if d["brand"] == "Orange" and d["model"] == "PPC412"][0]
+    check("DP-SPK-035", "gross internal volume of one 4x12 recomputed here (l)", inner[0] * inner[1] * inner[2] / 1e6, float(row["est_gross_inner_volume_l"]), 0.06)
+    check("DP-SPK-035", "its lowest axial mode recomputed here (Hz)", 343.0 / (2 * max(inner) / 1000), min(float(row[k]) for k in ("est_first_mode_height_hz", "est_first_mode_width_hz", "est_first_mode_depth_hz")), 0.6)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

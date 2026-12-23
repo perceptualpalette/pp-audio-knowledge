@@ -160,6 +160,48 @@ def cabinets_derived():
                                        "outer_volume_per_driver_l", "weight_per_litre_kg", "flag"], rows)
 
 
+def cabinets_estimated():
+    """ESTIMATE (DP-SPK-035): inner dimensions = outer dimensions minus twice the published wall thickness, for the rows of
+    data/cabinets.csv that publish one. Gross internal volume and first axial modes f = c/(2 L), c = 343 m/s. Where the loaded
+    driver is in data/speaker_drivers.csv with fs, Qts and Vas and the back is closed, the closed-box resonance is added."""
+    with open(os.path.join(DATA, "cabinets.csv"), encoding="utf-8", newline="") as fh:
+        cabs = list(csv.DictReader(fh))
+    with open(os.path.join(DATA, "speaker_drivers.csv"), encoding="utf-8", newline="") as fh:
+        drivers = [d for d in csv.DictReader(fh) if d["fs_hz"] and d["qts"] and d["vas_l"]]
+    with open(os.path.join(DATA, "cabinets_derived.csv"), encoding="utf-8", newline="") as fh:
+        size_flag = {(x["brand"], x["model"]): x["flag"] for x in csv.DictReader(fh)}
+    def f(d, k):
+        try:
+            return float(d[k])
+        except ValueError:
+            return None
+    rows = []
+    for d in cabs:
+        t = f(d, "wall_thickness_mm")
+        if not (t and f(d, "height_mm") and f(d, "width_mm") and f(d, "depth_mm")):
+            continue
+        inner = [f(d, k) - 2.0 * t for k in ("height_mm", "width_mm", "depth_mm")]
+        vol = inner[0] * inner[1] * inner[2] / 1e6
+        outer = f(d, "height_mm") * f(d, "width_mm") * f(d, "depth_mm") / 1e6
+        n = f(d, "speaker_count")
+        modes = [343.0 / (2.0 * x / 1000.0) for x in inner]
+        box = ["", "", ""]
+        hits = [x for x in drivers if (x["brand"] + " " + x["model"]).lower() in d["speakers_loaded"].lower()]
+        if len(hits) == 1 and d["back"] == "closed" and n:
+            vb = vol / n
+            box = [hits[0]["brand"] + " " + hits[0]["model"] + " " + hits[0]["impedance_ohm"] + " ohm",
+                   f"{ppk.closed_box_fc(float(hits[0]['fs_hz']), float(hits[0]['vas_l']), vb):.0f}",
+                   f"{ppk.closed_box_qtc(float(hits[0]['qts']), float(hits[0]['vas_l']), vb):.2f}"]
+        rows.append([d["brand"], d["model"], d["application"], d["type"], d["configuration"], d["back"], d["axes"], f"{t:g}",
+                     f"{inner[0]:.0f}", f"{inner[1]:.0f}", f"{inner[2]:.0f}", f"{vol:.1f}", f"{vol / n:.1f}" if n else "",
+                     f"{vol / outer:.3f}", f"{modes[0]:.0f}", f"{modes[1]:.0f}", f"{modes[2]:.0f}"] + box + [size_flag.get((d["brand"], d["model"]), "")])
+    write_csv("cabinets_estimated.csv",
+              ["brand", "model", "application", "type", "configuration", "back", "axes", "wall_thickness_mm",
+               "est_inner_height_mm", "est_inner_width_mm", "est_inner_depth_mm", "est_gross_inner_volume_l",
+               "est_gross_inner_volume_per_driver_l", "est_inner_to_outer_volume", "est_first_mode_height_hz",
+               "est_first_mode_width_hz", "est_first_mode_depth_hz", "driver_matched", "est_closed_box_fc_hz", "est_closed_box_qtc", "outer_size_flag"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -171,3 +213,4 @@ if __name__ == "__main__":
     itd_table()
     speaker_drivers_derived()
     cabinets_derived()
+    cabinets_estimated()

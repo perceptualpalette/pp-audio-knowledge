@@ -59,6 +59,9 @@ A clause tagged [C] or [L] inside an entry of grade A or B was looked for and no
   drivers loaded, as far as published) and the generated `data/cabinets_derived.csv` (outer volume, outer volume per driver, weight
   per litre). The entry states typical outer sizes of 1x12, 2x12 and 4x12 guitar cabinets as medians of the table.
 
+- DP-SPK-035 (grade E, an estimate) with the generated `data/cabinets_estimated.csv`: internal dimensions, gross internal volume
+  and first axial modes for the 30 cabinet rows that publish a wall thickness, under assumptions named in the entry.
+
 ### Structure and tools
 
 - SOURCES.md: 109 sources of this stage (new section); the "Used for" column recomputed.
