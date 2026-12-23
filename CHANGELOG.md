@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 3 (hearing), part 3: the exact sphere and two own evaluations
+
+Owner's decisions of 2026-12-23: evaluate a measured dummy head against the sphere models and an open collection of headphone measurements; keep
+scripts and results here, not the measurements; publish the headphone figures per model as well. Written and run by the main session; no second reader
+yet (`GAPS.md` section 16). State: 596 entries (A 73, B 269, P 5, E 71, L 47, C 114, X 17).
+
+### Added
+
+- SP-019 (grade C, one clause grade B): the exact series for the pressure on a rigid sphere, for near and distant sources, with
+  `ppk.sphere_terms`, `ppk.sphere_pressure` and `ppk.sphere_interaural`; figures of a paper on the dependence on distance.
+- SP-036 (grade B): one measured manikin against the exact sphere, the two ITD formulas and the head-shadow filter; the ITD read off in three ways and
+  the radius that fits each; `tools/evaluate_dummy_head.py`, `data/dummy_head_vs_sphere.csv` (37 rows), `data/dummy_head_vs_sphere_errors.csv` (30 rows).
+- SP-075 (grade B): spread of bass, upper mid and treble between headphone models, the disagreement of two sources on one model, and five makers;
+  `tools/evaluate_headphones.py`, `data/headphone_spread.csv` (322 rows), `data/headphone_models.csv` (646 rows).
+- `tools/ppk.py`: also `head_shadow_filter` (SP-013). `tools/verify.py`: checks of the series against the limits of SP-010 and SP-011 and against the
+  figures of the paper, and of every figure of SP-036 and SP-075 against the tables.
+- `SOURCES.md`: five keys (one paper, two data sets, two own evaluations).
+
+### Changed (text only, no grade changed)
+
+- SP-011: a clause computed with the series: at 90° the high-frequency phase delay stays near Woodworth's formula; the two-thirds limit holds near the front.
+- SP-015: figures of the evaluation added to the advice (magnitude-only shadow filter against minimum-phase filter).
+- Pointers to the new entries: SP-012, SP-013 (also names the code), SP-018, SP-035, SP-074.
+- `INDEX.md`: two task rows; `data/README.md`: four rows; `GAPS.md`: section 16, two remarks in section 15.
+
 ## 2026-12-23 — research run 3, stage 3 (hearing), part 2: tables and facts on artefacts
 
 Owner's decision of 2026-12-23: merge the collections of the research agents. The agents read their sources through a summarising fetch tool; the main

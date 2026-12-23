@@ -336,7 +336,7 @@ proposed line, classified each row by the way its figure reached us (column `tie
     level (slopes only); middle-ear gain of humans in dB; thresholds of body vibration caused by airborne sound, by frequency; the upper frequency limit of
     listeners under 21.
   - Heads and headphones: the spread of the largest ITD and of the head radius over people; ILD by frequency and angle for measured heads; the effect of a
-    leak on bass in dB; the spread between headphone models and between measurement rigs in dB; re-seating figures for on-ear models and for models of Sony,
+    leak on bass in dB; the spread between headphone models and between measurement rigs in dB (the first was since worked out from open data, SP-075 and section 16); re-seating figures for on-ear models and for models of Sony,
     AKG, Audio-Technica and Shure; one figure (largest ITD of the measured heads of one data base) was garbled and not entered.
   - Modulation: thresholds of frequency modulation over rate for several carriers (nothing above 20 Hz); amplitude-modulation thresholds above 64 Hz (slopes
     only) and their dependence on carrier level; the weighting table of the flutter standards; listening studies on flutter with numbers (two older studies are
@@ -348,4 +348,35 @@ proposed line, classified each row by the way its figure reached us (column `tie
     window length and overlap in current spectral effects; clip-and-filter iteration and true-peak limiting algorithms.
 - **Where more data sits** (seen, not read off; nothing was downloaded): values per condition in figures of several studies, named in the `note` cells;
   open data sets of measured heads and of headphone responses (some with headphone transfer functions measured on people) and of sound words with their
-  effect settings. Large collections of other people stay outside this repository; only evaluations and scripts go in.
+  effect settings. One set of a manikin and one collection of headphone responses were evaluated afterwards (section 16). Large collections of other people stay outside this repository; only evaluations and scripts go in.
+
+## 16. Research run 3, stage 3 (2026-12-23), part 3: the exact sphere and two own evaluations
+
+What was done: the series for a rigid sphere was written out and coded (SP-019); one open set of manikin measurements was evaluated against the sphere,
+the two ITD formulas and the head-shadow filter (SP-036); one open collection of headphone measurements was evaluated for the spread between models
+(SP-075). Scripts and results are in this repository, the measurements are not. The entries are graded B like other figures computed from collected
+data. **The scripts were written and run by one session and have not been re-run or read by a second reader**; the tables can be reproduced with the
+commands in the heads of the two scripts.
+
+- **The series of SP-019 was not compared with a printed formula.** The paper that evaluates it (two addresses, both returned a text without the series)
+  cites an older paper for it, which was not read; the journal version of 1998 was not read either. The code is held against the limits of SP-010 and
+  SP-011, against the figures of that paper and, in the run that produced it, against a second implementation built on library functions (agreement to
+  thirteen digits). The source must not be closer than 1.5 radii (the recurrence overflows before the series has converged).
+- **The high-frequency limit in SP-011** (`2·(a/c)·sin θ`, from two search excerpts) fits the series near the front only; at 90° the series stays near
+  Woodworth's formula. Re-read the two sources before using the two-thirds limit for anything.
+- **Dummy head: limits.** One manikin; the copy that was read has the right ear mirrored from the left, so there are no left-right differences; source at
+  1.4 m (the sphere was computed for the same distance); horizontal plane only; impulse responses of 512 samples, so the low-frequency ITD rests on few
+  independent points below 500 Hz. The measurement report was not opened: number of directions, distance and sampling rate were read from the file, the
+  origin from the documentation of the package that ships it. The published comparison of SP-035 used another measurement of a manikin and tones, so
+  the agreement (20 µs and 2.1 dB here against 29 µs and 1.9 dB) is one of order, not a replication.
+- **Not evaluated:** a second public manikin set (its data files sit in a large-file store that this run could not reach); sets of measured people, so
+  the spread of the largest ITD and of the fitted radius over people is still open (SP-035, clause marked X); elevation; ears at other positions than ±90° and ±100°.
+- **Headphone collection: limits.** The models are those that reviewers chose to measure, not those that are sold most; one model name can stand for
+  several revisions, and 29 curves are filed under two names by their source (eight sources; counted once per group); on-ear models are filed under over-ear; differences
+  between units, between seatings and between rigs are inside the figures; raw curves contain the ear simulator, so the medians of the groups are not
+  target curves; three bands only, nothing above 10 kHz, nothing on distortion, isolation or leakage.
+- **Terms of the measurement providers were not checked.** The project that gathers the curves states a licence for its code and none for the
+  measurements. This repository holds three level differences per curve and percentiles, no curves; `data/headphone_models.csv` names models and sources.
+  Whether that table should stay public is the owner's decision.
+- **Still not found or not done:** the same unit measured on several rigs; the spread between units of one model; re-seating figures for on-ear models;
+  responses measured on people for the five makers; a check of the group medians against published target curves.

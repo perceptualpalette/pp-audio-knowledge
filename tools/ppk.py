@@ -425,6 +425,81 @@ def itd_lf_slope_per_degree(theta_deg, a=0.0875, c=343.0):   # SP-114, derivativ
     return 3.0 * (a / c) * math.cos(math.radians(theta_deg)) * math.pi / 180.0
 
 
+def head_shadow_filter(f_hz, incidence_deg, a=0.0875, c=343.0):   # SP-013: one-pole, one-zero head-shadow filter, complex response
+    alpha = 1.05 + 0.95 * math.cos(math.radians(1.2 * incidence_deg))
+    x = 1j * 2 * math.pi * f_hz * a / (2 * c)
+    return (1 + alpha * x) / (1 + x)
+
+
+def sphere_terms(f_hz, a=0.0875, r=None, c=343.0):   # SP-019: the factors of the series that do not depend on the angle
+    """Rigid sphere of radius a (m), point source at distance r (m) from its centre, or a plane wave if r is None.
+    Returns the list t_m with  p / p_free = sum_m t_m * P_m(cos incidence)  (see sphere_pressure).
+    t_m = -(rho/mu) * e^(i*mu*rho) * (2m+1) * h_m(mu*rho) / h_m'(mu),  mu = 2*pi*f*a/c,  rho = r/a,  h_m = spherical Hankel function
+    of the second kind (time factor e^(+i*w*t)); plane wave: t_m = -i^(m+1) * (2m+1) / (mu^2 * h_m'(mu)).
+    h_m is built by upward recurrence from h_0 and h_1, which is accurate for this ratio; the series stops when two successive
+    terms are below 1e-15 of the largest one. Meant for audio frequencies and sources at 1.5 radii or more."""
+    mu = 2 * math.pi * f_hz * a / c
+    if r is not None and r < 1.5 * a:
+        raise ValueError("source closer than 1.5 radii: the series converges too slowly")
+
+    def first_two(x):                 # h_0 and h_1 of the second kind
+        e = cmath.exp(-1j * x)
+        return 1j / x * e, -(1 - 1j / x) / x * e
+
+    near_prev, near = first_two(mu)   # h_(m-1) and h_m at the surface
+    if r is not None:
+        rho = r / a
+        far_prev, far = first_two(mu * rho)
+        front = -(rho / mu) * cmath.exp(1j * mu * rho)
+    terms, largest, small = [], 0.0, 0
+    for m in range(2000):
+        if m == 0:
+            h_near, dh = near_prev, -near           # h_0' = -h_1
+            h_far = far_prev if r is not None else None
+        else:
+            if m > 1:                               # h_m = (2m-1)/x * h_(m-1) - h_(m-2)
+                near_prev, near = near, (2 * m - 1) / mu * near - near_prev
+                if r is not None:
+                    far_prev, far = far, (2 * m - 1) / (mu * rho) * far - far_prev
+            h_near, dh = near, near_prev - (m + 1) / mu * near   # h_m' = h_(m-1) - (m+1)/x * h_m
+            h_far = far if r is not None else None
+        term = front * (2 * m + 1) * h_far / dh if r is not None else -(1j ** (m + 1)) * (2 * m + 1) / (mu * mu * dh)
+        if not math.isfinite(abs(term)):            # the recurrence left the range of floating-point numbers before the series converged
+            raise ValueError("sphere series overflowed: frequency too low for a source this close")
+        terms.append(term)
+        largest = max(largest, abs(term))
+        small = small + 1 if abs(term) < 1e-15 * largest else 0
+        if small == 2 and m >= 3:
+            return terms
+    raise ValueError("sphere series did not converge")
+
+
+def sphere_pressure(f_hz, incidence_deg, a=0.0875, r=None, c=343.0, terms=None):   # SP-019
+    """Complex pressure at a point on a rigid sphere relative to the free-field pressure at the place of its centre.
+    incidence_deg: angle between the direction of the source and the direction of the point, both seen from the centre
+    (0 = the point faces the source). A positive phase means: earlier than at the centre. Pass terms=sphere_terms(...) to reuse them."""
+    if terms is None:
+        terms = sphere_terms(f_hz, a, r, c)
+    x = math.cos(math.radians(incidence_deg))
+    p_prev, p, total = 1.0, x, terms[0]
+    for m in range(1, len(terms)):                  # Legendre polynomials by recurrence: (m+1) P_(m+1) = (2m+1) x P_m - m P_(m-1)
+        total += terms[m] * p
+        p_prev, p = p, ((2 * m + 1) * x * p - m * p_prev) / (m + 1)
+    return total
+
+
+def sphere_interaural(f_hz, azimuth_deg, ear_deg=90.0, a=0.0875, r=None, c=343.0):   # SP-019: ratio left ear / right ear
+    """Complex ratio of the pressures at two ears placed at +-ear_deg from the front on the horizontal great circle of the sphere,
+    source at azimuth_deg (0 = front, positive towards the left ear). angle / (2*pi*f) is the interaural phase delay as long as the
+    phase stays below half a cycle (unwrap it over frequency above that); 20*log10(abs) is the interaural level difference."""
+    terms = sphere_terms(f_hz, a, r, c)
+
+    def incidence(ear):
+        return abs((azimuth_deg - ear + 180.0) % 360.0 - 180.0)
+
+    return sphere_pressure(f_hz, incidence(ear_deg), a, r, c, terms) / sphere_pressure(f_hz, incidence(-ear_deg), a, r, c, terms)
+
+
 def pa_to_db(p_pa):                   # HH-005, level re 20 uPa
     return 20.0 * math.log10(p_pa / 20e-6)
 

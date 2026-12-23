@@ -25,7 +25,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | judge whether a gap, a modulation, a tempo change or a timing difference is noticeable (groove, swing, humanise) | HM-140…150, HM-005 · `data/perception_catalogue.csv` (group `time_rhythm`), `data/modulation_thresholds.csv` |
 | reason about what is heard as one object or as several (grouping, streams) | HM-200, HM-201, HM-148 |
 | widen, pan, decorrelate, set a Haas or early-reflection delay, make something mono-compatible | SP-050…060, SP-006 |
-| render over headphones, set ITD/ILD, model a head | SP-001…018, SP-030…035, SP-070…074, SP-113, SP-114, AU-006 · `data/itd_spherical_head.csv`, `data/perception_catalogue.csv` (groups `head`, `headphones`) |
+| render over headphones, set ITD/ILD, model a head | SP-001…019, SP-030…036, SP-070…075, SP-113, SP-114, AU-006 · `data/itd_spherical_head.csv`, `data/perception_catalogue.csv` (groups `head`, `headphones`), `data/dummy_head_vs_sphere.csv`, `data/headphone_spread.csv`, `data/headphone_models.csv` |
 | need a spatial threshold (smallest audible angle, movement, echo threshold) or binaural unmasking | SP-110…115, SP-060, SP-080…082, HM-106, SP-002…004 · `data/perception_catalogue.csv` (group `space`) |
 | model air (temperature, humidity, distance, high level) | DP-AIR-001…023 · `data/air_absorption_db_per_100m.csv` |
 | design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101, SP-115 |
@@ -49,7 +49,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | quote a streaming or broadcast loudness target, reason about dynamics | LP-040…046, HM-080…085 |
 | show a noise dose, a level warning or a break hint; quote an exposure limit | HH-001…011, HH-021, DR-013, LP-020, LP-046, HM-087, HM-090, BC-071, BC-102 (**limits only from the current legal text**) |
 | reason about listening fatigue, annoyance, risk groups, what the ear itself does to a signal | HH-020…025, HH-040…042, HM-180…184 |
-| compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…074, GD-004 |
+| compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…075, GD-004 · `data/headphone_spread.csv` |
 | choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…014, DR-020…027 |
 | classify a process as natural, plausible or DSP-only (proposal, grade E) | PL-001…021 |
 | work with instruments, voice, pickups, synthesis | IN-001…101 |
