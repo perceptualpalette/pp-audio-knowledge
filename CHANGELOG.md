@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 3, part 5: tube model check at rows that print a resistor instead of a voltage
+
+Owner's decision of 2026-12-23: work the missing voltages out and mark such comparisons. State: 596 entries (A 73, B 269, P 5, E 71, L 47, C 114, X 17).
+
+### Changed (content)
+
+- DP-TUBE-016: 92 comparisons instead of 80; the 80 are unchanged. Twelve new ones at points whose grid voltage (eight rows with a cathode
+  resistor) or screen voltage (four rows with a screen resistor) was worked out from the resistor, the supply and the printed currents: EL34 with
+  Koren's set 0 to +32 %, with Reefman's set for the triode-connected tube −16 %; EF86 with Reefman's set for the triode-connected tube −47 %.
+- `tools/generate_tables.py`: `DERIVED_POINTS` (the recipe of each such row) and `derived_point`; `data/tube_model_check.csv`: column
+  `derived_from` added at the end; `tools/verify.py`: counts, ranges with printed and with worked-out voltages apart, one worked-out row step by step.
+- `GAPS.md`: section 17 (rows still left out, what the worked-out points assume); section 16 records the owner's decision to publish the
+  headphone table per model. `data/README.md`: one row.
+
 ## 2026-12-23 — research run 3, stage 3, part 4: the model check of the tube parameter sets, extended
 
 Owner's decision of 2026-12-23. State: 596 entries (A 73, B 269, P 5, E 71, L 47, C 114, X 17).

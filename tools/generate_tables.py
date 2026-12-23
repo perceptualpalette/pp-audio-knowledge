@@ -203,14 +203,89 @@ def cabinets_estimated():
                "est_first_mode_width_hz", "est_first_mode_depth_hz", "driver_matched", "est_closed_box_fc_hz", "est_closed_box_qtc", "outer_size_flag"], rows)
 
 
+# Data-sheet rows that do not print all electrode voltages: what the row and its remark print, as far as it is needed to work the
+# missing voltages out (DP-TUBE-016). Key: family, sheet maker, operation, printed plate or supply voltage, printed grid voltage,
+# printed cathode resistor ("" where the row prints none).
+#   rk_tubes  cathode bias: number of tubes whose cathode current flows through the printed resistor; the grid sits at minus the
+#             voltage across it
+#   plate     "printed": the printed voltage is the plate-to-cathode voltage; "supply": it is the supply voltage, the plate sits at
+#             supply minus cathode voltage (minus the drop in a plate resistor, if one is named); a number: the remark prints that
+#             voltage (to_ground=True: measured to ground, so the cathode voltage is subtracted)
+#   rg2_ohm   screen resistor shared by all tubes of the row and fed from the supply; the screen sits at supply minus its drop minus
+#             the cathode voltage (absent: the screen voltage is printed, or the tube is triode connected)
+#   supply_v  the supply voltage, where the remark prints it beside a printed plate voltage
+DERIVED_POINTS = {
+    ("EF86", "Svetlana", "single-ended class A, RC coupled", "250", "", "3900"):
+        dict(rk_tubes=1, plate="supply", plate_resistor_ohm=220000.0,
+             basis="cathode bias; 250 V taken as the supply (the sheet's remark allows it); plate = supply - 220 kohm * 0.65 mA - cathode voltage"),
+    ("EL34", "Ei (Nis)", "push-pull class AB, two tubes", "375", "", "130"):
+        dict(rk_tubes=2, plate=355.0, to_ground=True, rg2_ohm=470.0,
+             basis="cathode bias; resistor taken as shared by both tubes (half of the 260 ohm per tube that another maker prints for this "
+                   "point); plate 355 V to ground as printed; screen = supply - 470 ohm * screen current of both tubes - cathode voltage"),
+    ("EL34", "Mullard", "push-pull, two tubes, cathode bias", "375", "", "260"):
+        dict(rk_tubes=1, plate="supply", rg2_ohm=470.0,
+             basis="cathode bias, resistor per tube as printed; plate = supply - cathode voltage (drop in the transformer ignored); "
+                   "screen = supply - 470 ohm * screen current of both tubes - cathode voltage"),
+    ("EL34", "Mullard", "push-pull, two tubes, cathode bias", "450", "", "465"):
+        dict(rk_tubes=1, plate="supply", rg2_ohm=1000.0,
+             basis="cathode bias, resistor per tube as printed; plate = supply - cathode voltage (drop in the transformer ignored); "
+                   "screen = supply - 1 kohm * screen current of both tubes - cathode voltage"),
+    ("EL34", "Mullard", "push-pull, two tubes, cathode bias, Rk bypassed", "430", "", "440"):
+        dict(rk_tubes=1, plate=400.0,
+             basis="cathode bias, resistor per tube (cathode voltage 30.8 V = supply 430 V - printed plate voltage 400 V); plate 400 V as printed"),
+    ("EL34", "Mullard", "push-pull, two tubes, cathode bias, Rk unbypassed", "430", "", "440"):
+        dict(rk_tubes=1, plate=400.0,
+             basis="cathode bias, resistor per tube (cathode voltage 30.8 V = supply 430 V - printed plate voltage 400 V); plate 400 V as printed"),
+    ("EL34", "Mullard", "single-ended class A", "250", "", "106"):
+        dict(rk_tubes=1, plate="printed", basis="cathode bias; plate and screen voltage as printed; grid voltage = -(plate + screen current) * 106 ohm"),
+    ("EL34", "Mullard", "single-ended class A", "300", "", "190"):
+        dict(rk_tubes=1, plate="printed", basis="cathode bias; plate and screen voltage as printed; grid voltage = -(plate + screen current) * 190 ohm"),
+    ("EL34", "Ei (Nis)", "single-ended class A", "250", "-14.5", ""):
+        dict(plate="printed", supply_v=265.0, rg2_ohm=2000.0, basis="grid and plate voltage as printed; screen = supply 265 V - 2 kohm * screen current"),
+    ("EL34", "Ei (Nis)", "single-ended class A", "250", "-13.5", ""):
+        dict(plate="printed", supply_v=265.0, rg2_ohm=0.0, basis="grid and plate voltage as printed; screen at the supply of 265 V (screen resistor 0 ohm)"),
+    ("EL34", "Mullard", "push-pull, two tubes, fixed bias", "375", "-33", ""):
+        dict(plate="supply", rg2_ohm=600.0,
+             basis="grid voltage as printed; plate at the supply (drop in the transformer ignored); screen = supply - 600 ohm * screen current of both tubes"),
+    ("EL34", "Mullard", "push-pull, two tubes, fixed bias", "400", "-36", ""):
+        dict(plate="supply", rg2_ohm=800.0,
+             basis="grid voltage as printed; plate at the supply (drop in the transformer ignored); screen = supply - 800 ohm * screen current of both tubes"),
+}
+
+
+def derived_point(d, tubes):
+    """Electrode voltages of a row that does not print all of them, from DERIVED_POINTS.
+    Returns (plate, screen or None, grid, text for the column derived_from), all voltages relative to the cathode, or None."""
+    recipe = DERIVED_POINTS.get((d["family"], d["sheet_maker"], d["operation"], d["va_v"], d["vg1_v"], d["rk_ohm"]))
+    if recipe is None:
+        return None
+    plate_ma, screen_ma = float(d["ia_ma"]), float(d["ig2_ma"] or 0.0)      # of all tubes of the row; triode connected: plate plus screen
+    cathode_v = float(d["rk_ohm"]) * (plate_ma + screen_ma) / tubes * recipe["rk_tubes"] / 1000.0 if "rk_tubes" in recipe else 0.0
+    grid_v = float(d["vg1_v"]) if d["vg1_v"] else -cathode_v
+    supply_v = recipe.get("supply_v", float(d["va_v"]))
+    if recipe["plate"] == "printed":
+        plate_v = float(d["va_v"])
+    elif recipe["plate"] == "supply":
+        plate_v = supply_v - cathode_v - recipe.get("plate_resistor_ohm", 0.0) * (plate_ma + screen_ma) / 1000.0
+    else:
+        plate_v = recipe["plate"] - (cathode_v if recipe.get("to_ground") else 0.0)
+    if "rg2_ohm" in recipe:
+        screen_v = supply_v - recipe["rg2_ohm"] * screen_ma / 1000.0 - cathode_v
+    else:
+        screen_v = float(d["vg2_v"]) if d["vg2_v"] else None
+    return plate_v, screen_v, grid_v, recipe["basis"]
+
+
 def tube_model_check():
     """Evaluates every published Koren-type parameter set (data/tube_model_sets.csv) at the points that the data sheets of the same tube
     family print with their electrode voltages and plate current (data/tube_datasheet_points.csv) and lists model value against sheet
     value (DP-TUBE-016). Used rows: "characteristics ..." and typical operation of single-ended and push-pull stages. A push-pull row
     prints the currents of two tubes; they are halved here (column tubes_in_sheet_row). A set for a pentode or beam tetrode is used at
-    pentode-connected rows with a printed screen voltage; a triode set is used at triodes and at rows for the triode-connected tube.
-    Left out: rows without a printed grid voltage (cathode bias given as a resistor), ultralinear rows, and sheets that are filed
-    under a family without describing its type (DP-TUBE-015)."""
+    pentode-connected rows with a screen voltage; a triode set is used at triodes and at rows for the triode-connected tube.
+    Rows that print a cathode resistor instead of a grid voltage, or a screen resistor instead of a screen voltage, are used where
+    DERIVED_POINTS says how their electrode voltages follow from what is printed; these rows carry the derivation in the column
+    derived_from, and the voltages listed for them are worked out, not printed. Left out: other rows with a missing voltage,
+    ultralinear rows, and sheets that are filed under a family without describing its type (DP-TUBE-015)."""
     not_of_the_family = {("6550", "6550C")}
     pts_path, sets_path = os.path.join(DATA, "tube_datasheet_points.csv"), os.path.join(DATA, "tube_model_sets.csv")
     if not (os.path.exists(pts_path) and os.path.exists(sets_path)):
@@ -239,28 +314,35 @@ def tube_model_check():
         triode = s["model_family"] != "koren_pentode"
         scale = 0.5 if s["model_family"] == "koren_triode_half_scale" else 1.0
         for d in points:
-            if d["family"] != s["family"] or f(d, "va_v") is None or f(d, "vg1_v") is None or f(d, "ia_ma") is None:
-                continue
-            if (d["family"], d["tube"]) in not_of_the_family:
+            if d["family"] != s["family"] or f(d, "va_v") is None or f(d, "ia_ma") is None or (d["family"], d["tube"]) in not_of_the_family:
                 continue
             connection = d["connection"].lower()
             as_triode = d["element"] == "triode" or connection in ("triode", "triode connected")
-            if triode != as_triode or (not triode and (f(d, "vg2_v") is None or "triode" in connection or "ultralinear" in connection)):
+            if triode != as_triode or (not triode and ("triode" in connection or "ultralinear" in connection)):
                 continue
             tubes = 2 if "two tubes" in d["operation"] or "currents are for two tubes" in d["note"] else 1
+            if f(d, "vg1_v") is not None and (triode or f(d, "vg2_v") is not None):   # all voltages printed
+                va, vg2, vg1, derived = f(d, "va_v"), f(d, "vg2_v"), f(d, "vg1_v"), ""
+                va_text, vg2_text, vg1_text = d["va_v"], d["vg2_v"], d["vg1_v"]
+            else:                                                 # a resistor is printed instead of a voltage: worked out, if a recipe exists
+                point = derived_point(d, tubes)
+                if point is None or (not triode and point[1] is None):
+                    continue
+                va, vg2, vg1, derived = point
+                va_text, vg2_text, vg1_text = f"{va:.4g}", "" if triode else f"{vg2:.4g}", f"{vg1:.4g}"
             ia, ig2 = per_tube(d, "ia_ma", tubes), per_tube(d, "ig2_ma", tubes)
-            m = ppk.koren_point(p, f(d, "va_v"), f(d, "vg1_v"), None if triode else f(d, "vg2_v"), scale)
-            rows.append([s["family"], s["tube"], s["author"], s["year"], s["model_family"], d["tube"], d["sheet_maker"], d["va_v"], d["vg2_v"], d["vg1_v"],
+            m = ppk.koren_point(p, va, vg1, None if triode else vg2, scale)
+            rows.append([s["family"], s["tube"], s["author"], s["year"], s["model_family"], d["tube"], d["sheet_maker"], va_text, vg2_text, vg1_text,
                          ia, f"{m['ia_ma']:.3g}", pct(m["ia_ma"], float(ia)),
                          d["gm_ma_per_v"], f"{m['gm_ma_per_v']:.3g}", pct(m["gm_ma_per_v"], f(d, "gm_ma_per_v")),
                          d["mu"], f"{m['mu']:.3g}" if "mu" in m else "", pct(m.get("mu"), f(d, "mu")),
                          ig2, f"{m['ig2_ma']:.3g}" if "ig2_ma" in m else "", pct(m.get("ig2_ma"), float(ig2) if ig2 else None), d["doubt"],
-                         d["operation"], d["connection"], tubes])
+                         d["operation"], d["connection"], tubes, derived])
     write_csv("tube_model_check.csv",
               ["family", "set_for_tube", "set_author", "set_year", "model_family", "sheet_tube", "sheet_maker", "va_v", "vg2_v", "vg1_v",
                "ia_sheet_ma", "ia_model_ma", "ia_deviation_pct", "gm_sheet_ma_per_v", "gm_model_ma_per_v", "gm_deviation_pct",
                "mu_sheet", "mu_model", "mu_deviation_pct", "ig2_sheet_ma", "ig2_model_ma", "ig2_deviation_pct", "sheet_doubt",
-               "sheet_operation", "sheet_connection", "tubes_in_sheet_row"], rows)
+               "sheet_operation", "sheet_connection", "tubes_in_sheet_row", "derived_from"], rows)
 
 
 def tube_loads():

@@ -377,7 +377,7 @@ commands in the heads of the two scripts.
   target curves; three bands only, nothing above 10 kHz, nothing on distortion, isolation or leakage.
 - **Terms of the measurement providers were not checked.** The project that gathers the curves states a licence for its code and none for the
   measurements. This repository holds three level differences per curve and percentiles, no curves; `data/headphone_models.csv` names models and sources.
-  Whether that table should stay public is the owner's decision.
+  The owner decided on 2026-12-23 to publish that table as well; the terms of the single measurement sources remain unchecked.
 - **Still not found or not done:** the same unit measured on several rigs; the spread between units of one model; re-seating figures for on-ear models;
   responses measured on people for the five makers; a check of the group medians against published target curves.
 
@@ -385,10 +385,18 @@ commands in the heads of the two scripts.
 
 What was done: `data/tube_model_check.csv` now also evaluates the sets at the typical-operation rows of the data sheets (single-ended and
 push-pull, currents per tube) and the sets for triode-connected power tubes at triode-connected rows: 80 comparisons instead of 53; the
-53 earlier ones are unchanged. One new row was worked out step by step (`tools/verify.py`).
+53 earlier ones are unchanged. One new row was worked out step by step (`tools/verify.py`). Added the same day on the owner's word: twelve more
+comparisons at rows that print a cathode resistor or a screen resistor instead of a voltage (92 in all; column `derived_from`).
 
-- **Rows of these tube types that no set could be evaluated at** (53): 19 no printed grid voltage, plate voltage or plate current; 15 pentode connection, only a triode set exists; 7 no printed screen voltage; 5 sheet of another type; 4 ultralinear; 3 triode connection, only a pentode set exists. A cathode-bias row would need the voltages at the
-  electrodes to be derived from the resistor, the supply voltage and the currents; that was not done.
+- **Rows of these tube types that no set could be evaluated at** (41): 18 pentode connection where only a triode set exists; 7 ultralinear; 5 sheet of another type (6550C); 4 no usable voltage printed; 4 a resistor is printed, but not whether both tubes share it; 3 triode connection where only a pentode set exists.
+- **Worked-out points.** At twelve rows the missing voltage was worked out from a printed resistor, the supply voltage and the printed currents; the
+  recipe of each row stands in `tools/generate_tables.py` (`DERIVED_POINTS`) and in the column `derived_from`. What is assumed in them: the drop in the
+  output transformer is ignored; for one row the cathode resistor is taken as shared by both tubes, because another maker prints twice its value per
+  tube for the same point; for the resistance-coupled EF86 the printed 250 V are taken as the supply. A point near cut-off (deep class AB) answers one
+  volt of grid voltage or a few volts of screen voltage with tens of percent of current, so these comparisons are coarser than those at printed
+  voltages. A self-biased stage also corrects part of a model's error by itself (more current gives more bias); the current at which each model
+  would settle in the printed circuit was not worked out. Two rows of the triode-connected EL84 and two fixed-bias rows of the EL34 were left out
+  because the row does not say whether the resistor is shared (for the EL84 the comparison would read −65 % or +200 %).
 - **Most of the new points come from sheets with a remark in `doubt`**: the points of the 6550 from a tube database that does not name its sheet, nine
   of the eleven points of the 6L6GC from a sheet whose ratings are those of an older type, the points of the KT88 from a scan whose columns are
   uncertain. The deviations of DP-TUBE-016 for these types are therefore indications, not tolerances.

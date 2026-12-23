@@ -315,13 +315,16 @@ def main():
     check("DP-TUBE-015", "6550A at 600 V: idle plate dissipation if the 100 mA were one tube (W); the limit is 42 W", 600 * 0.100, 60, 1e-9)
     check("DP-TUBE-015", "tube types", len({d["family"] for d in pts}), 28, 0)
     check("DP-TUBE-016", "published sets", len(sets), 36, 0)
-    check("DP-TUBE-016", "comparisons of model and data sheet", len(chk), 80, 0)
+    check("DP-TUBE-016", "comparisons of model and data sheet", len(chk), 92, 0)
     check("DP-TUBE-016", "of these at rows 'characteristics' (53 of the first version and one triode-connected EL34)", sum(1 for d in chk if d["sheet_operation"].startswith("characteristics")), 54, 0)
-    check("DP-TUBE-016", "comparisons at push-pull rows, currents halved", sum(1 for d in chk if d["tubes_in_sheet_row"] == "2"), 15, 0)
+    check("DP-TUBE-016", "comparisons at push-pull rows, currents halved", sum(1 for d in chk if d["tubes_in_sheet_row"] == "2"), 22, 0)
     check("DP-TUBE-016", "comparisons at rows of the 6550C (left out, DP-TUBE-015)", sum(1 for d in chk if d["sheet_tube"] == "6550C"), 0, 0)
+    check("DP-TUBE-016", "comparisons at points with worked-out voltages", sum(1 for d in chk if d["derived_from"]), 12, 0)
+    check("DP-TUBE-016", "of these with a cathode resistor instead of a grid voltage", sum(1 for d in chk if d["derived_from"].startswith("cathode bias")), 8, 0)
 
-    def deviation_range(column, family, author, year, model_family):
-        values = [float(d[column]) for d in chk if d[column] and (d["family"], d["set_author"], d["set_year"], d["model_family"]) == (family, author, year, model_family)]
+    def deviation_range(column, family, author, year, model_family, worked_out=False):
+        values = [float(d[column]) for d in chk if d[column] and bool(d["derived_from"]) == worked_out
+                  and (d["family"], d["set_author"], d["set_year"], d["model_family"]) == (family, author, year, model_family)]
         return min(values), max(values)
 
     koren, reefman = "Norman L. Koren", "Derk Reefman"
@@ -330,18 +333,27 @@ def main():
                         (("KT88", koren, "1996", "koren_pentode"), -11, 24), (("6L6GC", reefman, "2013", "koren_triode_half_scale"), 1, 1),
                         (("EL34", reefman, "2013", "koren_triode_half_scale"), -14, -14), (("6SL7", reefman, "2014", "koren_triode_half_scale"), -23, 21)):
         got = deviation_range("ia_deviation_pct", *key)
-        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}: smallest plus largest deviation of the plate current (%)", got[0] + got[1], lo + hi, 0)
+        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}: smallest plus largest deviation of the plate current, printed voltages (%)", got[0] + got[1], lo + hi, 0)
         check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}: span of the deviations (%)", got[1] - got[0], hi - lo, 0)
     for key, lo, hi in ((("6L6GC", koren, "1996", "koren_pentode"), 36, 119), (("EL34", koren, "1996", "koren_pentode"), -70, -62),
                         (("6550", koren, "1996", "koren_pentode"), -5, 70), (("6550", koren, "2001", "koren_pentode"), -65, 0),
                         (("KT88", koren, "1996", "koren_pentode"), -99, 164)):
         got = deviation_range("ig2_deviation_pct", *key)
-        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}: smallest plus largest deviation of the screen current (%)", got[0] + got[1], lo + hi, 0)
+        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}: smallest plus largest deviation of the screen current, printed voltages (%)", got[0] + got[1], lo + hi, 0)
         check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}: span of these deviations (%)", got[1] - got[0], hi - lo, 0)
+    for column, key, lo, hi, n in (("ia_deviation_pct", ("EL34", koren, "1996", "koren_pentode"), 0, 32, 9),
+                                   ("ig2_deviation_pct", ("EL34", koren, "1996", "koren_pentode"), -100, -61, 9),
+                                   ("ia_deviation_pct", ("EL34", reefman, "2013", "koren_triode_half_scale"), -16, -16, 2),
+                                   ("ia_deviation_pct", ("EF86", reefman, "2014", "koren_triode_half_scale"), -47, -47, 1)):
+        got = deviation_range(column, *key, worked_out=True)
+        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}, worked-out voltages: smallest plus largest of {column}", got[0] + got[1], lo + hi, 0)
+        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}, worked-out voltages: span of {column}", got[1] - got[0], hi - lo, 0)
+        check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}, worked-out voltages: comparisons with {column}",
+              sum(1 for d in chk if d[column] and d["derived_from"] and (d["family"], d["set_author"], d["set_year"], d["model_family"]) == key), n, 0)
     kg2 = {ppk.model_parameters(d["parameters"])["KG2"] for d in sets if d["model_family"] == "koren_pentode"}
     check("DP-TUBE-016", "KG2 of Koren's pentode sets: smallest plus largest", min(kg2) + max(kg2), 4200 + 4500, 1e-9)
-    # one new row worked out step by step: Koren's 6L6GC set (MU 8.7, EX 1.35, KG1 1460, KG2 4500, KP 48, KVB 12) at 360 V plate, 270 V screen
-    # and -22.5 V grid, a push-pull row that prints 88 mA for two tubes
+    # one row with printed voltages worked out step by step: Koren's 6L6GC set (MU 8.7, EX 1.35, KG1 1460, KG2 4500, KP 48, KVB 12) at
+    # 360 V plate, 270 V screen and -22.5 V grid, a push-pull row that prints 88 mA for two tubes
     e1 = (270.0 / 48.0) * math.log(1.0 + math.exp(48.0 * (1.0 / 8.7 - 22.5 / 270.0)))
     ia_by_hand = 1000.0 * e1 ** 1.35 / 1460.0 * 2.0 * math.atan(360.0 / 12.0)
     ig2_by_hand = 1000.0 * (270.0 / 8.7 - 22.5) ** 1.35 / 4500.0
@@ -353,6 +365,26 @@ def main():
     check("DP-TUBE-016", "plate current of the model in the table (mA)", float(by_hand[0]["ia_model_ma"]), ia_by_hand, 0.05)
     check("DP-TUBE-016", "screen current of the model in the table (mA)", float(by_hand[0]["ig2_model_ma"]), ig2_by_hand, 0.005)
     check("DP-TUBE-016", "plate current of the sheet per tube in the table (mA)", float(by_hand[0]["ia_sheet_ma"]), 88 / 2, 0)
+    # one row with worked-out voltages, step by step: EL34 in push-pull with cathode bias; the sheet prints a supply of 375 V, 260 ohm per
+    # tube, a shared screen resistor of 470 ohm, and for two tubes 150 mA plate and 25 mA screen current. Koren's EL34 set: MU 11, EX 1.35,
+    # KG1 650, KP 60, KVB 24
+    cathode_v = 260.0 * (150.0 + 25.0) / 2.0 / 1000.0
+    screen_v = 375.0 - 470.0 * 25.0 / 1000.0 - cathode_v
+    plate_v = 375.0 - cathode_v
+    e1 = (screen_v / 60.0) * math.log(1.0 + math.exp(60.0 * (1.0 / 11.0 - cathode_v / screen_v)))
+    ia_by_hand = 1000.0 * e1 ** 1.35 / 650.0 * 2.0 * math.atan(plate_v / 24.0)
+    check("DP-TUBE-016", "EL34, cathode bias, 375 V supply: voltage across the cathode resistor (V)", cathode_v, 22.75, 1e-9)
+    check("DP-TUBE-016", "the same: screen and plate voltage against the cathode, summed (V)", screen_v + plate_v, 340.5 + 352.25, 1e-9)
+    check("DP-TUBE-016", "the same: plate current of Koren's set (mA)", ia_by_hand, 95.3, 0.05)
+    worked = [d for d in chk if d["derived_from"].startswith("cathode bias, resistor per tube as printed") and d["vg1_v"] == "-22.75"]
+    check("DP-TUBE-016", "rows of the table for that point", len(worked), 1, 0)
+    check("DP-TUBE-016", "its voltages in the table: plate, screen, grid, summed (V)", float(worked[0]["va_v"]) + float(worked[0]["vg2_v"]) + float(worked[0]["vg1_v"]), 352.2 + 340.5 - 22.75, 1e-6)
+    check("DP-TUBE-016", "plate current of the model in the table (mA)", float(worked[0]["ia_model_ma"]), ia_by_hand, 0.05)
+    check("DP-TUBE-016", "plate current of the sheet per tube in the table (mA)", float(worked[0]["ia_sheet_ma"]), 150 / 2, 0)
+    same_point = [d for d in chk if (d["family"], d["sheet_maker"], d["va_v"], d["vg2_v"]) == ("EL34", "Mullard", "250", "250") and d["model_family"] == "koren_pentode"]
+    check("DP-TUBE-016", "EL34 at 250/250 V: the grid voltage worked out from 106 ohm against the one printed on the same sheet (V)",
+          max(float(d["vg1_v"]) for d in same_point) - min(float(d["vg1_v"]) for d in same_point), 0.0, 0.02)
+    check("DP-TUBE-016", "rows of the table at that point (one printed, one worked out)", len(same_point), 2, 0)
     k96 = ppk.koren_point(ppk.model_parameters("MU=100;EX=1.4;KG1=1060;KP=600;KVB=300"), 250.0, -2.0)
     check("DP-TUBE-016", "Koren 1996 12AX7 set at 250 V, -2 V (mA); the sheets print 1.2", k96["ia_ma"], 0.95, 0.005)
     k7025 = ppk.koren_point(ppk.model_parameters("MU=103.44;EX=1.245;KG1=1515.4;KP=903.23;KVB=99.2;VCT=0.50"), 250.0, -2.0)
