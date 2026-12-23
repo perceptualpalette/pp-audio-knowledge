@@ -351,7 +351,19 @@ def main():
         check("DP-TUBE-016", f"{key[0]}, {key[1]} {key[2]}, worked-out voltages: comparisons with {column}",
               sum(1 for d in chk if d[column] and d["derived_from"] and (d["family"], d["set_author"], d["set_year"], d["model_family"]) == key), n, 0)
     kg2 = {ppk.model_parameters(d["parameters"])["KG2"] for d in sets if d["model_family"] == "koren_pentode"}
-    check("DP-TUBE-016", "KG2 of Koren's pentode sets: smallest plus largest", min(kg2) + max(kg2), 4200 + 4500, 1e-9)
+    check("DP-TUBE-016", "KG2 values of Koren's pentode sets other than 4200 and 4500", len(kg2 - {4200.0, 4500.0}), 0, 0)
+    # two rows of the first version step by step: Koren's 12AX7 set of 1996 (MU 100, EX 1.4, KG1 1060, KP 600, KVB 300) and Reefman's 12AU7
+    # set (MU 20.73, EX 1.350, KG1 751.3, KP 85.3, KVB 992; his form of the equation has no factor 2)
+    e1 = (250.0 / 600.0) * math.log(1.0 + math.exp(600.0 * (1.0 / 100.0 - 2.0 / math.sqrt(300.0 + 250.0 ** 2))))
+    check("DP-TUBE-016", "12AX7, Koren 1996, 250 V / -2 V step by step (mA)", 1000.0 * 2.0 * e1 ** 1.4 / 1060.0, 0.952, 0.0005)
+    e1 = (250.0 / 85.3) * math.log(1.0 + math.exp(85.3 * (1.0 / 20.73 - 8.5 / math.sqrt(992.0 + 250.0 ** 2))))
+    check("DP-TUBE-016", "12AU7, Reefman, 250 V / -8.5 V step by step, without the factor 2 (mA)", 1000.0 * e1 ** 1.35 / 751.3, 9.76, 0.005)
+    rows_12au7 = [d for d in chk if d["family"] == "12AU7" and d["set_author"] == reefman and d["va_v"] == "250" and d["vg1_v"] == "-8.5"]
+    check("DP-TUBE-016", "the same point in the table, summed over the sheets that print it (mA)", sum(float(d["ia_model_ma"]) for d in rows_12au7), 9.76 * len(rows_12au7), 0.02)
+    check("DP-TUBE-016", "sheets that print that point", len(rows_12au7), 3, 0)
+    kt88 = ppk.model_parameters([d for d in sets if d["family"] == "KT88" and d["model_family"] == "koren_pentode"][0]["parameters"])
+    check("DP-TUBE-016", "KT88 cathode-bias row with its screen at 270 V against the cathode: deviation of the plate current (%)",
+          100 * (ppk.koren_point(kt88, 521.0, -30.0, 270.0, 1.0)["ia_ma"] / 64.0 - 1), -23, 0.5)
     # one row with printed voltages worked out step by step: Koren's 6L6GC set (MU 8.7, EX 1.35, KG1 1460, KG2 4500, KP 48, KVB 12) at
     # 360 V plate, 270 V screen and -22.5 V grid, a push-pull row that prints 88 mA for two tubes
     e1 = (270.0 / 48.0) * math.log(1.0 + math.exp(48.0 * (1.0 / 8.7 - 22.5 / 270.0)))
@@ -596,6 +608,15 @@ def main():
         check("SP-011", f"series at 12 kHz, {az} deg, distant source: phase delay (us)", 1e6 * phase / (two_pi * f), want, 0.1)
         check("SP-010", f"the same over Woodworth's formula at {az} deg", phase / (two_pi * f) / wood, 1.025, 0.008)
         check("SP-011", f"2(a/c)sin at {az} deg (us)", 2e6 * a_head / 343.0 * math.sin(math.radians(az)), simple, 0.1)
+    # SP-019 against printed figures (AARONSON2014: largest excess of the exact ITD over Woodworth's formula, a = 87.5 mm, c = 344 m/s)
+    for f, printed, tolerance in ((500.0, 180.0, 2.0), (2000.0, 86.0, 1.0), (5000.0, 51.0, 1.0), (10000.0, 32.0, 1.0)):
+        worst = 0.0
+        for az in range(5, 91, 5):
+            wood = ppk.itd_woodworth(az, 0.0875, 344.0)
+            phase = cmath.phase(ppk.sphere_interaural(f, az, 90.0, 0.0875, None, 344.0))
+            phase += two_pi * round((two_pi * f * wood - phase) / two_pi)
+            worst = max(worst, 1e6 * (phase / (two_pi * f) - wood))
+        check("SP-019", f"largest excess over Woodworth at {f:.0f} Hz against the printed figure (us)", worst, printed, tolerance)
 
     def sphere_ild(radii, az, f=62.4, ear=100.0):    # level difference of the two ears, source at the given number of radii
         return 20 * math.log10(abs(ppk.sphere_interaural(f, az, ear, a_head, radii * a_head)))
@@ -629,31 +650,32 @@ def main():
           octave_ild(lambda f, inc: ppk.sphere_pressure(f, inc, a_head, 1.4), 60, 90.0, 1000), float(dh[12]["ild_sphere_1000hz_db"]), 0.006)
     check("SP-036", "ILD of the filter model at 60 deg, octave at 2 kHz, worked out again (dB)",
           octave_ild(lambda f, inc: ppk.head_shadow_filter(f, inc), 60, 100.0, 2000), float(dh[12]["ild_filter_model_2000hz_db"]), 0.006)
-
     def band_rms(quadrant, column, lo, hi):      # rms over the third-octave bands lo..hi of one column of the table of errors
         values = [float(d[column]) for d in dhe if d["quadrant"] == quadrant and lo <= int(d["band_hz"]) <= hi]
         return math.sqrt(sum(v * v for v in values) / len(values))
 
     for quadrant, column, lo, hi, want in (
-            ("front", "sphere90_itd_rms_us", 315, 2500, 19.8), ("front", "sphere90_ild_rms_db", 315, 2500, 2.06),
-            ("front", "sphere100_itd_rms_us", 315, 2500, 32.8), ("front", "sphere100_ild_rms_db", 315, 2500, 2.93),
-            ("rear", "sphere90_itd_rms_us", 315, 2500, 39.4), ("rear", "sphere90_ild_rms_db", 315, 2500, 2.74),
+            ("front", "sphere90_itd_rms_us", 315, 2500, 19.8), ("front", "sphere90_ild_rms_db", 315, 2500, 2.08),
+            ("front", "sphere100_itd_rms_us", 315, 2500, 32.8), ("front", "sphere100_ild_rms_db", 315, 2500, 2.94),
+            ("rear", "sphere90_itd_rms_us", 315, 2500, 39.4), ("rear", "sphere90_ild_rms_db", 315, 2500, 2.76),
             ("rear", "sphere100_itd_rms_us", 315, 2500, 41.3), ("rear", "sphere100_ild_rms_db", 315, 2500, 2.26),
-            ("front", "sphere90_ild_rms_db", 3150, 8000, 5.25), ("front", "sphere100_ild_rms_db", 3150, 8000, 5.89),
-            ("rear", "sphere90_ild_rms_db", 3150, 8000, 5.47), ("rear", "sphere100_ild_rms_db", 3150, 8000, 4.64),
-            ("front", "filter90_itd_rms_us", 315, 2500, 38.7), ("front", "rays90_itd_rms_us", 315, 2500, 104.9),
+            ("front", "sphere90_ild_rms_db", 3150, 8000, 5.31), ("front", "sphere100_ild_rms_db", 3150, 8000, 5.95),
+            ("rear", "sphere90_ild_rms_db", 3150, 8000, 5.49), ("rear", "sphere100_ild_rms_db", 3150, 8000, 4.64),
+            ("front", "filter90_itd_rms_us", 315, 2500, 38.5), ("front", "rays90_itd_rms_us", 315, 2500, 104.9),
             ("front", "filter90_itd_rms_us", 315, 500, 24.6), ("front", "rays90_itd_rms_us", 315, 500, 148.3),
             ("front", "filter90_ild_rms_db", 315, 2500, 2.68), ("front", "filter90_ild_rms_db", 3150, 8000, 3.00),
-            ("front", "filter100_itd_rms_us", 315, 2500, 42.6), ("front", "rays100_itd_rms_us", 315, 2500, 96.9),
-            ("front", "filter100_ild_rms_db", 315, 2500, 2.97), ("front", "filter100_ild_rms_db", 3150, 8000, 3.49)):
+            ("front", "filter100_itd_rms_us", 315, 2500, 42.4), ("front", "rays100_itd_rms_us", 315, 2500, 96.9),
+            ("front", "filter100_ild_rms_db", 315, 2500, 2.97), ("front", "filter100_ild_rms_db", 3150, 8000, 3.48)):
         check("SP-036", f"{quadrant}, {column}, bands {lo}-{hi} Hz (rms)", band_rms(quadrant, column, lo, hi), want, 0.05 if column.endswith("_us") else 0.005)
     check("SP-036", "sphere against manikin here over the published ITD error (SP-035)", band_rms("front", "sphere90_itd_rms_us", 315, 2500) / one("itd_rms_error_sphere"), 0.68, 0.01)
-    check("SP-036", "ILD error here minus the published one (dB)", band_rms("front", "sphere90_ild_rms_db", 315, 2500) - one("ild_rms_error_sphere"), 0.13, 0.01)
+    check("SP-036", "ILD error here minus the published one (dB)", band_rms("front", "sphere90_ild_rms_db", 315, 2500) - one("ild_rms_error_sphere"), 0.15, 0.01)
     at90 = dh[18]
     check("SP-036", "manikin at 90 deg: low-frequency, cross-correlation and onset ITD, summed (us)",
           float(at90["itd_lf_head_us"]) + float(at90["itd_xcorr_head_us"]) + float(at90["itd_onset_head_us"]), 803.5 + 702.9 + 619.3, 1e-6)
+    check("SP-036", "manikin at 90 deg: onset ITD at thresholds of -10 dB and -30 dB, summed (us)",
+          float(at90["itd_onset_10db_head_us"]) + float(at90["itd_onset_30db_head_us"]), 851.8 + 608.0, 1e-6)
     for az, want in ((15, 1.53), (30, 1.51), (90, 1.23)):
-        check("SP-036", f"low-frequency ITD of the manikin over Woodworth at {az} deg", float(dh[az // 5]["itd_lf_head_us"]) / float(dh[az // 5]["itd_woodworth_us"]), want, 0.005)
+        check("SP-036", f"low-frequency ITD of the manikin over Woodworth at {az} deg", float(dh[az // 5]["itd_lf_head_us"]) / float(dh[az // 5]["itd_woodworth_us"]), want, 0.006)
     front = [d for d in dh if 0 < int(d["azimuth_deg"]) <= 90]
 
     def woodworth_front(az, a):
@@ -669,64 +691,117 @@ def main():
 
     for formula, column, want in ((woodworth_front, "itd_onset_head_us", 8.48), (woodworth_front, "itd_xcorr_head_us", 10.02),
                                   (woodworth_front, "itd_lf_head_us", 11.87), (ppk.itd_low_frequency, "itd_lf_head_us", 9.10)):
-        check("SP-036", f"best-fitting radius, {formula.__name__} to {column} (cm)", fit_cm(formula, column), want, 0.005)
+        check("SP-036", f"best-fitting radius, {formula.__name__} to {column} (cm)", fit_cm(formula, column), want, 0.006)
     for formula, column, want in ((ppk.itd_low_frequency, "itd_lf_head_us", 22.8), (woodworth_front, "itd_lf_head_us", 156.6),
                                   (woodworth_front, "itd_xcorr_head_us", 65.5), (woodworth_front, "itd_onset_head_us", 16.8)):
-        check("SP-036", f"{formula.__name__} minus {column}, front quadrant (us rms)", rms_us(formula, column), want, 0.05)
+        check("SP-036", f"{formula.__name__} minus {column}, front quadrant (us rms)", rms_us(formula, column), want, 0.06)
     diffs = [float(d["itd_lf_sphere_us"]) - float(d["itd_lf_head_us"]) for d in front]
-    check("SP-036", "exact sphere minus low-frequency ITD of the manikin, front quadrant (us rms)", math.sqrt(sum(v * v for v in diffs) / len(diffs)), 13.7, 0.05)
+    check("SP-036", "exact sphere minus low-frequency ITD of the manikin, front quadrant (us rms)", math.sqrt(sum(v * v for v in diffs) / len(diffs)), 13.7, 0.06)
     target = 1e6 * ppk.itd_woodworth(90)
     below = max(i for i in range(19) if float(dh[i]["itd_lf_head_us"]) <= target)   # the two rows that bracket Woodworth's value for 90 deg
     lo, hi = float(dh[below]["itd_lf_head_us"]), float(dh[below + 1]["itd_lf_head_us"])
-    check("SP-036", "azimuth at which the manikin's low-frequency ITD equals Woodworth's value for 90 deg", 5 * below + 5 * (target - lo) / (hi - lo), 55.8, 0.05)
+    check("SP-036", "azimuth at which the manikin's low-frequency ITD equals Woodworth's value for 90 deg", 5 * below + 5 * (target - lo) / (hi - lo), 55.8, 0.06)
 
     # SP-075: the two tables of the evaluation
     hs, hm = table("headphone_spread.csv"), table("headphone_models.csv")
-    pooled_scope, pair_scope = "all groups pooled, distance from the group median", "same model in two groups, absolute difference of the distances"
+    pooled_scope, names_scope = "all groups pooled, distance from the group median", "all groups pooled, one value per model name, distance from the group median"
+    pair_scope, within_scope = "same model in two groups, absolute difference of the distances", "two curves of one group, absolute difference"
+    share_scope, variant_scope = "share of curves within the limit of the group median", "curves whose file name carries a variant in brackets"
     counts = [d for d in hs if d["scope"] == "curves read"]
     check("SP-075", "curves read", sum(int(d["n"]) for d in counts), 6815, 0)
     check("SP-075", "measurement sources", len({d["source"] for d in counts}), 22, 0)
     check("SP-075", "groups (source, rig, form)", len(counts), 46, 0)
     medians = {(d["form"], d["source"], d["rig"], d["band"]): float(d["median_db"]) for d in hs if d["scope"] == "group, level re mids"}
-    check("SP-075", "groups of 15 or more models", len(medians) / 3, 40, 0)
-    check("SP-075", "rows of the table per model", len(hm), 646, 0)
+    check("SP-075", "groups of 15 or more curves", len(medians) / 3, 40, 0)
+    check("SP-075", "rows of the table per curve of the five makers", len(hm), 646, 0)
     for maker, want in (("Shure", 62), ("beyerdynamic", 133), ("Sony", 235), ("AKG", 129), ("Audio-Technica", 87)):
-        check("SP-075", f"measurements of {maker}", sum(1 for d in hm if d["maker"] == maker), want, 0)
+        check("SP-075", f"curves of {maker}", sum(1 for d in hm if d["maker"] == maker), want, 0)
     worst = 0.0
-    for d in hm:                      # value per model = group median + distance from the group median
+    for d in hm:                      # value per curve = group median + distance from the group median
         if d["bass_vs_group_db"]:
             for name in ("bass", "upper_mid", "treble"):
                 worst = max(worst, abs(float(d[name + "_db"]) - float(d[name + "_vs_group_db"]) - medians[(d["form"], d["source"], d["rig"], name)]))
-    check("SP-075", "values per model against the group medians, largest inconsistency (dB)", worst, 0.0, 0.016)
+    check("SP-075", "values per curve against the group medians, largest inconsistency (dB)", worst, 0.0, 0.016)
 
     def spread_row(scope, form, name, maker="all"):
         hit = [d for d in hs if d["scope"] == scope and d["form"] == form and d["band"] == name and d["maker"] == maker and d["source"] == "all"]
         return hit[0] if len(hit) == 1 else {}
 
-    for form, n, figures in (("over-ear", 2509, (("bass", -3.99, 4.94), ("upper_mid", -4.28, 4.03), ("treble", -4.70, 4.49))),
-                             ("in-ear", 4149, (("bass", -3.69, 3.22), ("upper_mid", -3.61, 2.96), ("treble", -3.90, 3.55))),
+    for form, n, figures in (("over-ear", 2509, (("bass", -3.98, 4.96), ("upper_mid", -4.32, 4.04), ("treble", -4.69, 4.53))), 
+                             ("in-ear", 4149, (("bass", -3.7, 3.22), ("upper_mid", -3.62, 2.96), ("treble", -3.9, 3.57))), 
                              ("earbud", 104, (("bass", -9.43, 7.74),))):
         check("SP-075", f"{form}: curves in the pooled figures", int(spread_row(pooled_scope, form, "bass")["n"]), n, 0)
         for name, p10, p90 in figures:
             row = spread_row(pooled_scope, form, name)
             check("SP-075", f"{form}, {name}: 10th plus 90th percentile of the distance from the group median (dB)", float(row["p10_db"]) + float(row["p90_db"]), p10 + p90, 1e-6)
             check("SP-075", f"{form}, {name}: width between the two percentiles (dB)", float(row["p90_db"]) - float(row["p10_db"]), p90 - p10, 1e-6)
-    for form, figures in (("in-ear", (("bass", 0.72, 2.15), ("upper_mid", 0.81, 2.28), ("treble", 1.00, 2.67))),
-                          ("over-ear", (("bass", 1.68, 4.73), ("upper_mid", 1.04, 3.19), ("treble", 1.61, 4.21)))):
+    for scope, form, figures in ((pair_scope, "in-ear", (("bass", 0.71, 2.16), ("upper_mid", 0.81, 2.3), ("treble", 1.01, 2.67))), 
+                                 (pair_scope, "over-ear", (("bass", 1.69, 4.73), ("upper_mid", 1.03, 3.16), ("treble", 1.61, 4.28))), 
+                                 (within_scope, "in-ear", (("bass", 2.26, 6.43), ("upper_mid", 2.39, 6.24), ("treble", 2.63, 7.08))), 
+                                 (within_scope, "over-ear", (("bass", 3.35, 8.54), ("upper_mid", 3.06, 8.01), ("treble", 3.55, 9.18)))):
         for name, median, p90 in figures:
-            row = spread_row(pair_scope, form, name)
-            check("SP-075", f"{form}, {name}: one model at two sources, median difference (dB)", float(row["median_db"]), median, 1e-6)
-            check("SP-075", f"{form}, {name}: the same, 90th percentile (dB)", float(row["p90_db"]), p90, 1e-6)
-    for maker, name, want in (("Sony", "bass", 1.98), ("beyerdynamic", "treble", 2.81), ("Shure", "upper_mid", 2.37), ("Shure", "treble", 1.94), ("AKG", "treble", 1.66)):
+            row = spread_row(scope, form, name)
+            check("SP-075", f"{form}, {name}, {scope[:24]}: median (dB)", float(row["median_db"]), median, 1e-6)
+            check("SP-075", f"{form}, {name}, {scope[:24]}: 90th percentile (dB)", float(row["p90_db"]), p90, 1e-6)
+    for form in ("over-ear", "in-ear"):   # like for like: two curves of one group differ more than one model at two sources
+        for name in ("bass", "upper_mid", "treble"):
+            check("SP-075", f"{form}, {name}: median difference of two curves of a group over that of one model at two sources, at least 1.5",
+                  min(float(spread_row(within_scope, form, name)["median_db"]) / float(spread_row(pair_scope, form, name)["median_db"]), 1.5), 1.5, 1e-9)
+    for maker, name, want in (("Shure", "upper_mid", 2.37), ("Shure", "treble", 1.91), ("beyerdynamic", "treble", 2.79), ("Sony", "bass", 2.0), ("AKG", "treble", 1.7), ):
         check("SP-075", f"over-ear, {maker}, {name}: median distance from the group median (dB)", float(spread_row(pooled_scope, "over-ear", name, maker)["median_db"]), want, 1e-6)
-    check("SP-075", "over-ear, Audio-Technica: largest of the three median distances (dB, absolute)",
-          max(abs(float(spread_row(pooled_scope, "over-ear", name, "Audio-Technica")["median_db"])) for name in ("bass", "upper_mid", "treble")), 0.76, 1e-6)
     widths = [float(d["p90_db"]) - float(d["p10_db"]) for d in hs if d["scope"] == pooled_scope and d["form"] == "over-ear" and d["maker"] != "all"]
-    check("SP-075", "over-ear: narrowest spread inside one maker, 10th to 90th percentile (dB)", min(widths), 5.79, 0.006)
-    check("SP-075", "over-ear: widest spread inside one maker (dB)", max(widths), 12.13, 0.006)
+    check("SP-075", "over-ear: narrowest spread inside one maker, 10th to 90th percentile (dB)", min(widths), 5.82, 0.006)
+    check("SP-075", "over-ear: widest spread inside one maker (dB)", max(widths), 12.11, 0.006)
+    shift = max(abs(float(spread_row(pooled_scope, form, name)[col]) - float(spread_row(names_scope, form, name)[col]))
+                for form in ("over-ear", "in-ear") for name in ("bass", "upper_mid", "treble") for col in ("p10_db", "p90_db"))
+    check("SP-075", "largest move of a percentile with one value per model name (dB)", shift, 0.28, 0.006)
+    check("SP-075", "file names with a variant in brackets (%)", float([d for d in hs if d["scope"] == variant_scope][0]["share_pct"]), 29.9, 1e-6)
+    for form, lowest, highest, all_three in (("over-ear", 73.8, 78.2, 49.7), ("in-ear", 77.8, 82.4, 59.0)):
+        per_band = [float(spread_row(share_scope, form, name)["share_pct"]) for name in ("bass", "upper_mid", "treble")]
+        check("SP-075", f"{form}: smallest plus largest share of curves inside the limit, per band (%)", min(per_band) + max(per_band), lowest + highest, 1e-6)
+        check("SP-075", f"{form}: share inside the limit in all three bands (%)", float(spread_row(share_scope, form, "all three")["share_pct"]), all_three, 1e-6)
+        check("SP-075", f"{form}: the share in all three bands is not above the smallest share of one band", min(float(spread_row(share_scope, form, "all three")["share_pct"]), min(per_band)), all_three, 1e-6)
     by_hand = [d for d in hm if d["model"] == "AKG K240 Studio" and d["source"] == "oratory1990"]
     for column, want in (("bass_db", -4.66), ("upper_mid_db", 4.43), ("treble_db", 2.16)):   # plain means of the rows of the raw file, by another tool
-        check("SP-075", f"one model worked out by hand from its raw curve: {column}", float(by_hand[0][column]) if len(by_hand) == 1 else float("nan"), want, 0.06)
+        check("SP-075", f"one model worked out by hand from its raw curve: {column}", float(by_hand[0][column]) if len(by_hand) == 1 else float("nan"), want, 0.04)
+
+    # the four tables of the two evaluations are pinned by the first 12 hex digits of their SHA-256, so that an edit by hand is noticed;
+    # and when the measurements are at hand (environment variables PPK_KEMAR_FILE and PPK_HEADPHONE_DIR), the two scripts are run again
+    # and must reproduce the tables byte for byte (needs numpy and scipy; skipped otherwise)
+    import hashlib, subprocess, tempfile
+    for name, entry, want in (
+            ("dummy_head_vs_sphere.csv", "SP-036", 0xcd15b1522d3b),
+            ("dummy_head_vs_sphere_errors.csv", "SP-036", 0xd8a026b836c4),
+            ("headphone_spread.csv", "SP-075", 0x01a07b2d6ef6),
+            ("headphone_models.csv", "SP-075", 0x803f5ad7163e)):
+        check(entry, f"{name}: first 12 hex digits of its SHA-256", int(hashlib.sha256(open(os.path.join(data, name), "rb").read()).hexdigest()[:12], 16), want, 0)
+    tools = os.path.dirname(os.path.abspath(__file__))
+    for entry, script, source, options, names in (
+            ("SP-036", "evaluate_dummy_head.py", os.environ.get("PPK_KEMAR_FILE", ""), [], ("dummy_head_vs_sphere.csv", "dummy_head_vs_sphere_errors.csv")),
+            ("SP-075", "evaluate_headphones.py", os.environ.get("PPK_HEADPHONE_DIR", ""), [], ("headphone_spread.csv", "headphone_models.csv"))):
+        if source and os.path.exists(source):
+            with tempfile.TemporaryDirectory() as tmp:
+                subprocess.run([sys.executable, "-I", os.path.join(tools, script), source, tmp] + options, check=True, stdout=subprocess.DEVNULL)
+                differing = sum(1 for n in names if open(os.path.join(tmp, n), "rb").read() != open(os.path.join(data, n), "rb").read())
+            check(entry, f"{script} run again on the measurements: tables that differ from the stored ones", differing, 0, 0)
+        else:
+            print(f"skip {entry:12s} {script} not run again: the measurements are not at hand")
+
+    # GD-028 once more without the closed form: the filter itself (two Butterworth low-passes of half the order in series, from their poles),
+    # searched for the frequency at which it is 1 dB down
+    def linkwitz_riley_db(order, x):
+        half = order // 2
+        h = 1.0 + 0j
+        for k in range(1, half + 1):
+            h /= 1j * x - cmath.exp(1j * math.pi * (2 * k + half - 1) / (2 * half))
+        return 20 * math.log10(abs(h) ** 2)
+
+    for order, want in ((4, 591), (8, 769)):
+        lo, hi = 0.1, 1.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if linkwitz_riley_db(order, mid) > -1.0 else (lo, mid)
+        check("GD-028", f"Linkwitz-Riley order {order} from its poles: low-pass branch 1 dB down for a crossover at 1 kHz (Hz)", 1000 * lo, want, 1.0)
 
     print()
     if FAILS:

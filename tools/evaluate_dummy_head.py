@@ -11,16 +11,20 @@ is not needed and nothing but arrays is loaded. In this copy the right ear is th
 
 Conventions: azimuth 0 = front, positive towards the LEFT ear; channel 0 = left ear; an ITD or ILD is positive when the left ear
 leads or is louder. Models: radius 8.75 cm, c = 343 m/s (SP-014); the sphere is the exact series of SP-019 with the source at the
-distance of the measurement; "filter model" is the ray delay plus the head-shadow filter of SP-013.
+distance of the measurement; "filter model" is the ray delay plus the head-shadow filter of SP-013. The ray delay and the two ITD
+formulas hold for a distant source, the measurement was made at 1.4 m (16 radii).
 
 Three ways of reading an ITD off the same pair of impulse responses are compared:
     low-frequency ITD   mean interaural phase delay between 200 and 500 Hz (the limit of SP-011 holds well below c/(2*pi*a) = 624 Hz)
     cross-correlation   lag of the largest cross-correlation after a zero-phase low-pass at 1.5 kHz, 16 times oversampled
     onset               difference of the instants at which each ear first exceeds -20 dB of its own peak, 16 times oversampled
+                        (the result depends on the threshold; the table also lists it for -10 dB and -30 dB)
 
 Writes  dummy_head_vs_sphere.csv         one row per azimuth of the horizontal plane, 0 to 180 degrees in steps of 5
         dummy_head_vs_sphere_errors.csv  one row per quadrant and third-octave band: model minus dummy head, rms and mean over the
-                                         azimuths 10 to 90 degrees (front) and 90 to 170 degrees (rear)
+                                         azimuths 10 to 90 degrees (front) and 90 to 170 degrees (rear). Head and models are
+                                         averaged over a band in the same way: phase delay as the mean over frequency, level
+                                         difference as the ratio of the two ears' energies summed over the band
 and prints the figures quoted in SP-036 (they are recomputed from the two tables by tools/verify.py).
 """
 import bz2
@@ -89,12 +93,12 @@ class Sphere:
         return ppk.sphere_pressure(f_hz, incidence_deg, A, self.distance, C, self._terms[f_hz])
 
     def curves(self, azimuth_deg, ear_deg):
-        """Interaural phase delay (s, phase unwrapped upwards from 150 Hz) and level difference (dB) on GRID."""
+        """On GRID: interaural phase delay (s, phase unwrapped upwards from 150 Hz) and the energies of the left and the right ear."""
         key = (azimuth_deg, ear_deg)
         if key not in self._curves:
-            ratio = np.array([self.pressure(float(f), incidence(azimuth_deg, ear_deg)) / self.pressure(float(f), incidence(azimuth_deg, -ear_deg))
-                              for f in GRID])
-            self._curves[key] = (np.unwrap(np.angle(ratio)) / (2 * math.pi * GRID), 20 * np.log10(np.abs(ratio)))
+            left = np.array([self.pressure(float(f), incidence(azimuth_deg, ear_deg)) for f in GRID])
+            right = np.array([self.pressure(float(f), incidence(azimuth_deg, -ear_deg)) for f in GRID])
+            self._curves[key] = (np.unwrap(np.angle(left / right)) / (2 * math.pi * GRID), np.abs(left) ** 2, np.abs(right) ** 2)
         return self._curves[key]
 
     def band_level_difference(self, azimuth_deg, ear_deg, centre):
@@ -114,11 +118,12 @@ def ray_delay(incidence_deg):
 
 def filter_model(f_hz, azimuth_deg, ear_deg):
     """Ray delay plus head-shadow filter at each ear. Returns the interaural phase delay with the phase of the two minimum-phase
-    filters (s), the interaural delay of the rays alone (s; what a magnitude-only filter would leave) and the level difference (dB)."""
-    inc_left, inc_right = incidence(azimuth_deg, ear_deg), incidence(azimuth_deg, -ear_deg)
-    ratio = ppk.head_shadow_filter(f_hz, inc_left, A, C) / ppk.head_shadow_filter(f_hz, inc_right, A, C)
-    rays = ray_delay(inc_right) - ray_delay(inc_left)
-    return rays + np.angle(ratio) / (2 * math.pi * f_hz), rays, 20 * math.log10(abs(ratio))
+    filters (s), the interaural delay of the rays alone (s; what a magnitude-only filter would leave) and the energies of the left
+    and the right ear."""
+    left = ppk.head_shadow_filter(f_hz, incidence(azimuth_deg, ear_deg), A, C)
+    right = ppk.head_shadow_filter(f_hz, incidence(azimuth_deg, -ear_deg), A, C)
+    rays = ray_delay(incidence(azimuth_deg, -ear_deg)) - ray_delay(incidence(azimuth_deg, ear_deg))
+    return rays + np.angle(left / right) / (2 * math.pi * f_hz), rays, abs(left) ** 2, abs(right) ** 2
 
 
 def itd_woodworth(azimuth_deg, a=A):                             # SP-010; behind the interaural axis the formula mirrors
@@ -205,7 +210,9 @@ def main():
                round(1e6 * float(np.mean(sphere.curves(az, 90.0)[0][low_grid])), 1),
                round(1e6 * itd_low_frequency(az), 1),
                round(1e6 * itd_woodworth(az), 1),
-               round(1e6 * float(np.mean([filter_model(f, az, 100.0)[0] for f in GRID[low_grid]])), 1)]
+               round(1e6 * float(np.mean([filter_model(f, az, 100.0)[0] for f in GRID[low_grid]])), 1),
+               round(1e6 * itd_onset(ir, fs, -10.0), 1),
+               round(1e6 * itd_onset(ir, fs, -30.0), 1)]
         row += [round(head_band_level_difference(freqs, left, right, centre, 1.0), 2) for centre in OCTAVES]
         row += [round(sphere.band_level_difference(az, 90.0, centre), 2) for centre in OCTAVES]
         for centre in OCTAVES:                                   # filter model with ears at +-100 degrees, energy average as for the sphere
@@ -215,7 +222,7 @@ def main():
             row.append(round(10 * math.log10(left2 / right2), 2))
         rows.append(row)
     header = ["azimuth_deg", "itd_lf_head_us", "itd_xcorr_head_us", "itd_onset_head_us", "itd_lf_sphere_us", "itd_lf_formula_us",
-              "itd_woodworth_us", "itd_lf_filter_model_us"] \
+              "itd_woodworth_us", "itd_lf_filter_model_us", "itd_onset_10db_head_us", "itd_onset_30db_head_us"] \
         + [f"ild_head_{c}hz_db" for c in OCTAVES] + [f"ild_sphere_{c}hz_db" for c in OCTAVES] + [f"ild_filter_model_{c}hz_db" for c in OCTAVES]
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "dummy_head_vs_sphere.csv"), "w", newline="", encoding="utf-8") as fh:
@@ -223,7 +230,8 @@ def main():
         writer.writerow(header)
         writer.writerows(rows)
 
-    # table 2: model minus head per third-octave band; head and model are both averaged over the band (phase delay: mean, level: energy)
+    # table 2: model minus head per third-octave band. Head and models are averaged over the band in the same way: the phase delay as
+    # the mean over frequency, the level difference as the ratio of the two ears' energies summed over the band (models: on GRID)
     errors = []
     for quadrant, span in (("front", range(10, 91, 5)), ("rear", range(90, 171, 5))):
         for centre in THIRDS:
@@ -236,18 +244,18 @@ def main():
             for ear in (90.0, 100.0):                            # exact sphere
                 d_itd, d_ild = [], []
                 for az, (head_itd, head_ild) in zip(span, head):
-                    model_itd, model_ild = sphere.curves(az, ear)
+                    model_itd, left2, right2 = sphere.curves(az, ear)
                     d_itd.append(float(np.mean(model_itd[grid_band])) - head_itd)
-                    d_ild.append(10 * math.log10(float(np.mean(10 ** (model_ild[grid_band] / 10)))) - head_ild)
+                    d_ild.append(10 * math.log10(float(np.sum(left2[grid_band]) / np.sum(right2[grid_band]))) - head_ild)
                 line += ([round(1e6 * rms(d_itd), 1), round(1e6 * float(np.mean(d_itd)), 1)] if centre <= ITD_LIMIT else ["", ""]) \
                     + [round(rms(d_ild), 2), round(float(np.mean(d_ild)), 2)]
             for ear in (90.0, 100.0):                            # filter model: with the phase of the filters, and the rays alone
                 d_itd, d_rays, d_ild = [], [], []
                 for az, (head_itd, head_ild) in zip(span, head):
-                    model = [filter_model(f, az, ear) for f in centre * 2 ** np.linspace(-1 / 6, 1 / 6, 9)]
+                    model = [filter_model(float(f), az, ear) for f in GRID[grid_band]]
                     d_itd.append(float(np.mean([m[0] for m in model])) - head_itd)
                     d_rays.append(model[0][1] - head_itd)
-                    d_ild.append(10 * math.log10(float(np.mean([10 ** (m[2] / 10) for m in model]))) - head_ild)
+                    d_ild.append(10 * math.log10(sum(m[2] for m in model) / sum(m[3] for m in model)) - head_ild)
                 line += ([round(1e6 * rms(d_itd), 1), round(1e6 * rms(d_rays), 1)] if centre <= ITD_LIMIT else ["", ""]) \
                     + [round(rms(d_ild), 2), round(float(np.mean(d_ild)), 2)]
             errors.append(line)
@@ -280,7 +288,8 @@ def main():
     print(f"  low-frequency ITD: exact sphere {1e6 * rms(lf_sphere - lf):.1f}, 3a/c*sin {1e6 * rms(formula - lf):.1f}, Woodworth {1e6 * rms(wood - lf):.1f}")
     print(f"  cross-correlation ITD: Woodworth {1e6 * rms(wood - xc):.1f}, 3a/c*sin {1e6 * rms(formula - xc):.1f};  onset ITD: Woodworth {1e6 * rms(wood - onset):.1f}")
     at90 = rows[azimuths.index(90)]
-    print(f"at 90 degrees (us): head low-frequency {at90[1]}, cross-correlation {at90[2]}, onset {at90[3]}; sphere {at90[4]}, 3a/c*sin {at90[5]}, Woodworth {at90[6]}")
+    print(f"at 90 degrees (us): head low-frequency {at90[1]}, cross-correlation {at90[2]}, onset {at90[3]} (threshold -10 dB: {at90[8]}, "
+          f"-30 dB: {at90[9]}); sphere {at90[4]}, 3a/c*sin {at90[5]}, Woodworth {at90[6]}")
     print(f"best-fitting radius (cm): Woodworth to onset {100 * fit_radius(itd_woodworth, az_front, onset):.2f}, to cross-correlation "
           f"{100 * fit_radius(itd_woodworth, az_front, xc):.2f}, to low-frequency ITD {100 * fit_radius(itd_woodworth, az_front, lf):.2f}; "
           f"3a/c*sin to low-frequency ITD {100 * fit_radius(itd_low_frequency, az_front, lf):.2f}")

@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 3, part 6: corrections after the verification of the stage
+
+A verification agent (read-only; 42 searches, 45 pages read) checked parts 2 to 4; its findings are applied here (`GAPS.md` section 18).
+State: 596 entries (A 73, B 270, P 5, E 71, L 47, C 113, X 17).
+
+### Changed (content, grade or both)
+
+- Entries: AU-027, AU-049, AU-064, AU-125, AU-150, DP-TUBE-016, HM-149, HM-150, HM-168, HM-169, NE-010, SP-002, SP-003, SP-011, SP-012, SP-019, SP-035, SP-036, SP-074, SP-075.
+- Grade C to B: SP-019 (the series was derived a second time, equals a second implementation and reproduces printed figures; new key AARONSON2014).
+  Inner clause X to B: SP-035 (the fit behind the radius of 11.5 cm was read: it used low-frequency ITDs).
+- Corrected at the source: SP-011 (at high frequencies the ITD is that of the Woodworth model; two thirds of the low-frequency limit holds near the
+  front only), six catalogue rows (thresholds of H1−H2 of a voice, quantity `h1_h2_jnd`, before `spectral_slope_jnd`), HM-149 (tapping ahead of the
+  beat: musicians and untrained people), HM-150, HM-168 and AU-150 (eight listeners), NE-010, SP-002, SP-003, SP-074, AU-027, AU-049, AU-064, AU-125,
+  DP-TUBE-016 (rows against points; one cathode-bias row; the screen equation near cut-off).
+- SP-036 and SP-075 are written from their tables. Both evaluations were produced again: manikin and models are now averaged over a band in the same
+  way (ILD figures move by up to 0.1 dB), the onset ITD is also listed for thresholds of −10 and −30 dB, band means of the headphone curves are
+  integrated exactly (values per curve move by up to 0.1 dB), and `data/headphone_spread.csv` gained four kinds of rows (one value per model name, two
+  curves of one group, share inside ±4 dB, file names with a variant) and the column `share_pct`. The headphone evaluation still uses all 6815 curves of 22 sources.
+- `data/perception_catalogue.csv`: authors and titles of 79 rows from eight addresses completed, conditions and listeners of 19 rows corrected.
+- `SOURCES.md`: AARONSON2014 added; MICHEYL2012, CAPPE-EVAL, ARXIV-2005.10228, MOUTERDE2024, KORHOLA2008, CROGHAN2013, HARTMANN2014, MIT-KEMAR and
+  AUTOEQ-DATA completed.
+- `tools/verify.py`: independent references for SP-019 (printed figures), GD-028 (the filter from its poles) and DP-TUBE-016 (three more rows step by
+  step, a set comparison for KG2); the four tables of the evaluations pinned by their hash; the two evaluation scripts are run again when the
+  measurements are at hand.
+
 ## 2026-12-23 — research run 3, stage 3, part 5: tube model check at rows that print a resistor instead of a voltage
 
 Owner's decision of 2026-12-23: work the missing voltages out and mark such comparisons. State: 596 entries (A 73, B 269, P 5, E 71, L 47, C 114, X 17).

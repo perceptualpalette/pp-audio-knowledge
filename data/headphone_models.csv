@@ -1,647 +1,647 @@
 maker,model,form,source,rig,group_size,bass_db,upper_mid_db,treble_db,bass_vs_group_db,upper_mid_vs_group_db,treble_vs_group_db
-AKG,AKG K1000,over-ear,Innerfidelity,,612,-1.25,9.89,7.37,-2.91,3.95,8.04
-AKG,AKG K167 Tiesto,over-ear,Innerfidelity,,612,-1.98,6.83,1.91,-3.64,0.89,2.59
-AKG,AKG K240 MKII,over-ear,Headphone.com Legacy,,220,1.79,6.9,4.56,1.83,0.26,3.07
-AKG,AKG K240 MKII,over-ear,oratory1990,,521,-2.12,5.16,2.32,-3.58,-1.1,0.03
-AKG,AKG K240 MKII,over-ear,Rtings,HMS II.3,383,-1.22,5.2,3.34,-5.26,-1.67,-1.65
-AKG,AKG K240 Monitor,over-ear,Innerfidelity,,612,0.02,5.94,-1.93,-1.64,-0.0,-1.25
-AKG,AKG K240 Sextett,over-ear,Innerfidelity,,612,1.94,7.46,4.77,0.28,1.52,5.45
-AKG,AKG K240 Sextett,over-ear,oratory1990,,521,2.24,5.28,5.37,0.78,-0.98,3.08
-AKG,AKG K240 Sextett (Dekoni Choice Leather DT earpads),over-ear,oratory1990,,521,7.51,4.2,3.23,6.05,-2.07,0.94
-AKG,AKG K240 Studio,over-ear,oratory1990,,521,-4.67,4.39,2.12,-6.13,-1.88,-0.17
-AKG,AKG K240DF,over-ear,Innerfidelity,,612,-4.47,7.04,-0.15,-6.13,1.1,0.53
-AKG,AKG K250,over-ear,oratory1990,,521,-2.15,8.5,0.26,-3.62,2.23,-2.03
-AKG,AKG K267,over-ear,oratory1990,,521,1.83,4.27,-0.49,0.37,-2.0,-2.78
-AKG,AKG K267 Tiesto (club),over-ear,Innerfidelity,,612,0.7,5.07,-0.26,-0.96,-0.87,0.41
-AKG,AKG K267 Tiesto (stage),over-ear,Innerfidelity,,612,4.42,5.55,-0.12,2.76,-0.39,0.55
-AKG,AKG K267 Tiesto (studio),over-ear,Innerfidelity,,612,-1.16,4.31,-1.1,-2.82,-1.63,-0.43
-AKG,AKG K271 MKII,over-ear,Headphone.com Legacy,,220,-6.04,5.77,2.94,-6.0,-0.87,1.45
-AKG,AKG K271 MKII,over-ear,Innerfidelity,,612,-3.19,4.13,-0.52,-4.85,-1.8,0.15
-AKG,AKG K271 MKII,over-ear,oratory1990,,521,-6.52,3.72,2.81,-7.99,-2.55,0.52
-AKG,AKG K272HD,over-ear,Headphone.com Legacy,,220,-3.14,3.34,0.04,-3.1,-3.3,-1.45
-AKG,AKG K272HD,over-ear,Innerfidelity,,612,-1.32,2.12,-0.61,-2.98,-3.82,0.06
-AKG,AKG K280 Parabolic,over-ear,oratory1990,,521,-2.53,4.61,-1.32,-3.99,-1.66,-3.61
-AKG,AKG K3003,in-ear,oratory1990,,212,5.89,0.92,4.31,0.09,-5.49,0.66
-AKG,AKG K3003 (bass boost filter),in-ear,Headphone.com Legacy,,88,5.9,3.88,-0.55,0.86,-1.39,0.41
-AKG,AKG K3003 (bass boost filter),in-ear,Innerfidelity,,306,5.84,4.14,-0.28,-0.11,-1.05,0.2
-AKG,AKG K3003 (high boost filter),in-ear,Headphone.com Legacy,,88,3.1,7.34,5.26,-1.95,2.08,6.22
-AKG,AKG K3003 (high boost filter),in-ear,Innerfidelity,,306,3.01,7.48,5.12,-2.94,2.29,5.6
-AKG,AKG K3003 (reference filter),in-ear,Headphone.com Legacy,,88,3.12,4.8,2.63,-1.92,-0.47,3.59
-AKG,AKG K3003 (reference filter),in-ear,Innerfidelity,,306,3.01,5.09,1.73,-2.95,-0.1,2.21
-AKG,AKG K340,over-ear,Innerfidelity,,612,-2.17,7.54,3.64,-3.83,1.6,4.31
-AKG,AKG K361,over-ear,Kuulokenurkka,,261,6.84,7.84,3.78,4.94,1.53,2.14
-AKG,AKG K361,over-ear,oratory1990,,521,5.08,6.15,2.66,3.62,-0.12,0.37
-AKG,AKG K361,over-ear,Rtings,Bruel & Kjaer 5128,69,4.54,8.44,7.07,0.21,0.0,-1.34
-AKG,AKG K371,over-ear,Filk,,122,5.47,6.72,4.76,1.87,-0.02,0.63
-AKG,AKG K371,over-ear,oratory1990,,521,2.97,5.99,3.26,1.5,-0.28,0.97
-AKG,AKG K371,over-ear,Rtings,HMS II.3,383,1.2,7.54,3.38,-2.85,0.67,-1.62
-AKG,AKG K371,over-ear,Super Review,,143,5.99,5.38,4.5,3.87,-0.76,2.36
-AKG,AKG K371 (Brainwavz oval earpads),over-ear,oratory1990,,521,2.95,6.63,3.08,1.49,0.37,0.79
-AKG,AKG K376,in-ear,Innerfidelity,,306,11.59,8.66,-0.26,5.64,3.47,0.22
-AKG,AKG K44,over-ear,Rtings,HMS II.3,383,-0.58,-3.52,-2.11,-4.62,-10.39,-7.11
-AKG,AKG K450,over-ear,Innerfidelity,,612,-1.46,3.45,-7.36,-3.12,-2.49,-6.69
-AKG,AKG K501,over-ear,Innerfidelity,,612,-2.34,10.24,5.32,-4.0,4.3,5.99
-AKG,AKG K518LE,over-ear,Innerfidelity,,612,0.91,4.69,-1.71,-0.75,-1.25,-1.04
-AKG,AKG K52,over-ear,Auriculares Argentina,,68,6.83,2.49,6.74,5.62,-4.88,2.63
-AKG,AKG K52,over-ear,oratory1990,,521,7.29,2.15,6.53,5.83,-4.11,4.24
-AKG,AKG K550,over-ear,Headphone.com Legacy,,220,0.55,5.1,3.51,0.59,-1.53,2.02
-AKG,AKG K550,over-ear,Innerfidelity,,612,2.53,6.15,4.75,0.86,0.21,5.43
-AKG,AKG K553,over-ear,oratory1990,,521,5.42,5.85,3.51,3.95,-0.42,1.22
-AKG,AKG K601,over-ear,Headphone.com Legacy,,220,-1.13,9.41,3.89,-1.1,2.77,2.39
-AKG,AKG K601,over-ear,oratory1990,,521,-2.03,11.53,4.72,-3.5,5.27,2.43
-AKG,AKG K601 (2007),over-ear,Innerfidelity,,612,-1.68,10.03,5.94,-3.34,4.09,6.62
-AKG,AKG K601 (Dekoni sheepskin earpads),over-ear,oratory1990,,521,2.25,6.28,3.96,0.78,0.01,1.67
-AKG,AKG K601 (K701 earpads),over-ear,oratory1990,,521,-0.37,10.07,2.74,-1.84,3.8,0.45
-AKG,AKG K612,over-ear,Innerfidelity,,612,0.45,9.22,3.23,-1.21,3.29,3.9
-AKG,AKG K612,over-ear,oratory1990,,521,0.02,9.96,4.74,-1.45,3.69,2.45
-AKG,AKG K612 Pro,over-ear,Auriculares Argentina,,68,-1.65,10.67,5.23,-2.86,3.31,1.13
-AKG,AKG K619,over-ear,Innerfidelity,,612,4.4,0.89,-6.07,2.74,-5.05,-5.39
-AKG,AKG K67 Tiesto,over-ear,Innerfidelity,,612,6.41,6.13,3.48,4.75,0.2,4.15
-AKG,AKG K701,over-ear,Auriculares Argentina,,68,0.43,9.51,6.1,-0.77,2.15,2.0
-AKG,AKG K701,over-ear,Headphone.com Legacy,,220,-1.56,11.03,7.08,-1.52,4.39,5.59
-AKG,AKG K701,over-ear,Innerfidelity,,612,-0.51,8.36,5.2,-2.17,2.42,5.87
-AKG,AKG K701,over-ear,oratory1990,,521,1.02,7.31,3.54,-0.44,1.04,1.25
-AKG,AKG K701,over-ear,Rtings,HMS II.3,383,-0.46,11.4,10.01,-4.51,4.53,5.02
-AKG,AKG K701 (sample A),over-ear,Innerfidelity,,612,-0.98,7.15,4.12,-2.65,1.21,4.8
-AKG,AKG K701 (sample B),over-ear,Innerfidelity,,612,-0.03,9.58,6.28,-1.69,3.64,6.95
-AKG,AKG K702,over-ear,Auriculares Argentina,,68,-1.39,12.34,7.15,-2.6,4.98,3.05
-AKG,AKG K702,over-ear,Headphone.com Legacy,,220,-1.01,10.2,6.0,-0.98,3.56,4.51
-AKG,AKG K702,over-ear,Innerfidelity,,612,2.8,9.19,6.58,1.14,3.26,7.25
-AKG,AKG K702,over-ear,oratory1990,,521,0.63,8.89,3.99,-0.84,2.62,1.7
-AKG,AKG K702,over-ear,Rtings,HMS II.3,383,0.12,10.85,8.21,-3.93,3.98,3.21
-AKG,AKG K702 (Brainwavz XL earpads),over-ear,oratory1990,,521,4.78,8.21,3.95,3.31,1.94,1.66
-AKG,AKG K702 (Geekria earpads),over-ear,oratory1990,,521,-0.95,12.63,6.72,-2.41,6.37,4.43
-AKG,AKG K702 65th Anniversary Edition,over-ear,Innerfidelity,,612,0.91,4.15,3.27,-0.75,-1.78,3.95
-AKG,AKG K702 65th Anniversary Edition,over-ear,oratory1990,,521,0.05,6.49,4.06,-1.42,0.22,1.77
-AKG,AKG K712,over-ear,Headphone.com Legacy,,220,0.63,4.7,3.68,0.67,-1.94,2.19
-AKG,AKG K712,over-ear,Innerfidelity,,612,0.95,7.38,4.13,-0.71,1.44,4.81
-AKG,AKG K712,over-ear,oratory1990,,521,0.1,5.8,2.71,-1.36,-0.47,0.42
-AKG,AKG K712,over-ear,Super Review,,143,6.11,5.65,5.06,4.0,-0.49,2.92
-AKG,AKG K712 (Dekoni sheepskin Earpads),over-ear,oratory1990,,521,1.89,5.27,3.46,0.42,-1.0,1.17
-AKG,AKG K712 PRO,over-ear,Kuulokenurkka,,261,-0.41,5.67,1.95,-2.31,-0.64,0.31
-AKG,AKG K712 PRO,over-ear,Rtings,HMS II.3,383,-0.53,7.51,5.09,-4.57,0.64,0.09
-AKG,AKG K72,over-ear,oratory1990,,521,3.31,-0.4,4.72,1.84,-6.67,2.43
-AKG,AKG K7XX,over-ear,Innerfidelity,,612,2.91,5.8,2.07,1.25,-0.14,2.75
-AKG,AKG K7XX,over-ear,oratory1990,,521,2.7,4.64,1.7,1.23,-1.63,-0.59
-AKG,AKG K7XX,over-ear,Super Review,,143,2.13,5.3,0.39,0.01,-0.84,-1.75
-AKG,AKG K81 DJ,over-ear,Headphone.com Legacy,,220,-8.86,7.37,2.92,-8.83,0.73,1.43
-AKG,AKG K81 DJ,over-ear,Innerfidelity,,612,1.96,7.21,0.97,0.3,1.27,1.65
-AKG,AKG K812,over-ear,Headphone.com Legacy,,220,1.6,5.02,4.09,1.64,-1.62,2.6
-AKG,AKG K812,over-ear,Innerfidelity,,612,1.2,5.31,4.23,-0.46,-0.62,4.9
-AKG,AKG K812,over-ear,oratory1990,,521,0.64,5.76,4.59,-0.83,-0.51,2.3
-AKG,AKG K812 (serial number 001130),over-ear,Innerfidelity,,612,1.79,4.3,3.82,0.12,-1.63,4.49
-AKG,AKG K872,over-ear,oratory1990,,521,4.25,4.87,3.83,2.78,-1.4,1.54
-AKG,AKG K92,over-ear,oratory1990,,521,3.0,-1.85,2.64,1.53,-8.12,0.34
-AKG,AKG N20,in-ear,oratory1990,,212,8.18,8.33,8.75,2.38,1.91,5.09
-AKG,AKG N200,in-ear,Rtings,HMS II.3,271,8.22,9.67,6.24,0.06,0.92,0.43
-AKG,AKG N400,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,5.12,10.58,6.61,0.18,1.16,0.8
-AKG,AKG N400,in-ear,oratory1990,,212,5.57,8.35,5.87,-0.23,1.94,2.22
-AKG,AKG N5005,in-ear,oratory1990,,212,5.0,9.27,4.88,-0.8,2.86,1.23
-AKG,AKG N5005 (bass boost),in-ear,Fahryst,,173,7.19,5.78,3.13,1.03,-2.4,-1.38
-AKG,AKG N5005 (bass boost),in-ear,HypetheSonics,GRAS RA0045,152,6.6,4.46,-0.72,0.8,-1.26,-4.93
-AKG,AKG N5005 (high),in-ear,Fahryst,,173,7.55,10.77,9.66,1.4,2.6,5.16
-AKG,AKG N5005 (high),in-ear,HypetheSonics,GRAS RA0045,152,6.95,10.7,9.13,1.15,4.98,4.92
-AKG,AKG N5005 (mid high),in-ear,Fahryst,,173,7.15,9.4,8.63,0.99,1.22,4.13
-AKG,AKG N5005 (mid high),in-ear,HypetheSonics,GRAS RA0045,152,6.9,9.09,7.94,1.1,3.37,3.73
-AKG,AKG N5005 (reference),in-ear,Fahryst,,173,7.36,7.55,7.19,1.21,-0.62,2.69
-AKG,AKG N5005 (reference),in-ear,HypetheSonics,GRAS RA0045,152,6.78,6.95,6.97,0.98,1.23,2.76
-AKG,"AKG N60 NC (wired, passive)",over-ear,Innerfidelity,,612,3.69,8.07,-6.05,2.03,2.14,-5.37
-AKG,AKG N60 NC Wireless,over-ear,oratory1990,,521,2.75,11.86,-1.01,1.28,5.59,-3.3
-AKG,AKG N60 NC Wireless,over-ear,Rtings,HMS II.3,383,3.0,7.08,6.39,-1.04,0.21,1.39
-AKG,AKG N700NC,over-ear,Rtings,HMS II.3,383,2.61,12.88,8.86,-1.43,6.01,3.87
-AKG,AKG N700NC M2,over-ear,oratory1990,,521,4.53,7.21,1.83,3.06,0.95,-0.46
-AKG,AKG N700NC M2,over-ear,Rtings,HMS II.3,383,4.54,8.69,5.03,0.5,1.82,0.04
-AKG,AKG N700NC M2 (ANC on),over-ear,Filk,,122,4.5,6.95,2.16,0.9,0.21,-1.96
-AKG,AKG N700NC M2 (passive),over-ear,Filk,,122,9.92,7.35,5.67,6.32,0.6,1.55
-AKG,AKG N9 Hybrid,over-ear,Kuulokenurkka,,261,11.72,9.16,6.77,9.82,2.85,5.13
-AKG,AKG N9 Hybrid (ANC on),over-ear,Kuulokenurkka,,261,8.81,8.94,6.12,6.91,2.63,4.48
-AKG,"AKG N9 Hybrid (ANC on, studio preset)",over-ear,Kuulokenurkka,,261,7.09,9.34,6.32,5.19,3.03,4.68
-AKG,AKG N9 Hybrid (passive),over-ear,Kuulokenurkka,,261,14.28,7.24,7.56,12.38,0.93,5.92
-AKG,AKG N90Q,over-ear,Innerfidelity,,612,-0.14,10.86,2.39,-1.8,4.92,3.07
-AKG,AKG Q350 Quincy Jones,in-ear,Headphone.com Legacy,,88,9.34,6.93,8.52,4.29,1.66,9.48
-AKG,AKG Q350 Quincy Jones,in-ear,Innerfidelity,,306,8.8,5.16,6.33,2.85,-0.03,6.81
-AKG,AKG Q460 Quincy Jones,over-ear,Headphone.com Legacy,,220,3.5,4.39,-8.76,3.54,-2.24,-10.25
-AKG,AKG Q460 Quincy Jones,over-ear,Innerfidelity,,612,0.9,3.33,-9.1,-0.76,-2.61,-8.42
-AKG,AKG Q701,over-ear,oratory1990,,521,0.54,9.28,5.1,-0.92,3.01,2.81
-AKG,AKG Q701,over-ear,Rtings,HMS II.3,383,-0.4,9.8,8.47,-4.45,2.93,3.47
-AKG,AKG Q701,over-ear,Super Review,,143,-0.02,9.35,2.03,-2.13,3.21,-0.11
-AKG,AKG Q701 Quincy Jones,over-ear,Headphone.com Legacy,,220,-0.55,7.13,4.93,-0.51,0.49,3.44
-AKG,AKG Q701 Quincy Jones,over-ear,Innerfidelity,,612,-0.44,9.67,6.24,-2.11,3.73,6.92
-AKG,AKG Y50BT,over-ear,oratory1990,,521,-1.01,5.65,1.97,-2.48,-0.61,-0.32
-Audio-Technica,Audio-Technica ATH-A1000X,over-ear,Innerfidelity,,612,2.39,3.82,-5.96,0.73,-2.12,-5.29
-Audio-Technica,Audio-Technica ATH-A2000Z,over-ear,Innerfidelity,,612,2.22,9.41,-2.73,0.56,3.48,-2.05
-Audio-Technica,Audio-Technica ATH-A2000Z,over-ear,oratory1990,,521,1.89,5.55,-0.61,0.42,-0.72,-2.9
-Audio-Technica,Audio-Technica ATH-A55,over-ear,Headphone.com Legacy,,220,-8.48,6.11,1.56,-8.45,-0.52,0.07
-Audio-Technica,Audio-Technica ATH-A700,over-ear,Headphone.com Legacy,,220,-1.79,2.99,2.79,-1.76,-3.64,1.29
-Audio-Technica,Audio-Technica ATH-A900,over-ear,Headphone.com Legacy,,220,-3.97,4.29,-6.93,-3.93,-2.35,-8.43
-Audio-Technica,Audio-Technica ATH-A900X,over-ear,Innerfidelity,,612,2.39,3.41,-6.37,0.73,-2.53,-5.69
-Audio-Technica,Audio-Technica ATH-AD2000X,over-ear,Innerfidelity,,612,-3.08,1.49,-5.01,-4.74,-4.45,-4.33
-Audio-Technica,Audio-Technica ATH-AD500,over-ear,Headphone.com Legacy,,220,-4.71,8.9,6.13,-4.67,2.26,4.64
-Audio-Technica,Audio-Technica ATH-AD500,over-ear,Innerfidelity,,612,-3.02,4.76,-1.35,-4.68,-1.18,-0.67
-Audio-Technica,Audio-Technica ATH-AD500X,over-ear,kr0mka,,61,-0.97,4.89,-2.42,-2.0,-1.25,-4.42
-Audio-Technica,Audio-Technica ATH-AD500X,over-ear,oratory1990,,521,-1.07,3.2,-4.17,-2.54,-3.06,-6.46
-Audio-Technica,Audio-Technica ATH-AD700,over-ear,Headphone.com Legacy,,220,-4.83,8.32,3.33,-4.8,1.68,1.83
-Audio-Technica,Audio-Technica ATH-AD700,over-ear,Innerfidelity,,612,-3.24,7.68,-3.22,-4.9,1.74,-2.55
-Audio-Technica,Audio-Technica ATH-AD700X,over-ear,oratory1990,,521,-2.33,2.51,-1.62,-3.8,-3.75,-3.91
-Audio-Technica,Audio-Technica ATH-AD700X (2013),over-ear,Rtings,HMS II.3,383,-2.11,3.21,0.52,-6.15,-3.66,-4.48
-Audio-Technica,Audio-Technica ATH-AD900,over-ear,Headphone.com Legacy,,220,-3.75,9.64,3.14,-3.71,3.01,1.65
-Audio-Technica,Audio-Technica ATH-AD900,over-ear,Innerfidelity,,612,-3.24,9.03,1.82,-4.9,3.09,2.5
-Audio-Technica,Audio-Technica ATH-ADX3000,over-ear,Rtings,Bruel & Kjaer 5128,69,-0.21,10.09,8.64,-4.55,1.66,0.22
-Audio-Technica,Audio-Technica ATH-ADX5000,over-ear,oratory1990,,521,1.42,7.93,4.28,-0.04,1.66,1.99
-Audio-Technica,Audio-Technica ATH-ANC23,in-ear,Rtings,HMS II.3,271,1.16,5.51,5.34,-7.0,-3.24,-0.47
-Audio-Technica,Audio-Technica ATH-ANC33iS,in-ear,Rtings,HMS II.3,271,1.89,3.25,2.31,-6.27,-5.5,-3.5
-Audio-Technica,Audio-Technica ATH-ANC50iS (passive),over-ear,Innerfidelity,,612,4.42,-3.56,-8.63,2.75,-9.5,-7.95
-Audio-Technica,Audio-Technica ATH-ANC70,over-ear,Rtings,HMS II.3,383,-0.24,9.95,0.38,-4.28,3.08,-4.62
-Audio-Technica,Audio-Technica ATH-ANC7b,over-ear,Headphone.com Legacy,,220,2.12,2.38,-2.08,2.16,-4.26,-3.57
-Audio-Technica,Audio-Technica ATH-ANC7b,over-ear,Innerfidelity,,612,1.18,0.06,-4.82,-0.48,-5.87,-4.14
-Audio-Technica,Audio-Technica ATH-ANC7B,over-ear,Rtings,HMS II.3,383,1.42,-1.01,-5.08,-2.62,-7.88,-10.08
-Audio-Technica,Audio-Technica ATH-ANC9,over-ear,Innerfidelity,,612,7.33,16.48,5.45,5.67,10.54,6.12
-Audio-Technica,Audio-Technica ATH-ANC9,over-ear,Rtings,HMS II.3,383,7.73,12.01,8.31,3.69,5.14,3.31
-Audio-Technica,Audio-Technica ATH-AWKT,over-ear,kr0mka,,61,-0.53,6.45,-4.1,-1.56,0.3,-6.11
-Audio-Technica,Audio-Technica ATH-AWKT,over-ear,oratory1990,,521,-0.69,6.42,-3.52,-2.15,0.15,-5.81
-Audio-Technica,Audio-Technica ATH-CKM500,in-ear,Innerfidelity,,306,7.27,9.11,4.71,1.31,3.91,5.19
-Audio-Technica,Audio-Technica ATH-CKN50,in-ear,oratory1990,,212,5.67,7.77,10.11,-0.13,1.36,6.46
-Audio-Technica,Audio-Technica ATH-CKX5iS,in-ear,Innerfidelity,,306,8.56,12.15,5.62,2.6,6.95,6.11
-Audio-Technica,Audio-Technica ATH-CT200iS,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,-16.94,18.9,18.25,-21.88,9.48,12.44
-Audio-Technica,Audio-Technica ATH-DSR9BT,over-ear,Rtings,HMS II.3,383,7.81,13.49,7.7,3.77,6.62,2.71
-Audio-Technica,Audio-Technica ATH-ES55,over-ear,Innerfidelity,,612,-5.48,5.55,-3.37,-7.14,-0.38,-2.69
-Audio-Technica,Audio-Technica ATH-ESW9,over-ear,Headphone.com Legacy,,220,-2.13,6.93,-0.97,-2.09,0.29,-2.46
-Audio-Technica,Audio-Technica ATH-ESW9A,over-ear,Headphone.com Legacy,,220,-0.88,6.57,-2.44,-0.84,-0.07,-3.93
-Audio-Technica,Audio-Technica ATH-FC700,over-ear,Innerfidelity,,612,-3.07,6.51,4.87,-4.73,0.57,5.55
-Audio-Technica,Audio-Technica ATH-FC700A,over-ear,Headphone.com Legacy,,220,-2.0,7.37,6.88,-1.96,0.73,5.39
-Audio-Technica,Audio-Technica ATH-HL7BT,over-ear,Kuulokenurkka,,261,-1.16,2.18,0.54,-3.06,-4.13,-1.1
-Audio-Technica,Audio-Technica ATH-IM02,in-ear,Innerfidelity,,306,2.02,2.96,-0.32,-3.93,-2.24,0.17
-Audio-Technica,Audio-Technica ATH-M10,over-ear,Headphone.com Legacy,,220,-3.0,-4.13,-5.93,-2.96,-10.77,-7.42
-Audio-Technica,Audio-Technica ATH-M10,over-ear,Innerfidelity,,612,-5.97,-4.95,-4.66,-7.63,-10.88,-3.98
-Audio-Technica,Audio-Technica ATH-M20x,over-ear,oratory1990,,521,2.51,5.7,0.66,1.04,-0.57,-1.63
-Audio-Technica,Audio-Technica ATH-M20x,over-ear,Rtings,HMS II.3,383,3.23,6.16,0.57,-0.81,-0.71,-4.43
-Audio-Technica,Audio-Technica ATH-M30x,over-ear,Rtings,HMS II.3,383,3.91,6.43,1.05,-0.13,-0.45,-3.95
-Audio-Technica,Audio-Technica ATH-M40x,over-ear,Auriculares Argentina,,68,4.29,8.48,5.35,3.08,1.12,1.24
-Audio-Technica,Audio-Technica ATH-M40x,over-ear,oratory1990,,521,6.03,8.05,6.16,4.56,1.78,3.87
-Audio-Technica,Audio-Technica ATH-M40x,over-ear,Rtings,HMS II.3,383,6.53,9.33,7.1,2.49,2.46,2.1
-Audio-Technica,Audio-Technica ATH-M50,over-ear,Headphone.com Legacy,,220,2.87,8.4,1.47,2.91,1.76,-0.03
-Audio-Technica,Audio-Technica ATH-M50x,over-ear,Auriculares Argentina,,68,4.6,10.98,3.93,3.39,3.62,-0.17
-Audio-Technica,Audio-Technica ATH-M50x,over-ear,Headphone.com Legacy,,220,4.17,7.6,0.64,4.2,0.97,-0.86
-Audio-Technica,Audio-Technica ATH-M50x,over-ear,Innerfidelity,,612,3.98,7.29,-1.68,2.32,1.36,-1.0
-Audio-Technica,Audio-Technica ATH-M50x,over-ear,Kuulokenurkka,,261,7.66,12.58,5.45,5.76,6.27,3.81
-Audio-Technica,Audio-Technica ATH-M50x,over-ear,oratory1990,,521,5.45,8.68,3.39,3.99,2.41,1.1
-Audio-Technica,Audio-Technica ATH-M50x,over-ear,Rtings,Bruel & Kjaer 5128,69,2.86,11.83,7.43,-1.48,3.39,-0.98
-Audio-Technica,Audio-Technica ATH-M50x (Dekoni sheepskin earpads),over-ear,oratory1990,,521,5.48,4.46,2.69,4.02,-1.81,0.4
-Audio-Technica,Audio-Technica ATH-M50x (Massdrop velours earpads),over-ear,oratory1990,,521,4.02,11.8,8.13,2.56,5.53,5.84
-Audio-Technica,Audio-Technica ATH-M50xBT,over-ear,Rtings,HMS II.3,383,9.13,12.63,6.39,5.08,5.76,1.39
-Audio-Technica,Audio-Technica ATH-M50xBT2,over-ear,Rtings,HMS II.3,383,4.11,7.16,5.07,0.07,0.29,0.07
-Audio-Technica,Audio-Technica ATH-M60x,over-ear,oratory1990,,521,4.95,9.54,5.28,3.49,3.27,2.99
-Audio-Technica,Audio-Technica ATH-M60x,over-ear,Rtings,HMS II.3,383,4.56,8.34,5.09,0.52,1.47,0.1
-Audio-Technica,Audio-Technica ATH-M70x,over-ear,Innerfidelity,,612,3.01,10.83,4.64,1.35,4.89,5.32
-Audio-Technica,Audio-Technica ATH-M70x,over-ear,oratory1990,,521,2.21,11.27,5.67,0.75,5.0,3.38
-Audio-Technica,Audio-Technica ATH-M70x,over-ear,Rtings,HMS II.3,383,1.97,12.79,9.04,-2.07,5.92,4.04
-Audio-Technica,Audio-Technica ATH-MSR7,over-ear,Innerfidelity,,612,1.07,7.11,-1.17,-0.59,1.17,-0.49
-Audio-Technica,Audio-Technica ATH-MSR7b,over-ear,oratory1990,,521,3.86,6.31,2.84,2.39,0.04,0.55
-Audio-Technica,Audio-Technica ATH-MSR7NC,over-ear,Rtings,HMS II.3,383,2.98,11.22,7.15,-1.07,4.35,2.15
-Audio-Technica,Audio-Technica ATH-MSR7NC (ANC on),over-ear,Innerfidelity,,612,2.38,10.47,2.56,0.72,4.53,3.24
-Audio-Technica,Audio-Technica ATH-MSR7NC (passive),over-ear,Innerfidelity,,612,2.89,10.16,3.17,1.23,4.23,3.85
-Audio-Technica,Audio-Technica ATH-PRO700,over-ear,Headphone.com Legacy,,220,-10.62,0.69,-7.33,-10.59,-5.94,-8.83
-Audio-Technica,Audio-Technica ATH-R50x,over-ear,oratory1990,,521,2.33,10.77,7.71,0.86,4.5,5.42
-Audio-Technica,Audio-Technica ATH-R70x,over-ear,Auriculares Argentina,,68,-0.22,6.18,1.66,-1.43,-1.18,-2.45
-Audio-Technica,Audio-Technica ATH-R70x,over-ear,Innerfidelity,,612,1.92,5.91,-3.03,0.26,-0.03,-2.35
-Audio-Technica,Audio-Technica ATH-R70x,over-ear,Kuulokenurkka,,261,-0.49,5.54,-0.08,-2.39,-0.77,-1.72
-Audio-Technica,Audio-Technica ATH-R70x,over-ear,oratory1990,,521,0.77,6.58,0.89,-0.7,0.31,-1.4
-Audio-Technica,Audio-Technica ATH-R70x,over-ear,Rtings,HMS II.3,383,0.95,7.2,1.95,-3.09,0.32,-3.05
-Audio-Technica,Audio-Technica ATH-R70xa,over-ear,oratory1990,,521,1.42,7.2,3.5,-0.04,0.94,1.21
-Audio-Technica,Audio-Technica ATH-W1000X,over-ear,Innerfidelity,,612,1.94,5.06,-5.45,0.28,-0.88,-4.77
-Audio-Technica,Audio-Technica ATH-W5000,over-ear,Headphone.com Legacy,,220,-5.73,8.37,1.52,-5.69,1.73,0.03
-Audio-Technica,Audio-Technica ATH-W5000,over-ear,Innerfidelity,,612,-0.88,6.09,-6.72,-2.54,0.15,-6.05
-Audio-Technica,Audio-Technica ATH-W5000 2013,over-ear,Innerfidelity,,612,0.87,6.25,-0.27,-0.79,0.31,0.41
-Audio-Technica,Audio-Technica ATH-WS55,over-ear,Innerfidelity,,612,4.27,-1.4,-2.92,2.61,-7.33,-2.24
-Audio-Technica,Audio-Technica ATH-WS99,over-ear,Innerfidelity,,612,4.55,3.92,-1.11,2.89,-2.02,-0.44
-Audio-Technica,Audio-Technica BPHS1,over-ear,Filk,,122,-3.12,5.83,0.77,-6.72,-0.91,-3.35
-beyerdynamic,Beyerdynamic Amiron 100 (eq off),in-ear,DHRME,,98,5.95,5.29,6.95,0.24,-1.6,2.36
-beyerdynamic,"Beyerdynamic Amiron 300 (eq off, ANC Max)",in-ear,DHRME,,98,5.03,5.13,5.13,-0.67,-1.76,0.54
-beyerdynamic,Beyerdynamic Amiron Home,over-ear,oratory1990,,521,3.18,5.29,5.31,1.71,-0.97,3.02
-beyerdynamic,Beyerdynamic Amiron Wireless,over-ear,Rtings,HMS II.3,383,-0.27,4.58,5.68,-4.31,-2.29,0.68
-beyerdynamic,Beyerdynamic Amiron Wireless (Bluetooth),over-ear,oratory1990,,521,4.74,5.28,2.59,3.28,-0.99,0.3
-beyerdynamic,Beyerdynamic Amiron Wireless (wired),over-ear,oratory1990,,521,5.25,5.24,3.76,3.79,-1.02,1.47
-beyerdynamic,Beyerdynamic Aventho Wireless,over-ear,oratory1990,,521,4.87,2.44,4.01,3.4,-3.83,1.72
-beyerdynamic,Beyerdynamic Blue Byrd,in-ear,oratory1990,,212,0.48,6.2,5.77,-5.32,-0.21,2.12
-beyerdynamic,Beyerdynamic Custom One Pro (step 1),over-ear,Innerfidelity,,612,-2.99,4.6,-3.49,-4.65,-1.34,-2.82
-beyerdynamic,Beyerdynamic Custom One Pro (step 2),over-ear,Headphone.com Legacy,,220,-1.37,5.88,-3.16,-1.34,-0.76,-4.66
-beyerdynamic,Beyerdynamic Custom One Pro (step 2),over-ear,Innerfidelity,,612,-1.7,2.98,-5.99,-3.36,-2.96,-5.31
-beyerdynamic,Beyerdynamic Custom One Pro (step 3),over-ear,Innerfidelity,,612,0.93,3.14,-6.2,-0.73,-2.8,-5.52
-beyerdynamic,Beyerdynamic Custom One Pro (step 4),over-ear,Innerfidelity,,612,3.31,3.47,-5.69,1.65,-2.47,-5.01
-beyerdynamic,Beyerdynamic Custom One Pro Plus (step 3),over-ear,oratory1990,,521,4.06,7.42,1.87,2.6,1.16,-0.43
-beyerdynamic,Beyerdynamic DJX-1,over-ear,Innerfidelity,,612,-1.66,3.61,-1.65,-3.32,-2.33,-0.98
-beyerdynamic,Beyerdynamic DT 100 (2x 2k Ohm),over-ear,Innerfidelity,,612,0.16,2.2,-2.13,-1.5,-3.74,-1.45
-beyerdynamic,Beyerdynamic DT 1350,over-ear,Headphone.com Legacy,,220,-0.83,-0.82,-1.82,-0.8,-7.46,-3.32
-beyerdynamic,Beyerdynamic DT 150 (250 Ohm),over-ear,Innerfidelity,,612,4.04,9.05,2.14,2.38,3.11,2.81
-beyerdynamic,Beyerdynamic DT 1770 (leatherette earpads),over-ear,oratory1990,,521,6.69,4.16,3.18,5.22,-2.1,0.89
-beyerdynamic,Beyerdynamic DT 1770 (velour earpads),over-ear,oratory1990,,521,4.31,4.32,4.55,2.84,-1.95,2.26
-beyerdynamic,Beyerdynamic DT 1770 (velour earpads),over-ear,Rtings,HMS II.3,383,1.49,4.3,5.88,-2.55,-2.57,0.88
-beyerdynamic,Beyerdynamic DT 177X Go (leather earpads),over-ear,oratory1990,,521,6.2,4.08,1.74,4.74,-2.19,-0.55
-beyerdynamic,Beyerdynamic DT 177X Go (velour earpads),over-ear,oratory1990,,521,6.03,1.53,3.56,4.56,-4.74,1.27
-beyerdynamic,Beyerdynamic DT 1990 (analytic earpads),over-ear,oratory1990,,521,0.01,5.96,7.2,-1.46,-0.31,4.91
-beyerdynamic,Beyerdynamic DT 1990 (balanced earpads),over-ear,oratory1990,,521,2.56,5.96,5.9,1.1,-0.31,3.61
-beyerdynamic,Beyerdynamic DT 1990 (balanced earpads),over-ear,Rtings,HMS II.3,383,1.8,5.94,9.13,-2.24,-0.93,4.14
-beyerdynamic,Beyerdynamic DT 1990 Pro MKII,over-ear,Rtings,Bruel & Kjaer 5128,69,0.37,8.37,8.66,-3.96,-0.07,0.24
-beyerdynamic,Beyerdynamic DT 231,over-ear,Headphone.com Legacy,,220,-8.08,4.57,4.93,-8.05,-2.07,3.43
-beyerdynamic,Beyerdynamic DT 235,over-ear,Headphone.com Legacy,,220,-7.35,4.56,4.32,-7.32,-2.08,2.83
-beyerdynamic,Beyerdynamic DT 235,over-ear,Innerfidelity,,612,0.15,4.93,2.96,-1.51,-1.01,3.64
-beyerdynamic,Beyerdynamic DT 240,over-ear,oratory1990,,521,5.57,5.9,0.36,4.1,-0.37,-1.93
-beyerdynamic,Beyerdynamic DT 240 Pro,over-ear,Innerfidelity,,612,5.04,5.7,-3.71,3.38,-0.24,-3.04
-beyerdynamic,Beyerdynamic DT 250 (250 Ohm),over-ear,Headphone.com Legacy,,220,-5.17,10.04,1.17,-5.14,3.4,-0.32
-beyerdynamic,Beyerdynamic DT 250 (250 Ohm),over-ear,Innerfidelity,,612,-1.66,6.48,-1.78,-3.32,0.54,-1.11
-beyerdynamic,Beyerdynamic DT 250 (250 Ohm),over-ear,oratory1990,,521,-0.4,6.48,2.73,-1.87,0.21,0.44
-beyerdynamic,Beyerdynamic DT 250 (80 Ohm),over-ear,oratory1990,,521,-1.8,5.19,-3.73,-3.27,-1.08,-6.02
-beyerdynamic,Beyerdynamic DT 48,over-ear,Innerfidelity,,612,2.14,9.74,3.67,0.48,3.81,4.34
-beyerdynamic,Beyerdynamic DT 48 (loose),over-ear,Innerfidelity,,612,-5.53,8.83,1.29,-7.19,2.89,1.97
-beyerdynamic,Beyerdynamic DT 48 E (120 Ohm),over-ear,Innerfidelity,,612,2.04,8.98,3.33,0.38,3.05,4.01
-beyerdynamic,Beyerdynamic DT 48 E (earpad holes covered),over-ear,Innerfidelity,,612,1.89,10.28,4.22,0.23,4.34,4.89
-beyerdynamic,Beyerdynamic DT 48 S (5 Ohm),over-ear,Innerfidelity,,612,-29.14,5.74,-4.61,-30.8,-0.19,-3.94
-beyerdynamic,Beyerdynamic DT 700 Pro X,over-ear,Kuulokenurkka,,261,3.0,6.04,4.93,1.1,-0.27,3.29
-beyerdynamic,Beyerdynamic DT 700 Pro X,over-ear,oratory1990,,521,3.16,6.37,3.88,1.69,0.1,1.59
-beyerdynamic,Beyerdynamic DT 700 Pro X,over-ear,Rtings,HMS II.3,383,1.68,7.03,9.66,-2.36,0.16,4.66
-beyerdynamic,Beyerdynamic DT 770 (Alpha earpads),over-ear,oratory1990,,521,5.03,4.52,-0.29,3.57,-1.74,-2.58
-beyerdynamic,Beyerdynamic DT 770 M,over-ear,oratory1990,,521,-0.87,2.75,-1.44,-2.33,-3.52,-3.73
-beyerdynamic,Beyerdynamic DT 770 Pro,over-ear,Auriculares Argentina,,68,2.12,6.78,8.74,0.91,-0.59,4.64
-beyerdynamic,Beyerdynamic DT 770 Pro,over-ear,oratory1990,,521,4.78,6.47,6.71,3.31,0.2,4.42
-beyerdynamic,Beyerdynamic DT 770 Pro,over-ear,Rtings,Bruel & Kjaer 5128,69,0.22,7.57,12.35,-4.11,-0.87,3.93
-beyerdynamic,Beyerdynamic DT 770 Pro (250 Ohm),over-ear,Auriculares Argentina,,68,2.12,6.78,8.74,0.91,-0.59,4.64
-beyerdynamic,Beyerdynamic DT 770 Pro (250 Ohm),over-ear,Headphone.com Legacy,,220,1.75,5.16,7.32,1.79,-1.48,5.83
-beyerdynamic,"Beyerdynamic DT 770 Pro (32 ohm Limited Edition, pleather earpads)",over-ear,Kuulokenurkka,,261,5.12,4.91,4.71,3.22,-1.39,3.07
-beyerdynamic,Beyerdynamic DT 770 Pro (32 Ohm),over-ear,Headphone.com Legacy,,220,5.08,7.1,8.0,5.12,0.46,6.51
-beyerdynamic,Beyerdynamic DT 770 Pro (32 ohm),over-ear,Super Review,,143,4.54,6.6,5.5,2.42,0.47,3.36
-beyerdynamic,Beyerdynamic DT 770 Pro (600 Ohm),over-ear,Headphone.com Legacy,,220,-1.02,4.87,7.56,-0.98,-1.77,6.07
-beyerdynamic,Beyerdynamic DT 770 Pro (600 Ohm),over-ear,Innerfidelity,,612,3.66,5.09,8.67,2.0,-0.85,9.35
-beyerdynamic,Beyerdynamic DT 770 Pro (80 Ohm),over-ear,Auriculares Argentina,,68,0.42,6.8,4.86,-0.79,-0.56,0.76
-beyerdynamic,Beyerdynamic DT 770 Pro (80 Ohm),over-ear,Kuulokenurkka,,261,2.07,7.18,5.03,0.17,0.87,3.39
-beyerdynamic,Beyerdynamic DT 770 Pro (Dekoni hybrid earpads),over-ear,oratory1990,,521,1.63,6.89,5.1,0.16,0.63,2.81
-beyerdynamic,Beyerdynamic DT 770 Pro (worn earpads),over-ear,oratory1990,,521,0.39,6.39,6.03,-1.08,0.13,3.74
-beyerdynamic,Beyerdynamic DT 880,over-ear,Auriculares Argentina,,68,-1.67,6.84,6.21,-2.88,-0.52,2.11
-beyerdynamic,Beyerdynamic DT 880,over-ear,oratory1990,,521,0.34,6.49,5.24,-1.13,0.22,2.95
-beyerdynamic,Beyerdynamic DT 880,over-ear,Rtings,HMS II.3,383,-1.73,8.02,9.36,-5.77,1.15,4.37
-beyerdynamic,Beyerdynamic DT 880 (250 Ohm),over-ear,Auriculares Argentina,,68,-2.0,7.33,6.76,-3.2,-0.03,2.65
-beyerdynamic,Beyerdynamic DT 880 (250 Ohm),over-ear,Headphone.com Legacy,,220,-1.12,7.58,6.59,-1.09,0.94,5.1
-beyerdynamic,Beyerdynamic DT 880 (250 Ohm),over-ear,Innerfidelity,,612,-1.24,6.4,5.89,-2.9,0.46,6.57
-beyerdynamic,Beyerdynamic DT 880 (32 Ohm),over-ear,Headphone.com Legacy,,220,-0.58,7.88,8.46,-0.55,1.24,6.97
-beyerdynamic,Beyerdynamic DT 880 (32 Ohm),over-ear,Innerfidelity,,612,-0.87,7.15,1.27,-2.53,1.21,1.95
-beyerdynamic,Beyerdynamic DT 880 (600 Ohm),over-ear,Headphone.com Legacy,,220,-0.76,6.43,6.06,-0.72,-0.21,4.57
-beyerdynamic,Beyerdynamic DT 880 (600 Ohm),over-ear,Innerfidelity,,612,-0.71,6.19,4.41,-2.37,0.25,5.09
-beyerdynamic,Beyerdynamic DT 880 (600 ohm),over-ear,Super Review,,143,-0.55,5.88,2.85,-2.66,-0.26,0.71
-beyerdynamic,Beyerdynamic DT 880 (worn earpads),over-ear,oratory1990,,521,-3.16,7.45,4.12,-4.63,1.18,1.83
-beyerdynamic,Beyerdynamic DT 880 2003 Edition,over-ear,oratory1990,,521,-0.72,8.41,4.99,-2.18,2.14,2.7
-beyerdynamic,Beyerdynamic DT 880 Black Edition,over-ear,oratory1990,,521,1.31,6.71,6.5,-0.15,0.44,4.21
-beyerdynamic,Beyerdynamic DT 880 Edition (600 Ohm),over-ear,oratory1990,,521,0.07,7.47,7.2,-1.4,1.21,4.91
-beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,Kuulokenurkka,,261,-0.99,6.41,5.11,-2.89,0.1,3.47
-beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,oratory1990,,521,0.18,5.72,4.37,-1.29,-0.55,2.08
-beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,Rtings,HMS II.3,383,0.69,5.1,6.18,-3.35,-1.77,1.18
-beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,Super Review,,143,-1.23,6.69,4.95,-3.35,0.55,2.81
-beyerdynamic,Beyerdynamic DT 990 (600 Ohm),over-ear,Headphone.com Legacy,,220,1.41,6.39,6.96,1.45,-0.25,5.46
-beyerdynamic,Beyerdynamic DT 990 (fresh earpads),over-ear,oratory1990,,521,4.21,10.34,9.78,2.75,4.08,7.49
-beyerdynamic,Beyerdynamic DT 990 (worn earpads),over-ear,oratory1990,,521,3.16,6.87,6.47,1.69,0.6,4.17
-beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,Auriculares Argentina,,68,2.88,9.44,8.56,1.67,2.08,4.46
-beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,Headphone.com Legacy,,220,3.69,8.57,8.08,3.72,1.94,6.59
-beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,oratory1990,,521,4.22,10.35,9.79,2.75,4.08,7.49
-beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,Rtings,Bruel & Kjaer 5128,69,2.2,8.85,10.4,-2.14,0.41,1.99
-beyerdynamic,Beyerdynamic DT 990 Pro (250 Ohm),over-ear,Auriculares Argentina,,68,-1.36,9.16,10.24,-2.56,1.79,6.14
-beyerdynamic,Beyerdynamic DT 990 Pro Black Edition,over-ear,Auriculares Argentina,,68,-1.36,9.16,10.24,-2.56,1.79,6.14
-beyerdynamic,Beyerdynamic DT1990 (Dekoni Elite velour earpads),over-ear,oratory1990,,521,2.07,5.8,5.44,0.61,-0.47,3.15
-beyerdynamic,Beyerdynamic DT770 Pro X Limited Edition,over-ear,Kuulokenurkka,,261,7.29,8.97,10.37,5.39,2.67,8.73
-beyerdynamic,Beyerdynamic DT770 Pro X Limited Edition,over-ear,oratory1990,,521,7.19,8.44,9.42,5.72,2.17,7.13
-beyerdynamic,Beyerdynamic DTX 300p,over-ear,Innerfidelity,,612,-7.07,-0.19,-4.55,-8.73,-6.13,-3.88
-beyerdynamic,Beyerdynamic DTX 350m,over-ear,Innerfidelity,,612,1.94,7.98,3.6,0.28,2.04,4.28
-beyerdynamic,Beyerdynamic DTX 350p,over-ear,oratory1990,,521,6.78,8.84,6.52,5.31,2.57,4.23
-beyerdynamic,Beyerdynamic ET1000,over-ear,oratory1990,,521,-4.43,8.71,0.41,-5.9,2.44,-1.88
-beyerdynamic,Beyerdynamic Lagoon,over-ear,oratory1990,,521,6.37,5.78,8.6,4.9,-0.49,6.31
-beyerdynamic,Beyerdynamic MMX 300,over-ear,oratory1990,,521,1.55,7.21,3.87,0.09,0.95,1.58
-beyerdynamic,Beyerdynamic MMX 300 (2nd Generation),over-ear,Rtings,Bruel & Kjaer 5128,69,3.41,8.29,13.12,-0.92,-0.14,4.71
-beyerdynamic,Beyerdynamic MMX 300 (Dekoni Choice leather earpads),over-ear,oratory1990,,521,4.06,3.94,3.38,2.6,-2.33,1.09
-beyerdynamic,Beyerdynamic MMX100,over-ear,oratory1990,,521,7.45,6.69,5.52,5.99,0.42,3.23
-beyerdynamic,Beyerdynamic MMX150,over-ear,oratory1990,,521,7.77,7.07,5.8,6.3,0.8,3.5
-beyerdynamic,Beyerdynamic T1,over-ear,Headphone.com Legacy,,220,-0.05,6.07,3.25,-0.01,-0.57,1.76
-beyerdynamic,Beyerdynamic T1,over-ear,Innerfidelity,,612,0.03,6.67,5.38,-1.63,0.74,6.05
-beyerdynamic,Beyerdynamic T1 (2nd Gen),over-ear,oratory1990,,521,0.49,4.49,5.09,-0.98,-1.78,2.8
-beyerdynamic,Beyerdynamic T1 (2nd Gen),over-ear,Rtings,HMS II.3,383,0.31,2.6,7.01,-3.73,-4.27,2.01
-beyerdynamic,Beyerdynamic T1 (3rd Gen),over-ear,oratory1990,,521,2.66,-3.4,-0.51,1.19,-9.67,-2.8
-beyerdynamic,Beyerdynamic T1 (sample 1),over-ear,Innerfidelity,,612,-0.6,5.77,6.54,-2.26,-0.17,7.21
-beyerdynamic,Beyerdynamic T1 (serial number 3964),over-ear,Innerfidelity,,612,0.66,7.58,4.21,-1.01,1.64,4.89
-beyerdynamic,Beyerdynamic T5 (3rd Gen),over-ear,oratory1990,,521,6.46,2.7,2.12,5.0,-3.57,-0.17
-beyerdynamic,Beyerdynamic T50p,over-ear,Headphone.com Legacy,,220,-3.53,-0.92,-0.21,-3.5,-7.56,-1.7
-beyerdynamic,Beyerdynamic T50p,over-ear,Innerfidelity,,612,-3.66,-4.85,-8.46,-5.32,-10.79,-7.78
-beyerdynamic,Beyerdynamic T50p (sample A),over-ear,Innerfidelity,,612,-3.14,-1.59,-7.84,-4.8,-7.53,-7.17
-beyerdynamic,Beyerdynamic T50p (sample B),over-ear,Innerfidelity,,612,-3.17,-8.79,-10.06,-4.83,-14.73,-9.38
-beyerdynamic,Beyerdynamic T50p (serial number 16912),over-ear,Innerfidelity,,612,-4.67,-4.17,-7.47,-6.33,-10.11,-6.79
-beyerdynamic,Beyerdynamic T51i,over-ear,Innerfidelity,,612,5.19,2.14,-1.39,3.53,-3.79,-0.71
-beyerdynamic,Beyerdynamic T5p,over-ear,Headphone.com Legacy,,220,2.57,8.98,0.78,2.61,2.34,-0.71
-beyerdynamic,Beyerdynamic T5p,over-ear,HypetheSonics,,33,-6.47,3.64,6.45,-6.95,-4.16,0.12
-beyerdynamic,Beyerdynamic T5p,over-ear,Innerfidelity,,612,2.71,6.9,2.49,1.05,0.96,3.17
-beyerdynamic,Beyerdynamic T5p (sample 1),over-ear,Innerfidelity,,612,3.34,7.41,2.25,1.68,1.48,2.92
-beyerdynamic,Beyerdynamic T5p (serial number 2866),over-ear,Innerfidelity,,612,2.09,6.38,2.74,0.43,0.45,3.41
-beyerdynamic,Beyerdynamic T70,over-ear,Headphone.com Legacy,,220,0.43,3.64,2.78,0.46,-3.0,1.29
-beyerdynamic,Beyerdynamic T70,over-ear,oratory1990,,521,0.11,6.36,7.35,-1.35,0.09,5.06
-beyerdynamic,Beyerdynamic T70 (sample 1),over-ear,Innerfidelity,,612,-1.37,4.0,4.17,-3.03,-1.94,4.84
-beyerdynamic,Beyerdynamic T70 (serial number 01111),over-ear,Innerfidelity,,612,-0.27,3.05,2.1,-1.93,-2.89,2.78
-beyerdynamic,Beyerdynamic T70p,over-ear,Headphone.com Legacy,,220,1.11,3.68,3.96,1.14,-2.96,2.47
-beyerdynamic,Beyerdynamic T90,over-ear,Headphone.com Legacy,,220,0.61,9.54,8.27,0.65,2.9,6.78
-beyerdynamic,Beyerdynamic T90,over-ear,Innerfidelity,,612,-0.22,9.27,8.19,-1.88,3.33,8.87
-beyerdynamic,Beyerdynamic TYGR 300,over-ear,oratory1990,,521,3.43,7.93,5.55,1.97,1.67,3.26
-beyerdynamic,Beyerdynamic Xelento,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,8.02,8.7,5.71,3.08,-0.72,-0.1
-beyerdynamic,Beyerdynamic Xelento,in-ear,oratory1990,,212,9.38,5.47,3.9,3.58,-0.95,0.25
-beyerdynamic,Beyerdynamic Xelento (2nd Gen),in-ear,Harpo,,185,8.04,1.96,3.29,1.15,-5.63,-1.03
-beyerdynamic,Beyerdynamic Xelento (2nd Gen),in-ear,HypetheSonics,GRAS RA0045,152,6.96,1.4,3.01,1.16,-4.32,-1.2
-beyerdynamic,Beyerdynamic Xelento Wireless,in-ear,Kazi,,142,8.67,7.48,5.36,2.0,0.83,1.09
-Shure,Shure AONIC 50,over-ear,oratory1990,,521,5.36,12.75,7.89,3.9,6.48,5.59
-Shure,Shure AONIC 50,over-ear,Rtings,HMS II.3,383,4.34,11.18,8.65,0.29,4.31,3.65
-Shure,Shure AONIC 50,over-ear,Super Review,,143,7.44,12.99,8.62,5.33,6.85,6.48
-Shure,Shure AONIC 50 Gen 2,over-ear,Rtings,HMS II.3,383,4.6,10.66,10.56,0.56,3.79,5.56
-Shure,Shure KSE1200,in-ear,oratory1990,,212,5.27,2.34,5.24,-0.53,-4.07,1.58
-Shure,Shure KSE1500,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,3.48,4.8,5.81,-1.45,-4.62,-0.0
-Shure,Shure KSE1500,in-ear,oratory1990,,212,5.82,4.47,5.15,0.02,-1.94,1.5
-Shure,Shure SE110,in-ear,Headphone.com Legacy,,88,-0.98,4.39,-6.93,-6.03,-0.87,-5.97
-Shure,Shure SE112,in-ear,oratory1990,,212,6.22,5.95,-5.11,0.42,-0.46,-8.76
-Shure,Shure SE210,in-ear,Headphone.com Legacy,,88,-1.75,5.67,1.95,-6.79,0.4,2.91
-Shure,Shure SE215,in-ear,Headphone.com Legacy,,88,6.77,7.85,-2.16,1.73,2.59,-1.19
-Shure,Shure SE215,in-ear,Innerfidelity,,306,6.63,7.67,-1.35,0.67,2.47,-0.87
-Shure,Shure SE215,in-ear,oratory1990,,212,7.09,7.24,2.28,1.29,0.83,-1.37
-Shure,Shure SE215,in-ear,Rtings,HMS II.3,271,5.24,7.15,-1.29,-2.92,-1.6,-7.1
-Shure,Shure SE215,in-ear,Super Review,,713,6.19,4.2,-0.28,0.08,-2.03,-4.4
-Shure,Shure SE310,in-ear,Headphone.com Legacy,,88,-0.32,4.92,-4.04,-5.36,-0.34,-3.08
-Shure,Shure SE315,in-ear,Headphone.com Legacy,,88,0.49,2.44,-5.09,-4.55,-2.83,-4.13
-Shure,Shure SE315,in-ear,Innerfidelity,,306,0.41,3.46,-5.08,-5.55,-1.74,-4.59
-Shure,Shure SE315,in-ear,Rtings,HMS II.3,271,0.29,2.34,-5.77,-7.87,-6.41,-11.58
-Shure,Shure SE420,in-ear,Headphone.com Legacy,,88,0.19,5.59,-5.39,-4.85,0.33,-4.42
-Shure,Shure SE425,in-ear,Headphone.com Legacy,,88,-0.39,5.61,-1.32,-5.43,0.34,-0.36
-Shure,Shure SE425,in-ear,Innerfidelity,,306,0.04,5.92,-2.23,-5.92,0.73,-1.75
-Shure,Shure SE425,in-ear,Rtings,HMS II.3,271,-0.36,6.85,0.64,-8.52,-1.9,-5.17
-Shure,Shure SE530,in-ear,Headphone.com Legacy,,88,0.52,4.82,-3.62,-4.53,-0.45,-2.66
-Shure,Shure SE530,in-ear,Innerfidelity,,306,1.51,3.32,-3.79,-4.45,-1.88,-3.31
-Shure,Shure SE535,in-ear,Headphone.com Legacy,,88,0.19,2.2,-2.03,-4.85,-3.06,-1.07
-Shure,Shure SE535,in-ear,Innerfidelity,,306,0.2,2.41,-4.7,-5.75,-2.79,-4.22
-Shure,Shure SE535,in-ear,oratory1990,,212,0.66,2.42,-1.62,-5.14,-3.99,-5.27
-Shure,Shure SE846,in-ear,oratory1990,,212,4.55,5.86,2.35,-1.25,-0.55,-1.3
-Shure,Shure SE846 (black),in-ear,Headphone.com Legacy,,88,6.4,1.35,-6.55,1.35,-3.92,-5.59
-Shure,Shure SE846 (black),in-ear,Innerfidelity,,306,6.14,0.8,-6.09,0.19,-4.4,-5.61
-Shure,Shure SE846 (blue),in-ear,Headphone.com Legacy,,88,5.09,1.85,-5.99,0.05,-3.42,-5.03
-Shure,Shure SE846 (blue),in-ear,Innerfidelity,,306,5.41,2.65,-3.26,-0.55,-2.54,-2.78
-Shure,Shure SE846 (white),in-ear,Headphone.com Legacy,,88,4.6,4.18,-0.59,-0.44,-1.09,0.37
-Shure,Shure SE846 (white),in-ear,Innerfidelity,,306,4.75,4.49,-0.02,-1.2,-0.71,0.46
-Shure,Shure SE846 (white),in-ear,oratory1990,,212,4.31,5.2,2.44,-1.49,-1.22,-1.21
-Shure,Shure SRH1440,over-ear,Headphone.com Legacy,,220,-4.06,14.63,6.38,-4.02,7.99,4.89
-Shure,Shure SRH1440,over-ear,Innerfidelity,,612,-2.98,14.28,5.61,-4.64,8.34,6.28
-Shure,Shure SRH1540,over-ear,Headphone.com Legacy,,220,5.17,6.83,2.83,5.21,0.19,1.33
-Shure,Shure SRH1540,over-ear,Innerfidelity,,612,6.98,7.69,2.82,5.32,1.76,3.49
-Shure,Shure SRH1540,over-ear,oratory1990,,521,6.3,8.36,2.83,4.84,2.09,0.54
-Shure,Shure SRH1840,over-ear,Auriculares Argentina,,68,-1.37,10.68,4.61,-2.58,3.31,0.51
-Shure,Shure SRH1840,over-ear,Headphone.com Legacy,,220,-3.01,12.16,4.44,-2.98,5.52,2.94
-Shure,Shure SRH1840,over-ear,Innerfidelity,,612,-2.38,11.96,4.42,-4.04,6.02,5.09
-Shure,Shure SRH1840,over-ear,oratory1990,,521,-0.37,11.29,5.25,-1.83,5.03,2.96
-Shure,Shure SRH240,over-ear,Headphone.com Legacy,,220,-9.57,7.71,-3.44,-9.53,1.07,-4.93
-Shure,Shure SRH240,over-ear,Rtings,HMS II.3,383,-2.79,4.99,-0.58,-6.83,-1.88,-5.58
-Shure,Shure SRH440,over-ear,Auriculares Argentina,,68,3.94,7.11,5.77,2.74,-0.25,1.67
-Shure,Shure SRH440,over-ear,Filk,,122,-1.22,4.26,5.03,-4.82,-2.48,0.91
-Shure,Shure SRH440,over-ear,Headphone.com Legacy,,220,-5.54,6.4,1.01,-5.51,-0.24,-0.48
-Shure,Shure SRH440,over-ear,Innerfidelity,,612,0.13,6.71,0.66,-1.54,0.78,1.34
-Shure,Shure SRH440,over-ear,oratory1990,,521,2.32,7.06,5.67,0.86,0.79,3.38
-Shure,Shure SRH440,over-ear,Rtings,HMS II.3,383,0.14,7.14,5.47,-3.9,0.27,0.47
-Shure,Shure SRH440A,over-ear,oratory1990,,521,6.7,6.27,4.51,5.23,0.0,2.22
-Shure,Shure SRH750DJ,over-ear,Headphone.com Legacy,,220,6.34,10.22,2.29,6.38,3.58,0.8
-Shure,Shure SRH750DJ,over-ear,Innerfidelity,,612,-1.76,8.38,-0.87,-3.42,2.44,-0.2
-Shure,Shure SRH840,over-ear,Headphone.com Legacy,,220,4.01,8.93,3.08,4.05,2.3,1.58
-Shure,Shure SRH840,over-ear,Innerfidelity,,612,1.47,8.61,-0.19,-0.19,2.68,0.49
-Shure,Shure SRH840,over-ear,oratory1990,,521,3.67,9.85,6.54,2.2,3.59,4.24
-Shure,Shure SRH840A,over-ear,oratory1990,,521,6.55,7.57,5.37,5.08,1.3,3.08
-Shure,Shure SRH940,over-ear,Headphone.com Legacy,,220,-2.24,7.97,2.62,-2.21,1.34,1.12
-Shure,Shure SRH940,over-ear,Innerfidelity,,612,-2.5,8.38,3.8,-4.16,2.45,4.47
-Sony,Sony DR-Z7,over-ear,Innerfidelity,,612,-3.84,10.37,-8.2,-5.5,4.43,-7.52
-Sony,Sony Float Run,earbud,Rtings,HMS II.3,22,-16.48,7.6,3.56,-9.19,-0.06,-0.41
-Sony,Sony h.ear on,over-ear,Rtings,HMS II.3,383,6.42,5.19,3.43,2.37,-1.68,-1.57
-Sony,Sony IER-M7,in-ear,oratory1990,,212,5.04,4.59,-0.96,-0.76,-1.83,-4.61
-Sony,Sony IER-M9,in-ear,freeryder05,,65,6.46,4.15,1.22,0.79,-1.7,-2.54
-Sony,Sony IER-M9,in-ear,HypetheSonics,GRAS RA0045,152,5.74,3.4,-0.88,-0.06,-2.32,-5.09
-Sony,Sony IER-M9,in-ear,oratory1990,,212,5.68,5.37,2.13,-0.12,-1.04,-1.52
-Sony,Sony IER-M9,in-ear,ToneDeafMonk,,433,5.15,5.23,1.47,-0.87,-2.6,-2.74
-Sony,Sony IER-NW510N,in-ear,Super Review,,713,11.27,3.31,1.83,5.16,-2.92,-2.29
-Sony,Sony IER-Z1R,in-ear,freeryder05,,65,7.72,5.79,6.55,2.05,-0.07,2.8
-Sony,Sony IER-Z1R,in-ear,HypetheSonics,GRAS RA0045,152,6.52,5.73,5.87,0.72,0.01,1.66
-Sony,Sony IER-Z1R,in-ear,oratory1990,,212,6.25,5.9,4.26,0.45,-0.51,0.61
-Sony,Sony IER-Z1R,in-ear,Super Review,,713,7.35,4.57,5.45,1.24,-1.66,1.33
-Sony,Sony IER-Z1R (AZLA Sedna eartips),in-ear,Super Review,,713,6.95,4.73,6.0,0.84,-1.5,1.88
-Sony,Sony IER-Z1R (Symbio eartips),in-ear,Super Review,,713,6.55,4.79,5.79,0.43,-1.44,1.67
-Sony,Sony INZONE Buds,in-ear,Rtings,Bruel & Kjaer 5128,44,5.04,9.72,7.25,-0.32,0.47,0.79
-Sony,Sony INZONE H3,over-ear,Rtings,HMS II.3,383,2.92,4.9,7.46,-1.13,-1.97,2.46
-Sony,Sony INZONE H7,over-ear,Rtings,HMS II.3,383,3.61,5.3,7.2,-0.43,-1.57,2.2
-Sony,Sony INZONE H9,over-ear,Rtings,HMS II.3,383,6.1,5.41,6.59,2.06,-1.46,1.59
-Sony,Sony LinkBuds,earbud,Rtings,HMS II.3,22,-16.37,5.16,-4.08,-9.08,-2.5,-8.05
-Sony,Sony LinkBuds Fit,in-ear,DHRME,,98,3.93,5.85,4.16,-1.78,-1.05,-0.43
-Sony,Sony LinkBuds S,in-ear,HypetheSonics,GRAS RA0045,152,3.54,5.58,1.42,-2.26,-0.14,-2.79
-Sony,Sony LinkBuds S,in-ear,Rtings,Bruel & Kjaer 5128,44,5.07,8.22,1.23,-0.29,-1.04,-5.23
-Sony,Sony LinkBuds S (ANC Off),in-ear,DHRME,,98,4.46,5.16,1.32,-1.25,-1.73,-3.27
-Sony,Sony LinkBuds S (ANC on),in-ear,DHRME,,98,4.17,5.66,1.83,-1.54,-1.23,-2.76
-Sony,Sony MDR-1000X,over-ear,oratory1990,,521,4.36,8.27,5.28,2.89,2.0,2.99
-Sony,Sony MDR-1000X,over-ear,Rtings,HMS II.3,383,4.0,6.84,4.86,-0.04,-0.03,-0.14
-Sony,"Sony MDR-1000X (wired, ANC off)",over-ear,Innerfidelity,,612,8.19,7.23,2.63,6.53,1.29,3.31
-Sony,"Sony MDR-1000X (wired, ANC on)",over-ear,Innerfidelity,,612,4.52,9.11,5.25,2.86,3.17,5.93
-Sony,"Sony MDR-1000X (wireless, ANC off)",over-ear,Innerfidelity,,612,6.0,9.4,5.24,4.34,3.46,5.91
-Sony,"Sony MDR-1000X (wireless, ANC on)",over-ear,Innerfidelity,,612,4.14,9.46,5.32,2.48,3.52,6.0
-Sony,Sony MDR-1A,over-ear,Rtings,HMS II.3,383,6.03,7.7,6.28,1.98,0.83,1.29
-Sony,Sony MDR-1R,over-ear,Innerfidelity,,612,3.31,4.42,-3.9,1.65,-1.52,-3.23
-Sony,Sony MDR-1RBT,over-ear,Innerfidelity,,612,11.21,11.81,2.15,9.55,5.87,2.83
-Sony,Sony MDR-7502,over-ear,Headphone.com Legacy,,220,-21.73,8.13,-9.8,-21.69,1.5,-11.3
-Sony,Sony MDR-7502,over-ear,Innerfidelity,,612,-5.01,7.53,-2.84,-6.67,1.59,-2.16
-Sony,Sony MDR-7505,over-ear,Headphone.com Legacy,,220,-6.94,7.62,-1.53,-6.91,0.98,-3.03
-Sony,Sony MDR-7505,over-ear,Innerfidelity,,612,-5.72,5.68,-3.53,-7.38,-0.26,-2.85
-Sony,Sony MDR-7506,over-ear,Headphone.com Legacy,,220,-4.5,8.55,2.12,-4.47,1.91,0.63
-Sony,Sony MDR-7506,over-ear,oratory1990,,521,3.48,11.28,7.81,2.02,5.01,5.52
-Sony,Sony MDR-7506,over-ear,Rtings,HMS II.3,383,5.69,11.05,5.27,1.65,4.18,0.27
-Sony,Sony MDR-7506,over-ear,Super Review,,143,4.17,9.46,8.28,2.05,3.32,6.14
-Sony,Sony MDR-7509HD,over-ear,Headphone.com Legacy,,220,-11.65,3.07,-0.46,-11.62,-3.57,-1.95
-Sony,Sony MDR-7509HD,over-ear,Innerfidelity,,612,-4.12,4.71,-0.89,-5.78,-1.23,-0.21
-Sony,Sony MDR-7520,over-ear,Innerfidelity,,612,6.99,9.21,3.17,5.33,3.28,3.85
-Sony,Sony MDR-7520,over-ear,Rtings,HMS II.3,383,6.85,9.12,7.55,2.81,2.25,2.55
-Sony,Sony MDR-7550,in-ear,Headphone.com Legacy,,88,0.66,4.53,-2.02,-4.38,-0.74,-1.06
-Sony,Sony MDR-7550,in-ear,Innerfidelity,,306,0.99,4.09,-1.08,-4.96,-1.1,-0.6
-Sony,Sony MDR-7550,in-ear,oratory1990,,212,1.08,1.96,2.79,-4.72,-4.45,-0.86
-Sony,Sony MDR-AS40EX,in-ear,Headphone.com Legacy,,88,5.55,5.74,3.6,0.5,0.47,4.56
-Sony,Sony MDR-AS50G,in-ear,Headphone.com Legacy,,88,5.39,4.4,4.07,0.35,-0.86,5.03
-Sony,Sony MDR-AS800,in-ear,Super Review,,713,6.74,5.05,4.21,0.62,-1.18,0.09
-Sony,Sony MDR-CD3000,over-ear,Innerfidelity,,612,-1.98,6.28,2.14,-3.64,0.34,2.82
-Sony,Sony MDR-CD900ST,over-ear,oratory1990,,521,-1.44,4.16,-2.22,-2.91,-2.11,-4.51
-Sony,Sony MDR-CD900ST,over-ear,Super Review,,143,-1.56,4.14,-0.17,-3.67,-1.99,-2.31
-Sony,Sony MDR-D77 Eggo,over-ear,Innerfidelity,,612,0.38,5.62,-3.52,-1.28,-0.32,-2.84
-Sony,Sony MDR-DS3000,over-ear,Headphone.com Legacy,,220,-5.09,11.56,2.31,-5.05,4.92,0.82
-Sony,Sony MDR-DS6000,over-ear,Headphone.com Legacy,,220,-1.58,5.87,-5.69,-1.55,-0.76,-7.19
-Sony,Sony MDR-EX10,in-ear,oratory1990,,212,9.98,7.23,3.07,4.18,0.82,-0.58
-Sony,Sony MDR-EX1000,in-ear,Innerfidelity,,306,1.08,5.71,4.09,-4.87,0.52,4.58
-Sony,Sony MDR-EX1000,in-ear,RikudouGoku,,200,2.29,3.1,6.15,-5.1,-4.49,1.94
-Sony,Sony MDR-EX15LP,in-ear,kr0mka,,88,4.52,8.62,8.6,-1.26,1.11,4.13
-Sony,Sony MDR-EX15LP,in-ear,oratory1990,,212,8.69,8.58,4.12,2.89,2.16,0.47
-Sony,Sony MDR-EX15LP,in-ear,Super Review,,713,5.59,9.38,9.14,-0.53,3.15,5.02
-Sony,Sony MDR-EX15LP (BGVP W01 eartips),in-ear,kr0mka,,88,4.47,8.46,8.62,-1.31,0.95,4.15
-Sony,Sony MDR-EX15LP (Moondrop KXXS),in-ear,kr0mka,,88,4.46,8.88,9.09,-1.31,1.37,4.62
-Sony,Sony MDR-EX15LP (SpinFit CP100 eartips),in-ear,kr0mka,,88,4.16,8.91,8.93,-1.62,1.4,4.46
-Sony,Sony MDR-EX56LP,in-ear,Headphone.com Legacy,,88,7.43,4.74,-3.94,2.39,-0.53,-2.97
-Sony,Sony MDR-EX57LP,in-ear,Headphone.com Legacy,,88,4.78,9.71,1.08,-0.26,4.44,2.05
-Sony,Sony MDR-EX600,in-ear,Innerfidelity,,306,0.21,3.43,1.56,-5.75,-1.77,2.04
-Sony,Sony MDR-EX800ST,in-ear,RikudouGoku,,200,2.14,0.1,3.08,-5.25,-7.49,-1.13
-Sony,Sony MDR-F1,over-ear,oratory1990,,521,-6.03,5.42,-3.71,-7.49,-0.85,-6.0
-Sony,Sony MDR-G75,over-ear,Headphone.com Legacy,,220,0.9,5.99,-3.13,0.93,-0.65,-4.63
-Sony,Sony MDR-M1,over-ear,Kuulokenurkka,,261,6.64,4.88,1.54,4.74,-1.42,-0.1
-Sony,Sony MDR-MA900,over-ear,oratory1990,,521,-0.39,6.27,1.92,-1.86,0.0,-0.37
-Sony,Sony MDR-MV1,over-ear,oratory1990,,521,3.34,5.68,6.86,1.88,-0.59,4.57
-Sony,Sony MDR-MV1,over-ear,Rtings,HMS II.3,383,2.65,5.8,8.57,-1.4,-1.07,3.57
-Sony,Sony MDR-MV1,over-ear,Super Review,,143,3.75,5.02,5.4,1.64,-1.12,3.26
-Sony,Sony MDR-Q68LW,over-ear,Headphone.com Legacy,,220,-2.45,11.98,0.11,-2.41,5.34,-1.39
-Sony,Sony MDR-R10,over-ear,oratory1990,,521,-4.44,4.59,3.63,-5.91,-1.67,1.34
-Sony,Sony MDR-SA3000,over-ear,Innerfidelity,,612,-4.68,5.37,0.57,-6.34,-0.57,1.25
-Sony,Sony MDR-SA5000,over-ear,Headphone.com Legacy,,220,-3.99,12.34,3.63,-3.95,5.71,2.14
-Sony,Sony MDR-SA5000,over-ear,Innerfidelity,,612,-1.76,8.17,0.8,-3.42,2.23,1.47
-Sony,Sony MDR-V500,over-ear,Headphone.com Legacy,,220,-7.09,12.35,2.76,-7.06,5.71,1.26
-Sony,Sony MDR-V6,over-ear,Headphone.com Legacy,,220,-0.5,11.87,5.3,-0.47,5.24,3.81
-Sony,Sony MDR-V6,over-ear,Innerfidelity,,612,-1.77,11.52,3.05,-3.43,5.58,3.73
-Sony,Sony MDR-V6,over-ear,Super Review,,143,2.67,6.78,5.01,0.55,0.64,2.87
-Sony,Sony MDR-V6 (Yaxi earpads),over-ear,Super Review,,143,3.07,6.53,4.04,0.95,0.39,1.9
-Sony,Sony MDR-V600,over-ear,Innerfidelity,,612,-2.11,0.82,-5.39,-3.77,-5.12,-4.72
-Sony,Sony MDR-V700,over-ear,Headphone.com Legacy,,220,-2.47,9.75,1.4,-2.43,3.11,-0.1
-Sony,Sony MDR-XB1000,over-ear,Innerfidelity,,612,7.56,7.67,-1.44,5.9,1.73,-0.76
-Sony,Sony MDR-XB300,over-ear,Headphone.com Legacy,,220,7.8,8.75,-2.66,7.83,2.11,-4.15
-Sony,Sony MDR-XB300,over-ear,Innerfidelity,,612,9.73,9.11,-1.93,8.07,3.17,-1.26
-Sony,Sony MDR-XB41EX,in-ear,Harpo,,185,10.51,7.22,5.55,3.63,-0.37,1.23
-Sony,Sony MDR-XB50,in-ear,oratory1990,,212,10.26,4.83,4.69,4.46,-1.58,1.04
-Sony,Sony MDR-XB500,over-ear,Headphone.com Legacy,,220,5.36,-1.12,-2.69,5.39,-7.76,-4.18
-Sony,Sony MDR-XB500,over-ear,Innerfidelity,,612,4.91,0.67,-1.66,3.25,-5.27,-0.98
-Sony,Sony MDR-XB50AP,in-ear,Rtings,HMS II.3,271,10.26,4.83,4.76,2.1,-3.92,-1.05
-Sony,Sony MDR-XB55AP,in-ear,kr0mka,,88,8.85,2.02,4.65,3.07,-5.49,0.18
-Sony,Sony MDR-XB700,over-ear,Headphone.com Legacy,,220,12.69,10.13,6.88,12.72,3.49,5.39
-Sony,Sony MDR-XB700,over-ear,Innerfidelity,,612,11.11,9.65,5.89,9.45,3.72,6.57
-Sony,Sony MDR-XB75AP,in-ear,RikudouGoku,,200,10.54,3.19,5.08,3.15,-4.41,0.87
-Sony,Sony MDR-XB80BS,in-ear,oratory1990,,212,7.19,4.6,3.03,1.39,-1.81,-0.62
-Sony,Sony MDR-XB950B1,over-ear,Rtings,HMS II.3,383,10.15,0.51,-3.5,6.11,-6.36,-8.5
-Sony,Sony MDR-XB950N1,over-ear,Rtings,HMS II.3,383,9.65,-0.19,-3.33,5.6,-7.06,-8.33
-Sony,Sony MDR-Z1000,over-ear,Headphone.com Legacy,,220,-3.87,3.41,-0.5,-3.84,-3.23,-2.0
-Sony,Sony MDR-Z1R,over-ear,HypetheSonics,,33,0.76,6.85,5.01,0.28,-0.95,-1.33
-Sony,Sony MDR-Z1R,over-ear,Innerfidelity,,612,5.71,4.85,2.39,4.05,-1.09,3.07
-Sony,Sony MDR-Z1R,over-ear,oratory1990,,521,5.17,5.36,1.15,3.7,-0.91,-1.14
-Sony,Sony MDR-Z7,over-ear,Innerfidelity,,612,4.38,8.44,1.27,2.72,2.5,1.94
-Sony,Sony MDR-Z7,over-ear,oratory1990,,521,4.04,5.88,3.68,2.58,-0.39,1.39
-Sony,Sony MDR-Z7M2,over-ear,HypetheSonics,,33,1.4,6.22,6.49,0.92,-1.58,0.16
-Sony,Sony MDR-Z7M2,over-ear,oratory1990,,521,4.73,4.61,2.5,3.26,-1.66,0.21
-Sony,Sony MDR-ZX1000,over-ear,Innerfidelity,,612,-2.94,4.97,0.65,-4.6,-0.97,1.33
-Sony,Sony MDR-ZX110,over-ear,Auriculares Argentina,,68,2.2,13.91,11.14,0.99,6.55,7.04
-Sony,Sony MDR-ZX110NC,over-ear,Rtings,HMS II.3,383,5.45,2.95,4.21,1.41,-3.92,-0.79
-Sony,Sony MDR-ZX310,over-ear,oratory1990,,521,-2.96,6.62,0.26,-4.43,0.35,-2.03
-Sony,Sony MDR-ZX700,over-ear,Headphone.com Legacy,,220,-4.21,6.39,2.54,-4.18,-0.25,1.05
-Sony,Sony MDR-ZX700,over-ear,Innerfidelity,,612,0.07,5.55,2.0,-1.59,-0.38,2.67
-Sony,Sony MDR-ZX770BN,over-ear,Rtings,HMS II.3,383,7.42,11.38,8.84,3.37,4.51,3.85
-Sony,Sony MH1,in-ear,oratory1990,,212,8.1,5.73,2.29,2.3,-0.68,-1.36
-Sony,Sony MH1,in-ear,Super Review,,713,9.96,6.03,3.57,3.85,-0.2,-0.55
-Sony,Sony MH1C,in-ear,Innerfidelity,,306,9.5,6.66,-3.45,3.55,1.47,-2.97
-Sony,Sony MH750,in-ear,oratory1990,,212,8.3,10.49,5.64,2.5,4.07,1.99
-Sony,Sony MH750,in-ear,RikudouGoku,,200,8.27,9.7,5.11,0.88,2.1,0.9
-Sony,Sony MH755,in-ear,HypetheSonics,GRAS RA0045,152,9.53,8.32,2.53,3.73,2.6,-1.68
-Sony,Sony MH755,in-ear,oratory1990,,212,8.25,9.92,5.11,2.45,3.51,1.46
-Sony,Sony MH755,in-ear,RikudouGoku,,200,9.58,9.3,4.15,2.19,1.71,-0.06
-Sony,Sony MH755,in-ear,Rtings,HMS II.3,271,9.05,10.74,6.18,0.89,1.99,0.37
-Sony,Sony MH755,in-ear,Super Review,,713,9.52,8.02,5.33,3.41,1.79,1.21
-Sony,Sony PULSE 3D,over-ear,oratory1990,,521,2.8,5.34,-2.43,1.34,-0.93,-4.72
-Sony,Sony PULSE 3D,over-ear,Rtings,HMS II.3,383,1.27,5.58,-1.67,-2.77,-1.29,-6.67
-Sony,Sony Pulse Elite,over-ear,oratory1990,,521,3.9,8.07,4.02,2.43,1.81,1.73
-Sony,Sony Pulse Elite,over-ear,Rtings,Bruel & Kjaer 5128,69,5.43,7.2,12.82,1.1,-1.23,4.41
-Sony,Sony PULSE Explore,in-ear,oratory1990,,212,7.03,8.1,4.43,1.23,1.68,0.78
-Sony,Sony PULSE Explore,in-ear,Rtings,Bruel & Kjaer 5128,44,6.13,9.21,4.18,0.77,-0.04,-2.28
-Sony,Sony ULT WEAR,over-ear,Kuulokenurkka,,261,9.6,2.21,-0.98,7.7,-4.1,-2.62
-Sony,Sony ULT WEAR,over-ear,Rtings,Bruel & Kjaer 5128,69,9.26,3.19,6.24,4.92,-5.25,-2.17
-Sony,Sony ULT WEAR (passive),over-ear,Kuulokenurkka,,261,6.07,-0.28,0.08,4.17,-6.59,-1.56
-Sony,Sony WF-1000X,in-ear,oratory1990,,212,4.7,5.73,1.84,-1.1,-0.68,-1.81
-Sony,Sony WF-1000X,in-ear,Rtings,HMS II.3,271,3.89,5.93,1.95,-4.27,-2.82,-3.86
-Sony,Sony WF-1000XM3,in-ear,HypetheSonics,GRAS RA0045,152,5.87,6.08,4.98,0.07,0.36,0.77
-Sony,Sony WF-1000XM3,in-ear,oratory1990,,212,4.43,6.62,3.0,-1.37,0.21,-0.65
-Sony,Sony WF-1000XM3,in-ear,RikudouGoku,,200,7.14,5.05,3.69,-0.25,-2.55,-0.52
-Sony,Sony WF-1000XM3,in-ear,Rtings,HMS II.3,271,5.66,8.09,5.53,-2.5,-0.66,-0.28
-Sony,Sony WF-1000XM3,in-ear,Super Review,,713,6.09,5.32,5.92,-0.02,-0.91,1.8
-Sony,Sony WF-1000XM4,in-ear,Auriculares Argentina,,15,3.41,5.88,1.18,-1.4,-2.16,-0.77
-Sony,Sony WF-1000XM4,in-ear,HypetheSonics,GRAS RA0045,152,4.53,4.91,0.22,-1.27,-0.81,-3.98
-Sony,Sony WF-1000XM4,in-ear,oratory1990,,212,5.29,4.03,-4.37,-0.51,-2.38,-8.02
-Sony,Sony WF-1000XM4,in-ear,Rtings,HMS II.3,271,4.78,5.22,-4.36,-3.38,-3.53,-10.17
-Sony,Sony WF-1000XM4 (ANC off),in-ear,Super Review,,713,5.66,2.44,-5.07,-0.45,-3.79,-9.19
-Sony,Sony WF-1000XM4 (ANC on),in-ear,Super Review,,713,5.24,2.64,-4.14,-0.87,-3.59,-8.26
-Sony,Sony WF-1000XM4 (AZLA Sedna Light Short eartips),in-ear,Super Review,,713,4.73,2.42,-3.61,-1.38,-3.81,-7.73
-Sony,Sony WF-1000XM4 (Bass Boost preset),in-ear,Super Review,,713,10.43,4.62,1.8,4.31,-1.61,-2.32
-Sony,Sony WF-1000XM4 (Bright preset),in-ear,Super Review,,713,1.22,7.49,5.0,-4.9,1.26,0.88
-Sony,Sony WF-1000XM4 (EQ off),in-ear,Super Review,,713,4.83,4.34,1.52,-1.28,-1.89,-2.6
-Sony,Sony WF-1000XM4 (Excited preset),in-ear,Super Review,,713,11.36,6.24,5.31,5.25,0.01,1.19
-Sony,Sony WF-1000XM4 (Final Audio Type E eartips),in-ear,Super Review,,713,4.91,2.83,-3.83,-1.21,-3.4,-7.95
-Sony,Sony WF-1000XM4 (Mellow preset),in-ear,Super Review,,713,4.1,1.11,-3.84,-2.01,-5.12,-7.96
-Sony,Sony WF-1000XM4 (Relaxed preset),in-ear,Super Review,,713,-0.42,1.56,-5.87,-6.53,-4.67,-9.99
-Sony,Sony WF-1000XM4 (Sony WF-1000XM3 silicone eartips),in-ear,Super Review,,713,5.0,2.74,-4.14,-1.12,-3.49,-8.26
-Sony,Sony WF-1000XM4 (Speech preset),in-ear,Super Review,,713,-5.18,1.84,-2.24,-11.29,-4.39,-6.36
-Sony,Sony WF-1000XM4 (SpinFit eartips),in-ear,Super Review,,713,4.93,2.8,-3.14,-1.19,-3.43,-7.26
-Sony,Sony WF-1000XM4 (Tanchjim APB eartips),in-ear,Super Review,,713,4.84,2.27,-3.59,-1.27,-3.96,-7.71
-Sony,Sony WF-1000XM4 (Treble Boost preset),in-ear,Super Review,,713,4.55,7.65,7.14,-1.56,1.42,3.02
-Sony,Sony WF-1000XM4 (Vocal preset),in-ear,Super Review,,713,0.32,2.11,-0.75,-5.8,-4.12,-4.87
-Sony,Sony WF-1000XM5,in-ear,DHRME,,98,5.69,6.6,4.36,-0.02,-0.3,-0.23
-Sony,Sony WF-1000XM5,in-ear,Kazi,,142,6.93,5.64,4.41,0.26,-1.01,0.14
-Sony,Sony WF-1000XM5,in-ear,oratory1990,,212,6.02,7.95,3.5,0.22,1.54,-0.15
-Sony,Sony WF-1000XM5,in-ear,Rtings,Bruel & Kjaer 5128,44,6.86,9.96,4.99,1.5,0.71,-1.47
-Sony,Sony WF-1000XM5,in-ear,Super Review,,713,5.99,4.96,3.51,-0.13,-1.27,-0.61
-Sony,Sony WF-C500,in-ear,Kazi,,142,4.56,9.05,5.41,-2.11,2.4,1.14
-Sony,Sony WF-C500,in-ear,oratory1990,,212,6.06,10.38,4.63,0.26,3.96,0.98
-Sony,Sony WF-C500,in-ear,Rtings,HMS II.3,271,6.21,10.83,5.55,-1.95,2.08,-0.27
-Sony,Sony WF-C700N,in-ear,Rtings,HMS II.3,271,6.35,7.84,2.69,-1.81,-0.91,-3.12
-Sony,Sony WF-SP700N,in-ear,Rtings,HMS II.3,271,13.36,6.78,3.42,5.2,-1.97,-2.39
-Sony,Sony WF-SP800N,in-ear,Rtings,HMS II.3,271,10.37,3.76,1.46,2.21,-4.99,-4.35
-Sony,Sony WF-XB700,in-ear,oratory1990,,212,9.18,8.33,0.34,3.38,1.92,-3.31
-Sony,Sony WF-XB700,in-ear,Rtings,HMS II.3,271,9.77,9.9,3.91,1.61,1.15,-1.9
-Sony,Sony WH-1000XM2,over-ear,oratory1990,,521,6.04,10.49,5.92,4.57,4.22,3.63
-Sony,Sony WH-1000XM2,over-ear,Rtings,HMS II.3,383,6.11,11.03,5.83,2.07,4.16,0.83
-Sony,Sony WH-1000XM3,over-ear,oratory1990,,521,6.85,3.5,1.65,5.38,-2.76,-0.64
-Sony,Sony WH-1000XM3,over-ear,Rtings,HMS II.3,383,7.21,6.47,5.0,3.16,-0.4,0.0
-Sony,Sony WH-1000XM3,over-ear,Super Review,,143,7.42,3.89,1.72,5.31,-2.24,-0.43
-Sony,Sony WH-1000XM3 (ANC off),over-ear,Kuulokenurkka,,261,10.94,10.17,6.59,9.04,3.86,4.95
-Sony,Sony WH-1000XM3 (ANC on),over-ear,Kuulokenurkka,,261,7.18,3.95,1.63,5.28,-2.36,-0.01
-Sony,Sony WH-1000XM4,over-ear,oratory1990,,521,7.14,5.51,3.65,5.67,-0.76,1.36
-Sony,Sony WH-1000XM4,over-ear,Rtings,Bruel & Kjaer 5128,69,7.29,7.88,9.05,2.96,-0.56,0.63
-Sony,Sony WH-1000XM4 (ANC Off),over-ear,HypetheSonics,,33,7.8,10.08,9.62,7.32,2.28,3.28
-Sony,Sony WH-1000XM4 (ANC on),over-ear,HypetheSonics,,33,7.74,7.73,8.04,7.26,-0.07,1.71
-Sony,Sony WH-1000XM5,over-ear,oratory1990,,521,7.14,7.28,4.02,5.68,1.01,1.72
-Sony,Sony WH-1000XM5,over-ear,Rtings,Bruel & Kjaer 5128,69,7.05,9.82,7.28,2.72,1.39,-1.13
-Sony,Sony WH-1000XM5,over-ear,Super Review,,143,7.2,7.29,3.57,5.08,1.15,1.43
-Sony,Sony WH-1000XM6,over-ear,Kuulokenurkka,,261,6.16,8.92,0.12,4.26,2.61,-1.52
-Sony,Sony WH-1000XM6,over-ear,Super Review,,143,11.26,9.0,2.22,9.14,2.86,0.08
-Sony,Sony WH-1000XM6 (analog cable),over-ear,Super Review,,143,5.33,-1.41,-3.3,3.21,-7.54,-5.44
-Sony,Sony WH-CH400,over-ear,Rtings,HMS II.3,383,2.36,6.78,4.6,-1.68,-0.09,-0.4
-Sony,Sony WH-CH500,over-ear,Rtings,HMS II.3,383,6.0,5.8,4.45,1.95,-1.07,-0.55
-Sony,Sony WH-CH510,over-ear,oratory1990,,521,5.78,6.3,1.71,4.31,0.03,-0.58
-Sony,Sony WH-CH510,over-ear,Rtings,HMS II.3,383,5.05,5.96,1.41,1.0,-0.91,-3.59
-Sony,Sony WH-CH520,over-ear,Rtings,HMS II.3,383,3.04,6.39,1.02,-1.01,-0.48,-3.97
-Sony,Sony WH-CH700N,over-ear,Rtings,HMS II.3,383,5.32,12.07,8.38,1.27,5.19,3.38
-Sony,Sony WH-CH710N,over-ear,DHRME,,1,5.55,6.92,2.32,,,
-Sony,Sony WH-CH710N,over-ear,Rtings,HMS II.3,383,5.14,6.76,0.45,1.1,-0.12,-4.54
-Sony,Sony WH-CH720N,over-ear,Rtings,Bruel & Kjaer 5128,69,6.73,8.17,9.01,2.4,-0.26,0.6
-Sony,Sony WH-H900N,over-ear,oratory1990,,521,3.55,2.94,2.22,2.08,-3.32,-0.07
-Sony,Sony WH-H900N,over-ear,Rtings,HMS II.3,383,4.41,9.92,4.54,0.36,3.05,-0.46
-Sony,Sony WH-H910N,over-ear,Rtings,HMS II.3,383,6.2,7.24,6.3,2.15,0.37,1.3
-Sony,Sony WH-XB700,over-ear,Rtings,HMS II.3,383,10.83,8.05,5.36,6.79,1.18,0.36
-Sony,Sony WH-XB900N,over-ear,Rtings,HMS II.3,383,11.41,8.67,7.72,7.37,1.8,2.73
-Sony,Sony WH-XB910N,over-ear,Rtings,Bruel & Kjaer 5128,69,14.0,6.53,12.04,9.66,-1.9,3.63
-Sony,Sony WI-1000X,in-ear,oratory1990,,212,6.75,5.83,6.63,0.95,-0.59,2.97
-Sony,Sony WI-1000X,in-ear,Rtings,HMS II.3,271,4.37,6.9,4.67,-3.79,-1.85,-1.14
-Sony,Sony WI-1000XM2,in-ear,Rtings,HMS II.3,271,5.78,8.78,2.94,-2.38,0.03,-2.87
-Sony,Sony WI-C100,in-ear,Kazi,,142,4.73,6.38,0.72,-1.94,-0.27,-3.55
-Sony,Sony WI-C200,in-ear,Rtings,HMS II.3,271,8.47,10.17,5.23,0.31,1.41,-0.58
-Sony,Sony WI-C300,in-ear,Rtings,HMS II.3,271,5.36,9.97,3.17,-2.8,1.22,-2.64
-Sony,Sony WI-C310,in-ear,Rtings,HMS II.3,271,7.6,11.16,6.18,-0.56,2.4,0.37
-Sony,Sony WI-C400,in-ear,Rtings,HMS II.3,271,1.86,10.44,7.49,-6.3,1.69,1.68
-Sony,Sony WI-C600N,in-ear,Rtings,HMS II.3,271,5.16,3.81,2.33,-3.0,-4.94,-3.48
-Sony,Sony WI-SP500,in-ear,Rtings,HMS II.3,271,-4.01,3.19,3.79,-12.17,-5.56,-2.03
-Sony,Sony WI-SP600N,in-ear,Rtings,HMS II.3,271,12.8,5.97,1.35,4.64,-2.78,-4.46
-Sony,Sony WI-XB400,in-ear,Rtings,HMS II.3,271,8.92,9.36,3.8,0.76,0.6,-2.01
-Sony,Sony XBA-A2,in-ear,RikudouGoku,,200,9.8,5.0,1.41,2.41,-2.6,-2.79
-Sony,Sony XBA-A3,in-ear,RikudouGoku,,200,8.1,5.02,1.33,0.71,-2.58,-2.88
-Sony,Sony XBA-A3,in-ear,Super Review,,713,8.11,7.56,4.13,1.99,1.33,0.01
-Sony,Sony XBA-H3,in-ear,oratory1990,,212,5.17,6.01,5.05,-0.63,-0.41,1.4
-Sony,Sony XBA-N1,in-ear,oratory1990,,212,9.2,6.27,3.74,3.4,-0.14,0.09
-Sony,Sony XBA-N3,in-ear,Jaytiss,,374,7.37,5.91,2.76,1.4,-1.16,-1.09
-Sony,Sony XBA-N3,in-ear,oratory1990,,212,7.48,6.07,4.4,1.68,-0.34,0.75
-Sony,Sony XBA-N3,in-ear,Super Review,,713,9.01,5.45,3.83,2.9,-0.78,-0.29
-Sony,Sony XBA-N3AP,in-ear,RikudouGoku,,200,10.91,7.3,4.78,3.52,-0.3,0.57
-Sony,Sony XBA-Z5,in-ear,Innerfidelity,,306,6.72,3.83,-3.48,0.76,-1.37,-3.0
-Sony,Sony XBA-Z5,in-ear,RikudouGoku,,200,8.76,6.06,1.68,1.37,-1.54,-2.53
-Sony,Sony XEA20 Xperia Ear Duo,earbud,oratory1990,,2,-17.45,8.32,0.46,,,
+AKG,AKG K1000,over-ear,Innerfidelity,,612,-1.19,9.9,7.4,-2.86,3.88,8.09
+AKG,AKG K167 Tiesto,over-ear,Innerfidelity,,612,-1.99,6.88,1.9,-3.66,0.86,2.59
+AKG,AKG K240 MKII,over-ear,Headphone.com Legacy,,220,1.8,6.95,4.57,1.83,0.29,3.11
+AKG,AKG K240 MKII,over-ear,oratory1990,,521,-2.1,5.2,2.36,-3.58,-1.06,0.03
+AKG,AKG K240 MKII,over-ear,Rtings,HMS II.3,383,-1.2,5.26,3.37,-5.26,-1.68,-1.67
+AKG,AKG K240 Monitor,over-ear,Innerfidelity,,612,0.03,6.01,-1.97,-1.64,-0.01,-1.28
+AKG,AKG K240 Sextett,over-ear,Innerfidelity,,612,1.97,7.5,4.75,0.3,1.48,5.44
+AKG,AKG K240 Sextett,over-ear,oratory1990,,521,2.26,5.29,5.46,0.77,-0.98,3.14
+AKG,AKG K240 Sextett (Dekoni Choice Leather DT earpads),over-ear,oratory1990,,521,7.54,4.2,3.24,6.06,-2.07,0.92
+AKG,AKG K240 Studio,over-ear,oratory1990,,521,-4.66,4.42,2.15,-6.14,-1.84,-0.17
+AKG,AKG K240DF,over-ear,Innerfidelity,,612,-4.47,7.1,-0.21,-6.14,1.08,0.48
+AKG,AKG K250,over-ear,oratory1990,,521,-2.12,8.54,0.27,-3.6,2.28,-2.05
+AKG,AKG K267,over-ear,oratory1990,,521,1.84,4.31,-0.44,0.36,-1.96,-2.76
+AKG,AKG K267 Tiesto (club),over-ear,Innerfidelity,,612,0.69,5.11,-0.27,-0.98,-0.91,0.42
+AKG,AKG K267 Tiesto (stage),over-ear,Innerfidelity,,612,4.43,5.59,-0.12,2.76,-0.43,0.57
+AKG,AKG K267 Tiesto (studio),over-ear,Innerfidelity,,612,-1.18,4.33,-1.11,-2.85,-1.69,-0.42
+AKG,AKG K271 MKII,over-ear,Headphone.com Legacy,,220,-6.05,5.81,2.92,-6.02,-0.85,1.46
+AKG,AKG K271 MKII,over-ear,Innerfidelity,,612,-3.19,4.18,-0.59,-4.86,-1.84,0.1
+AKG,AKG K271 MKII,over-ear,oratory1990,,521,-6.49,3.71,2.87,-7.98,-2.55,0.55
+AKG,AKG K272HD,over-ear,Headphone.com Legacy,,220,-3.14,3.36,0.01,-3.12,-3.3,-1.45
+AKG,AKG K272HD,over-ear,Innerfidelity,,612,-1.31,2.15,-0.64,-2.99,-3.87,0.05
+AKG,AKG K280 Parabolic,over-ear,oratory1990,,521,-2.53,4.59,-1.33,-4.01,-1.67,-3.66
+AKG,AKG K3003,in-ear,oratory1990,,212,5.9,0.89,4.36,0.08,-5.54,0.69
+AKG,AKG K3003 (bass boost filter),in-ear,Headphone.com Legacy,,88,5.92,3.89,-0.64,0.86,-1.38,0.29
+AKG,AKG K3003 (bass boost filter),in-ear,Innerfidelity,,306,5.86,4.15,-0.34,-0.11,-1.1,0.21
+AKG,AKG K3003 (high boost filter),in-ear,Headphone.com Legacy,,88,3.11,7.36,5.18,-1.94,2.09,6.11
+AKG,AKG K3003 (high boost filter),in-ear,Innerfidelity,,306,3.03,7.5,5.05,-2.95,2.25,5.61
+AKG,AKG K3003 (reference filter),in-ear,Headphone.com Legacy,,88,3.14,4.79,2.55,-1.91,-0.48,3.48
+AKG,AKG K3003 (reference filter),in-ear,Innerfidelity,,306,3.02,5.09,1.65,-2.95,-0.15,2.21
+AKG,AKG K340,over-ear,Innerfidelity,,612,-2.14,7.64,3.68,-3.81,1.62,4.37
+AKG,AKG K361,over-ear,Kuulokenurkka,,261,6.83,7.88,3.83,4.92,1.5,2.19
+AKG,AKG K361,over-ear,oratory1990,,521,5.08,6.17,2.69,3.6,-0.1,0.37
+AKG,AKG K361,over-ear,Rtings,Bruel & Kjaer 5128,69,4.53,8.5,7.08,0.17,0.0,-1.39
+AKG,AKG K371,over-ear,Filk,,122,5.46,6.75,4.79,1.85,-0.02,0.59
+AKG,AKG K371,over-ear,oratory1990,,521,2.96,6.01,3.31,1.48,-0.26,0.98
+AKG,AKG K371,over-ear,Rtings,HMS II.3,383,1.19,7.59,3.39,-2.87,0.66,-1.65
+AKG,AKG K371,over-ear,Super Review,,143,5.98,5.4,4.53,3.85,-0.78,2.35
+AKG,AKG K371 (Brainwavz oval earpads),over-ear,oratory1990,,521,2.95,6.61,3.08,1.47,0.35,0.75
+AKG,AKG K376,in-ear,Innerfidelity,,306,11.62,8.7,-0.27,5.65,3.46,0.28
+AKG,AKG K44,over-ear,Rtings,HMS II.3,383,-0.56,-3.54,-2.12,-4.62,-10.47,-7.16
+AKG,AKG K450,over-ear,Innerfidelity,,612,-1.45,3.55,-7.35,-3.12,-2.47,-6.66
+AKG,AKG K501,over-ear,Innerfidelity,,612,-2.31,10.31,5.36,-3.98,4.29,6.05
+AKG,AKG K518LE,over-ear,Innerfidelity,,612,0.93,4.74,-1.7,-0.74,-1.28,-1.01
+AKG,AKG K52,over-ear,Auriculares Argentina,,68,6.81,2.48,6.83,5.59,-4.92,2.69
+AKG,AKG K52,over-ear,oratory1990,,521,7.27,2.18,6.64,5.79,-4.09,4.31
+AKG,AKG K550,over-ear,Headphone.com Legacy,,220,0.56,5.14,3.52,0.58,-1.52,2.06
+AKG,AKG K550,over-ear,Innerfidelity,,612,2.53,6.2,4.78,0.86,0.18,5.47
+AKG,AKG K553,over-ear,oratory1990,,521,5.43,5.86,3.53,3.95,-0.4,1.21
+AKG,AKG K601,over-ear,Headphone.com Legacy,,220,-1.13,9.48,3.88,-1.1,2.81,2.42
+AKG,AKG K601,over-ear,oratory1990,,521,-2.02,11.58,4.77,-3.5,5.32,2.44
+AKG,AKG K601 (2007),over-ear,Innerfidelity,,612,-1.67,10.08,5.95,-3.34,4.06,6.64
+AKG,AKG K601 (Dekoni sheepskin earpads),over-ear,oratory1990,,521,2.28,6.29,4.02,0.8,0.02,1.69
+AKG,AKG K601 (K701 earpads),over-ear,oratory1990,,521,-0.36,10.1,2.78,-1.84,3.84,0.46
+AKG,AKG K612,over-ear,Innerfidelity,,612,0.46,9.29,3.26,-1.22,3.27,3.95
+AKG,AKG K612,over-ear,oratory1990,,521,0.03,10.0,4.79,-1.45,3.73,2.46
+AKG,AKG K612 Pro,over-ear,Auriculares Argentina,,68,-1.65,10.7,5.26,-2.87,3.3,1.12
+AKG,AKG K619,over-ear,Innerfidelity,,612,4.41,0.91,-6.07,2.74,-5.11,-5.38
+AKG,AKG K67 Tiesto,over-ear,Innerfidelity,,612,6.42,6.17,3.51,4.75,0.15,4.2
+AKG,AKG K701,over-ear,Auriculares Argentina,,68,0.44,9.55,6.13,-0.78,2.15,1.99
+AKG,AKG K701,over-ear,Headphone.com Legacy,,220,-1.54,11.1,7.11,-1.51,4.44,5.65
+AKG,AKG K701,over-ear,Innerfidelity,,612,-0.49,8.41,5.23,-2.16,2.39,5.92
+AKG,AKG K701,over-ear,oratory1990,,521,1.03,7.32,3.58,-0.45,1.06,1.25
+AKG,AKG K701,over-ear,Rtings,HMS II.3,383,-0.45,11.44,10.11,-4.51,4.51,5.07
+AKG,AKG K701 (sample A),over-ear,Innerfidelity,,612,-0.98,7.19,4.14,-2.65,1.17,4.83
+AKG,AKG K701 (sample B),over-ear,Innerfidelity,,612,-0.01,9.64,6.32,-1.68,3.62,7.01
+AKG,AKG K702,over-ear,Auriculares Argentina,,68,-1.36,12.4,7.2,-2.58,5.0,3.06
+AKG,AKG K702,over-ear,Headphone.com Legacy,,220,-1.0,10.26,6.04,-0.97,3.59,4.58
+AKG,AKG K702,over-ear,Innerfidelity,,612,2.82,9.24,6.65,1.15,3.22,7.34
+AKG,AKG K702,over-ear,oratory1990,,521,0.64,8.9,4.04,-0.84,2.63,1.71
+AKG,AKG K702,over-ear,Rtings,HMS II.3,383,0.13,10.9,8.31,-3.93,3.96,3.27
+AKG,AKG K702 (Brainwavz XL earpads),over-ear,oratory1990,,521,4.82,8.23,4.02,3.34,1.97,1.7
+AKG,AKG K702 (Geekria earpads),over-ear,oratory1990,,521,-0.93,12.65,6.76,-2.41,6.39,4.44
+AKG,AKG K702 65th Anniversary Edition,over-ear,Innerfidelity,,612,0.91,4.15,3.33,-0.76,-1.87,4.02
+AKG,AKG K702 65th Anniversary Edition,over-ear,oratory1990,,521,0.05,6.48,4.13,-1.44,0.22,1.81
+AKG,AKG K712,over-ear,Headphone.com Legacy,,220,0.62,4.69,3.69,0.65,-1.98,2.23
+AKG,AKG K712,over-ear,Innerfidelity,,612,0.97,7.41,4.18,-0.7,1.39,4.87
+AKG,AKG K712,over-ear,oratory1990,,521,0.09,5.78,2.75,-1.39,-0.48,0.42
+AKG,AKG K712,over-ear,Super Review,,143,6.11,5.66,5.09,3.98,-0.52,2.9
+AKG,AKG K712 (Dekoni sheepskin Earpads),over-ear,oratory1990,,521,1.9,5.26,3.53,0.42,-1.01,1.21
+AKG,AKG K712 PRO,over-ear,Kuulokenurkka,,261,-0.42,5.66,1.97,-2.33,-0.72,0.32
+AKG,AKG K712 PRO,over-ear,Rtings,HMS II.3,383,-0.54,7.52,5.17,-4.6,0.59,0.13
+AKG,AKG K72,over-ear,oratory1990,,521,3.26,-0.41,4.8,1.78,-6.68,2.47
+AKG,AKG K7XX,over-ear,Innerfidelity,,612,2.92,5.81,2.1,1.25,-0.21,2.79
+AKG,AKG K7XX,over-ear,oratory1990,,521,2.71,4.63,1.77,1.23,-1.64,-0.55
+AKG,AKG K7XX,over-ear,Super Review,,143,2.13,5.31,0.45,0.0,-0.87,-1.73
+AKG,AKG K81 DJ,over-ear,Headphone.com Legacy,,220,-8.88,7.4,2.9,-8.85,0.74,1.44
+AKG,AKG K81 DJ,over-ear,Innerfidelity,,612,1.99,7.27,1.0,0.32,1.25,1.69
+AKG,AKG K812,over-ear,Headphone.com Legacy,,220,1.6,5.05,4.05,1.62,-1.61,2.59
+AKG,AKG K812,over-ear,Innerfidelity,,612,1.19,5.35,4.24,-0.48,-0.67,4.93
+AKG,AKG K812,over-ear,oratory1990,,521,0.64,5.79,4.61,-0.84,-0.47,2.29
+AKG,AKG K812 (serial number 001130),over-ear,Innerfidelity,,612,1.78,4.32,3.84,0.11,-1.7,4.53
+AKG,AKG K872,over-ear,oratory1990,,521,4.28,4.85,3.84,2.8,-1.42,1.52
+AKG,AKG K92,over-ear,oratory1990,,521,2.93,-1.85,2.72,1.45,-8.12,0.4
+AKG,AKG N20,in-ear,oratory1990,,212,8.21,8.37,8.82,2.39,1.94,5.15
+AKG,AKG N200,in-ear,Rtings,HMS II.3,271,8.26,9.72,6.21,0.09,0.9,0.44
+AKG,AKG N400,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,5.11,10.63,6.63,0.17,1.2,0.77
+AKG,AKG N400,in-ear,oratory1990,,212,5.58,8.39,5.87,-0.24,1.96,2.2
+AKG,AKG N5005,in-ear,oratory1990,,212,5.01,9.29,4.93,-0.81,2.86,1.26
+AKG,AKG N5005 (bass boost),in-ear,Fahryst,,173,7.2,5.77,3.15,1.02,-2.44,-1.41
+AKG,AKG N5005 (bass boost),in-ear,HypetheSonics,GRAS RA0045,152,6.62,4.48,-0.7,0.8,-1.28,-4.94
+AKG,AKG N5005 (high),in-ear,Fahryst,,173,7.56,10.79,9.72,1.39,2.58,5.16
+AKG,AKG N5005 (high),in-ear,HypetheSonics,GRAS RA0045,152,6.97,10.74,9.18,1.15,4.98,4.95
+AKG,AKG N5005 (mid high),in-ear,Fahryst,,173,7.16,9.4,8.69,0.99,1.2,4.13
+AKG,AKG N5005 (mid high),in-ear,HypetheSonics,GRAS RA0045,152,6.92,9.12,8.0,1.1,3.37,3.77
+AKG,AKG N5005 (reference),in-ear,Fahryst,,173,7.38,7.55,7.26,1.2,-0.65,2.69
+AKG,AKG N5005 (reference),in-ear,HypetheSonics,GRAS RA0045,152,6.8,6.98,7.04,0.98,1.22,2.8
+AKG,"AKG N60 NC (wired, passive)",over-ear,Innerfidelity,,612,3.71,8.16,-6.05,2.03,2.14,-5.36
+AKG,AKG N60 NC Wireless,over-ear,oratory1990,,521,2.79,11.92,-0.96,1.31,5.66,-3.28
+AKG,AKG N60 NC Wireless,over-ear,Rtings,HMS II.3,383,3.01,7.14,6.43,-1.05,0.21,1.4
+AKG,AKG N700NC,over-ear,Rtings,HMS II.3,383,2.61,12.93,8.9,-1.45,6.0,3.86
+AKG,AKG N700NC M2,over-ear,oratory1990,,521,4.53,7.25,1.85,3.05,0.99,-0.47
+AKG,AKG N700NC M2,over-ear,Rtings,HMS II.3,383,4.53,8.75,5.07,0.47,1.82,0.03
+AKG,AKG N700NC M2 (ANC on),over-ear,Filk,,122,4.51,7.02,2.2,0.9,0.24,-1.99
+AKG,AKG N700NC M2 (passive),over-ear,Filk,,122,9.94,7.44,5.73,6.33,0.67,1.54
+AKG,AKG N9 Hybrid,over-ear,Kuulokenurkka,,261,11.76,9.21,6.93,9.85,2.83,5.28
+AKG,AKG N9 Hybrid (ANC on),over-ear,Kuulokenurkka,,261,8.85,8.99,6.28,6.95,2.61,4.64
+AKG,"AKG N9 Hybrid (ANC on, studio preset)",over-ear,Kuulokenurkka,,261,7.13,9.39,6.48,5.23,3.01,4.84
+AKG,AKG N9 Hybrid (passive),over-ear,Kuulokenurkka,,261,14.31,7.29,7.76,12.41,0.91,6.12
+AKG,AKG N90Q,over-ear,Innerfidelity,,612,-0.15,10.95,2.34,-1.82,4.93,3.03
+AKG,AKG Q350 Quincy Jones,in-ear,Headphone.com Legacy,,88,9.36,6.96,8.54,4.31,1.69,9.47
+AKG,AKG Q350 Quincy Jones,in-ear,Innerfidelity,,306,8.82,5.18,6.33,2.85,-0.06,6.89
+AKG,AKG Q460 Quincy Jones,over-ear,Headphone.com Legacy,,220,3.54,4.52,-8.76,3.57,-2.14,-10.22
+AKG,AKG Q460 Quincy Jones,over-ear,Innerfidelity,,612,0.92,3.43,-9.11,-0.75,-2.59,-8.42
+AKG,AKG Q701,over-ear,oratory1990,,521,0.55,9.3,5.15,-0.93,3.04,2.82
+AKG,AKG Q701,over-ear,Rtings,HMS II.3,383,-0.39,9.83,8.58,-4.45,2.9,3.54
+AKG,AKG Q701,over-ear,Super Review,,143,-0.02,9.4,2.1,-2.14,3.22,-0.08
+AKG,AKG Q701 Quincy Jones,over-ear,Headphone.com Legacy,,220,-0.54,7.14,4.97,-0.52,0.48,3.51
+AKG,AKG Q701 Quincy Jones,over-ear,Innerfidelity,,612,-0.43,9.71,6.3,-2.1,3.69,6.99
+AKG,AKG Y50BT,over-ear,oratory1990,,521,-0.99,5.63,1.99,-2.47,-0.63,-0.34
+Audio-Technica,Audio-Technica ATH-A1000X,over-ear,Innerfidelity,,612,2.41,3.84,-6.02,0.73,-2.18,-5.33
+Audio-Technica,Audio-Technica ATH-A2000Z,over-ear,Innerfidelity,,612,2.23,9.49,-2.8,0.56,3.47,-2.11
+Audio-Technica,Audio-Technica ATH-A2000Z,over-ear,oratory1990,,521,1.9,5.57,-0.62,0.42,-0.7,-2.94
+Audio-Technica,Audio-Technica ATH-A55,over-ear,Headphone.com Legacy,,220,-8.45,6.18,1.55,-8.43,-0.49,0.09
+Audio-Technica,Audio-Technica ATH-A700,over-ear,Headphone.com Legacy,,220,-1.79,2.97,2.74,-1.77,-3.69,1.28
+Audio-Technica,Audio-Technica ATH-A900,over-ear,Headphone.com Legacy,,220,-3.97,4.32,-7.03,-3.94,-2.35,-8.49
+Audio-Technica,Audio-Technica ATH-A900X,over-ear,Innerfidelity,,612,2.4,3.49,-6.39,0.73,-2.53,-5.7
+Audio-Technica,Audio-Technica ATH-AD2000X,over-ear,Innerfidelity,,612,-3.07,1.56,-5.03,-4.74,-4.46,-4.34
+Audio-Technica,Audio-Technica ATH-AD500,over-ear,Headphone.com Legacy,,220,-4.67,8.97,6.12,-4.64,2.3,4.66
+Audio-Technica,Audio-Technica ATH-AD500,over-ear,Innerfidelity,,612,-2.99,4.8,-1.41,-4.66,-1.22,-0.72
+Audio-Technica,Audio-Technica ATH-AD500X,over-ear,kr0mka,,61,-0.95,4.93,-2.41,-2.01,-1.27,-4.53
+Audio-Technica,Audio-Technica ATH-AD500X,over-ear,oratory1990,,521,-1.05,3.24,-4.18,-2.53,-3.02,-6.5
+Audio-Technica,Audio-Technica ATH-AD700,over-ear,Headphone.com Legacy,,220,-4.81,8.4,3.28,-4.78,1.73,1.82
+Audio-Technica,Audio-Technica ATH-AD700,over-ear,Innerfidelity,,612,-3.22,7.75,-3.32,-4.89,1.73,-2.63
+Audio-Technica,Audio-Technica ATH-AD700X,over-ear,oratory1990,,521,-2.32,2.56,-1.63,-3.8,-3.7,-3.95
+Audio-Technica,Audio-Technica ATH-AD700X (2013),over-ear,Rtings,HMS II.3,383,-2.09,3.26,0.52,-6.15,-3.67,-4.52
+Audio-Technica,Audio-Technica ATH-AD900,over-ear,Headphone.com Legacy,,220,-3.74,9.7,3.09,-3.72,3.04,1.63
+Audio-Technica,Audio-Technica ATH-AD900,over-ear,Innerfidelity,,612,-3.23,9.08,1.81,-4.9,3.06,2.5
+Audio-Technica,Audio-Technica ATH-ADX3000,over-ear,Rtings,Bruel & Kjaer 5128,69,-0.2,10.16,8.67,-4.55,1.66,0.2
+Audio-Technica,Audio-Technica ATH-ADX5000,over-ear,oratory1990,,521,1.45,8.0,4.33,-0.03,1.74,2.0
+Audio-Technica,Audio-Technica ATH-ANC23,in-ear,Rtings,HMS II.3,271,1.16,5.51,5.39,-7.01,-3.3,-0.38
+Audio-Technica,Audio-Technica ATH-ANC33iS,in-ear,Rtings,HMS II.3,271,1.88,3.23,2.32,-6.29,-5.58,-3.45
+Audio-Technica,Audio-Technica ATH-ANC50iS (passive),over-ear,Innerfidelity,,612,4.43,-3.49,-8.61,2.76,-9.51,-7.92
+Audio-Technica,Audio-Technica ATH-ANC70,over-ear,Rtings,HMS II.3,383,-0.19,10.07,0.46,-4.25,3.14,-4.58
+Audio-Technica,Audio-Technica ATH-ANC7b,over-ear,Headphone.com Legacy,,220,2.11,2.37,-2.15,2.14,-4.29,-3.61
+Audio-Technica,Audio-Technica ATH-ANC7b,over-ear,Innerfidelity,,612,1.21,0.11,-4.85,-0.46,-5.91,-4.16
+Audio-Technica,Audio-Technica ATH-ANC7B,over-ear,Rtings,HMS II.3,383,1.44,-0.97,-5.06,-2.62,-7.9,-10.1
+Audio-Technica,Audio-Technica ATH-ANC9,over-ear,Innerfidelity,,612,7.36,16.59,5.47,5.69,10.57,6.16
+Audio-Technica,Audio-Technica ATH-ANC9,over-ear,Rtings,HMS II.3,383,7.74,12.04,8.39,3.68,5.11,3.35
+Audio-Technica,Audio-Technica ATH-AWKT,over-ear,kr0mka,,61,-0.5,6.46,-4.15,-1.56,0.27,-6.27
+Audio-Technica,Audio-Technica ATH-AWKT,over-ear,oratory1990,,521,-0.65,6.45,-3.55,-2.13,0.18,-5.88
+Audio-Technica,Audio-Technica ATH-CKM500,in-ear,Innerfidelity,,306,7.29,9.16,4.69,1.31,3.92,5.24
+Audio-Technica,Audio-Technica ATH-CKN50,in-ear,oratory1990,,212,5.7,7.8,10.19,-0.12,1.37,6.52
+Audio-Technica,Audio-Technica ATH-CKX5iS,in-ear,Innerfidelity,,306,8.59,12.2,5.58,2.61,6.96,6.13
+Audio-Technica,Audio-Technica ATH-CT200iS,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,-16.92,18.89,18.25,-21.87,9.46,12.39
+Audio-Technica,Audio-Technica ATH-DSR9BT,over-ear,Rtings,HMS II.3,383,7.81,13.54,7.78,3.75,6.61,2.74
+Audio-Technica,Audio-Technica ATH-ES55,over-ear,Innerfidelity,,612,-5.45,5.62,-3.37,-7.12,-0.4,-2.68
+Audio-Technica,Audio-Technica ATH-ESW9,over-ear,Headphone.com Legacy,,220,-2.09,6.99,-0.95,-2.06,0.33,-2.41
+Audio-Technica,Audio-Technica ATH-ESW9A,over-ear,Headphone.com Legacy,,220,-0.84,6.64,-2.32,-0.81,-0.03,-3.78
+Audio-Technica,Audio-Technica ATH-FC700,over-ear,Innerfidelity,,612,-3.05,6.58,4.97,-4.72,0.56,5.66
+Audio-Technica,Audio-Technica ATH-FC700A,over-ear,Headphone.com Legacy,,220,-1.96,7.43,7.05,-1.93,0.77,5.59
+Audio-Technica,Audio-Technica ATH-HL7BT,over-ear,Kuulokenurkka,,261,-1.15,2.19,0.58,-3.06,-4.19,-1.06
+Audio-Technica,Audio-Technica ATH-IM02,in-ear,Innerfidelity,,306,2.03,2.95,-0.26,-3.95,-2.29,0.29
+Audio-Technica,Audio-Technica ATH-M10,over-ear,Headphone.com Legacy,,220,-2.99,-4.13,-5.94,-2.97,-10.79,-7.4
+Audio-Technica,Audio-Technica ATH-M10,over-ear,Innerfidelity,,612,-5.97,-4.98,-4.67,-7.65,-11.0,-3.98
+Audio-Technica,Audio-Technica ATH-M20x,over-ear,oratory1990,,521,2.53,5.73,0.72,1.05,-0.54,-1.61
+Audio-Technica,Audio-Technica ATH-M20x,over-ear,Rtings,HMS II.3,383,3.25,6.19,0.6,-0.81,-0.74,-4.44
+Audio-Technica,Audio-Technica ATH-M30x,over-ear,Rtings,HMS II.3,383,3.9,6.52,1.1,-0.16,-0.41,-3.94
+Audio-Technica,Audio-Technica ATH-M40x,over-ear,Auriculares Argentina,,68,4.26,8.5,5.36,3.04,1.1,1.22
+Audio-Technica,Audio-Technica ATH-M40x,over-ear,oratory1990,,521,6.05,8.09,6.19,4.57,1.83,3.87
+Audio-Technica,Audio-Technica ATH-M40x,over-ear,Rtings,HMS II.3,383,6.55,9.38,7.12,2.49,2.45,2.08
+Audio-Technica,Audio-Technica ATH-M50,over-ear,Headphone.com Legacy,,220,2.85,8.44,1.44,2.87,1.77,-0.01
+Audio-Technica,Audio-Technica ATH-M50x,over-ear,Auriculares Argentina,,68,4.59,11.02,3.91,3.37,3.62,-0.23
+Audio-Technica,Audio-Technica ATH-M50x,over-ear,Headphone.com Legacy,,220,4.14,7.65,0.62,4.17,0.98,-0.83
+Audio-Technica,Audio-Technica ATH-M50x,over-ear,Innerfidelity,,612,3.96,7.35,-1.72,2.29,1.33,-1.03
+Audio-Technica,Audio-Technica ATH-M50x,over-ear,Kuulokenurkka,,261,7.65,12.64,5.49,5.74,6.26,3.84
+Audio-Technica,Audio-Technica ATH-M50x,over-ear,oratory1990,,521,5.45,8.71,3.4,3.97,2.45,1.07
+Audio-Technica,Audio-Technica ATH-M50x,over-ear,Rtings,Bruel & Kjaer 5128,69,2.84,11.85,7.39,-1.51,3.35,-1.08
+Audio-Technica,Audio-Technica ATH-M50x (Dekoni sheepskin earpads),over-ear,oratory1990,,521,5.48,4.51,2.73,3.99,-1.76,0.41
+Audio-Technica,Audio-Technica ATH-M50x (Massdrop velours earpads),over-ear,oratory1990,,521,4.0,11.82,8.12,2.52,5.56,5.8
+Audio-Technica,Audio-Technica ATH-M50xBT,over-ear,Rtings,HMS II.3,383,9.16,12.72,6.4,5.1,5.79,1.36
+Audio-Technica,Audio-Technica ATH-M50xBT2,over-ear,Rtings,HMS II.3,383,4.11,7.18,5.04,0.05,0.25,0.0
+Audio-Technica,Audio-Technica ATH-M60x,over-ear,oratory1990,,521,5.0,9.58,5.37,3.52,3.31,3.05
+Audio-Technica,Audio-Technica ATH-M60x,over-ear,Rtings,HMS II.3,383,4.61,8.41,5.17,0.55,1.48,0.13
+Audio-Technica,Audio-Technica ATH-M70x,over-ear,Innerfidelity,,612,3.02,10.88,4.62,1.35,4.86,5.31
+Audio-Technica,Audio-Technica ATH-M70x,over-ear,oratory1990,,521,2.23,11.31,5.66,0.75,5.04,3.33
+Audio-Technica,Audio-Technica ATH-M70x,over-ear,Rtings,HMS II.3,383,2.0,12.84,9.05,-2.06,5.91,4.01
+Audio-Technica,Audio-Technica ATH-MSR7,over-ear,Innerfidelity,,612,1.11,7.15,-1.22,-0.56,1.13,-0.53
+Audio-Technica,Audio-Technica ATH-MSR7b,over-ear,oratory1990,,521,3.87,6.29,2.86,2.39,0.03,0.54
+Audio-Technica,Audio-Technica ATH-MSR7NC,over-ear,Rtings,HMS II.3,383,3.01,11.26,7.17,-1.05,4.33,2.13
+Audio-Technica,Audio-Technica ATH-MSR7NC (ANC on),over-ear,Innerfidelity,,612,2.42,10.52,2.52,0.75,4.5,3.21
+Audio-Technica,Audio-Technica ATH-MSR7NC (passive),over-ear,Innerfidelity,,612,2.93,10.22,3.16,1.26,4.2,3.85
+Audio-Technica,Audio-Technica ATH-PRO700,over-ear,Headphone.com Legacy,,220,-10.63,0.69,-7.51,-10.61,-5.98,-8.97
+Audio-Technica,Audio-Technica ATH-R50x,over-ear,oratory1990,,521,2.35,10.81,7.77,0.87,4.55,5.45
+Audio-Technica,Audio-Technica ATH-R70x,over-ear,Auriculares Argentina,,68,-0.21,6.23,1.72,-1.43,-1.17,-2.41
+Audio-Technica,Audio-Technica ATH-R70x,over-ear,Innerfidelity,,612,1.93,5.97,-3.08,0.26,-0.05,-2.39
+Audio-Technica,Audio-Technica ATH-R70x,over-ear,Kuulokenurkka,,261,-0.47,5.59,-0.0,-2.38,-0.79,-1.64
+Audio-Technica,Audio-Technica ATH-R70x,over-ear,oratory1990,,521,0.78,6.63,0.94,-0.7,0.36,-1.38
+Audio-Technica,Audio-Technica ATH-R70x,over-ear,Rtings,HMS II.3,383,0.97,7.25,1.94,-3.09,0.32,-3.1
+Audio-Technica,Audio-Technica ATH-R70xa,over-ear,oratory1990,,521,1.44,7.24,3.58,-0.04,0.98,1.25
+Audio-Technica,Audio-Technica ATH-W1000X,over-ear,Innerfidelity,,612,1.99,5.13,-5.48,0.31,-0.89,-4.79
+Audio-Technica,Audio-Technica ATH-W5000,over-ear,Headphone.com Legacy,,220,-5.67,8.43,1.47,-5.65,1.77,0.01
+Audio-Technica,Audio-Technica ATH-W5000,over-ear,Innerfidelity,,612,-0.84,6.15,-6.76,-2.51,0.13,-6.07
+Audio-Technica,Audio-Technica ATH-W5000 2013,over-ear,Innerfidelity,,612,0.94,6.29,-0.3,-0.73,0.27,0.39
+Audio-Technica,Audio-Technica ATH-WS55,over-ear,Innerfidelity,,612,4.3,-1.32,-2.87,2.63,-7.34,-2.18
+Audio-Technica,Audio-Technica ATH-WS99,over-ear,Innerfidelity,,612,4.59,3.94,-1.13,2.92,-2.08,-0.44
+Audio-Technica,Audio-Technica BPHS1,over-ear,Filk,,122,-3.09,5.93,0.83,-6.7,-0.84,-3.37
+beyerdynamic,Beyerdynamic Amiron 100 (eq off),in-ear,DHRME,,98,5.97,5.31,7.04,0.24,-1.6,2.39
+beyerdynamic,"Beyerdynamic Amiron 300 (eq off, ANC Max)",in-ear,DHRME,,98,5.06,5.13,5.23,-0.67,-1.78,0.58
+beyerdynamic,Beyerdynamic Amiron Home,over-ear,oratory1990,,521,3.17,5.31,5.36,1.69,-0.95,3.04
+beyerdynamic,Beyerdynamic Amiron Wireless,over-ear,Rtings,HMS II.3,383,-0.26,4.58,5.71,-4.32,-2.35,0.68
+beyerdynamic,Beyerdynamic Amiron Wireless (Bluetooth),over-ear,oratory1990,,521,4.75,5.31,2.62,3.27,-0.96,0.3
+beyerdynamic,Beyerdynamic Amiron Wireless (wired),over-ear,oratory1990,,521,5.26,5.27,3.79,3.78,-1.0,1.46
+beyerdynamic,Beyerdynamic Aventho Wireless,over-ear,oratory1990,,521,4.9,2.43,4.01,3.42,-3.84,1.69
+beyerdynamic,Beyerdynamic Blue Byrd,in-ear,oratory1990,,212,0.48,6.22,5.83,-5.34,-0.21,2.16
+beyerdynamic,Beyerdynamic Custom One Pro (step 1),over-ear,Innerfidelity,,612,-3.01,4.68,-3.49,-4.68,-1.34,-2.8
+beyerdynamic,Beyerdynamic Custom One Pro (step 2),over-ear,Headphone.com Legacy,,220,-1.4,5.95,-3.16,-1.37,-0.71,-4.62
+beyerdynamic,Beyerdynamic Custom One Pro (step 2),over-ear,Innerfidelity,,612,-1.73,3.04,-5.99,-3.41,-2.98,-5.3
+beyerdynamic,Beyerdynamic Custom One Pro (step 3),over-ear,Innerfidelity,,612,0.92,3.19,-6.22,-0.76,-2.83,-5.53
+beyerdynamic,Beyerdynamic Custom One Pro (step 4),over-ear,Innerfidelity,,612,3.3,3.52,-5.69,1.63,-2.5,-5.0
+beyerdynamic,Beyerdynamic Custom One Pro Plus (step 3),over-ear,oratory1990,,521,4.07,7.46,1.91,2.58,1.19,-0.42
+beyerdynamic,Beyerdynamic DJX-1,over-ear,Innerfidelity,,612,-1.65,3.67,-1.66,-3.33,-2.35,-0.97
+beyerdynamic,Beyerdynamic DT 100 (2x 2k Ohm),over-ear,Innerfidelity,,612,0.15,2.25,-2.13,-1.52,-3.77,-1.44
+beyerdynamic,Beyerdynamic DT 1350,over-ear,Headphone.com Legacy,,220,-0.84,-0.83,-1.88,-0.81,-7.5,-3.34
+beyerdynamic,Beyerdynamic DT 150 (250 Ohm),over-ear,Innerfidelity,,612,4.05,9.1,2.1,2.37,3.08,2.79
+beyerdynamic,Beyerdynamic DT 1770 (leatherette earpads),over-ear,oratory1990,,521,6.68,4.17,3.22,5.2,-2.1,0.89
+beyerdynamic,Beyerdynamic DT 1770 (velour earpads),over-ear,oratory1990,,521,4.29,4.31,4.59,2.81,-1.95,2.27
+beyerdynamic,Beyerdynamic DT 1770 (velour earpads),over-ear,Rtings,HMS II.3,383,1.49,4.29,5.93,-2.57,-2.64,0.89
+beyerdynamic,Beyerdynamic DT 177X Go (leather earpads),over-ear,oratory1990,,521,6.2,4.1,1.78,4.72,-2.16,-0.55
+beyerdynamic,Beyerdynamic DT 177X Go (velour earpads),over-ear,oratory1990,,521,6.02,1.52,3.63,4.54,-4.74,1.31
+beyerdynamic,Beyerdynamic DT 1990 (analytic earpads),over-ear,oratory1990,,521,0.01,5.97,7.27,-1.47,-0.3,4.94
+beyerdynamic,Beyerdynamic DT 1990 (balanced earpads),over-ear,oratory1990,,521,2.57,5.99,5.96,1.09,-0.27,3.64
+beyerdynamic,Beyerdynamic DT 1990 (balanced earpads),over-ear,Rtings,HMS II.3,383,1.8,5.97,9.21,-2.26,-0.96,4.17
+beyerdynamic,Beyerdynamic DT 1990 Pro MKII,over-ear,Rtings,Bruel & Kjaer 5128,69,0.38,8.4,8.7,-3.97,-0.09,0.23
+beyerdynamic,Beyerdynamic DT 231,over-ear,Headphone.com Legacy,,220,-8.06,4.5,4.95,-8.03,-2.17,3.49
+beyerdynamic,Beyerdynamic DT 235,over-ear,Headphone.com Legacy,,220,-7.34,4.51,4.34,-7.32,-2.15,2.88
+beyerdynamic,Beyerdynamic DT 235,over-ear,Innerfidelity,,612,0.17,4.91,2.91,-1.51,-1.11,3.6
+beyerdynamic,Beyerdynamic DT 240,over-ear,oratory1990,,521,5.58,5.97,0.43,4.1,-0.29,-1.9
+beyerdynamic,Beyerdynamic DT 240 Pro,over-ear,Innerfidelity,,612,5.05,5.77,-3.75,3.37,-0.25,-3.06
+beyerdynamic,Beyerdynamic DT 250 (250 Ohm),over-ear,Headphone.com Legacy,,220,-5.16,10.11,1.08,-5.13,3.45,-0.38
+beyerdynamic,Beyerdynamic DT 250 (250 Ohm),over-ear,Innerfidelity,,612,-1.66,6.52,-1.85,-3.33,0.5,-1.16
+beyerdynamic,Beyerdynamic DT 250 (250 Ohm),over-ear,oratory1990,,521,-0.42,6.5,2.73,-1.9,0.24,0.4
+beyerdynamic,Beyerdynamic DT 250 (80 Ohm),over-ear,oratory1990,,521,-1.79,5.19,-3.75,-3.27,-1.08,-6.07
+beyerdynamic,Beyerdynamic DT 48,over-ear,Innerfidelity,,612,2.21,9.85,3.78,0.54,3.83,4.47
+beyerdynamic,Beyerdynamic DT 48 (loose),over-ear,Innerfidelity,,612,-5.48,8.92,1.35,-7.15,2.9,2.04
+beyerdynamic,Beyerdynamic DT 48 E (120 Ohm),over-ear,Innerfidelity,,612,2.11,9.09,3.43,0.44,3.07,4.12
+beyerdynamic,Beyerdynamic DT 48 E (earpad holes covered),over-ear,Innerfidelity,,612,1.97,10.38,4.3,0.3,4.36,4.99
+beyerdynamic,Beyerdynamic DT 48 S (5 Ohm),over-ear,Innerfidelity,,612,-29.19,5.74,-4.73,-30.87,-0.28,-4.04
+beyerdynamic,Beyerdynamic DT 700 Pro X,over-ear,Kuulokenurkka,,261,2.97,5.98,4.94,1.07,-0.4,3.3
+beyerdynamic,Beyerdynamic DT 700 Pro X,over-ear,oratory1990,,521,3.15,6.33,3.9,1.67,0.06,1.57
+beyerdynamic,Beyerdynamic DT 700 Pro X,over-ear,Rtings,HMS II.3,383,1.67,6.98,9.71,-2.39,0.05,4.67
+beyerdynamic,Beyerdynamic DT 770 (Alpha earpads),over-ear,oratory1990,,521,5.04,4.48,-0.33,3.56,-1.78,-2.66
+beyerdynamic,Beyerdynamic DT 770 M,over-ear,oratory1990,,521,-0.87,2.74,-1.42,-2.35,-3.52,-3.75
+beyerdynamic,Beyerdynamic DT 770 Pro,over-ear,Auriculares Argentina,,68,2.11,6.75,8.77,0.89,-0.65,4.63
+beyerdynamic,Beyerdynamic DT 770 Pro,over-ear,oratory1990,,521,4.77,6.46,6.76,3.29,0.19,4.44
+beyerdynamic,Beyerdynamic DT 770 Pro,over-ear,Rtings,Bruel & Kjaer 5128,69,0.21,7.56,12.37,-4.15,-0.94,3.9
+beyerdynamic,Beyerdynamic DT 770 Pro (250 Ohm),over-ear,Auriculares Argentina,,68,2.11,6.75,8.77,0.89,-0.65,4.63
+beyerdynamic,Beyerdynamic DT 770 Pro (250 Ohm),over-ear,Headphone.com Legacy,,220,1.74,5.14,7.32,1.77,-1.52,5.86
+beyerdynamic,"Beyerdynamic DT 770 Pro (32 ohm Limited Edition, pleather earpads)",over-ear,Kuulokenurkka,,261,5.09,4.92,4.8,3.19,-1.46,3.15
+beyerdynamic,Beyerdynamic DT 770 Pro (32 Ohm),over-ear,Headphone.com Legacy,,220,5.09,7.12,8.02,5.12,0.46,6.56
+beyerdynamic,Beyerdynamic DT 770 Pro (32 ohm),over-ear,Super Review,,143,4.54,6.61,5.54,2.41,0.43,3.36
+beyerdynamic,Beyerdynamic DT 770 Pro (600 Ohm),over-ear,Headphone.com Legacy,,220,-1.01,4.92,7.65,-0.99,-1.75,6.19
+beyerdynamic,Beyerdynamic DT 770 Pro (600 Ohm),over-ear,Innerfidelity,,612,3.66,5.11,8.75,1.99,-0.91,9.44
+beyerdynamic,Beyerdynamic DT 770 Pro (80 Ohm),over-ear,Auriculares Argentina,,68,0.42,6.81,4.91,-0.8,-0.59,0.78
+beyerdynamic,Beyerdynamic DT 770 Pro (80 Ohm),over-ear,Kuulokenurkka,,261,2.07,7.19,5.08,0.16,0.81,3.44
+beyerdynamic,Beyerdynamic DT 770 Pro (Dekoni hybrid earpads),over-ear,oratory1990,,521,1.63,6.87,5.09,0.15,0.6,2.77
+beyerdynamic,Beyerdynamic DT 770 Pro (worn earpads),over-ear,oratory1990,,521,0.36,6.39,6.07,-1.12,0.13,3.74
+beyerdynamic,Beyerdynamic DT 880,over-ear,Auriculares Argentina,,68,-1.67,6.87,6.26,-2.89,-0.53,2.12
+beyerdynamic,Beyerdynamic DT 880,over-ear,oratory1990,,521,0.34,6.52,5.31,-1.14,0.25,2.99
+beyerdynamic,Beyerdynamic DT 880,over-ear,Rtings,HMS II.3,383,-1.73,8.06,9.43,-5.79,1.13,4.4
+beyerdynamic,Beyerdynamic DT 880 (250 Ohm),over-ear,Auriculares Argentina,,68,-1.99,7.35,6.82,-3.21,-0.05,2.68
+beyerdynamic,Beyerdynamic DT 880 (250 Ohm),over-ear,Headphone.com Legacy,,220,-1.12,7.64,6.62,-1.09,0.97,5.16
+beyerdynamic,Beyerdynamic DT 880 (250 Ohm),over-ear,Innerfidelity,,612,-1.24,6.44,5.92,-2.91,0.42,6.61
+beyerdynamic,Beyerdynamic DT 880 (32 Ohm),over-ear,Headphone.com Legacy,,220,-0.58,7.93,8.5,-0.55,1.27,7.04
+beyerdynamic,Beyerdynamic DT 880 (32 Ohm),over-ear,Innerfidelity,,612,-0.86,7.24,1.29,-2.54,1.22,1.98
+beyerdynamic,Beyerdynamic DT 880 (600 Ohm),over-ear,Headphone.com Legacy,,220,-0.75,6.48,6.08,-0.72,-0.19,4.62
+beyerdynamic,Beyerdynamic DT 880 (600 Ohm),over-ear,Innerfidelity,,612,-0.71,6.25,4.43,-2.38,0.23,5.12
+beyerdynamic,Beyerdynamic DT 880 (600 ohm),over-ear,Super Review,,143,-0.54,5.93,2.9,-2.67,-0.25,0.71
+beyerdynamic,Beyerdynamic DT 880 (worn earpads),over-ear,oratory1990,,521,-3.16,7.49,4.19,-4.64,1.22,1.86
+beyerdynamic,Beyerdynamic DT 880 2003 Edition,over-ear,oratory1990,,521,-0.71,8.43,5.0,-2.19,2.16,2.68
+beyerdynamic,Beyerdynamic DT 880 Black Edition,over-ear,oratory1990,,521,1.32,6.73,6.55,-0.16,0.46,4.22
+beyerdynamic,Beyerdynamic DT 880 Edition (600 Ohm),over-ear,oratory1990,,521,0.08,7.48,7.24,-1.4,1.21,4.92
+beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,Kuulokenurkka,,261,-0.99,6.4,5.12,-2.9,0.02,3.48
+beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,oratory1990,,521,0.18,5.71,4.42,-1.3,-0.56,2.1
+beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,Rtings,HMS II.3,383,0.69,5.08,6.25,-3.37,-1.85,1.21
+beyerdynamic,Beyerdynamic DT 900 Pro X,over-ear,Super Review,,143,-1.23,6.7,4.96,-3.36,0.52,2.78
+beyerdynamic,Beyerdynamic DT 990 (600 Ohm),over-ear,Headphone.com Legacy,,220,1.43,6.45,7.0,1.46,-0.22,5.54
+beyerdynamic,Beyerdynamic DT 990 (fresh earpads),over-ear,oratory1990,,521,4.24,10.39,9.83,2.76,4.12,7.5
+beyerdynamic,Beyerdynamic DT 990 (worn earpads),over-ear,oratory1990,,521,3.17,6.89,6.48,1.69,0.62,4.15
+beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,Auriculares Argentina,,68,2.9,9.51,8.58,1.68,2.11,4.44
+beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,Headphone.com Legacy,,220,3.72,8.64,8.14,3.75,1.98,6.68
+beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,oratory1990,,521,4.25,10.39,9.83,2.77,4.13,7.51
+beyerdynamic,Beyerdynamic DT 990 Pro,over-ear,Rtings,Bruel & Kjaer 5128,69,2.22,8.89,10.42,-2.13,0.4,1.95
+beyerdynamic,Beyerdynamic DT 990 Pro (250 Ohm),over-ear,Auriculares Argentina,,68,-1.34,9.18,10.27,-2.56,1.79,6.14
+beyerdynamic,Beyerdynamic DT 990 Pro Black Edition,over-ear,Auriculares Argentina,,68,-1.34,9.18,10.27,-2.56,1.79,6.14
+beyerdynamic,Beyerdynamic DT1990 (Dekoni Elite velour earpads),over-ear,oratory1990,,521,2.08,5.81,5.47,0.6,-0.45,3.14
+beyerdynamic,Beyerdynamic DT770 Pro X Limited Edition,over-ear,Kuulokenurkka,,261,7.28,8.94,10.38,5.38,2.56,8.74
+beyerdynamic,Beyerdynamic DT770 Pro X Limited Edition,over-ear,oratory1990,,521,7.17,8.39,9.45,5.69,2.13,7.12
+beyerdynamic,Beyerdynamic DTX 300p,over-ear,Innerfidelity,,612,-7.04,-0.19,-4.59,-8.72,-6.21,-3.9
+beyerdynamic,Beyerdynamic DTX 350m,over-ear,Innerfidelity,,612,1.92,8.01,3.59,0.25,1.99,4.28
+beyerdynamic,Beyerdynamic DTX 350p,over-ear,oratory1990,,521,6.82,8.9,6.56,5.34,2.64,4.24
+beyerdynamic,Beyerdynamic ET1000,over-ear,oratory1990,,521,-4.38,8.75,0.39,-5.86,2.48,-1.93
+beyerdynamic,Beyerdynamic Lagoon,over-ear,oratory1990,,521,6.4,5.76,8.72,4.92,-0.5,6.39
+beyerdynamic,Beyerdynamic MMX 300,over-ear,oratory1990,,521,1.54,7.23,3.89,0.06,0.97,1.56
+beyerdynamic,Beyerdynamic MMX 300 (2nd Generation),over-ear,Rtings,Bruel & Kjaer 5128,69,3.4,8.3,13.19,-0.95,-0.19,4.72
+beyerdynamic,Beyerdynamic MMX 300 (Dekoni Choice leather earpads),over-ear,oratory1990,,521,4.05,3.9,3.36,2.57,-2.36,1.04
+beyerdynamic,Beyerdynamic MMX100,over-ear,oratory1990,,521,7.46,6.68,5.62,5.98,0.42,3.3
+beyerdynamic,Beyerdynamic MMX150,over-ear,oratory1990,,521,7.77,7.07,5.91,6.29,0.8,3.59
+beyerdynamic,Beyerdynamic T1,over-ear,Headphone.com Legacy,,220,-0.05,6.12,3.25,-0.02,-0.54,1.8
+beyerdynamic,Beyerdynamic T1,over-ear,Innerfidelity,,612,0.03,6.77,5.44,-1.64,0.75,6.13
+beyerdynamic,Beyerdynamic T1 (2nd Gen),over-ear,oratory1990,,521,0.49,4.52,5.16,-0.99,-1.74,2.83
+beyerdynamic,Beyerdynamic T1 (2nd Gen),over-ear,Rtings,HMS II.3,383,0.31,2.66,7.13,-3.75,-4.27,2.1
+beyerdynamic,Beyerdynamic T1 (3rd Gen),over-ear,oratory1990,,521,2.64,-3.43,-0.51,1.16,-9.69,-2.83
+beyerdynamic,Beyerdynamic T1 (sample 1),over-ear,Innerfidelity,,612,-0.6,5.87,6.63,-2.27,-0.15,7.32
+beyerdynamic,Beyerdynamic T1 (serial number 3964),over-ear,Innerfidelity,,612,0.66,7.66,4.25,-1.01,1.64,4.94
+beyerdynamic,Beyerdynamic T5 (3rd Gen),over-ear,oratory1990,,521,6.48,2.73,2.19,4.99,-3.53,-0.14
+beyerdynamic,Beyerdynamic T50p,over-ear,Headphone.com Legacy,,220,-3.51,-0.87,-0.17,-3.48,-7.54,-1.63
+beyerdynamic,Beyerdynamic T50p,over-ear,Innerfidelity,,612,-3.64,-4.81,-8.46,-5.31,-10.83,-7.77
+beyerdynamic,Beyerdynamic T50p (sample A),over-ear,Innerfidelity,,612,-3.11,-1.54,-7.85,-4.78,-7.56,-7.16
+beyerdynamic,Beyerdynamic T50p (sample B),over-ear,Innerfidelity,,612,-3.15,-8.75,-10.04,-4.83,-14.77,-9.35
+beyerdynamic,Beyerdynamic T50p (serial number 16912),over-ear,Innerfidelity,,612,-4.66,-4.15,-7.48,-6.33,-10.17,-6.79
+beyerdynamic,Beyerdynamic T51i,over-ear,Innerfidelity,,612,5.19,2.19,-1.45,3.51,-3.83,-0.76
+beyerdynamic,Beyerdynamic T5p,over-ear,Headphone.com Legacy,,220,2.57,9.05,0.75,2.6,2.38,-0.71
+beyerdynamic,Beyerdynamic T5p,over-ear,HypetheSonics,,33,-6.5,3.66,6.5,-7.0,-4.19,0.15
+beyerdynamic,Beyerdynamic T5p,over-ear,Innerfidelity,,612,2.73,7.02,2.61,1.05,1.0,3.3
+beyerdynamic,Beyerdynamic T5p (sample 1),over-ear,Innerfidelity,,612,3.36,7.55,2.35,1.69,1.53,3.04
+beyerdynamic,Beyerdynamic T5p (serial number 2866),over-ear,Innerfidelity,,612,2.08,6.5,2.87,0.41,0.48,3.56
+beyerdynamic,Beyerdynamic T70,over-ear,Headphone.com Legacy,,220,0.41,3.67,2.78,0.44,-2.99,1.33
+beyerdynamic,Beyerdynamic T70,over-ear,oratory1990,,521,0.11,6.37,7.4,-1.37,0.11,5.08
+beyerdynamic,Beyerdynamic T70 (sample 1),over-ear,Innerfidelity,,612,-1.38,4.02,4.16,-3.05,-2.0,4.85
+beyerdynamic,Beyerdynamic T70 (serial number 01111),over-ear,Innerfidelity,,612,-0.27,3.09,2.1,-1.94,-2.93,2.79
+beyerdynamic,Beyerdynamic T70p,over-ear,Headphone.com Legacy,,220,1.1,3.72,3.95,1.13,-2.94,2.49
+beyerdynamic,Beyerdynamic T90,over-ear,Headphone.com Legacy,,220,0.62,9.65,8.33,0.64,2.99,6.87
+beyerdynamic,Beyerdynamic T90,over-ear,Innerfidelity,,612,-0.22,9.36,8.25,-1.89,3.34,8.94
+beyerdynamic,Beyerdynamic TYGR 300,over-ear,oratory1990,,521,3.45,7.96,5.57,1.97,1.69,3.25
+beyerdynamic,Beyerdynamic Xelento,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,8.04,8.7,5.67,3.1,-0.73,-0.19
+beyerdynamic,Beyerdynamic Xelento,in-ear,oratory1990,,212,9.4,5.47,3.96,3.58,-0.96,0.29
+beyerdynamic,Beyerdynamic Xelento (2nd Gen),in-ear,Harpo,,185,8.05,1.94,3.35,1.13,-5.68,-1.01
+beyerdynamic,Beyerdynamic Xelento (2nd Gen),in-ear,HypetheSonics,GRAS RA0045,152,6.98,1.38,3.09,1.16,-4.37,-1.14
+beyerdynamic,Beyerdynamic Xelento Wireless,in-ear,Kazi,,142,8.7,7.49,5.37,2.0,0.79,1.05
+Shure,Shure AONIC 50,over-ear,oratory1990,,521,5.39,12.78,7.9,3.91,6.52,5.58
+Shure,Shure AONIC 50,over-ear,Rtings,HMS II.3,383,4.35,11.22,8.69,0.29,4.28,3.65
+Shure,Shure AONIC 50,over-ear,Super Review,,143,7.48,13.04,8.64,5.35,6.86,6.46
+Shure,Shure AONIC 50 Gen 2,over-ear,Rtings,HMS II.3,383,4.63,10.68,10.63,0.57,3.75,5.59
+Shure,Shure KSE1200,in-ear,oratory1990,,212,5.29,2.33,5.31,-0.53,-4.1,1.64
+Shure,Shure KSE1500,in-ear,HypetheSonics,Bruel & Kjaer 5128,28,3.52,4.79,5.91,-1.43,-4.64,0.04
+Shure,Shure KSE1500,in-ear,oratory1990,,212,5.85,4.48,5.16,0.03,-1.94,1.49
+Shure,Shure SE110,in-ear,Headphone.com Legacy,,88,-0.97,4.43,-6.91,-6.03,-0.84,-5.98
+Shure,Shure SE112,in-ear,oratory1990,,212,6.24,5.97,-5.15,0.41,-0.45,-8.82
+Shure,Shure SE210,in-ear,Headphone.com Legacy,,88,-1.74,5.69,2.08,-6.79,0.43,3.01
+Shure,Shure SE215,in-ear,Headphone.com Legacy,,88,6.79,7.86,-2.28,1.74,2.59,-1.35
+Shure,Shure SE215,in-ear,Innerfidelity,,306,6.65,7.67,-1.4,0.67,2.43,-0.85
+Shure,Shure SE215,in-ear,oratory1990,,212,7.11,7.23,2.29,1.29,0.81,-1.38
+Shure,Shure SE215,in-ear,Rtings,HMS II.3,271,5.26,7.16,-1.4,-2.92,-1.66,-7.17
+Shure,Shure SE215,in-ear,Super Review,,713,6.21,4.19,-0.28,0.05,-2.06,-4.42
+Shure,Shure SE310,in-ear,Headphone.com Legacy,,88,-0.3,4.95,-4.01,-5.36,-0.32,-3.08
+Shure,Shure SE315,in-ear,Headphone.com Legacy,,88,0.51,2.44,-5.04,-4.55,-2.83,-4.11
+Shure,Shure SE315,in-ear,Innerfidelity,,306,0.42,3.46,-5.14,-5.55,-1.78,-4.58
+Shure,Shure SE315,in-ear,Rtings,HMS II.3,271,0.31,2.36,-5.8,-7.86,-6.45,-11.57
+Shure,Shure SE420,in-ear,Headphone.com Legacy,,88,0.2,5.66,-5.36,-4.85,0.39,-4.43
+Shure,Shure SE425,in-ear,Headphone.com Legacy,,88,-0.38,5.67,-1.32,-5.43,0.4,-0.39
+Shure,Shure SE425,in-ear,Innerfidelity,,306,0.05,5.98,-2.19,-5.93,0.74,-1.63
+Shure,Shure SE425,in-ear,Rtings,HMS II.3,271,-0.33,6.92,0.72,-8.51,-1.89,-5.05
+Shure,Shure SE530,in-ear,Headphone.com Legacy,,88,0.52,4.86,-3.6,-4.53,-0.41,-2.67
+Shure,Shure SE530,in-ear,Innerfidelity,,306,1.51,3.36,-3.78,-4.46,-1.88,-3.22
+Shure,Shure SE535,in-ear,Headphone.com Legacy,,88,0.2,2.24,-2.0,-4.86,-3.03,-1.07
+Shure,Shure SE535,in-ear,Innerfidelity,,306,0.2,2.44,-4.69,-5.77,-2.8,-4.14
+Shure,Shure SE535,in-ear,oratory1990,,212,0.67,2.46,-1.56,-5.15,-3.96,-5.23
+Shure,Shure SE846,in-ear,oratory1990,,212,4.57,5.88,2.39,-1.26,-0.55,-1.28
+Shure,Shure SE846 (black),in-ear,Headphone.com Legacy,,88,6.41,1.39,-6.57,1.36,-3.88,-5.64
+Shure,Shure SE846 (black),in-ear,Innerfidelity,,306,6.16,0.83,-6.09,0.18,-4.41,-5.53
+Shure,Shure SE846 (blue),in-ear,Headphone.com Legacy,,88,5.1,1.88,-6.0,0.05,-3.39,-5.07
+Shure,Shure SE846 (blue),in-ear,Innerfidelity,,306,5.42,2.69,-3.24,-0.56,-2.56,-2.68
+Shure,Shure SE846 (white),in-ear,Headphone.com Legacy,,88,4.62,4.21,-0.61,-0.44,-1.06,0.32
+Shure,Shure SE846 (white),in-ear,Innerfidelity,,306,4.77,4.51,-0.01,-1.21,-0.73,0.55
+Shure,Shure SE846 (white),in-ear,oratory1990,,212,4.33,5.21,2.52,-1.49,-1.21,-1.15
+Shure,Shure SRH1440,over-ear,Headphone.com Legacy,,220,-4.05,14.72,6.34,-4.02,8.05,4.88
+Shure,Shure SRH1440,over-ear,Innerfidelity,,612,-2.96,14.37,5.57,-4.64,8.35,6.26
+Shure,Shure SRH1540,over-ear,Headphone.com Legacy,,220,5.19,6.87,2.82,5.22,0.21,1.36
+Shure,Shure SRH1540,over-ear,Innerfidelity,,612,7.0,7.75,2.83,5.33,1.73,3.52
+Shure,Shure SRH1540,over-ear,oratory1990,,521,6.32,8.41,2.85,4.84,2.14,0.52
+Shure,Shure SRH1840,over-ear,Auriculares Argentina,,68,-1.36,10.76,4.64,-2.58,3.36,0.5
+Shure,Shure SRH1840,over-ear,Headphone.com Legacy,,220,-3.01,12.25,4.43,-2.98,5.58,2.97
+Shure,Shure SRH1840,over-ear,Innerfidelity,,612,-2.37,12.05,4.41,-4.04,6.03,5.1
+Shure,Shure SRH1840,over-ear,oratory1990,,521,-0.35,11.37,5.3,-1.83,5.11,2.98
+Shure,Shure SRH240,over-ear,Headphone.com Legacy,,220,-9.57,7.74,-3.58,-9.54,1.07,-5.04
+Shure,Shure SRH240,over-ear,Rtings,HMS II.3,383,-2.79,5.01,-0.62,-6.85,-1.92,-5.66
+Shure,Shure SRH440,over-ear,Auriculares Argentina,,68,3.95,7.13,5.75,2.73,-0.27,1.62
+Shure,Shure SRH440,over-ear,Filk,,122,-1.22,4.24,5.04,-4.83,-2.53,0.85
+Shure,Shure SRH440,over-ear,Headphone.com Legacy,,220,-5.53,6.44,0.94,-5.5,-0.22,-0.52
+Shure,Shure SRH440,over-ear,Innerfidelity,,612,0.14,6.77,0.6,-1.53,0.75,1.29
+Shure,Shure SRH440,over-ear,oratory1990,,521,2.33,7.06,5.68,0.85,0.8,3.35
+Shure,Shure SRH440,over-ear,Rtings,HMS II.3,383,0.16,7.15,5.46,-3.9,0.22,0.42
+Shure,Shure SRH440A,over-ear,oratory1990,,521,6.69,6.27,4.52,5.21,-0.0,2.2
+Shure,Shure SRH750DJ,over-ear,Headphone.com Legacy,,220,6.35,10.28,2.26,6.38,3.61,0.8
+Shure,Shure SRH750DJ,over-ear,Innerfidelity,,612,-1.76,8.44,-0.9,-3.43,2.42,-0.21
+Shure,Shure SRH840,over-ear,Headphone.com Legacy,,220,4.05,8.99,3.03,4.07,2.33,1.57
+Shure,Shure SRH840,over-ear,Innerfidelity,,612,1.5,8.68,-0.24,-0.17,2.66,0.45
+Shure,Shure SRH840,over-ear,oratory1990,,521,3.68,9.87,6.59,2.2,3.61,4.27
+Shure,Shure SRH840A,over-ear,oratory1990,,521,6.56,7.58,5.4,5.08,1.32,3.07
+Shure,Shure SRH940,over-ear,Headphone.com Legacy,,220,-2.24,8.02,2.55,-2.21,1.36,1.09
+Shure,Shure SRH940,over-ear,Innerfidelity,,612,-2.49,8.44,3.76,-4.16,2.42,4.45
+Sony,Sony DR-Z7,over-ear,Innerfidelity,,612,-3.83,10.42,-8.3,-5.5,4.4,-7.61
+Sony,Sony Float Run,earbud,Rtings,HMS II.3,22,-16.47,7.64,3.6,-9.21,-0.08,-0.41
+Sony,Sony h.ear on,over-ear,Rtings,HMS II.3,383,6.44,5.22,3.52,2.38,-1.71,-1.52
+Sony,Sony IER-M7,in-ear,oratory1990,,212,5.06,4.61,-0.96,-0.77,-1.82,-4.63
+Sony,Sony IER-M9,in-ear,freeryder05,,65,6.48,4.18,1.2,0.8,-1.69,-2.57
+Sony,Sony IER-M9,in-ear,HypetheSonics,GRAS RA0045,152,5.76,3.43,-0.92,-0.06,-2.33,-5.16
+Sony,Sony IER-M9,in-ear,oratory1990,,212,5.7,5.41,2.11,-0.13,-1.02,-1.56
+Sony,Sony IER-M9,in-ear,ToneDeafMonk,,433,5.16,5.26,1.45,-0.87,-2.61,-2.79
+Sony,Sony IER-NW510N,in-ear,Super Review,,713,11.29,3.33,1.91,5.14,-2.92,-2.23
+Sony,Sony IER-Z1R,in-ear,freeryder05,,65,7.75,5.81,6.63,2.06,-0.06,2.86
+Sony,Sony IER-Z1R,in-ear,HypetheSonics,GRAS RA0045,152,6.54,5.76,5.93,0.72,0.01,1.7
+Sony,Sony IER-Z1R,in-ear,oratory1990,,212,6.27,5.93,4.33,0.45,-0.5,0.66
+Sony,Sony IER-Z1R,in-ear,Super Review,,713,7.38,4.59,5.53,1.22,-1.66,1.38
+Sony,Sony IER-Z1R (AZLA Sedna eartips),in-ear,Super Review,,713,6.97,4.74,6.08,0.82,-1.5,1.93
+Sony,Sony IER-Z1R (Symbio eartips),in-ear,Super Review,,713,6.57,4.81,5.85,0.41,-1.44,1.71
+Sony,Sony INZONE Buds,in-ear,Rtings,Bruel & Kjaer 5128,44,5.07,9.75,7.29,-0.3,0.45,0.78
+Sony,Sony INZONE H3,over-ear,Rtings,HMS II.3,383,2.94,5.01,7.61,-1.12,-1.92,2.57
+Sony,Sony INZONE H7,over-ear,Rtings,HMS II.3,383,3.63,5.31,7.26,-0.43,-1.62,2.22
+Sony,Sony INZONE H9,over-ear,Rtings,HMS II.3,383,6.13,5.41,6.67,2.07,-1.52,1.63
+Sony,Sony LinkBuds,earbud,Rtings,HMS II.3,22,-16.38,5.1,-4.13,-9.13,-2.62,-8.14
+Sony,Sony LinkBuds Fit,in-ear,DHRME,,98,3.93,5.86,4.17,-1.79,-1.04,-0.48
+Sony,Sony LinkBuds S,in-ear,HypetheSonics,GRAS RA0045,152,3.55,5.6,1.44,-2.26,-0.16,-2.8
+Sony,Sony LinkBuds S,in-ear,Rtings,Bruel & Kjaer 5128,44,5.11,8.26,1.28,-0.27,-1.05,-5.23
+Sony,Sony LinkBuds S (ANC Off),in-ear,DHRME,,98,4.47,5.19,1.37,-1.25,-1.72,-3.28
+Sony,Sony LinkBuds S (ANC on),in-ear,DHRME,,98,4.18,5.68,1.88,-1.54,-1.22,-2.77
+Sony,Sony MDR-1000X,over-ear,oratory1990,,521,4.35,8.27,5.32,2.87,2.01,3.0
+Sony,Sony MDR-1000X,over-ear,Rtings,HMS II.3,383,4.01,6.85,4.91,-0.05,-0.08,-0.13
+Sony,"Sony MDR-1000X (wired, ANC off)",over-ear,Innerfidelity,,612,8.2,7.27,2.62,6.53,1.25,3.31
+Sony,"Sony MDR-1000X (wired, ANC on)",over-ear,Innerfidelity,,612,4.52,9.14,5.28,2.85,3.12,5.97
+Sony,"Sony MDR-1000X (wireless, ANC off)",over-ear,Innerfidelity,,612,6.02,9.46,5.25,4.35,3.44,5.94
+Sony,"Sony MDR-1000X (wireless, ANC on)",over-ear,Innerfidelity,,612,4.15,9.5,5.34,2.48,3.48,6.03
+Sony,Sony MDR-1A,over-ear,Rtings,HMS II.3,383,6.05,7.75,6.33,1.99,0.82,1.29
+Sony,Sony MDR-1R,over-ear,Innerfidelity,,612,3.37,4.49,-3.89,1.7,-1.53,-3.2
+Sony,Sony MDR-1RBT,over-ear,Innerfidelity,,612,11.22,11.85,2.11,9.55,5.83,2.8
+Sony,Sony MDR-7502,over-ear,Headphone.com Legacy,,220,-21.76,8.15,-10.0,-21.74,1.49,-11.46
+Sony,Sony MDR-7502,over-ear,Innerfidelity,,612,-5.01,7.6,-2.88,-6.68,1.58,-2.19
+Sony,Sony MDR-7505,over-ear,Headphone.com Legacy,,220,-6.94,7.67,-1.57,-6.92,1.0,-3.03
+Sony,Sony MDR-7505,over-ear,Innerfidelity,,612,-5.71,5.74,-3.53,-7.38,-0.28,-2.84
+Sony,Sony MDR-7506,over-ear,Headphone.com Legacy,,220,-4.51,8.57,2.03,-4.48,1.91,0.57
+Sony,Sony MDR-7506,over-ear,oratory1990,,521,3.49,11.3,7.83,2.01,5.04,5.51
+Sony,Sony MDR-7506,over-ear,Rtings,HMS II.3,383,5.7,11.1,5.23,1.64,4.17,0.19
+Sony,Sony MDR-7506,over-ear,Super Review,,143,4.18,9.49,8.35,2.05,3.31,6.17
+Sony,Sony MDR-7509HD,over-ear,Headphone.com Legacy,,220,-11.68,3.09,-0.48,-11.65,-3.57,-1.94
+Sony,Sony MDR-7509HD,over-ear,Innerfidelity,,612,-4.11,4.72,-0.92,-5.78,-1.3,-0.23
+Sony,Sony MDR-7520,over-ear,Innerfidelity,,612,7.04,9.29,3.17,5.37,3.27,3.86
+Sony,Sony MDR-7520,over-ear,Rtings,HMS II.3,383,6.86,9.17,7.57,2.8,2.24,2.53
+Sony,Sony MDR-7550,in-ear,Headphone.com Legacy,,88,0.68,4.49,-2.12,-4.38,-0.78,-1.19
+Sony,Sony MDR-7550,in-ear,Innerfidelity,,306,1.01,4.06,-1.15,-4.97,-1.19,-0.59
+Sony,Sony MDR-7550,in-ear,oratory1990,,212,1.09,1.91,2.83,-4.73,-4.51,-0.84
+Sony,Sony MDR-AS40EX,in-ear,Headphone.com Legacy,,88,5.56,5.76,3.63,0.51,0.49,4.56
+Sony,Sony MDR-AS50G,in-ear,Headphone.com Legacy,,88,5.41,4.38,4.13,0.35,-0.89,5.06
+Sony,Sony MDR-AS800,in-ear,Super Review,,713,6.76,5.05,4.26,0.61,-1.2,0.12
+Sony,Sony MDR-CD3000,over-ear,Innerfidelity,,612,-1.95,6.32,2.14,-3.63,0.3,2.83
+Sony,Sony MDR-CD900ST,over-ear,oratory1990,,521,-1.44,4.2,-2.23,-2.92,-2.06,-4.56
+Sony,Sony MDR-CD900ST,over-ear,Super Review,,143,-1.56,4.19,-0.16,-3.68,-1.99,-2.34
+Sony,Sony MDR-D77 Eggo,over-ear,Innerfidelity,,612,0.41,5.7,-3.52,-1.26,-0.32,-2.83
+Sony,Sony MDR-DS3000,over-ear,Headphone.com Legacy,,220,-5.06,11.6,2.29,-5.04,4.94,0.83
+Sony,Sony MDR-DS6000,over-ear,Headphone.com Legacy,,220,-1.55,5.92,-5.75,-1.52,-0.75,-7.21
+Sony,Sony MDR-EX10,in-ear,oratory1990,,212,10.0,7.27,3.06,4.18,0.85,-0.6
+Sony,Sony MDR-EX1000,in-ear,Innerfidelity,,306,1.09,5.67,4.11,-4.88,0.43,4.67
+Sony,Sony MDR-EX1000,in-ear,RikudouGoku,,200,2.3,3.05,6.22,-5.12,-4.58,1.97
+Sony,Sony MDR-EX15LP,in-ear,kr0mka,,88,4.55,8.66,8.71,-1.24,1.12,4.18
+Sony,Sony MDR-EX15LP,in-ear,oratory1990,,212,8.72,8.63,4.18,2.9,2.2,0.51
+Sony,Sony MDR-EX15LP,in-ear,Super Review,,713,5.62,9.42,9.24,-0.54,3.18,5.09
+Sony,Sony MDR-EX15LP (BGVP W01 eartips),in-ear,kr0mka,,88,4.51,8.5,8.73,-1.29,0.96,4.2
+Sony,Sony MDR-EX15LP (Moondrop KXXS),in-ear,kr0mka,,88,4.5,8.93,9.18,-1.29,1.38,4.66
+Sony,Sony MDR-EX15LP (SpinFit CP100 eartips),in-ear,kr0mka,,88,4.2,8.95,8.99,-1.6,1.4,4.47
+Sony,Sony MDR-EX56LP,in-ear,Headphone.com Legacy,,88,7.43,4.82,-3.95,2.37,-0.45,-3.02
+Sony,Sony MDR-EX57LP,in-ear,Headphone.com Legacy,,88,4.81,9.74,1.04,-0.25,4.47,1.97
+Sony,Sony MDR-EX600,in-ear,Innerfidelity,,306,0.22,3.39,1.55,-5.75,-1.85,2.11
+Sony,Sony MDR-EX800ST,in-ear,RikudouGoku,,200,2.15,0.05,3.13,-5.26,-7.58,-1.12
+Sony,Sony MDR-F1,over-ear,oratory1990,,521,-5.99,5.44,-3.69,-7.47,-0.83,-6.02
+Sony,Sony MDR-G75,over-ear,Headphone.com Legacy,,220,0.94,6.05,-3.17,0.97,-0.61,-4.63
+Sony,Sony MDR-M1,over-ear,Kuulokenurkka,,261,6.66,4.89,1.56,4.76,-1.49,-0.09
+Sony,Sony MDR-MA900,over-ear,oratory1990,,521,-0.36,6.32,1.99,-1.84,0.06,-0.33
+Sony,Sony MDR-MV1,over-ear,oratory1990,,521,3.35,5.72,6.97,1.87,-0.55,4.64
+Sony,Sony MDR-MV1,over-ear,Rtings,HMS II.3,383,2.66,5.85,8.67,-1.4,-1.08,3.63
+Sony,Sony MDR-MV1,over-ear,Super Review,,143,3.76,5.07,5.52,1.63,-1.11,3.34
+Sony,Sony MDR-Q68LW,over-ear,Headphone.com Legacy,,220,-2.4,12.07,0.23,-2.37,5.4,-1.23
+Sony,Sony MDR-R10,over-ear,oratory1990,,521,-4.41,4.58,3.69,-5.89,-1.68,1.37
+Sony,Sony MDR-SA3000,over-ear,Innerfidelity,,612,-4.68,5.43,0.56,-6.35,-0.59,1.25
+Sony,Sony MDR-SA5000,over-ear,Headphone.com Legacy,,220,-3.94,12.5,3.6,-3.92,5.84,2.14
+Sony,Sony MDR-SA5000,over-ear,Innerfidelity,,612,-1.73,8.24,0.75,-3.4,2.22,1.44
+Sony,Sony MDR-V500,over-ear,Headphone.com Legacy,,220,-7.08,12.43,2.7,-7.05,5.77,1.24
+Sony,Sony MDR-V6,over-ear,Headphone.com Legacy,,220,-0.5,11.93,5.22,-0.47,5.26,3.77
+Sony,Sony MDR-V6,over-ear,Innerfidelity,,612,-1.77,11.58,2.96,-3.44,5.56,3.65
+Sony,Sony MDR-V6,over-ear,Super Review,,143,2.67,6.78,5.05,0.55,0.6,2.87
+Sony,Sony MDR-V6 (Yaxi earpads),over-ear,Super Review,,143,3.09,6.57,4.07,0.96,0.38,1.89
+Sony,Sony MDR-V600,over-ear,Innerfidelity,,612,-2.1,0.86,-5.48,-3.78,-5.16,-4.79
+Sony,Sony MDR-V700,over-ear,Headphone.com Legacy,,220,-2.42,9.86,1.4,-2.39,3.2,-0.06
+Sony,Sony MDR-XB1000,over-ear,Innerfidelity,,612,7.6,7.91,-1.41,5.93,1.89,-0.72
+Sony,Sony MDR-XB300,over-ear,Headphone.com Legacy,,220,7.87,8.9,-2.54,7.9,2.24,-4.0
+Sony,Sony MDR-XB300,over-ear,Innerfidelity,,612,9.8,9.26,-1.82,8.13,3.24,-1.13
+Sony,Sony MDR-XB41EX,in-ear,Harpo,,185,10.54,7.2,5.62,3.62,-0.42,1.26
+Sony,Sony MDR-XB50,in-ear,oratory1990,,212,10.34,4.87,4.76,4.52,-1.55,1.09
+Sony,Sony MDR-XB500,over-ear,Headphone.com Legacy,,220,5.35,-1.15,-2.72,5.37,-7.82,-4.18
+Sony,Sony MDR-XB500,over-ear,Innerfidelity,,612,4.91,0.63,-1.68,3.24,-5.39,-0.99
+Sony,Sony MDR-XB50AP,in-ear,Rtings,HMS II.3,271,10.33,4.87,4.82,2.16,-3.94,-0.94
+Sony,Sony MDR-XB55AP,in-ear,kr0mka,,88,8.9,2.05,4.8,3.11,-5.5,0.27
+Sony,Sony MDR-XB700,over-ear,Headphone.com Legacy,,220,12.74,10.15,6.85,12.77,3.48,5.39
+Sony,Sony MDR-XB700,over-ear,Innerfidelity,,612,11.17,9.71,5.93,9.49,3.69,6.62
+Sony,Sony MDR-XB75AP,in-ear,RikudouGoku,,200,10.58,3.19,5.18,3.16,-4.44,0.94
+Sony,Sony MDR-XB80BS,in-ear,oratory1990,,212,7.21,4.63,3.12,1.39,-1.79,-0.55
+Sony,Sony MDR-XB950B1,over-ear,Rtings,HMS II.3,383,10.17,0.54,-3.48,6.11,-6.39,-8.52
+Sony,Sony MDR-XB950N1,over-ear,Rtings,HMS II.3,383,9.66,-0.24,-3.37,5.6,-7.17,-8.41
+Sony,Sony MDR-Z1000,over-ear,Headphone.com Legacy,,220,-3.87,3.41,-0.57,-3.84,-3.25,-2.03
+Sony,Sony MDR-Z1R,over-ear,HypetheSonics,,33,0.76,6.91,4.98,0.26,-0.94,-1.38
+Sony,Sony MDR-Z1R,over-ear,Innerfidelity,,612,5.73,4.9,2.34,4.05,-1.12,3.03
+Sony,Sony MDR-Z1R,over-ear,oratory1990,,521,5.18,5.39,1.15,3.7,-0.88,-1.17
+Sony,Sony MDR-Z7,over-ear,Innerfidelity,,612,4.38,8.51,1.27,2.71,2.49,1.96
+Sony,Sony MDR-Z7,over-ear,oratory1990,,521,4.03,5.91,3.73,2.55,-0.35,1.41
+Sony,Sony MDR-Z7M2,over-ear,HypetheSonics,,33,1.38,6.25,6.63,0.87,-1.61,0.28
+Sony,Sony MDR-Z7M2,over-ear,oratory1990,,521,4.74,4.61,2.61,3.26,-1.66,0.29
+Sony,Sony MDR-ZX1000,over-ear,Innerfidelity,,612,-2.93,5.01,0.63,-4.6,-1.01,1.32
+Sony,Sony MDR-ZX110,over-ear,Auriculares Argentina,,68,2.24,13.96,11.25,1.02,6.56,7.11
+Sony,Sony MDR-ZX110NC,over-ear,Rtings,HMS II.3,383,5.5,3.01,4.29,1.44,-3.92,-0.75
+Sony,Sony MDR-ZX310,over-ear,oratory1990,,521,-2.92,6.64,0.28,-4.4,0.38,-2.04
+Sony,Sony MDR-ZX700,over-ear,Headphone.com Legacy,,220,-4.2,6.44,2.57,-4.18,-0.23,1.11
+Sony,Sony MDR-ZX700,over-ear,Innerfidelity,,612,0.11,5.58,2.0,-1.56,-0.44,2.69
+Sony,Sony MDR-ZX770BN,over-ear,Rtings,HMS II.3,383,7.45,11.4,8.84,3.4,4.47,3.8
+Sony,Sony MH1,in-ear,oratory1990,,212,8.12,5.79,2.35,2.3,-0.64,-1.32
+Sony,Sony MH1,in-ear,Super Review,,713,9.99,6.08,3.64,3.83,-0.17,-0.5
+Sony,Sony MH1C,in-ear,Innerfidelity,,306,9.52,6.74,-3.49,3.55,1.49,-2.93
+Sony,Sony MH750,in-ear,oratory1990,,212,8.31,10.55,5.69,2.49,4.12,2.02
+Sony,Sony MH750,in-ear,RikudouGoku,,200,8.28,9.75,5.16,0.87,2.13,0.91
+Sony,Sony MH755,in-ear,HypetheSonics,GRAS RA0045,152,9.55,8.39,2.58,3.73,2.63,-1.65
+Sony,Sony MH755,in-ear,oratory1990,,212,8.27,9.98,5.15,2.45,3.55,1.48
+Sony,Sony MH755,in-ear,RikudouGoku,,200,9.6,9.36,4.2,2.18,1.74,-0.05
+Sony,Sony MH755,in-ear,Rtings,HMS II.3,271,9.08,10.82,6.21,0.91,2.01,0.44
+Sony,Sony MH755,in-ear,Super Review,,713,9.54,8.07,5.39,3.39,1.83,1.25
+Sony,Sony PULSE 3D,over-ear,oratory1990,,521,2.84,5.41,-2.37,1.36,-0.86,-4.7
+Sony,Sony PULSE 3D,over-ear,Rtings,HMS II.3,383,1.29,5.65,-1.63,-2.77,-1.28,-6.67
+Sony,Sony Pulse Elite,over-ear,oratory1990,,521,3.93,8.14,4.09,2.45,1.87,1.77
+Sony,Sony Pulse Elite,over-ear,Rtings,Bruel & Kjaer 5128,69,5.47,7.24,12.9,1.12,-1.26,4.43
+Sony,Sony PULSE Explore,in-ear,oratory1990,,212,7.06,8.13,4.51,1.23,1.7,0.84
+Sony,Sony PULSE Explore,in-ear,Rtings,Bruel & Kjaer 5128,44,6.15,9.25,4.24,0.77,-0.06,-2.27
+Sony,Sony ULT WEAR,over-ear,Kuulokenurkka,,261,9.6,2.22,-0.91,7.7,-4.16,-2.55
+Sony,Sony ULT WEAR,over-ear,Rtings,Bruel & Kjaer 5128,69,9.28,3.17,6.29,4.93,-5.32,-2.18
+Sony,Sony ULT WEAR (passive),over-ear,Kuulokenurkka,,261,6.05,-0.29,0.19,4.15,-6.67,-1.45
+Sony,Sony WF-1000X,in-ear,oratory1990,,212,4.71,5.74,1.85,-1.12,-0.69,-1.81
+Sony,Sony WF-1000X,in-ear,Rtings,HMS II.3,271,3.9,5.96,1.92,-4.27,-2.85,-3.85
+Sony,Sony WF-1000XM3,in-ear,HypetheSonics,GRAS RA0045,152,5.89,6.12,5.07,0.08,0.36,0.84
+Sony,Sony WF-1000XM3,in-ear,oratory1990,,212,4.44,6.66,2.99,-1.38,0.23,-0.68
+Sony,Sony WF-1000XM3,in-ear,RikudouGoku,,200,7.16,5.08,3.71,-0.26,-2.55,-0.54
+Sony,Sony WF-1000XM3,in-ear,Rtings,HMS II.3,271,5.69,8.13,5.52,-2.48,-0.68,-0.25
+Sony,Sony WF-1000XM3,in-ear,Super Review,,713,6.11,5.35,6.0,-0.04,-0.9,1.85
+Sony,Sony WF-1000XM4,in-ear,Auriculares Argentina,,15,3.41,5.9,1.11,-1.41,-2.19,-0.83
+Sony,Sony WF-1000XM4,in-ear,HypetheSonics,GRAS RA0045,152,4.54,4.93,0.21,-1.28,-0.82,-4.03
+Sony,Sony WF-1000XM4,in-ear,oratory1990,,212,5.3,4.08,-4.36,-0.52,-2.35,-8.03
+Sony,Sony WF-1000XM4,in-ear,Rtings,HMS II.3,271,4.79,5.26,-4.43,-3.39,-3.55,-10.2
+Sony,Sony WF-1000XM4 (ANC off),in-ear,Super Review,,713,5.67,2.47,-5.07,-0.48,-3.78,-9.21
+Sony,Sony WF-1000XM4 (ANC on),in-ear,Super Review,,713,5.25,2.67,-4.13,-0.9,-3.58,-8.28
+Sony,Sony WF-1000XM4 (AZLA Sedna Light Short eartips),in-ear,Super Review,,713,4.74,2.43,-3.6,-1.41,-3.81,-7.75
+Sony,Sony WF-1000XM4 (Bass Boost preset),in-ear,Super Review,,713,10.46,4.63,1.8,4.3,-1.62,-2.35
+Sony,Sony WF-1000XM4 (Bright preset),in-ear,Super Review,,713,1.23,7.51,5.02,-4.93,1.26,0.88
+Sony,Sony WF-1000XM4 (EQ off),in-ear,Super Review,,713,4.84,4.35,1.52,-1.31,-1.89,-2.62
+Sony,Sony WF-1000XM4 (Excited preset),in-ear,Super Review,,713,11.4,6.25,5.32,5.25,-0.0,1.18
+Sony,Sony WF-1000XM4 (Final Audio Type E eartips),in-ear,Super Review,,713,4.92,2.86,-3.83,-1.24,-3.39,-7.98
+Sony,Sony WF-1000XM4 (Mellow preset),in-ear,Super Review,,713,4.1,1.12,-3.85,-2.05,-5.12,-7.99
+Sony,Sony WF-1000XM4 (Relaxed preset),in-ear,Super Review,,713,-0.43,1.58,-5.88,-6.59,-4.67,-10.02
+Sony,Sony WF-1000XM4 (Sony WF-1000XM3 silicone eartips),in-ear,Super Review,,713,5.0,2.76,-4.13,-1.15,-3.48,-8.27
+Sony,Sony WF-1000XM4 (Speech preset),in-ear,Super Review,,713,-5.19,1.85,-2.22,-11.35,-4.4,-6.36
+Sony,Sony WF-1000XM4 (SpinFit eartips),in-ear,Super Review,,713,4.93,2.82,-3.14,-1.22,-3.43,-7.29
+Sony,Sony WF-1000XM4 (Tanchjim APB eartips),in-ear,Super Review,,713,4.85,2.28,-3.57,-1.3,-3.97,-7.72
+Sony,Sony WF-1000XM4 (Treble Boost preset),in-ear,Super Review,,713,4.56,7.65,7.16,-1.59,1.4,3.01
+Sony,Sony WF-1000XM4 (Vocal preset),in-ear,Super Review,,713,0.32,2.12,-0.74,-5.83,-4.13,-4.88
+Sony,Sony WF-1000XM5,in-ear,DHRME,,98,5.7,6.6,4.39,-0.03,-0.3,-0.26
+Sony,Sony WF-1000XM5,in-ear,Kazi,,142,6.94,5.63,4.43,0.25,-1.06,0.11
+Sony,Sony WF-1000XM5,in-ear,oratory1990,,212,6.05,7.97,3.49,0.23,1.55,-0.18
+Sony,Sony WF-1000XM5,in-ear,Rtings,Bruel & Kjaer 5128,44,6.9,10.02,5.0,1.52,0.72,-1.51
+Sony,Sony WF-1000XM5,in-ear,Super Review,,713,5.99,4.96,3.53,-0.16,-1.29,-0.61
+Sony,Sony WF-C500,in-ear,Kazi,,142,4.57,9.11,5.42,-2.12,2.42,1.11
+Sony,Sony WF-C500,in-ear,oratory1990,,212,6.08,10.45,4.67,0.26,4.02,1.0
+Sony,Sony WF-C500,in-ear,Rtings,HMS II.3,271,6.23,10.91,5.59,-1.95,2.1,-0.18
+Sony,Sony WF-C700N,in-ear,Rtings,HMS II.3,271,6.38,7.88,2.73,-1.8,-0.93,-3.04
+Sony,Sony WF-SP700N,in-ear,Rtings,HMS II.3,271,13.4,6.85,3.41,5.22,-1.97,-2.36
+Sony,Sony WF-SP800N,in-ear,Rtings,HMS II.3,271,10.4,3.8,1.49,2.22,-5.01,-4.28
+Sony,Sony WF-XB700,in-ear,oratory1990,,212,9.2,8.37,0.29,3.37,1.94,-3.38
+Sony,Sony WF-XB700,in-ear,Rtings,HMS II.3,271,9.79,9.95,3.86,1.62,1.14,-1.91
+Sony,Sony WH-1000XM2,over-ear,oratory1990,,521,6.04,10.5,5.98,4.56,4.24,3.66
+Sony,Sony WH-1000XM2,over-ear,Rtings,HMS II.3,383,6.11,11.06,5.9,2.05,4.13,0.86
+Sony,Sony WH-1000XM3,over-ear,oratory1990,,521,6.84,3.51,1.65,5.36,-2.75,-0.67
+Sony,Sony WH-1000XM3,over-ear,Rtings,HMS II.3,383,7.21,6.5,5.04,3.15,-0.43,-0.0
+Sony,Sony WH-1000XM3,over-ear,Super Review,,143,7.4,3.9,1.75,5.28,-2.28,-0.44
+Sony,Sony WH-1000XM3 (ANC off),over-ear,Kuulokenurkka,,261,10.97,10.23,6.67,9.06,3.85,5.03
+Sony,Sony WH-1000XM3 (ANC on),over-ear,Kuulokenurkka,,261,7.18,3.97,1.68,5.27,-2.41,0.04
+Sony,Sony WH-1000XM4,over-ear,oratory1990,,521,7.14,5.51,3.64,5.66,-0.75,1.32
+Sony,Sony WH-1000XM4,over-ear,Rtings,Bruel & Kjaer 5128,69,7.3,7.9,9.03,2.94,-0.6,0.56
+Sony,Sony WH-1000XM4 (ANC Off),over-ear,HypetheSonics,,33,7.82,10.13,9.65,7.32,2.28,3.3
+Sony,Sony WH-1000XM4 (ANC on),over-ear,HypetheSonics,,33,7.76,7.77,8.08,7.25,-0.08,1.73
+Sony,Sony WH-1000XM5,over-ear,oratory1990,,521,7.15,7.32,4.05,5.66,1.06,1.73
+Sony,Sony WH-1000XM5,over-ear,Rtings,Bruel & Kjaer 5128,69,7.06,9.86,7.28,2.7,1.36,-1.19
+Sony,Sony WH-1000XM5,over-ear,Super Review,,143,7.19,7.32,3.66,5.06,1.14,1.48
+Sony,Sony WH-1000XM6,over-ear,Kuulokenurkka,,261,6.16,8.94,0.05,4.26,2.56,-1.59
+Sony,Sony WH-1000XM6,over-ear,Super Review,,143,11.27,9.04,2.19,9.14,2.86,0.0
+Sony,Sony WH-1000XM6 (analog cable),over-ear,Super Review,,143,5.36,-1.33,-3.21,3.23,-7.51,-5.4
+Sony,Sony WH-CH400,over-ear,Rtings,HMS II.3,383,2.36,6.8,4.62,-1.7,-0.13,-0.42
+Sony,Sony WH-CH500,over-ear,Rtings,HMS II.3,383,6.06,5.88,4.49,2.0,-1.05,-0.55
+Sony,Sony WH-CH510,over-ear,oratory1990,,521,5.82,6.35,1.75,4.34,0.08,-0.58
+Sony,Sony WH-CH510,over-ear,Rtings,HMS II.3,383,5.09,6.03,1.44,1.03,-0.9,-3.6
+Sony,Sony WH-CH520,over-ear,Rtings,HMS II.3,383,3.06,6.47,1.05,-1.0,-0.46,-3.99
+Sony,Sony WH-CH700N,over-ear,Rtings,HMS II.3,383,5.32,12.06,8.37,1.26,5.13,3.33
+Sony,Sony WH-CH710N,over-ear,DHRME,,1,5.57,6.95,2.42,,,
+Sony,Sony WH-CH710N,over-ear,Rtings,HMS II.3,383,5.15,6.93,0.59,1.09,-0.0,-4.45
+Sony,Sony WH-CH720N,over-ear,Rtings,Bruel & Kjaer 5128,69,6.74,8.22,9.08,2.39,-0.28,0.61
+Sony,Sony WH-H900N,over-ear,oratory1990,,521,3.56,2.95,2.29,2.08,-3.31,-0.03
+Sony,Sony WH-H900N,over-ear,Rtings,HMS II.3,383,4.43,9.98,4.61,0.37,3.05,-0.43
+Sony,Sony WH-H910N,over-ear,Rtings,HMS II.3,383,6.19,7.23,6.31,2.13,0.3,1.27
+Sony,Sony WH-XB700,over-ear,Rtings,HMS II.3,383,10.87,8.15,5.42,6.81,1.22,0.38
+Sony,Sony WH-XB900N,over-ear,Rtings,HMS II.3,383,11.45,8.67,7.73,7.39,1.73,2.69
+Sony,Sony WH-XB910N,over-ear,Rtings,Bruel & Kjaer 5128,69,14.07,6.55,12.14,9.71,-1.95,3.67
+Sony,Sony WI-1000X,in-ear,oratory1990,,212,6.76,5.86,6.69,0.94,-0.56,3.02
+Sony,Sony WI-1000X,in-ear,Rtings,HMS II.3,271,4.37,6.93,4.63,-3.81,-1.88,-1.14
+Sony,Sony WI-1000XM2,in-ear,Rtings,HMS II.3,271,5.8,8.8,2.9,-2.37,-0.02,-2.87
+Sony,Sony WI-C100,in-ear,Kazi,,142,4.74,6.41,0.76,-1.96,-0.28,-3.56
+Sony,Sony WI-C200,in-ear,Rtings,HMS II.3,271,8.5,10.2,5.17,0.32,1.39,-0.6
+Sony,Sony WI-C300,in-ear,Rtings,HMS II.3,271,5.39,10.01,3.12,-2.78,1.2,-2.65
+Sony,Sony WI-C310,in-ear,Rtings,HMS II.3,271,7.64,11.2,6.14,-0.54,2.39,0.37
+Sony,Sony WI-C400,in-ear,Rtings,HMS II.3,271,1.9,10.49,7.55,-6.28,1.68,1.78
+Sony,Sony WI-C600N,in-ear,Rtings,HMS II.3,271,5.17,3.83,2.34,-3.0,-4.98,-3.43
+Sony,Sony WI-SP500,in-ear,Rtings,HMS II.3,271,-4.01,3.17,3.82,-12.18,-5.64,-1.95
+Sony,Sony WI-SP600N,in-ear,Rtings,HMS II.3,271,12.82,6.02,1.34,4.65,-2.79,-4.42
+Sony,Sony WI-XB400,in-ear,Rtings,HMS II.3,271,8.94,9.39,3.76,0.77,0.58,-2.01
+Sony,Sony XBA-A2,in-ear,RikudouGoku,,200,9.82,5.05,1.41,2.41,-2.58,-2.84
+Sony,Sony XBA-A3,in-ear,RikudouGoku,,200,8.12,5.04,1.3,0.71,-2.59,-2.95
+Sony,Sony XBA-A3,in-ear,Super Review,,713,8.14,7.59,4.16,1.98,1.34,0.02
+Sony,Sony XBA-H3,in-ear,oratory1990,,212,5.2,6.0,5.02,-0.62,-0.43,1.35
+Sony,Sony XBA-N1,in-ear,oratory1990,,212,9.22,6.29,3.78,3.4,-0.14,0.11
+Sony,Sony XBA-N3,in-ear,Jaytiss,,374,7.4,5.94,2.73,1.4,-1.17,-1.16
+Sony,Sony XBA-N3,in-ear,oratory1990,,212,7.5,6.1,4.45,1.68,-0.33,0.78
+Sony,Sony XBA-N3,in-ear,Super Review,,713,9.03,5.47,3.91,2.88,-0.78,-0.24
+Sony,Sony XBA-N3AP,in-ear,RikudouGoku,,200,10.94,7.34,4.81,3.53,-0.29,0.56
+Sony,Sony XBA-Z5,in-ear,Innerfidelity,,306,6.73,3.87,-3.59,0.76,-1.38,-3.03
+Sony,Sony XBA-Z5,in-ear,RikudouGoku,,200,8.78,6.1,1.65,1.37,-1.53,-2.6
+Sony,Sony XEA20 Xperia Ear Duo,earbud,oratory1990,,2,-17.44,8.38,0.47,,,

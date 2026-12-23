@@ -45,7 +45,7 @@ IN-021 (Stradivari explanations) · IN-044 (electric tonewood) · GD-008 (MEMS s
 BC-018 (soft-tissue conduction weight) · BC-019 (mechanism of ultrasonic hearing) · BC-061 (spike-timing pitch of vibration) · BC-063 (vibroacoustic therapy) ·
 BC-101 (adequacy of ultrasound limits) · LP-020 (the "missing 6 dB" of headphone listening) · BC-211 (LIPUS) · BC-212 (ultrasonic neuromodulation) · BC-301 (skull/brain conductivity ratio).
 Clauses marked X inside entries of other grades since run 3, stage 3: the duration of backward masking (HM-104, AU-060: about 1–2 ms in a review of perceptual coding, up to 20 ms on a course page) · the loudness formula below 40 phon (HM-050, one calculator page) · hard clipping against smooth curves (AU-023, one student project) · the true-peak recommendation for lossy codecs (AU-102, quoted third-hand).
-Clauses marked X in run 3, stage 3, part 2: agreement on the word *warm* (HM-128) · the order of two clicks (HM-142) · the best velocity for hearing movement (SP-112) · the fitted head radius of 11.5 cm (SP-035) · the just-noticeable change of the direct-to-reverberant ratio and of the early decay time (SP-115).
+Clauses marked X in run 3, stage 3, part 2: agreement on the word *warm* (HM-128) · the order of two clicks (HM-142) · the best velocity for hearing movement (SP-112) · the just-noticeable change of the direct-to-reverberant ratio and of the early decay time (SP-115).
 
 ## 5. Not covered yet
 
@@ -290,7 +290,7 @@ What was done: ten collected tables and one collection of facts on artefacts, pr
 `data/perception_catalogue.csv` (649 rows from 134 addresses), `data/modulation_thresholds.csv` (34 rows) and `data/timbre_words.csv` (154 rows);
 24 collected facts on artefacts became 21 new entries and additions to AU-041, AU-043 and AU-044. The main session read every collected row and every
 proposed line, classified each row by the way its figure reached us (column `tier`) and re-read one source itself (HM-169).
-**No row has been re-read at its source by a second reader yet**; the spot check by a verification agent is the last step of this stage.
+A verification agent compared 110 catalogue rows from 15 sources, 12 modulation rows and 5 sound-word rows with their sources on 2026-12-23 and corrected what it found (section 18); the other rows have not been re-read by a second reader.
 
 - **How to use the tables.** `primary` (356 catalogue rows) and `secondary` (237) rows support grade B statements; `excerpt` rows (13) come from abstracts or search
   excerpts; `computed` rows (18) were worked out by the collecting agent from printed fits, printed note names or printed single values, and the fourteen that rest
@@ -302,11 +302,11 @@ proposed line, classified each row by the way its figure reached us (column `tie
   two collectors had both found, 4 rows whose unit was not reliable (panning rates of one study, printed by the tool as degrees), 3 rows without a figure,
   2 rows that only state the size of a study; modulation: one figure that was probably garbled (rate of maximum roughness at 125 Hz given as 5 Hz, against
   the ≈ 30 Hz of HM-122) and one duplicate.
-- **Incomplete bibliographic details.** 160 catalogue rows from 34 addresses carry no complete author string (the cell says so); the address is always given.
-  Inferred and to be confirmed: the tempo study behind eight rows (attributed to Drake & Botte 1993) and the study on the direct-to-reverberant ratio
-  (attributed to Larsen and colleagues 2008). Among the new source keys: MICHEYL2012 (authors as given by search results), CAPPE-EVAL (journal and year are not on the author's copy),
-  ARXIV-2005.10228 (title paraphrased, authors not captured), MOUTERDE2024 (number of listeners not captured), KORHOLA2008 and CROGHAN2013 (read in part; the sampling rate and the number of
-  headphone listeners of the first are unknown).
+- **Incomplete bibliographic details.** 56 catalogue rows from 22 addresses still carry no author names (the cell says "not captured" or "not returned"); the address is always given.
+  Confirmed by the verification of 2026-12-23: the tempo study behind eight rows is Drake & Botte 1993 and the study on the direct-to-reverberant ratio is
+  Larsen, Iyer, Lansing & Feng 2008. Completed there as well: the authors and titles behind 79 rows from eight addresses, and the keys MICHEYL2012, CAPPE-EVAL,
+  ARXIV-2005.10228, MOUTERDE2024 (23 listeners) and CROGHAN2013. Still open: the sampling rate and the number of headphone listeners of KORHOLA2008; the
+  authors of MSU-DISPERS and of the review of sensorimotor synchronisation; the venue of DUDA-MARTENS1997.
 - **Contested, both values recorded** (rule 7 of this repository): the order of two clicks (HM-142) · the best velocity for hearing movement (SP-112) ·
   the level difference for full lateralisation, 15–20 dB against the earlier 10–15 dB (SP-054) · the just-noticeable change of the direct-to-reverberant
   ratio and of the early decay time (SP-115) · agreement on the word *warm* (HM-128) · the decay of the acoustic reflex in sustained sound (HM-182) ·
@@ -314,7 +314,7 @@ proposed line, classified each row by the way its figure reached us (column `tie
   contradicts itself) · loudness discomfort level: ≈ 101–104 dB HL for normal-hearing listeners against 107–115 dB HL in older data from hearing-impaired
   listeners · slope of the Lombard effect: 0.65 against 0.19 dB per dB · advantage of musicians in pitch discrimination: a factor of 1.7 against more than 6 ·
   Weber fraction of duration: 0.18–0.19 for students (pooled with vision) against the ≈ 0.06 that HM-147 implies at 1 s · typical flutter of professional tape
-  machines: 0.03 % in a vendor's text against the 0.02 % of DP-TAPE-030 · fitted head radius 11.5 cm against 8.75 cm (SP-035; another paper uses 8.5 cm for
+  machines: 0.03 % in a vendor's text against the 0.02 % of DP-TAPE-030 · fitted head radius 11.5 cm against 8.75 cm (SP-035; settled by the verification: a fit of Woodworth's formula to low-frequency ITDs; another paper uses 8.5 cm for
   the manikin) · gain change of one equaliser band: 3.5–7 dB measured against the unverified 0.25–0.5 dB of AU-150 (another task, other listeners).
 - **Marked doubtful in the tables, re-read before use:** the level-discrimination table of Schacknow & Raab (its figures are 10·log ΔI/I, not level steps);
   the mistuned-harmonic table of Moore, Glasberg & Peters (the value for harmonic 6 is probably garbled); the two listener groups of one thesis on frequency
@@ -355,29 +355,37 @@ proposed line, classified each row by the way its figure reached us (column `tie
 What was done: the series for a rigid sphere was written out and coded (SP-019); one open set of manikin measurements was evaluated against the sphere,
 the two ITD formulas and the head-shadow filter (SP-036); one open collection of headphone measurements was evaluated for the spread between models
 (SP-075). Scripts and results are in this repository, the measurements are not. The entries are graded B like other figures computed from collected
-data. **The scripts were written and run by one session and have not been re-run or read by a second reader**; the tables can be reproduced with the
-commands in the heads of the two scripts.
+data. The verification agent of the stage ran both scripts again (tables identical byte for byte), read them and worked figures out with code of its own;
+what it found is corrected (section 18). The tables can be reproduced with the commands in the heads of the two scripts.
 
-- **The series of SP-019 was not compared with a printed formula.** The paper that evaluates it (two addresses, both returned a text without the series)
+- **The series of SP-019 has not been seen in print, but it is confirmed three ways** (verification of 2026-12-23: derived a second time; an implementation on library Bessel functions agrees in 780 cases to 13 digits; it reproduces the differences from Woodworth's formula printed in AARONSON2014). The paper that evaluates it (two addresses, both returned a text without the series)
   cites an older paper for it, which was not read; the journal version of 1998 was not read either. The code is held against the limits of SP-010 and
   SP-011, against the figures of that paper and, in the run that produced it, against a second implementation built on library functions (agreement to
   thirteen digits). The source must not be closer than 1.5 radii (the recurrence overflows before the series has converged).
-- **The high-frequency limit in SP-011** (`2·(a/c)·sin θ`, from two search excerpts) fits the series near the front only; at 90° the series stays near
-  Woodworth's formula. Re-read the two sources before using the two-thirds limit for anything.
+- **The high-frequency limit in SP-011**: one of the two sources was read in the verification (HARTMANN2014). It names the Woodworth model as the
+  high-frequency case, 33 % below the low-frequency limit for small azimuths and 14 % below at 90°, which is what the series shows. The other source
+  (MSU-DISPERS) could not be opened, and Kuhn's paper of 1977 was not seen.
 - **Dummy head: limits.** One manikin; the copy that was read has the right ear mirrored from the left, so there are no left-right differences; source at
   1.4 m (the sphere was computed for the same distance); horizontal plane only; impulse responses of 512 samples, so the low-frequency ITD rests on few
   independent points below 500 Hz. The measurement report was not opened: number of directions, distance and sampling rate were read from the file, the
   origin from the documentation of the package that ships it. The published comparison of SP-035 used another measurement of a manikin and tones, so
-  the agreement (20 µs and 2.1 dB here against 29 µs and 1.9 dB) is one of order, not a replication.
+  the agreement (20 µs and 2.1 dB here against 29 µs and 1.9 dB) is one of order, not a replication. The onset ITD depends on the threshold (852, 689,
+  619, 612 and 608 µs at −10, −15, −20, −25 and −30 dB for the source at 90°, as worked out in the verification). The ray delay and the two ITD
+  formulas are for a distant source; the manikin was measured 16 radii away.
 - **Not evaluated:** a second public manikin set (its data files sit in a large-file store that this run could not reach); sets of measured people, so
   the spread of the largest ITD and of the fitted radius over people is still open (SP-035, clause marked X); elevation; ears at other positions than ±90° and ±100°.
 - **Headphone collection: limits.** The models are those that reviewers chose to measure, not those that are sold most; one model name can stand for
   several revisions, and 29 curves are filed under two names by their source (eight sources; counted once per group); on-ear models are filed under over-ear; differences
   between units, between seatings and between rigs are inside the figures; raw curves contain the ear simulator, so the medians of the groups are not
   target curves; three bands only, nothing above 10 kHz, nothing on distortion, isolation or leakage.
-- **Terms of the measurement providers were not checked.** The project that gathers the curves states a licence for its code and none for the
+- **Terms of the measurement providers: one was read, the others were not.** The project that gathers the curves states a licence for its code and none for the
   measurements. This repository holds three level differences per curve and percentiles, no curves; `data/headphone_models.csv` names models and sources.
-  The owner decided on 2026-12-23 to publish that table as well; the terms of the single measurement sources remain unchecked.
+  The owner decided on 2026-12-23 to publish that table as well.
+  The terms of use of one of the sources (Rtings, page rtings.com/company/terms-of-use, read on 2026-12-23) allow personal, non-commercial use and
+  exclude systematic downloading to build a data base and the reproduction of the material; 795 of the 6815 curves and 106 of the 646 rows of
+  `data/headphone_models.csv` come from that source (column `source`); the script's option `--without` produces both tables without a source.
+  A mirror of the index page of another source (oratory1990) states no terms and says that part of its curves come from other measurers. The terms of
+  the other sources were not looked up.
 - **Still not found or not done:** the same unit measured on several rigs; the spread between units of one model; re-seating figures for on-ear models;
   responses measured on people for the five makers; a check of the group medians against published target curves.
 
@@ -403,3 +411,26 @@ comparisons at rows that print a cathode resistor or a screen resistor instead o
 - **Screen currents.** Koren's pentode sets use nearly one KG2 for all types; against the sheets the screen current is off by −99 to +164 %. No set
   with a fitted screen current in Koren's form was found; the sets of other equation families (recorded, not evaluated) may do better.
 - Still without any set: 5881, KT66, KT77, 7591; no set in Koren's pentode form for 6V6 and EL84 (only sets for the triode-connected tube).
+
+## 18. Verification of run 3, stage 3 (2026-12-23)
+
+One verification agent, read-only, with 42 searches and 45 pages read (each page through the summarising tool, so "confirmed" means: as returned).
+
+- **Confirmed.** The checks pass and the generator leaves the tree clean. SP-019: derived a second time, equal to a second implementation in 780 cases,
+  equal to printed figures. SP-036 and SP-075: both scripts reproduce their tables; figures worked out with own code agree. DP-TUBE-016: all rows of the
+  check (state before the worked-out points) reproduced with own code; six rows by hand. HM-169: all coefficients. Thirteen entries on artefacts
+  (AU-007, AU-008, AU-027, AU-048, AU-049, AU-064, AU-065, AU-124, AU-125, AU-152, AU-153, GD-027, GD-028) and 127 table rows compared with their sources.
+- **Corrected after it.** SP-011 (the high-frequency limit was misquoted), six catalogue rows (thresholds of H1−H2 of a voice, not of spectral slope),
+  HM-149, HM-150, HM-168, AU-150, NE-010, SP-002, SP-003, SP-074 (conditions and numbers of listeners), AU-064 and AU-125 (one clause each), AU-049
+  (listeners), DP-TUBE-016 (three qualifications), SP-035 (the clause marked X is now read), SP-019 (grade), SP-036 and SP-075 (averaging, band means,
+  wording; the tables were produced again), bibliographic details of eleven sources.
+- **Not reached, still unverified:** the table behind AU-081 (24 rows) and the fit behind HM-160 (their addresses were not returned by a search);
+  MSU-DISPERS and Kuhn's paper of 1977; the sampling rate in KORHOLA2008; the entries AU-009, AU-026, AU-047, AU-050, AU-122, AU-123, AU-126, AU-154;
+  every row of tier `weak` or `excerpt`; the three tables marked doubtful in section 15; the terms of the measurement sources other than the one named
+  in section 16; the version number of the package that ships the manikin data.
+- **What the checks can and cannot show.** Most checks added in this stage compare an entry with its table or a formula with a pinned value of itself:
+  they keep text, table and code together and cannot find an error in a script or a coefficient. Independent references now exist for SP-019 (printed
+  figures), GD-028 (the filter itself), DP-TUBE-016 (rows worked out step by step) and, when the measurements are at hand, for the two evaluations
+  (`tools/verify.py` runs the scripts again if the environment variables PPK_KEMAR_FILE and PPK_HEADPHONE_DIR point to the data).
+- **The worked-out tube points of part 5 were added while the verification ran** and were not seen by it; they were worked out a second time with
+  another tool by the main session only.
