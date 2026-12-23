@@ -202,6 +202,63 @@ def cabinets_estimated():
                "est_first_mode_width_hz", "est_first_mode_depth_hz", "driver_matched", "est_closed_box_fc_hz", "est_closed_box_qtc", "outer_size_flag"], rows)
 
 
+def tube_model_check():
+    """Evaluates every published Koren-type parameter set (data/tube_model_sets.csv) at the data-sheet operating points of the
+    same tube family (data/tube_datasheet_points.csv, rows "characteristics ...") and lists model value against sheet value (DP-TUBE-016)."""
+    pts_path, sets_path = os.path.join(DATA, "tube_datasheet_points.csv"), os.path.join(DATA, "tube_model_sets.csv")
+    if not (os.path.exists(pts_path) and os.path.exists(sets_path)):
+        return
+    with open(pts_path, encoding="utf-8", newline="") as fh:
+        points = [d for d in csv.DictReader(fh) if d["operation"].startswith("characteristics")]
+    with open(sets_path, encoding="utf-8", newline="") as fh:
+        sets = [d for d in csv.DictReader(fh) if d["model_family"] in ("koren_triode", "koren_triode_half_scale", "koren_pentode")]
+
+    def f(d, k):
+        try:
+            return float(d[k])
+        except ValueError:
+            return None
+
+    def pct(model, sheet):
+        return "" if model is None or not sheet else f"{100.0 * (model / sheet - 1.0):+.0f}"
+    rows = []
+    for s in sets:
+        p = ppk.model_parameters(s["parameters"])
+        if not all(k in p for k in ("MU", "EX", "KG1", "KP", "KVB")):
+            continue
+        triode = s["model_family"] != "koren_pentode"
+        scale = 0.5 if s["model_family"] == "koren_triode_half_scale" else 1.0
+        for d in points:
+            if d["family"] != s["family"] or f(d, "va_v") is None or f(d, "vg1_v") is None or f(d, "ia_ma") is None:
+                continue
+            if triode != (d["element"] == "triode") or (not triode and f(d, "vg2_v") is None):
+                continue
+            if not triode and "triode" in d["connection"].lower():
+                continue
+            m = ppk.koren_point(p, f(d, "va_v"), f(d, "vg1_v"), None if triode else f(d, "vg2_v"), scale)
+            rows.append([s["family"], s["tube"], s["author"], s["year"], s["model_family"], d["tube"], d["sheet_maker"], d["va_v"], d["vg2_v"], d["vg1_v"],
+                         d["ia_ma"], f"{m['ia_ma']:.3g}", pct(m["ia_ma"], f(d, "ia_ma")),
+                         d["gm_ma_per_v"], f"{m['gm_ma_per_v']:.3g}", pct(m["gm_ma_per_v"], f(d, "gm_ma_per_v")),
+                         d["mu"], f"{m['mu']:.3g}" if "mu" in m else "", pct(m.get("mu"), f(d, "mu")),
+                         d["ig2_ma"], f"{m['ig2_ma']:.3g}" if "ig2_ma" in m else "", pct(m.get("ig2_ma"), f(d, "ig2_ma")), d["doubt"]])
+    write_csv("tube_model_check.csv",
+              ["family", "set_for_tube", "set_author", "set_year", "model_family", "sheet_tube", "sheet_maker", "va_v", "vg2_v", "vg1_v",
+               "ia_sheet_ma", "ia_model_ma", "ia_deviation_pct", "gm_sheet_ma_per_v", "gm_model_ma_per_v", "gm_deviation_pct",
+               "mu_sheet", "mu_model", "mu_deviation_pct", "ig2_sheet_ma", "ig2_model_ma", "ig2_deviation_pct", "sheet_doubt"], rows)
+
+
+def tube_loads():
+    """Rows of data/tube_datasheet_points.csv that print a load resistance and an output power (DP-XFMR-008)."""
+    path = os.path.join(DATA, "tube_datasheet_points.csv")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = [[d[k] for k in ("family", "tube", "sheet_maker", "operation", "connection", "va_v", "vg2_v", "vg1_v", "rk_ohm", "load_ohm",
+                                "load_definition", "pout_w", "thd_pct", "doubt")] for d in csv.DictReader(fh) if d["load_ohm"] and d["pout_w"]]
+    write_csv("tube_loads.csv", ["family", "tube", "sheet_maker", "operation", "connection", "va_v", "vg2_v", "vg1_v", "rk_ohm", "load_ohm",
+                                 "load_definition", "pout_w", "thd_pct", "doubt"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -214,3 +271,5 @@ if __name__ == "__main__":
     speaker_drivers_derived()
     cabinets_derived()
     cabinets_estimated()
+    tube_model_check()
+    tube_loads()

@@ -1,5 +1,35 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 2 (device data tables)
+
+Owner's decisions of 2026-12-23: collect the published data of tapes, tape machines, tubes and transformers with research agents;
+for tubes the data needed to build and to check simplified models (data-sheet operating points, published parameter sets, grid
+current and rectifiers); read the tape sheets twice, independently. No entry of earlier runs was changed in its facts.
+State after the stage: 513 entries (A 38, B 169, P 5, E 45, L 58, C 181, X 17).
+
+### New
+
+- DP-TAPE-034 with `data/tapes.csv` (594 figures of nine tape types; 169 of them read twice with equal result) and DP-TAPE-035
+  with `data/tape_machines.csv` (172 figures of three machines).
+- DP-TUBE-015 with `data/tube_datasheet_points.csv` (226 rows, operating points and typical operation of the amplifier tubes) and
+  DP-TUBE-016 with `data/tube_model_sets.csv` (36 published parameter sets) and the generated `data/tube_model_check.csv`.
+- DP-XFMR-007 with `data/output_transformers.csv` (97 models), DP-XFMR-008 with the generated `data/tube_loads.csv`,
+  DP-XFMR-009 with `data/studio_transformers.csv` (43 models).
+
+### Findings (cite-relevant)
+
+- DP-TUBE-016: evaluated at the data-sheet operating points, Koren's 12AX7 sets of 1996 and 2001 give 21% too little plate
+  current at 250 V and about 80% too little at 100 V; his optimised 7025 set stays within 3%. Parameter sets fitted by Reefman
+  use the equation without the factor 2 and must not be put into Koren's own form.
+- DP-TAPE-034: the saturation and maximum-output figures of DP-TAPE-011 were read again twice and agree.
+- DP-TAPE-034: the data sheets of the 456 and its sister types name neither tape speed nor reference level.
+
+### Structure and tools
+
+- `tools/ppk.py`: Koren's triode and pentode equations, a parser for parameter sets, grouping of equivalent tube names.
+  `tools/generate_tables.py`: `tube_model_check.csv`, `tube_loads.csv`. `tools/verify.py`: 222 checks.
+- SOURCES.md: five keys for the new tables (addresses in the rows). INDEX.md: three rows widened. GAPS.md: new section 12.
+
 ## 2026-12-23 — research run 3, stage 1 (device physics checked at sources; driver and cabinet data collected)
 
 Owner's decision of 2026-12-22: verify the entries of file 03 that had no source first, with up to four research agents in parallel.

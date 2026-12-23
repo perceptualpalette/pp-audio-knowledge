@@ -1,0 +1,67 @@
+family,tube,sheet_maker,operation,connection,va_v,vg2_v,vg1_v,rk_ohm,load_ohm,load_definition,pout_w,thd_pct,doubt
+5881,5881,JJ Electronic,"characteristics class A1, push-pull",pentode,270,270,-17.5,,5000,plate-to-plate,17.5,,
+5881,5881,JJ Electronic,"characteristics class A1, single tube",pentode,250,250,-14,,2500,single tube,6.7,,column headings read as single tube / push-pull; Ia 63 mA differs from the usual 6L6 family figure
+6550,6550,Svetlana,"push-pull class AB1, cathode bias",tetrode,400,310,,140,5000,plate-to-plate,40,0.7,
+6550,6550,Svetlana,"push-pull class AB1, cathode bias",ultralinear,450,,,400,4000,plate-to-plate,70,2.4,
+6550,6550,Svetlana,"push-pull class AB1, fixed bias",triode connected,450,450,-65,,4000,plate-to-plate,30,1.5,
+6550,6550,Svetlana,"push-pull class AB1, fixed bias",tetrode,600,300,-55,,5000,plate-to-plate,100,3.0,
+6L6GC,6L6GC,Ei (Nis),"push-pull class A1, two tubes",pentode,250,250,-16,,5000,plate-to-plate,14.5,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),"push-pull class A1, two tubes",pentode,270,270,-17.5,,5000,plate-to-plate,17.5,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),"push-pull class AB1, two tubes",pentode,360,270,-22.5,,6600,plate-to-plate,26.5,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),"push-pull class AB1, two tubes",pentode,360,270,-22.5,,3800,plate-to-plate,18,2,"second AB1 column: 18 W at 3800 ohm looks inconsistent; headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),"push-pull class AB2, two tubes",pentode,360,225,-18,,6000,plate-to-plate,31,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),"push-pull class AB2, two tubes",pentode,360,270,-22.5,,3800,plate-to-plate,47,2,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),single-ended class A,triode connected,250,,-20,,5000,single tube,1.4,5,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),single-ended class A,pentode,250,250,-14,,2500,single tube,16.5,10,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC; 16.5 W as extracted, implausible: the RCA 6L6 sheet (https://w140.com/tekwiki/images/a/a8/RCA_6L6_data_sheet.pdf) gives 6.5 W for this point"
+6L6GC,6L6GC,Ei (Nis),single-ended class A,pentode,300,200,-12.5,,4500,single tube,6.5,11,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Ei (Nis),single-ended class A,pentode,350,250,-18,,4200,single tube,10.8,15,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC"
+6L6GC,6L6GC,Svetlana,"push-pull class AB1, two tubes",tetrode,450,400,-37,,5600,plate-to-plate,55,1.8,
+6L6GC,6L6GC,Svetlana,single-ended class A,triode,250,,-20,,5000,single tube,1.4,5,
+6L6GC,6L6GC,Svetlana,single-ended class A,tetrode,350,250,-18,,4200,single tube,10.8,15,
+6V6,6V6GT,Tung-Sol,"push-pull class AB1, two tubes",beam tetrode,250,250,-15,,10000,plate-to-plate,10,5,max-signal Ia garbled (read as 79)
+6V6,6V6GT,Tung-Sol,"push-pull class AB1, two tubes",beam tetrode,285,285,-19,,8000,plate-to-plate,14,3.5,
+6V6,6V6GT,Tung-Sol,single-ended class A,beam tetrode,180,180,-8.5,,5500,single tube,2.0,8,
+6V6,6V6GT,Tung-Sol,single-ended class A,beam tetrode,250,250,-12.5,,5000,single tube,4.5,8,
+6V6,6V6GT,Tung-Sol,single-ended class A,beam tetrode,315,225,-13,,8500,single tube,5.5,12,Ia digits partly garbled
+7027A,7027A,JJ Electronic,"characteristics class A1, push-pull",pentode,270,270,-17.5,,5000,plate-to-plate,17.5,,column assignment of load unclear
+EL34,EL34,Ei (Nis),"push-pull class AB, two tubes",pentode,375,,,130,3400,plate-to-plate,35,5,column layout garbled; drive unit (rms) inferred
+EL34,EL34,Ei (Nis),single-ended class A,pentode,250,,-14.5,,3000,single tube,8,10,
+EL34,EL34,Ei (Nis),single-ended class A,pentode,250,,-13.5,,2000,single tube,11,10,
+EL34,EL34,Mullard,"push-pull, two tubes, cathode bias",pentode,375,,,260,3500,plate-to-plate,35,1.7,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, cathode bias",pentode,450,,,465,6500,plate-to-plate,40,5.1,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, cathode bias, Rk bypassed",triode connected,430,,,440,5000,plate-to-plate,19,1.8,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, fixed bias",pentode,375,,-33,,3500,plate-to-plate,48,2.8,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, fixed bias",pentode,400,,-36,,3500,plate-to-plate,54,1.6,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, fixed bias, continuous sine",pentode,375,,-32,,3500,plate-to-plate,42,3.0,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, fixed bias, continuous sine",pentode,400,,-35.5,,3500,plate-to-plate,51,1.8,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, maximum output",ultralinear (distributed load),450,,,500,7000,plate-to-plate,40,4.5,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, minimum distortion",ultralinear (distributed load),430,,,470,6000,plate-to-plate,20,0.35,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,"push-pull, two tubes, minimum distortion",ultralinear (distributed load),430,,,470,6000,plate-to-plate,34,2.5,input voltage: per grid or grid-to-grid not clear
+EL34,EL34,Mullard,single-ended class A,pentode,250,250,,106,2000,single tube,11,10,Rk partly garbled
+EL34,EL34,Mullard,single-ended class A,pentode,300,300,,190,3500,single tube,11,10,Rk partly garbled
+EL34,EL34,Svetlana,single-ended class A,pentode,250,250,-14,,2000,single tube,10,5,
+EL84,EL84,Brimar,"push-pull class A1, two tubes",triode connected,250,,,270,10000,plate-to-plate,3.4,1.8,
+EL84,EL84,Brimar,"push-pull class A1, two tubes",triode connected,300,,,270,10000,plate-to-plate,5.2,2.0,
+EL84,EL84,Ei (Nis),"push-pull class AB, two tubes",pentode,250,210,,130,8000,plate-to-plate,11,3,second reading of 2026-12-23 corrected a mix-up of the 250 V and 300 V columns
+EL84,EL84,Ei (Nis),"push-pull class AB, two tubes",pentode,300,300,,130,8000,plate-to-plate,17,4,second reading of 2026-12-23 corrected a mix-up of the 250 V and 300 V columns
+EL84,EL84,Ei (Nis),"push-pull class B, two tubes",pentode,250,210,-11.6,,8000,plate-to-plate,11,3,second reading of 2026-12-23 corrected a mix-up of the 250 V and 300 V columns
+EL84,EL84,Ei (Nis),"push-pull class B, two tubes",pentode,300,300,-14.7,,8000,plate-to-plate,17,4,second reading of 2026-12-23 corrected a mix-up of the 250 V and 300 V columns
+EL84,EL84,Ei (Nis),single-ended class A,pentode,250,250,-7.3,135,5200,single tube,5.7,10,row alignment of the drive/output series is ambiguous; Va 250 assumed for this set
+EL84,EL84,Ei (Nis),single-ended class A,pentode,250,250,-7.3,135,4500,single tube,5.7,10,row alignment of the drive/output series is ambiguous; Va 250 assumed for this set
+EL84,EL84,Ei (Nis),single-ended class A,pentode,250,250,-8.4,210,7000,single tube,4.2,10,row alignment of the drive/output series is ambiguous; Va 250 assumed for this set
+EL84,EL84,Ei (Nis),single-ended class A,pentode,250,210,-6.4,160,7000,single tube,4.3,10,row alignment of the drive/output series is ambiguous; Va 250 assumed for this set
+KT66,KT66,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",triode connected,250,,-19,345,2500,plate-to-plate,4.5,2,scrambled scan columns
+KT66,KT66,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",triode connected,400,,-38,615,4000,plate-to-plate,14.5,3.5,scrambled scan columns
+KT66,KT66,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",tetrode,415,300,-27,500,8000,plate-to-plate,30,6,scrambled scan columns
+KT66,KT66,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",ultralinear,425,,-35,560,7000,plate-to-plate,32,2,scrambled scan columns
+KT66,KT66,M-O Valve (GEC),"push-pull class AB1, two tubes, fixed bias",ultralinear,525,,-67,,8000,plate-to-plate,50,3,scrambled scan columns
+KT66,KT66,M-O Valve (GEC),"single-ended class A, cathode bias",triode connected,250,,,330,2750,single tube,2.2,6,scrambled scan columns
+KT66,KT66,M-O Valve (GEC),"single-ended class A, cathode bias",triode connected,400,,,600,4500,single tube,5.8,7,scrambled scan columns
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",ultralinear,328,,-35,400,5000,plate-to-plate,30,1,OCR-garbled scan; verify column alignment
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",triode connected,349,,-40,525,4000,plate-to-plate,17,1.5,OCR-garbled scan; verify column alignment
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",triode connected,422,,-50,525,4000,plate-to-plate,31,1.5,OCR-garbled scan; verify column alignment
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",ultralinear,436,,-52,600,6000,plate-to-plate,50,1.5,OCR-garbled scan; verify column alignment
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, cathode bias",tetrode,521,300,-30,460,9000,plate-to-plate,50,3,OCR-garbled scan; verify column alignment
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, fixed bias",ultralinear,453,,-59,,4000,plate-to-plate,70,,"OCR-garbled scan; verify column alignment; distortion figure unclear in the scan (0.2 or 2 %), left out"
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, fixed bias",tetrode,552,300,-34,,4500,plate-to-plate,100,2.5,OCR-garbled scan; verify column alignment
+KT88,KT88,M-O Valve (GEC),"push-pull class AB1, two tubes, fixed bias",ultralinear,553,,-75,,4500,plate-to-plate,100,,"OCR-garbled scan; verify column alignment; distortion figure unclear in the scan (0.2 or 2 %), left out"

@@ -264,6 +264,34 @@ def main():
     check("DP-SPK-035", "gross internal volume of one 4x12 recomputed here (l)", inner[0] * inner[1] * inner[2] / 1e6, float(row["est_gross_inner_volume_l"]), 0.06)
     check("DP-SPK-035", "its lowest axial mode recomputed here (Hz)", 343.0 / (2 * max(inner) / 1000), min(float(row[k]) for k in ("est_first_mode_height_hz", "est_first_mode_width_hz", "est_first_mode_depth_hz")), 0.6)
 
+    # --- run 3, stage 2: collected device tables
+    def table(name):
+        return list(csv.DictReader(open(os.path.join(data, name), encoding="utf-8", newline="")))
+    tapes, mach, pts, sets, chk = table("tapes.csv"), table("tape_machines.csv"), table("tube_datasheet_points.csv"), table("tube_model_sets.csv"), table("tube_model_check.csv")
+    check("DP-TAPE-034", "rows of the tape table", len(tapes), 594, 0)
+    check("DP-TAPE-034", "figures read twice that agree", len({(d["tape"], d["sheet"], d["speed_ips"], d["quantity"], d["frequency_hz"], d["unit"]) for d in tapes if d["readings"] == "two readings agree"}), 169, 0)
+    check("DP-TAPE-034", "figures read twice that differ", sum(1 for d in tapes if d["readings"].startswith("readings differ")), 0, 0)
+    for tape, sheet, want in (("SM 900", "EMTEC/BASF data sheet", (14.0, 14.0, 11.5)), ("SM 911", "EMTEC/BASF data sheet", (13.0, 12.5, 10.0)), ("SM 468", "RMGI data sheet", (12.0, 12.0, 7.5))):
+        for speed, w in zip(("30", "15", "7.5"), want):
+            got = [float(d["value"]) for d in tapes if d["tape"] == tape and d["sheet"] == sheet and d["speed_ips"] == speed and d["quantity"] == "mol" and d["frequency_hz"] == "1000" and d["unit"] == "dB"]
+            check("DP-TAPE-034", f"MOL of {tape} at {speed} ips (dB re 320 nWb/m)", got[0] if len(got) == 1 else float("nan"), w, 1e-9)
+    sm911 = [float(d["value"]) for d in tapes if d["tape"] == "SM 911" and d["sheet"] == "EMTEC/BASF data sheet" and d["speed_ips"] == "15" and d["quantity"] == "sol" and d["frequency_hz"] == "10000"]
+    check("DP-TAPE-011", "SOL of SM 911 at 10 kHz, 15 ips, as read again in stage 2 (dB)", sm911[0], 10.5, 1e-9)
+    check("DP-TAPE-035", "rows of the machine table", len(mach), 172, 0)
+    check("DP-TUBE-015", "rows of the tube table", len(pts), 226, 0)
+    check("DP-TUBE-015", "tube types", len({d["family"] for d in pts}), 28, 0)
+    check("DP-TUBE-016", "published sets", len(sets), 36, 0)
+    check("DP-TUBE-016", "comparisons of model and data sheet", len(chk), 53, 0)
+    k96 = ppk.koren_point(ppk.model_parameters("MU=100;EX=1.4;KG1=1060;KP=600;KVB=300"), 250.0, -2.0)
+    check("DP-TUBE-016", "Koren 1996 12AX7 set at 250 V, -2 V (mA); the sheets print 1.2", k96["ia_ma"], 0.95, 0.005)
+    k7025 = ppk.koren_point(ppk.model_parameters("MU=103.44;EX=1.245;KG1=1515.4;KP=903.23;KVB=99.2;VCT=0.50"), 250.0, -2.0)
+    check("DP-TUBE-016", "Koren 2001 7025 set at 250 V, -2 V (mA); the sheets print 1.2", k7025["ia_ma"], 1.2, 0.01)
+    check("DP-TUBE-016", "its amplification factor there; the sheets print 100", k7025["mu"], 100, 3)
+    check("DP-TUBE-002", "spice_number reads the suffixes of a model file", ppk.spice_number("2K") + ppk.spice_number("0.9P") * 1e12, 2000.9, 1e-6)
+    check("DP-XFMR-007", "models in the output-transformer table", len(table("output_transformers.csv")), 97, 0)
+    check("DP-XFMR-008", "rows with load and power", len(table("tube_loads.csv")), 66, 0)
+    check("DP-XFMR-009", "models in the studio-transformer table", len(table("studio_transformers.csv")), 43, 0)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

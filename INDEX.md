@@ -30,9 +30,9 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | model air (temperature, humidity, distance, high level) | DP-AIR-001…023 · `data/air_absorption_db_per_100m.csv` |
 | design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101 |
 | model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv`, `data/speaker_drivers.csv`, `data/cabinets.csv` |
-| model a tube stage or a guitar amplifier | DP-TUBE-001…014, DP-XFMR-005, DP-SPK-030 |
-| model a transformer or a preamp | DP-XFMR-001…006, DP-ELEC-001…005 |
-| model tape | DP-TAPE-001…033 · `data/tape_equalisation.csv` |
+| model a tube stage or a guitar amplifier | DP-TUBE-001…016, DP-XFMR-005, DP-XFMR-007, DP-XFMR-008, DP-SPK-030 · `data/tube_datasheet_points.csv`, `data/tube_model_sets.csv`, `data/tube_model_check.csv` |
+| model a transformer or a preamp | DP-XFMR-001…009, DP-ELEC-001…005 · `data/output_transformers.csv`, `data/studio_transformers.csv` |
+| model tape | DP-TAPE-001…035 · `data/tape_equalisation.csv`, `data/tapes.csv`, `data/tape_machines.csv` |
 | design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
 | build a chorus, BBD or modulated delay | DP-BBD-001…004, AU-006, AU-142 |
 | choose a virtual-analogue or neural modelling method, validate a model | DP-VA-001…006, IN-001…004 |

@@ -58,7 +58,7 @@ only the site is given here; re-find the page before quoting it.
 
 | Key | Source | Mode | Used for |
 |---|---|---|---|
-| KOREN1996 | Koren, N.: "Improved vacuum tube models for SPICE simulations" and its follow-up. https://www.normankoren.com/Audio/Tubemodspice_article.html ; https://www.normankoren.com/Audio/Tubemodspice_article_2.html | fetched | DP-TUBE-001…005, DP-TUBE-014 |
+| KOREN1996 | Koren, N.: "Improved vacuum tube models for SPICE simulations" and its follow-up. https://www.normankoren.com/Audio/Tubemodspice_article.html ; https://www.normankoren.com/Audio/Tubemodspice_article_2.html | fetched | DP-TUBE-001…005, DP-TUBE-014, DP-TUBE-016 |
 | JOS-BOSSE | CCRMA (J. O. Smith / Bosse) pages "Implemented Model: ATH" and "Implemented Model: Spreading Function". https://ccrma.stanford.edu/~jos/bosse/Implemented_Model_ATH.html ; https://ccrma.stanford.edu/~jos/bosse/Implemented_Model_Spreading_Function.html | fetched | HM-015, HM-102 |
 | USPTO-5040217 | US patent 5,040,217 (Brandenburg/Johnston perceptual coder listing). https://uspto.report/patent/grant/5040217 | fetched | HM-103 |
 | MATHWORKS-SHARPNESS | MathWorks Audio Toolbox documentation, `acousticSharpness` (DIN 45692, von Bismarck and Aures weightings). https://jp.mathworks.com/help/audio/ref/acousticsharpness.html | fetched | HM-125 |
@@ -182,7 +182,7 @@ The agents' full reports with every clause, verdict and address are kept in the 
 
 | Key | Source | Mode | Used for |
 |---|---|---|---|
-| KOREN-TUPARAM | Koren, N.: "Finding SPICE tube model parameters" (program Tuparam), released 2001-08-24, updated 2008-01-05. https://www.normankoren.com/Audio/Tube_params.html | fetched | DP-TUBE-001, DP-TUBE-014 |
+| KOREN-TUPARAM | Koren, N.: "Finding SPICE tube model parameters" (program Tuparam), released 2001-08-24, updated 2008-01-05. https://www.normankoren.com/Audio/Tube_params.html | fetched | DP-TUBE-001, DP-TUBE-014, DP-TUBE-016 |
 | KOREN-ERRATA | [Koren, N.]: "Errata and More on PSpice Tube Models" (unsigned first-person note with the enlarged Table 1; copy on a third-party host). https://wdv.com/Electronics/Software/SpiceVacuumTubes/errata.txt | fetched (twice) | DP-TUBE-014 |
 | EFFECTRODE-SPICE | Effectrode knowledge base, "The accurate (b)spice tube models". https://www.effectrode.com/knowledge-base/the-accurate-bspice-tube-models | fetched | DP-TUBE-014 |
 | GIAMPICCOLO2023 | Giampiccolo, D'Angelo, Bernardini, Sarti: "A quadric surface model of vacuum tubes for virtual analog applications", Proc. DAFx23, Copenhagen, 2023. https://re.public.polimi.it/retrieve/a1844311-c89f-4257-a993-126fe4a5304c/GiampiccoloEtAl_DAFx23.pdf | fetched | DP-TUBE-004, DP-VA-001 |
@@ -298,3 +298,15 @@ The agents' full reports with every clause, verdict and address are kept in the 
 |---|---|---|---|
 | MAKERS-DRIVER-DATA | Product pages, specification sheets and catalogues of the loudspeaker makers named in the entry (among them the Celestion guitar catalogue 2026, the Jensen and Peavey specification sheets and the Eminence product pages), some read as copies on dealers' sites; the address of every row is in `data/speaker_drivers.csv` | fetched by research agents on 2026-12-22 and 2026-12-23 (340 rows) or read from a search excerpt (9 rows), see the column `mode` | DP-SPK-013 |
 | MAKERS-CABINET-DATA | Product pages, manuals and specification sheets of the cabinet makers named in the entry and, where a maker's page could not be read, other pages (mostly dealers); the address and the kind of source of every row are in `data/cabinets.csv` | fetched by research agents on 2026-12-23 (139 rows), see the columns `source_kind` and `mode` | DP-SPK-034, DP-SPK-035 |
+
+## Research run 3, stage 2 (2026-12-23): device data tables collected by research agents
+
+The address, the kind of source, the reading mode and remarks on doubtful readings stand in every row of the tables.
+
+| Key | Source | Mode | Used for |
+|---|---|---|---|
+| MAKERS-TAPE-DATA | Data sheets of the tape makers (BASF/EMTEC, RTM, RMGI, Quantegy), a 3M technical bulletin, a historical table of the AES and a publication of a calibration-tape maker; addresses in `data/tapes.csv` | two independent readings on 2026-12-23; 594 rows fetched | DP-TAPE-034 |
+| TAPE-MACHINE-DATA | Scan of the Studer A820 operating and service manual, a dealer's reproduction of the Studer A827 specification, manual excerpts and enthusiasts' pages on the Ampex ATR-100 series, a list of bias frequencies; addresses in `data/tape_machines.csv` | 172 rows fetched | DP-TAPE-035 |
+| TUBE-DATA-SHEETS | Tube data sheets of historical makers (among them GE, RCA, Tung-Sol, Sylvania, Mullard, Brimar, M-O Valve) as archive scans and of current makers; addresses in `data/tube_datasheet_points.csv` | 226 rows fetched | DP-TUBE-015, DP-XFMR-008 |
+| TUBE-MODEL-SETS | Pages and papers of the authors of the parameter sets (Koren, Reefman, Dempwolf and Zölzer and others); addresses in `data/tube_model_sets.csv` | 36 rows fetched | DP-TUBE-016 |
+| MAKERS-TRANSFORMER-DATA | Data sheets, catalogue tables and product pages of transformer makers; addresses in `data/output_transformers.csv` and `data/studio_transformers.csv` | 140 rows fetched | DP-XFMR-007, DP-XFMR-009 |

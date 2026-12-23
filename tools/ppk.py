@@ -209,6 +209,78 @@ def driver_flags(row):
 def amp_load_imprint_db(z_ohm, z_mid_ohm, rout_ohm):   # DP-SPK-030: level at impedance z relative to the mid-band minimum
     return 20.0 * math.log10(z_ohm / (z_ohm + rout_ohm)) - 20.0 * math.log10(z_mid_ohm / (z_mid_ohm + rout_ohm))
 
+# ---------------------------------------------------------------- tubes (DP-TUBE)
+
+def _softplus(x):
+    return max(x, 0.0) + math.log1p(math.exp(-abs(x)))
+
+def koren_triode_ia(va, vg, mu, ex, kg1, kp, kvb, vct=0.0):          # DP-TUBE-002; plate current in A
+    """Koren's triode equation. vct (contact potential, added to the grid voltage) belongs to his optimised sets of 2001."""
+    e1 = va / kp * _softplus(kp * (1.0 / mu + (vg + vct) / math.sqrt(kvb + va * va)))
+    return 2.0 * e1 ** ex / kg1 if e1 > 0.0 else 0.0
+
+def koren_pentode_ia(va, vg1, vg2, mu, ex, kg1, kp, kvb, vct=0.0):   # DP-TUBE-003; plate current in A
+    e1 = vg2 / kp * _softplus(kp * (1.0 / mu + (vg1 + vct) / vg2))
+    return 2.0 * e1 ** ex / kg1 * math.atan(va / kvb) if e1 > 0.0 else 0.0
+
+def koren_screen_ig2(vg1, vg2, mu, ex, kg2):                         # DP-TUBE-003; screen current in A
+    u = vg1 + vg2 / mu
+    return u ** ex / kg2 if u > 0.0 else 0.0
+
+def spice_number(text):
+    """'2.3P' -> 2.3e-12, '2K' -> 2000.0, '1MEG' -> 1e6, plain numbers unchanged; None if it is not a number."""
+    t = text.strip().upper().replace(" ", "")
+    for suffix, factor in (("MEG", 1e6), ("K", 1e3), ("M", 1e-3), ("U", 1e-6), ("N", 1e-9), ("P", 1e-12)):
+        if t.endswith(suffix):
+            try:
+                return float(t[:-len(suffix)]) * factor
+            except ValueError:
+                return None
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+def model_parameters(text):
+    """'MU=100;EX=1.4;KG1=1060' -> {'MU': 100.0, 'EX': 1.4, 'KG1': 1060.0}; entries that are not plain numbers are left out."""
+    out = {}
+    for part in text.split(";"):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            n = spice_number(v)
+            if n is not None:
+                out[k.strip().upper()] = n
+    return out
+
+def koren_point(parameters, va, vg1, vg2=None, scale=1.0):
+    """Plate current (mA), transconductance (mA/V), amplification factor and plate resistance (kOhm) of a Koren set at one point.
+    Triode when vg2 is None, else pentode (mu and ra are then not computed). Derivatives by central differences.
+    scale = 0.5 for sets fitted with the variant of the equation that has no factor 2 (DP-TUBE-016)."""
+    p = parameters
+    args = (p["MU"], p["EX"], p["KG1"], p["KP"], p["KVB"], p.get("VCT", 0.0))
+    if vg2 is None:
+        f = lambda a, g: scale * koren_triode_ia(a, g, *args)
+    else:
+        f = lambda a, g: scale * koren_pentode_ia(a, g, vg2, *args)
+    ia = f(va, vg1)
+    gm = (f(va, vg1 + 0.01) - f(va, vg1 - 0.01)) / 0.02
+    ga = (f(va + 0.5, vg1) - f(va - 0.5, vg1)) / 1.0
+    out = {"ia_ma": 1e3 * ia, "gm_ma_per_v": 1e3 * gm}
+    if vg2 is None and ga > 0.0:
+        out["mu"] = gm / ga
+        out["ra_kohm"] = 1e-3 / ga
+    if vg2 is not None and "KG2" in p:
+        out["ig2_ma"] = 1e3 * koren_screen_ig2(vg1, vg2, p["MU"], p["EX"], p["KG2"])
+    return out
+
+TUBE_FAMILY = {"ECC83": "12AX7", "7025": "12AX7", "12AX7A": "12AX7", "ECC81": "12AT7", "ECC82": "12AU7", "12AU7A": "12AU7", "12AU7-A": "12AU7",
+               "6CA7": "EL34", "6BQ5": "EL84", "5AR4": "GZ34", "6V6GT": "6V6", "6V6GTA": "6V6", "6L6GB": "6L6GC", "5U4G": "5U4GB", "6CA4": "EZ81"}
+
+def tube_family(name):
+    """Canonical type for comparing sheets and model sets of electrically equivalent tubes (first name of 'A / B' entries)."""
+    n = name.strip().upper().split("/")[0].split("(")[0].strip().replace(" ", "")
+    return TUBE_FAMILY.get(n, n)
+
 # ---------------------------------------------------------------- spatial hearing (SP)
 
 def itd_woodworth(theta_deg, a=0.0875, c=343.0):      # SP-010, high-frequency (ray) ITD, seconds

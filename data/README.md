@@ -15,6 +15,13 @@
 | `cabinets.csv` | makers' pages and manuals (some dealer pages), collected by research agents on 2026-12-23, one row per cabinet or combo; address, kind of source, mode and date per row | DP-SPK-034 |
 | `cabinets_derived.csv` | generated from `cabinets.csv` (outer volume, outer volume per driver, weight per litre, unusual sizes marked) | DP-SPK-034 |
 | `cabinets_estimated.csv` | generated ESTIMATE from `cabinets.csv`: inner dimensions as outer dimensions minus twice the published wall thickness, gross internal volume, first axial modes; assumptions in the entry | DP-SPK-035 |
+| `tapes.csv` | tape makers' data sheets, two independent readings on 2026-12-23, one row per figure; column `readings` says whether both agree | DP-TAPE-034 |
+| `tape_machines.csv` | manual scan, dealer page and other pages, collected 2026-12-23, one row per figure | DP-TAPE-035 |
+| `tube_datasheet_points.csv` | tube data sheets, collected 2026-12-23, one row per operating point, typical-operation column, limits or capacitances | DP-TUBE-015 |
+| `tube_model_sets.csv` | published parameter sets of tube models with author and source, collected 2026-12-23 | DP-TUBE-016 |
+| `tube_model_check.csv` | generated: every set in Koren's form evaluated at the data-sheet points of its type | DP-TUBE-016 |
+| `tube_loads.csv` | generated from `tube_datasheet_points.csv`: rows that print a load and an output power | DP-XFMR-008 |
+| `output_transformers.csv`, `studio_transformers.csv` | transformer makers' data sheets and pages, collected 2026-12-23, one row per model | DP-XFMR-007, DP-XFMR-009 |
 | `tape_equalisation.csv` | literature values, hand-written | DP-TAPE-002 |
 | `tissue_acoustic.csv`, `tissue_electrical.csv` | literature values, hand-written | BC-200 ff., BC-300 ff. |
 

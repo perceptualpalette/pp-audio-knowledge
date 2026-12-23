@@ -189,3 +189,43 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   the maker's page of the Tone Tubby Humboldt Ceramic holds sensitivity, resonance and frequency range that the driver table lacks;
   the sheet of the Peavey invective.412 does not say whether its dimensions are those of the product or of the packed product.
 - Second spot check on 2026-12-23 (17 rows of the second driver collection against the makers' pages and sheets): all agree; its remarks are in the notes of the rows.
+
+## 12. Research run 3, stage 2 (2026-12-23): device data tables
+
+- Collected by research agents: the tables of DP-TAPE-034, DP-TAPE-035, DP-TUBE-015, DP-TUBE-016 and DP-XFMR-007…009. Every row
+  carries its address, the kind of source and remarks on doubtful readings. All documents were read through text extraction, and
+  scans of historical sheets lose their columns: use a row with a remark in `doubt` only after opening the document yourself.
+- Tapes: the Quantegy sheets of 456, 499, GP9, 406 and 407 print neither tape speed nor reference level, bias, saturation output
+  or weighted noise; per-speed figures of the 456 were not found as numbers. No data sheet of the 3M 996 and none of the Agfa
+  PEM 468 was found. SM 900: saturation flux 2930 nWb/m in the EMTEC sheet against 2320 nWb/m in the later sheets, coating 19.0
+  against 17.5 µm, total thickness 50.5 against 52.0 µm; its distortion figures in percent and in dB above the reference level do
+  not match each other as read. A historical table of the AES differs from the makers' sheets for SM 900 and SM 468.
+  27 figures whose speed column had only been inferred were left out.
+- Tape machines: the technical data in the manual of the A827 could not be read (a dealer's page was used); no signal-to-noise or
+  response figures for the half-inch ATR-102; wow and flutter and several signal-to-noise columns of the A820 were lost in the
+  scan text, and the speed assignment of three of its response rows is unresolved; two ATR-100 figures are contested between
+  secondary pages; head-gap lengths and Dolby HX Pro were found nowhere. Eight rows with inferred labels were left out.
+- Tubes: no data sheet that was read states where grid current starts; a rectifier's voltage drop only for the 5U4GB; weak sources
+  for 5879, EF86, 6SL7, 6SJ7 and 5751; no GE or RCA sheet of the 6L6GC (the sheet used carries the ratings of the older 6L6, and
+  its single-ended point of 16.5 W contradicts 6.5 W elsewhere); KT88 and KT66 from garbled scans (the distortion of two KT88 rows
+  was left out); 5881, KT77 and 7027A from one current maker only; the limits of the 7591 differ between sources. Differences
+  between makers: amplification factor and plate resistance of the 12AY7 (40 and 22.8 kΩ against 44 and 25 kΩ), output
+  capacitance of the ECC82 (1.9 against 0.4 pF), output voltage of the GZ34 at 550 V (640 against 610 V). Seven rows with
+  inferred columns were left out.
+- Model sets: none for 5881, KT66, KT77 and 7591; the paper of Cohen and Hélie and the model libraries of Munro and of Nakabayashi
+  could not be read; Koren's KG2 of the 6550 is 4200 in one of his tables and 4800 in another; the Cardarilli set comes from a
+  reprint with garbled exponents; five sets by unnamed or pseudonymous authors or with incomplete parameters were left out;
+  pentode sets in Reefman's own equations and his sets for triode-connected power tubes are recorded but not evaluated.
+- Output transformers: inductances are printed only by Lundahl, Toroidy, for some Sowter types and for one Monolith type; most
+  ClassicTone and TAD rows lack the primary impedance, and the ClassicTone rows are dealer data; Sowter's sheets and its catalogue
+  disagree on the DC current of four types; one maker of replacement parts prints no figures at all.
+- Studio transformers: Jensen's PDF tables could not be read (level limits and distortion come from its selector guides, without
+  the distortion condition); Carnhill prints only ratio, impedances and winding resistances; most Lundahl types lack a 20 Hz
+  level; conflicts for the Cinemag CMLI-15 (common-mode rejection 105 or 103 dB) and for two Sowter types.
+- Spot check by a second agent on 2026-12-23 (63 report lines, 43 searches, 55 fetches): 52 confirmed, 6 in part, 4 differ, 1 not
+  opened. Corrected after it: the push-pull rows of the EL84 from one sheet (its 250 V and 300 V columns had been mixed up).
+  Marked as contested or left out: the two ATR-100 figures, the distortion of two KT88 rows. It confirmed at the author's own
+  text that Reefman's equation has no factor 2 (DP-TUBE-016) and that the 456 sheet names neither speed nor reference level.
+  Not spot-checked: the Cinemag, Carnhill and Sowter rows of the studio table, the second collection of output transformers,
+  the 6V6 rows, the makers' own manuals of the A827 and the ATR-100.
+
