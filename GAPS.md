@@ -13,11 +13,11 @@ A session that works on our code must read that list there; sections 2–9 below
 - ECMA-418-2 clause 5.1.7 nonlinearity (threshold/exponent table) and clause 8 exponent function e(z): our extraction was garbled (HM-073, HM-074).
 - Brown & Duda 1998: equations and Tables I/II (pinna reflection coefficients, delays) did not survive extraction; SP-013 rests on a patent's quotation and on the constants in our code.
 - Traunmüller's critical-bandwidth formula (as a function of z): extraction ambiguous; not entered.
-- ISO 226:2023: range of validity per frequency and the status of the 100-phon contour (HM-013 is recalled from the 2003 edition).
+- ISO 226:2023: the limits of validity were read in the public scope text on 2026-12-23 (HM-013); the parameter table of the standard stays unread (paywalled).
 - EBU Tech 3276 listening-level formula (LP-004): the sign was lost in extraction of the EBU Technical Review; minus and the ±0.25 dB tolerance were then read in Recommendation ITU-R BS.1116-1 (an edition of 1997). The Tech 3276 PDF itself could not be opened, and the BS.1116 edition in force was not compared.
 - Saberi & Perrott 1990 (SP-112) was read from a scan: the fastest velocity (320°/s in the abstract, 230°/s in the method section as extracted) and the vertical optimum are uncertain.
 - No fetched page was seen verbatim (summarising tool). For every A or B number that becomes a constant or a test threshold, open the source yourself.
-- Moore's handbook chapter (MOORE-HB) was read through a summarising fetch and only in its first half; re-read the page before a threshold becomes a test value.
+- Moore's handbook chapter (MOORE-HB) and his textbook (MOORE-INTRO6, first 100 000 characters of a course copy) were read through a summarising fetch; re-read the page before a threshold becomes a test value.
 - Run 3, stage 1: the agents read their sources through a text-extraction tool that drops or garbles formulas and tables. Seen only in an equivalent form, in garbled form or as worked examples: the small-signal formulas of DP-SPK-001, the state equations of DP-SPK-024, the hysteresis equation of DP-XFMR-003, the resonator formula of DP-ROOM-005, the EBU part of DP-ROOM-021, the level tables behind DP-TAPE-004.
 
 ## 3. Grade C numbers that a SPEC or a test would lean on (verify first, highest value first)
@@ -25,11 +25,11 @@ A session that works on our code must read that list there; sections 2–9 below
 1. Tubes and transformers: checked at sources in run 3, stage 1 (section 11). The plate-current parameter sets are fits to published curves, not measurements; the supply sag figures are one worked example (DP-TUBE-011). DP-XFMR-005 keeps grade C.
 2. Tape: checked at sources in run 3, stage 1. Maximum-output and saturation figures come from one data sheet (DP-TAPE-011); every other tape type needs its own sheet.
 3. Compressors: the time constants of vari-mu, diode-bridge and PWM designs (DP-COMP-012, DP-COMP-014, DP-COMP-015) now rest on reviews and makers' notes (grade B), not on service documents. DP-COMP-004 and DP-COMP-020 keep grade C.
-4. Masking slopes (HM-100, HM-101); Zwicker specific-loudness formula (HM-062).
-5. Distortion and latency thresholds (AU-020…024, AU-080…082), spectral JNDs (AU-150, AU-151).
-6. Hearing-threshold formula and age statistics (HM-015, HM-016); temporal-processing constants (HM-140…144).
+4. Masking: the lower slope and the growth with level now rest on sources (HM-100, HM-101, grade B). Still unverified: the upper-slope formula in HM-100 (the sign of its level term was contradictory in the one source seen) and the bracket of the Zwicker specific-loudness formula (HM-062).
+5. Distortion, latency and spectral thresholds: checked in run 3, stage 3 (section 13). AU-020 rests on figures reported second-hand; the main claims of AU-022 and AU-023 and the dB figures of AU-150 keep grade C.
+6. Hearing-threshold formula (HM-015) and the 8 kHz figure of the age statistics (HM-016). The temporal-processing constants HM-140, HM-141 and HM-144 were checked in run 3, stage 3.
 7. Loudspeakers: DP-SPK-020 (magnets), DP-SPK-025 (cone breakup) and DP-SPK-033 (near field) were not reached in run 3; DP-SPK-032 keeps grade C except for its closed-box formula; DP-SPK-021 stays contested. Small-signal data beyond the manufacturers' sheets come from a third-party database (DP-SPK-011).
-8. Spatial: panning and trading values (SP-052…054), coherence JNDs (SP-057), externalisation factors (SP-070).
+8. Spatial: checked in run 3, stage 3 (section 13). Still grade C: the panning formulas of SP-052, the full-lateralisation values of SP-054 and the coherence JND near 0 (SP-057).
 9. Ultrasound exposure limits, medical output limits, electrical thresholds (BC-101, BC-102, BC-210, BC-305): quote only from the current standard.
 10. Noise-exposure limits and dose rules (HH-001…009, BC-071): quote only from the current legal text or standard, never from this file, in anything a user will read.
 11. Clauses whose grade B still rests only on the owner's research packages (source mode `package`, not re-opened): the H.870 editions in HH-006, the third study in HH-024, the EN 50332-1/-2 clause of HH-007, the appended clause of HM-182, the dynamic-range clause of HM-005, the 1000 Hz clause of HM-146, the interval clause of HM-167. LP-043 rests on third-party pages, not on the services themselves.
@@ -43,6 +43,7 @@ SP-058 (low-frequency decorrelation and envelopment) · AU-045 (absolute polarit
 IN-021 (Stradivari explanations) · IN-044 (electric tonewood) · GD-008 (MEMS speaker claims) ·
 BC-018 (soft-tissue conduction weight) · BC-019 (mechanism of ultrasonic hearing) · BC-061 (spike-timing pitch of vibration) · BC-063 (vibroacoustic therapy) ·
 BC-101 (adequacy of ultrasound limits) · LP-020 (the "missing 6 dB" of headphone listening) · BC-211 (LIPUS) · BC-212 (ultrasonic neuromodulation) · BC-301 (skull/brain conductivity ratio).
+Clauses marked X inside entries of other grades since run 3, stage 3: the duration of backward masking (HM-104, AU-060: about 1–2 ms in a review of perceptual coding, up to 20 ms on a course page) · the loudness formula below 40 phon (HM-050, one calculator page) · hard clipping against smooth curves (AU-023, one student project) · the true-peak recommendation for lossy codecs (AU-102, quoted third-hand).
 
 ## 5. Not covered yet
 
@@ -90,6 +91,7 @@ A/B entries not re-opened by the verifier: HM-010, HM-012, HM-061, HM-075, SP-01
 `tools/verify.py` checks DP-AIR-010 at nominal instead of exact mid-band frequencies and against two of the six table rows only.
 
 Run 3, stage 1: see section 11. Verified there and no longer open from the run-1 list above: DP-TUBE-014, DP-TAPE-021, DP-AIR-020.
+Run 3, stage 3: see section 13. No longer open from the run-1 list above: the formula of SP-017 (seen in an equivalent form) and the attribution of AU-110 (the survey paper was read).
 
 ## 9. Differences between the imported packages and this base (run 2, 2026-12-22)
 
@@ -232,3 +234,35 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   Not spot-checked: the Cinemag, Carnhill and Sowter rows of the studio table, the second collection of output transformers,
   the 6V6 rows, the makers' own manuals of the A827 and the ATR-100.
 
+## 13. Research run 3, stage 3 (2026-12-23), part 1: hearing entries checked at sources
+
+- Four research agents checked the 99 entries of files 01, 02 and 04 that had no source, clause by clause. 86 entries changed
+  (CHANGELOG.md). Share of entries with a source (grade A, B or P) now: file 01 88%, file 02 81%, file 04 62%.
+- Wrong as they stood, and corrected: SP-055 (widening by a delay is mono-compatible when the delayed copy is added to one channel
+  and subtracted from the other), AU-043 (a bell filter is not automatically below the group-delay threshold: about 19 ms for
+  +12 dB, Q 4 at 100 Hz), AU-151 (comb colouration stays audible with the copy more than 20 dB down), AU-103 (2.10 dB overshoot
+  when only the fundamental of a clipped wave remains), HM-013 (the formula of ISO 226:2023 is valid from 20 phon, not from the
+  threshold), HM-028 (the mel scale dates from 1937), HM-053 (short sounds are judged by their onset, long ones by late peaks),
+  HM-165 (six octaves are enough for Shepard tones), HM-141 (bandwidths of the modulation filterbank), SP-070 (no fixed order of
+  the externalisation factors).
+- Looked for and not found, grade kept: the bracket of HM-062, the pure-tone difference limen of HM-161, HM-126 (Aures tonality,
+  DIN 45681, spectral flatness), HM-181 (level of the cubic difference tone), SP-059, the pre-delay clause of SP-101, the angles
+  of SP-111 beyond the frontal value, AU-140, AU-142, the host clause of AU-083, the filter clause of AU-111, the level figures
+  of AU-200. Not checked at a source: HM-087, HM-088 (pointers and advice), AU-084 (pointer), SP-056 (arithmetic only).
+  Single clauses that were not found stay in their entries behind a [C] or [L] tag.
+- Contested between sources: the duration of backward masking (section 4); the frequency region that dominates pitch (HM-162:
+  harmonics 3 to 5 against the older 400–1500 Hz); cochlear compression at low frequencies (HM-180: human estimates about 0.3,
+  animal data about 0.5); whether the split at 80 ms between source width and envelopment is perceptually relevant (SP-090).
+- Weak sources behind grade B, to be replaced when a better one is read: trade sites (AU-020, AU-201), magazines (AU-024, SP-071),
+  a maker's knowledge page (HM-123), a mailing-list posting (HM-100, HM-101), calculator pages of one lecturer (SP-053, HM-050),
+  a patent's background section (SP-073), software documentation (AU-102, SP-071), encyclopaedia articles
+  (HM-028, HM-050, HM-144, HM-162, HM-165, HM-182, AU-112). Standards were read in their public previews only (HM-013, HM-014, HM-016);
+  the reference threshold at 3150 Hz was seen for the 2005 edition of ISO 389-7 only and is not entered.
+- Bibliographic details are incomplete (authors, title or year not captured by the reading tool) for these source keys:
+  DCGC-PMC2661063, ARXIV-1705.10805, PMC2825387, PMC6869874, OBERFELD-TEMPORAL, SUSINI2002, ARXIV-2504.16223, JAIST-PLEASANTNESS,
+  SHEN2014, JAATINEN-OCTAVE, PMC5953344, PMC3202736, PMC8581223, PMC3073004, SO2011, AALTO-DIRBAND2022, HRTFFIELD2022,
+  BRUNGART-LATENCY, ACTA-HPTF2021, PMC4769260-REVIEW, PMC3566657, MASON-SPATIAL, PMC4744263-REVIEW, ESP-IMD, ARXIV-2212.01467,
+  JMTE-LATENCY, LIPSHITZ1992, AES-14032. The addresses are complete.
+- Computed here and checked in `tools/verify.py`, not read in a source: the group delays of AU-043 (bell filters, Butterworth
+  high-pass), the percentages of HM-027, the conversions of HM-144, the under-weighting of HM-091, the ratios of HM-105, the
+  2.10 dB of AU-103, the 35 Hz of AU-113.

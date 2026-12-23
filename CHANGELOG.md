@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 3 (hearing), part 1: entries checked at sources
+
+Owner's decision of 2026-12-23: check the entries of files 01, 02 and 04 that had no source. Four research agents checked 99 entries
+clause by clause; the main session read every proposed line. State: 513 entries (A 48, B 233, P 5, E 45, L 49, C 116, X 17).
+
+### Changed (content, grade or both)
+
+- Grade C or L to A: HM-004, SP-034, SP-081, AU-021, AU-025, AU-043, AU-044, AU-102, AU-110, AU-201.
+- Grade C or L to B: HM-001, HM-002, HM-003, HM-013, HM-014, HM-016, HM-022, HM-027, HM-028, HM-041, HM-043, HM-050, HM-052, HM-053, HM-063, HM-091, HM-100, HM-101, HM-104, HM-105, HM-106, HM-107, HM-120, HM-122, HM-123, HM-127, HM-140, HM-141, HM-144, HM-162, HM-164, HM-165, HM-180, HM-182, HM-184, HM-200, HM-201, SP-007, SP-008, SP-009, SP-017, SP-030, SP-031, SP-032, SP-033, SP-053, SP-057, SP-070, SP-071, SP-072, SP-073, SP-080, SP-090, SP-100, AU-006, AU-020, AU-024, AU-060, AU-061, AU-063, AU-080, AU-112, AU-113, AU-151.
+- Grade kept, text changed (a sourced clause added, a clause corrected or marked): HM-148, HM-161, SP-018, SP-052, SP-054, SP-055, AU-022, AU-023, AU-103, AU-141, AU-150, AU-200.
+- HM-106 now points to SP-080 for the size of the binaural masking level difference (one fact, one place).
+- Corrections of content: see GAPS.md section 13, second item.
+
+### Added
+
+- 83 source rows in SOURCES.md (section "Research run 3, stage 3"); notes on MOORE-HB, MOELLER2004 and ISO226-2023.
+- `tools/ppk.py`: group delay of analogue prototypes (all-pass, bell, Butterworth high-pass). `tools/verify.py`: checks for the
+  figures that the corrected entries compute (AU-006, AU-043, AU-103, AU-113, HM-027, HM-091, HM-105, HM-144, SP-017, SP-055).
+- `tools/ledger/`: three rows follow the new wording of HM-104, HM-180 and AU-102.
+
 ## 2026-12-23 — tube table supplemented after stage 2
 
 Operating points that were read after the stage were taken over with the owner's OK. 513 entries, grades unchanged.

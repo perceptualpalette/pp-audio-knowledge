@@ -100,6 +100,31 @@ def main():
     check("AU-103", "Gibbs overshoot of a band-limited square wave (dB)", 20 * math.log10(1 + 2 * 0.0895), 1.43, 0.01)
     x = 1.4303 * math.pi
     check("AU-006", "first image lobe of linear interpolation, sinc^2 (dB)", 20 * math.log10((math.sin(x) / x) ** 2), -26.5, 0.1)
+    # figures computed for the entries that were checked at sources in run 3, stage 3
+    check("AU-006", "half-sample linear interpolation at fs/4 (dB)", 20 * math.log10(math.cos(math.pi / 4)), -3.01, 0.01)
+    check("AU-043", "all-pass group delay at f0, 1 kHz, Q = 1, from poles and zeros (ms)", 1e3 * ppk.allpass2_group_delay_s(1000, 1000, 1.0), 0.6366, 1e-3)
+    check("AU-043", "its exact peak, slightly off f0 (ms)", 1e3 * ppk.peak_on_log_grid(lambda f: ppk.allpass2_group_delay_s(f, 1000, 1.0), 100, 10000), 0.69, 0.005)
+    for f0, gain, q, want, tol in ((1000, 6, 1, 0.2, 0.03), (100, 12, 4, 19, 0.1)):
+        peak = 1e3 * ppk.peak_on_log_grid(lambda f: ppk.bell_group_delay_s(f, f0, gain, q), f0 / 10, f0 * 10)
+        check("AU-043", f"peak group delay of a bell, {gain:+d} dB, Q {q}, {f0} Hz (ms)", peak, want, tol)
+    check("AU-043", "peak group delay of a 4th-order Butterworth high-pass at 40 Hz (ms)", 1e3 * ppk.peak_on_log_grid(lambda f: ppk.butterworth_highpass_group_delay_s(f, 40, 4), 4, 400), 15.6, 0.1)
+    check("AU-103", "peak of a square wave reduced to its fundamental (dB)", 20 * math.log10(4 / math.pi), 2.10, 0.005)
+    check("AU-113", "corner of the DC blocker with R = 0.995 at 44.1 kHz (Hz)", (1 - 0.995) * 44100 / (2 * math.pi), 35, 0.5)
+    for f, erb_pct, cb_pct in ((1000, 13.3, 16.2), (2000, 12.0, 15.0), (4000, 11.4, 17.1), (10000, 11.0, 23.1)):
+        check("HM-027", f"ERB at {f} Hz (% of f)", 100 * ppk.erb_hz(f) / f, erb_pct, 0.05)
+        check("HM-027", f"critical bandwidth at {f} Hz (% of f)", 100 * ppk.cbw_zwicker_terhardt(f) / f, cb_pct, 0.05)
+    check("HM-027", "ERB at 400 Hz (% of f)", 100 * ppk.erb_hz(400) / 400, 17.0, 0.05)
+    check("HM-027", "critical bandwidth at 400 Hz (Hz)", ppk.cbw_zwicker_terhardt(400), 111, 0.5)
+    check("HM-091", "A-weighting at 50 Hz (dB)", ppk.a_weighting_db(50), -30.3, 0.05)
+    check("HM-091", "C-weighting at 8 kHz (dB)", ppk.c_weighting_db(8000), -3.0, 0.06)
+    check("HM-091", "A under-weights 50 Hz against the 80-phon contour of HM-017 (+22 dB) by (dB)", -ppk.a_weighting_db(50) - 22, 8.3, 0.05)
+    check("HM-091", "A under-weights 100 Hz against the 80-phon contour of HM-017 (+13 dB) by (dB)", -ppk.a_weighting_db(100) - 13, 6.1, 0.05)
+    check("HM-105", "CD bit rate over 192 kbit/s", 1411.2 / 192, 7.35, 0.01)
+    check("HM-105", "CD bit rate over 128 kbit/s", 1411.2 / 128, 11.0, 0.05)
+    for alpha, want in ((0.045, 21.7), (0.02, 49.5), (0.01, 99.5), (0.0005, 1999.5)):   # the entry rounds them to 22, 50, 100 ms and 2 s
+        check("HM-144", f"time constant for a coefficient of {alpha} per 1 ms frame (ms)", -1 / math.log(1 - alpha), want, 0.05)
+    check("SP-017", "largest difference between the half- and full-dimension coefficients", max(abs(0.51 / 2 - 0.26), abs(0.019 / 2 - 0.01), abs(0.18 / 2 - 0.09)), 0.0, 0.0051)
+    check("SP-055", "first notch for 656 us between the channels (Hz)", 1 / (2 * 656e-6), 762, 0.5)
 
     # --- BC: derived numbers
     check("BC-202", "Np/(m MHz) to dB/(cm MHz) factor", 8.686 / 100, 0.0869, 0.0001)

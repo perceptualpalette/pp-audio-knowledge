@@ -10,7 +10,7 @@ Paywalled standards are listed in STANDARDS.md, not here, unless a free preview 
 
 | Key | Source | Mode | Used for |
 |---|---|---|---|
-| ISO226-2023 | ISO 226:2023 "Acoustics — Normal equal-loudness-level contours", 3rd ed. 2023-03. Catalogue page https://www.iso.org/standard/83117.html and public preview (foreword, scope, contents) | snippet | HM-010…012 |
+| ISO226-2023 | ISO 226:2023 "Acoustics — Normal equal-loudness-level contours", 3rd ed. 2023-03. Catalogue page https://www.iso.org/standard/83117.html and public preview (foreword, scope, contents); the scope with the limits of validity was read on 2026-12-23 on a standards catalogue page, https://standards.iteh.ai/catalog/standards/iso/29732326-85b6-4a3d-817b-88584f147762/iso-226-2023 | snippet; scope fetched | HM-010…013 |
 | SUZUKI2024 | Suzuki, Takeshima, Kurakata: "Revision of ISO 226 'Normal Equal-Loudness-Level Contours' from 2003 to 2023 edition: The background and results", Acoust. Sci. & Tech. 45(1), 1–8, 2024. https://doi.org/10.1250/ast.e23.66 (abstract only; PDF blocked for robots) | fetched (abstract) | HM-012 |
 | ISO532-3 | ISO 532-3:2023 catalogue page https://www.iso.org/standard/69856.html; ISO/CD 532-3 page https://www.iso.org/standard/90816.html | snippet | HM-060, HM-061 |
 | ECMA418 | Ecma International, ECMA-418 standard page (lists "4th edition, June 2025") https://ecma-international.org/?p=12540 | snippet | HM-070 |
@@ -20,12 +20,12 @@ Paywalled standards are listed in STANDARDS.md, not here, unless a free preview 
 | R128-V5 | EBU R 128, Version 5, November 2023. https://tech.ebu.ch/docs/r/r128.pdf | fetched | HM-083, AU-101, LP-045 |
 | T3341-V4 | EBU Tech 3341, V4, November 2023 "Loudness metering: 'EBU Mode' metering to supplement EBU R 128". https://tech.ebu.ch/docs/tech/tech3341.pdf | fetched | HM-084, AU-101 |
 | T3342-V4 | EBU Tech 3342, V4, November 2023 "Loudness Range". https://tech.ebu.ch/docs/tech/tech3342.pdf | fetched | HM-085 |
-| VOELK2015 | Völk, F.: "Updated analytical expressions for critical bandwidth and critical-band rate", DAGA 2015. https://pub.dega-akustik.de/DAGA_2015/data/articles/000054.pdf | fetched | HM-024…026 |
+| VOELK2015 | Völk, F.: "Updated analytical expressions for critical bandwidth and critical-band rate", DAGA 2015. https://pub.dega-akustik.de/DAGA_2015/data/articles/000054.pdf | fetched | HM-024…027 |
 | WIKI-BARK | Wikipedia "Bark scale" (table of the 24 critical bands after Zwicker 1961). https://en.wikipedia.org/wiki/Bark_scale | fetched | HM-023 |
 | WIKI-GREENWOOD | Wikipedia "Greenwood function". https://en.wikipedia.org/wiki/Greenwood_function | fetched | HM-029 |
 | WIKI-AWEIGHT | Wikipedia "A-weighting". https://en.wikipedia.org/wiki/A-weighting | fetched | HM-090, HM-092 |
-| USPTO-ERB | US patents 8,090,120 / 8,437,482 (Dolby, "Calculating and adjusting the perceived loudness…"), quoting the Moore–Glasberg ERB formulas | snippet | HM-020, HM-021 |
-| OWN-CODE | Our own plugin code (private). The revision it was read from is recorded in the private project notes | code | HM-011, HM-017, HM-020, HM-072, HM-082, SP-013, LP-007 |
+| USPTO-ERB | US patents 8,090,120 / 8,437,482 (Dolby, "Calculating and adjusting the perceived loudness…"), quoting the Moore–Glasberg ERB formulas | snippet | HM-020, HM-021, HM-027 |
+| OWN-CODE | Our own plugin code (private). The revision it was read from is recorded in the private project notes | code | HM-011, HM-017, HM-020, HM-072, HM-082, HM-091, SP-013, LP-007 |
 | WIKI-LOC | Wikipedia "Sound localization". https://en.wikipedia.org/wiki/Sound_localization | fetched | SP-001, SP-002, SP-004…006, SP-012 |
 | WIKI-PREC | Wikipedia "Precedence effect" (Wallach 1949, Haas 1951, Litovsky 1999 cited there). https://en.wikipedia.org/wiki/Precedence_effect | fetched | SP-050, SP-051 |
 | BROWNDUDA1998 | Brown, C. P., Duda, R. O.: "A Structural Model for Binaural Sound Synthesis", IEEE Trans. Speech and Audio Processing 6(5), 476–488, 1998. https://escholarship.org/content/qt0cr9d23p/qt0cr9d23p_noSplash_c6f0ae8be6c4003ba4f479c6ef3d369b.pdf (text read; equations and tables did not survive extraction) | fetched | SP-010, SP-011, SP-013…016 |
@@ -65,7 +65,7 @@ only the site is given here; re-find the page before quoting it.
 | SALFORD-SQ | University of Salford, acoustics teaching page on sharpness. https://acoustics.salford.ac.uk/?p=717 | fetched | HM-125 |
 | SHEF-GAMMATONE | University of Sheffield (N. Ma), gammatone filterbank resource page (staffwww.dcs.shef.ac.uk) | fetched | HM-040 |
 | PMC2432090 | Open-access article giving the human Greenwood constants A, a, k. https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090 | fetched | HM-029 |
-| PYFAR | pyfar documentation, frequency weighting (A/C formulas after IEC 61672-1) (pyfar.readthedocs.io) | fetched | HM-090 |
+| PYFAR | pyfar documentation, frequency weighting (A/C formulas after IEC 61672-1) (pyfar.readthedocs.io) | fetched | HM-090, HM-091 |
 | ARXIV-2305.13213 | arXiv preprint 2305.13213 (reference list cites ISO 532-1:2017, ISO 532-2:2017, DIN 45692:2009). https://arxiv.org/pdf/2305.13213 | fetched | HM-060 |
 | ISO9613-1-SAMPLE | Sample pages of ISO 9613-1:1993 (cdn.standards.iteh.ai) | fetched | DP-AIR-010, DP-AIR-012 |
 | ISO9613-2-1996-SCAN | Scan of ISO 9613-2:1996 filed as an exhibit with the South Dakota PUC (puc.sd.gov) | fetched | DP-AIR-010 |
@@ -86,7 +86,7 @@ only the site is given here; re-find the page before quoting it.
 | EMF-PORTAL | EMF-Portal (RWTH Aachen), background information on limit values for contact currents (emf-portal.org) | fetched | BC-305 |
 | TRUST2016 | TRUST trial of low-intensity pulsed ultrasound, BMJ 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5080447 | fetched | BC-211 |
 | WATANABE1990 | Watanabe, Møller: "Low frequency hearing thresholds in pressure field and in free field", J. Low Freq. Noise Vib. 1990 (vbn.aau.dk) | fetched | BC-070 |
-| MOELLER2004 | Møller, Pedersen: "Hearing at low and infrasonic frequencies", Noise & Health 2004 (vbn.aau.dk) | fetched | BC-070 |
+| MOELLER2004 | Møller, Pedersen: "Hearing at low and infrasonic frequencies", Noise & Health 2004. https://vbn.aau.dk/ws/portalfiles/portal/89856984/Moeller_and_Pedersen_2004.pdf (read again on 2026-12-23) | fetched | HM-003, HM-004, BC-070 |
 | OLIVE-PATENT | US patent 8,311,232 (Olive; loudspeaker preference model). https://patents.google.com/patent/US8311232 | fetched | GD-003 |
 | OLIVE2004 | Olive: "A Multiple Regression Model for Predicting Loudspeaker Preference Using Objective Measurements: Part II", AES 2004 (abstract, e-library id 12847) | fetched (abstract) | GD-003 |
 
@@ -109,7 +109,7 @@ only the site is given here; re-find the page before quoting it.
 | SPOTIFY-LN | Spotify for Artists: "Loudness normalization on Spotify". https://support.spotify.com/artists/article/loudness-normalization/ (read 2026-12-22) | fetched | LP-042 |
 | FORASOFT-LUFS | Fora Soft: table of loudness targets per platform with the origin of each figure (first-party or observed). https://www.forasoft.com/learn/audio-for-video/articles-audio/lufs-targets-per-platform-2026 | snippet | LP-043 |
 | PRODADV-TD1008 | Production Advice: "Streaming Loudness – AES Recommendations 2021" (on AES TD1008). https://productionadvice.co.uk/td1008/ | fetched | LP-044 |
-| MOORE-HB | Moore, B. C. J.: "Psychoacoustics", chapter 13 of the Springer Handbook of Acoustics (Springer, 2nd ed. 2014). Read in a copy on a university course page, https://math.ucdavis.edu/~saito/data/auditory/moore_psychoacoustics.pdf (first half read: characters 0–100 000 of 198 750; the part on localisation, binaural detection and pitch of complex tones was not read) | fetched (first half) | HM-005, HM-054, HM-104, HM-108, HM-142, HM-143, HM-145…160, HM-163, HM-166, HM-167, HM-183, NE-004 |
+| MOORE-HB | Moore, B. C. J.: "Psychoacoustics", chapter 13 of the Springer Handbook of Acoustics (Springer, 2nd ed. 2014). Read in a copy on a university course page, https://math.ucdavis.edu/~saito/data/auditory/moore_psychoacoustics.pdf (run 1 read the first half, characters 0–100 000 of 198 750; an agent of run 3, stage 3 read both halves on 2026-12-23) | fetched | HM-001, HM-005, HM-022, HM-050, HM-052, HM-054, HM-100, HM-101, HM-104, HM-106, HM-108, HM-140…143, HM-145…163, HM-166, HM-167, HM-183, HM-200, HM-201, NE-004 |
 | PERROTT1990 | Perrott, Saberi: "Minimum audible angle thresholds for sources varying in both elevation and azimuth", J. Acoust. Soc. Am. 87(4), 1728–1731, 1990. Abstract: https://pubmed.ncbi.nlm.nih.gov/2341677 | fetched (abstract) | SP-110 |
 | SABERI1990 | Saberi, Perrott: "Minimum audible movement angles as a function of sound source trajectory", J. Acoust. Soc. Am. 88(6), 2639–2644, 1990. https://sites.socsci.uci.edu/~saberi/saberiandperrott1990a.pdf (scan; parts garbled) | fetched | SP-112 |
 | LITOVSKY2001 | Litovsky, Shinn-Cunningham: "Investigation of the relationship among three common measures of precedence", J. Acoust. Soc. Am. 2001. https://www.cmu.edu/dietrich/psychology/shinn/publications/pdfs/2001/2001jasa_litovsky.pdf | fetched | SP-060 |
@@ -310,3 +310,94 @@ The address, the kind of source, the reading mode and remarks on doubtful readin
 | TUBE-DATA-SHEETS | Tube data sheets of historical makers (among them GE, RCA, Tung-Sol, Sylvania, Mullard, Brimar, M-O Valve) as archive scans, of current makers, and pages of tube databases and a valve museum; addresses in `data/tube_datasheet_points.csv` | 233 rows fetched | DP-TUBE-015, DP-XFMR-008 |
 | TUBE-MODEL-SETS | Pages and papers of the authors of the parameter sets (Koren, Reefman, Dempwolf and Zölzer and others); addresses in `data/tube_model_sets.csv` | 36 rows fetched | DP-TUBE-016 |
 | MAKERS-TRANSFORMER-DATA | Data sheets, catalogue tables and product pages of transformer makers; addresses in `data/output_transformers.csv` and `data/studio_transformers.csv` | 140 rows fetched | DP-XFMR-007, DP-XFMR-009 |
+
+## Research run 3, stage 3 (2026-12-23): hearing entries checked by research agents
+
+Each source was opened by a research agent of this run (mode as the agent reported it; all fetches go through a summarising tool).
+The agents' full reports with every clause, verdict and address are kept in the private project notes.
+
+| Key | Source | Mode | Used for |
+|---|---|---|---|
+| UMN-SENSATION | Univ. of Minnesota, Sensation and Perception, auditory sensitivity chapter. https://open.lib.umn.edu/sensationandperception/chapter/auditory-sensitivity-function/ | fetched | HM-001 |
+| MANCHESTER-ACOUSTICS | R. Baker, Basic Acoustics, addition of sound intensities. https://personalpages.manchester.ac.uk/staff/richard.baker/BasicAcoustics/5_addition_of_sound_intensities.html | fetched | HM-002 |
+| ISO389-7-2019 | ISO 389-7:2019 (reference threshold of hearing under free-field and diffuse-field listening conditions), public preview including its Table 1. https://cdn.standards.iteh.ai/samples/77365/c2b7feafcdc443bb98309af68ba436af/ISO-389-7-2019.pdf | fetched | HM-001, HM-002, HM-014 |
+| ISO7029-2017 | ISO 7029:2017 (statistical distribution of hearing thresholds related to age and gender), public preview, front matter only. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+7029-2017.pdf | fetched | HM-016 |
+| MOORE2014 | B. C. J. Moore, Development and current status of the "Cambridge" loudness models, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4227665/ | fetched (part) | HM-022, HM-053, HM-063, HM-107, HM-144 |
+| WIKI-MEL | Wikipedia "Mel scale". https://en.wikipedia.org/wiki/Mel_scale | fetched | HM-028 |
+| LIBROSA-MEL | librosa documentation, librosa.mel_frequencies. https://librosa.org/doc-playground/main/generated/librosa.mel_frequencies.html | fetched | HM-028 |
+| ELLIS-HZ2MEL | D. Ellis: hz2mel.m, rastamat (LabROSA, Columbia University). https://www.ee.columbia.edu/~dpwe/LabROSA/matlab/rastamat/hz2mel.m | fetched | HM-028 |
+| DCGC-PMC2661063 | dynamic compressive gammachirp paper. https://pmc.ncbi.nlm.nih.gov/articles/PMC2661063 | fetched | HM-041 |
+| ARXIV-1705.10805 | auditory-filter excitation patterns preprint. https://arxiv.org/pdf/1705.10805 | fetched | HM-043 |
+| PMC2825387 | roex/tail-filter paper. https://pmc.ncbi.nlm.nih.gov/articles/PMC2825387 | fetched (part) | HM-043 |
+| WIKI-SONE | Wikipedia "Sone". https://en.wikipedia.org/wiki/Sone | fetched | HM-050 |
+| PMC6869874 | spectral loudness summation in auditory cortex. https://pmc.ncbi.nlm.nih.gov/articles/PMC6869874/ | fetched | HM-052 |
+| OBERFELD-TEMPORAL | temporal weights of loudness. https://www.staff.uni-mainz.de/oberfeld/downloads/000835.pdf | fetched | HM-053 |
+| SUSINI2002 | Susini et al., Acta Acustica 2002. https://www.mcgill.ca/mpcl/files/mpcl/susini_2002_actaacustica.pdf | fetched | HM-053 |
+| SEEBER2006 | Seeber, B. U.: "Re: Spreading in bark scale", posting to the AUDITORY mailing list, 2006. https://auditory.org/postings/2006/266.html | fetched | HM-100, HM-101 |
+| JESTEADT1982 | Jesteadt, Bacon, Lehman: Forward masking as a function of frequency, masker level, and signal delay, JASA 1982. https://cdn.vanderbilt.edu/vu-my/wp-content/uploads/sites/583/2017/12/05110028/Jesteadt-Bacon-Lehman-1982-JASA.pdf | fetched | HM-104 |
+| CCRMA-TEMPMASK | Bosse/Smith, Temporal masking (course page). https://ccrma.stanford.edu/~jos/bosse/Temporal_Masking.html | fetched | HM-104 |
+| ARXIV-2504.16223 | Perceptual Audio Coding: A 40-Year Historical Perspective. https://arxiv.org/html/2504.16223v1 | fetched | HM-105 |
+| SALFORD-ROUGHNESS | University of Salford, roughness page. https://acoustics.salford.ac.uk/?p=716 | fetched | HM-120, HM-122 |
+| JAIST-PLEASANTNESS | thesis on Aures' pleasantness model (author/title not returned). https://dspace.jaist.ac.jp/dspace/bitstream/10119/18909/4/paper.pdf | fetched | HM-122, HM-127 |
+| SIEMENS-MODMETRICS | Siemens: fluctuation strength and roughness. https://community.sw.siemens.com/articles/en_US/Knowledge/sound-modulation-metrics-fluctuation-strength-and-roughness | fetched | HM-123 |
+| VIEMEISTER1979 | Viemeister: Temporal modulation transfer functions based upon modulation thresholds, JASA 1979 (abstract). https://experts.umn.edu/en/publications/temporal-modulation-transfer-functions-based-upon-modulation-thre/ | fetched | HM-140 |
+| SHEN2014 | Shen 2014, TMTF study. https://faculty.washington.edu/shenyi/site/publications/Shen2014.pdf | fetched | HM-140 |
+| DAU-AMPMOD | Dau: Modeling auditory processing of amplitude modulation (summary page). https://medi.uni-oldenburg.de/members/alumni/torsten/ampmod.html | fetched | HM-141 |
+| WIKI-SLM | Wikipedia "Sound level meter", read under the address shown; the two time constants were also seen in a search excerpt by the main session on 2026-12-23. https://en.wikipedia.org/wiki/LCSmin | fetched | HM-144 |
+| RITSMA1967 | Ritsma: frequencies dominant in pitch perception (abstract). https://terhardt.userweb.mwn.de/ter/ref/Ritsma1967a.html | fetched | HM-162 |
+| WIKI-MISSINGFUND | Wikipedia, Missing fundamental. https://en.wikipedia.org/wiki/Missing_fundamental | fetched | HM-162 |
+| TERHARDT-OCTSTRETCH | Octave stretch topic page. https://fastl.userweb.mwn.de/ter/top/octstretch.html | fetched | HM-164 |
+| JAATINEN-OCTAVE | Jaatinen et al., octave size study, JASA. https://acris.aalto.fi/ws/portalfiles/portal/39079743/Jaatinen_Octave.1.5131244.pdf | fetched | HM-164 |
+| PMC5953344 | study with Shepard tones. https://pmc.ncbi.nlm.nih.gov/articles/PMC5953344 | fetched | HM-165 |
+| WIKI-TRITONE | Wikipedia, Tritone paradox. https://en.wikipedia.org/wiki/Tritone_paradox | fetched | HM-165 |
+| PMC3202736 | study of cochlear compression. https://pmc.ncbi.nlm.nih.gov/articles/PMC3202736 | fetched | HM-180 |
+| WIKI-ACREFLEX | Wikipedia, Acoustic reflex. https://en.wikipedia.org/wiki/Acoustic_reflex | fetched | HM-182 |
+| PMC8581223 | human MOC reflex time course. https://pmc.ncbi.nlm.nih.gov/articles/PMC8581223 | fetched, first part | HM-184 |
+| PMC3073004 | Fast and slow effects of medial olivocochlear efferent activity in humans. https://pmc.ncbi.nlm.nih.gov/articles/PMC3073004 | fetched | HM-184 |
+| MOORE-INTRO6 | Moore, B. C. J.: An Introduction to the Psychology of Hearing, 6th ed. (course copy; read to character 100000). https://web.uvic.ca/~aschloss/course_mat/MUS%20511/articles/An%20Introduction%20to%20the%20Psychology%20of%20Hearing%20by%20Brian%20Moore%206th%20Edition.pdf | fetched | SP-007, SP-009, SP-030, SP-054, SP-072, SP-080 |
+| SO2011 | So et al., Human Factors, 2011. https://www.ieda.ust.hk/dfaculty/so/pdf/So-et-al-2011-HumanFactors.pdf | fetched | SP-008 |
+| AALTO-DIRBAND2022 | directional-band replication, ICA 2022. https://acris.aalto.fi/ws/portalfiles/portal/91320765/Directional_Band_ICA2022.pdf | fetched | SP-008 |
+| SPAGNOL2015 | Spagnol, Avanzini, ICAD 2015. https://avanzini.di.unimi.it/downloads/publications/spagnol_icad15.pdf | fetched | SP-017 |
+| ALGAZI2001 | Algazi, Avendano, Duda, JAES 2001 (abstract). https://aes.org/publications/elibrary-page/?id=10188 | fetched | SP-017 |
+| OEAW-SOFA | SOFA project page. https://www.oeaw.ac.at/isf/forschung/hoeren/laufende-projekte/sofa-spatially-oriented-format-for-acoustics | fetched | SP-030 |
+| HRTFFIELD2022 | "HRTF Field", arXiv 2210.15196. https://arxiv.org/pdf/2210.15196 | fetched | SP-030 |
+| WENZEL1993 | Wenzel et al., JASA 1993 (abstract). https://ntrs.nasa.gov/citations/19930067961 | fetched | SP-031 |
+| BEST2020 | Best et al., Sound externalization review, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7488874 | fetched | SP-031, SP-070 |
+| MINNAAR2000 | Minnaar et al., AES Paris 2000. https://vbn.aau.dk/ws/files/227975878/2000_Minnaar_et_al_AES_Paris.pdf | fetched | SP-032 |
+| LINDAU2009 | Lindau, NAG/DAGA 2009. https://pub.dega-akustik.de/NAG_DAGA_2009/data/articles/000377.pdf | fetched | SP-033 |
+| BRUNGART-LATENCY | Brungart et al., headtracker latency (abstract). https://scholar.usuhs.edu/en/publications/effects-of-headtracker-latency-in-virtual-audio-displays/ | fetched | SP-033 |
+| ACTA-HPTF2021 | Acta Acustica 2021, aacus/2021051. https://acta-acustica.edpsciences.org/10.1051/aacus/2021051 | fetched | SP-034 |
+| CMU-PANLAWS | Loudness Concepts & Panning Laws. https://www.cs.cmu.edu/~music/icm-online/readings/panlaws/ | fetched | SP-052 |
+| SENGPIEL-LOCCURVE | Sengpiel calculator. https://sengpielaudio.com/calculator-localisationcurves.htm | fetched | SP-053 |
+| PMC4769260-REVIEW | binaural review. https://pmc.ncbi.nlm.nih.gov/articles/PMC4769260 | fetched | SP-054, SP-072 |
+| PMC3566657 | interaural coherence study. https://pmc.ncbi.nlm.nih.gov/articles/PMC3566657 | fetched | SP-057 |
+| CULLING2001 | Culling, Colburn, Spurchise. https://orca.cardiff.ac.uk/id/eprint/3277/1/Culling%2C%20Colburn%20and%20Spurchise.pdf | fetched | SP-057 |
+| BAUER1961 | Bauer, JAES 9(2), 1961 (abstract). https://aes.org/publications/elibrary-page/?id=471 | fetched | SP-071 |
+| STEREOPHILE-HP | Stereophile headphone article. https://www.stereophile.com/headphones/530/index5.html | fetched | SP-071 |
+| BS2B | bs2b project. https://bs2b.sourceforge.net/ | fetched | SP-071 |
+| CHOUEIRI-PATENT | US9167344B2. https://patents.google.com/patent/US9167344B2 | fetched | SP-073 |
+| HAWLEY2004 | Hawley, Litovsky, Culling. https://orca.cardiff.ac.uk/13743/1/Hawley%20Litovsky%20and%20Culling.pdf | fetched | SP-081 |
+| MASON-SPATIAL | Mason, Brookes, Rumsey. https://www.ioa.org.uk/system/files/proceedings/r_mason_ts_brookes_f_rumsey_the_perceptual_relevance_of_extant_techniques_for_the_objective_measurement_of_spatial.pdf | fetched | SP-090 |
+| PMC4744263-REVIEW | distance perception review. https://pmc.ncbi.nlm.nih.gov/articles/PMC4744263 | fetched | SP-100 |
+| AAU-07GR1061 | Aalborg University student thesis 07gr1061, "Perception & thresholds of nonlinear distortion using complex signals". https://projekter.aau.dk/projekter/files/9852082/07gr1061_Thesis.pdf | fetched | AU-023 |
+| AUDIOHOLICS-DIST3 | Audioholics, "Human Hearing – Distortion Audibility Part 3". https://www.audioholics.com/human-hearing-distortion-audibility-part-3 | fetched | AU-020 |
+| AUDIOHOLICS-BASSDIST | Audioholics, "The Audibility of Distortion at Bass Frequencies". https://www.audioholics.com/loudspeaker-design/audibility-of-distortion-at-bass/nonlinear-distortion | fetched | AU-020, AU-201 |
+| GEDDES-LEE2003 | Geddes, Lee, "Auditory Perception of Nonlinear Distortion", AES 115th Conv., 2003. https://cdn.shopify.com/s/files/1/0142/2848/8292/files/12465.pdf | fetched | AU-021 |
+| TAN2004 | Tan, Moore, Zacharov, Mattila, JAES 52(7/8) 699–711, 2004. https://www.aes.org/e-lib/browse.cfm?elib=13013 | fetched (abstract) | AU-021 |
+| ESP-IMD | R. Elliott, intermodulation article part 2. https://sound-au.com/articles/intermodulation2.htm | fetched | AU-022 |
+| SOS-NEWHARM | Sound on Sound, "New Harmonics". https://www.soundonsound.com/techniques/new-harmonics | fetched | AU-024 |
+| ARXIV-2212.01467 | "Can we still use PEAQ? …". https://arxiv.org/pdf/2212.01467 | fetched | AU-025 |
+| JOS-PASP-LINTERP | J. O. Smith, "Linear Interpolation Frequency Response". https://www.dsprelated.com/freebooks/pasp/Linear_Interpolation_Frequency_Response.html | fetched | AU-006 |
+| MOLLER2007 | Møller et al., "On the audibility of all-pass phase …", JAES 2007. https://vbn.aau.dk/files/227876517/2007_M_ller_et_al_AES_Journal.pdf | fetched | AU-043, AU-044 |
+| PAINTER-SPANIAS2000 | Painter, Spanias, "Perceptual Coding of Digital Audio", Proc. IEEE 88(4), 2000. https://www.ee.columbia.edu/~dpwe/e6820/papers/PaintS00-pcpcod.pdf | fetched (first part) | HM-104, AU-060, AU-063 |
+| JOS-SASP-KAISER | J. O. Smith, Kaiser order estimate. https://ccrma.stanford.edu/%7Ejos/sasp/Hood_kaiserord.html | fetched | AU-061 |
+| JMTE-LATENCY | "Telematic Performance and the Challenge of Latency", JMTE 10(2–3). https://eprints.whiterose.ac.uk/126501/1/JMTE_10_2_3_art_2_Telematic_Performance_and_the_Challenge_of_Latency.pdf | fetched | AU-080 |
+| BS1770-1 | ITU-R BS.1770-1, 2007. https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1770-1-200709-S!!PDF-E.pdf | fetched | AU-102 |
+| BAKEN-TPDOC | baken, true-peak ceiling documentation. https://raw.githubusercontent.com/M-Igashi/baken/main/docs/true-peak-ceiling.md | fetched | AU-102 |
+| LIPSHITZ1992 | Lipshitz, Wannamaker, Vanderkooy, JAES 1992. https://hajim.rochester.edu/ece/sites/zduan/teaching/ece472/reading/Lipshitz_1992.pdf | fetched | AU-110 |
+| WIKI-SUBNORMAL | Wikipedia, "Subnormal number". https://en.wikipedia.org/wiki/Denormal | fetched | AU-112 |
+| JOS-FILTERS-DCBLOCK | J. O. Smith, "DC Blocker". https://ccrma.stanford.edu/~jos/fp/DC_Blocker.html | fetched | AU-113 |
+| BS1116-3 | ITU-R BS.1116-3, 2015. https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1116-3-201502-I!!PDF-E.pdf | fetched | AU-141, AU-200, AU-201 |
+| BUECKLEIN1981 | R. Bücklein, JAES 29(3), 1981. https://www.aes.org/e-lib/browse.cfm?elib=10291 | fetched (abstract) | AU-150 |
+| AES-14032 | "On the Audibility of Comb Filter Distortions" (AES). https://www.aes.org/e-lib/browse.cfm?elib=14032 | fetched (abstract) | AU-151 |
+| SENGPIEL-SONE | E. Sengpiel: calculator page for sone and phon (personal site of a sound-engineering lecturer; weak source). https://sengpielaudio.com/calculatorSonephon.htm | fetched | HM-050 |

@@ -8,24 +8,24 @@ Paywalled standards were never read in full; only catalogue pages and free previ
 
 | Standard | Edition / status | Access | Entries |
 |---|---|---|---|
-| ISO 226 — Normal equal-loudness-level contours | 3rd edition, 2023-03, published; replaces ISO 226:2003 | paywalled (CHF 135); foreword and scope in the free preview | HM-010…013 |
+| ISO 226 — Normal equal-loudness-level contours | 3rd edition, 2023-03, published; replaces ISO 226:2003 | paywalled (CHF 135); foreword and scope in the free preview (limits of validity read there on 2026-12-23) | HM-010…013 |
 | ISO 532-3 — Loudness, Moore–Glasberg–Schlittenlacher method | 1st edition, 2023-07, published; a 2nd edition is in preparation: committee-draft stage on ISO's page, DIS registered 2026-11-10 according to a standards catalogue (both seen 2026-12-22) | paywalled | HM-060, HM-061 |
-| ISO 389-7 — Reference threshold of hearing, free field and diffuse field | 2019 (edition named in the ISO 226 revision paper) | paywalled | HM-014 |
+| ISO 389-7 — Reference threshold of hearing, free field and diffuse field | 2019 (edition named in the ISO 226 revision paper) | paywalled; the public preview with Table 1 was read on 2026-12-23 | HM-001, HM-002, HM-014 |
 | ECMA-418-2 — Psychoacoustic metrics, Sottek hearing model | 4th edition, June 2025 (earlier: Dec 2020, Dec 2022, Dec 2024) | **free PDF** | HM-030, HM-042, HM-070…075, HM-121, HM-124 |
 | ECMA-418-1 — Prominent discrete tones | 3rd edition, December 2024 | free PDF | HM-070, HM-126 |
-| ITU-R BS.1770 — Programme loudness and true peak | BS.1770-5 (11/2023), in force | **free PDF** | HM-080…082, AU-100 |
+| ITU-R BS.1770 — Programme loudness and true peak | BS.1770-5 (11/2023), in force; the under-reading of an fs/4 tone (AU-102) was read in the superseded BS.1770-1 of 2007 | **free PDF** | HM-080…082, AU-100, AU-102 |
 | EBU R 128 — Loudness normalisation | Version 5, November 2023 (supplements s1–s4) | **free PDF** | HM-083, AU-101 |
 | EBU Tech 3341 — "EBU Mode" metering | V4, November 2023 | **free PDF** | HM-084, AU-101 |
 | EBU Tech 3342 — Loudness range | V4, November 2023 | **free PDF** | HM-085 |
 | IEC 61672-1 — Sound level meters (A/C/Z weighting) | 2013 (2nd edition), replaced the first edition of 2002 (catalogue abstract seen 2026-12-22; the article read in run 1 says 2003) | paywalled | HM-090 |
 | Tape equalisation: IEC 60094-1 (IEC1/IEC2), NAB, AES | time constants confirmed in three secondary sources | — | DP-TAPE-002, DP-TAPE-003 |
 | ISO 532-1 (Zwicker method), ISO 532-2 (Moore–Glasberg method) | 2017, as cited in current literature (ISO catalogue status not opened) | paywalled | HM-060, HM-062, HM-063 |
-| ISO 7029 — Statistical distribution of hearing thresholds with age | 2017 (edition 3, confirmed 2023) with Amd 1:2024, which corrects parameter values | paywalled | HM-016 |
+| ISO 7029 — Statistical distribution of hearing thresholds with age | 2017 (edition 3, confirmed 2023) with Amd 1:2024, which corrects parameter values | paywalled; front matter of the public preview read on 2026-12-23 | HM-016 |
 | ISO 9613-1 — Attenuation of sound by the atmosphere | 1993 (first edition; current status not opened) | paywalled; sample pages read | DP-AIR-010, DP-AIR-012 |
 | ISO 9613-2 — Outdoor sound propagation | **2024, edition 2 (2024-01), confirmed 2025**; the 1996 edition is withdrawn. Our verification table in `tools/verify.py` is Table 2 of the 1996 edition; whether the 2024 edition keeps the same table was not checked | paywalled | DP-AIR-010 |
 | ISO 3382-1 — Room-acoustic parameters, performance spaces | 2009; ISO/DIS 3382-1 (edition 2, new title "Spaces for music, speech and communication") is in the enquiry phase, a 12-week DIS ballot started 2026-11-09 (seen 2026-12-22) | paywalled | DP-ROOM-020, SP-090 |
 | DIN 45692 — Sharpness | 2009, as cited in current documentation | paywalled | HM-125 |
-| ITU-R BS.1116 — Subjective assessment of small impairments | BS.1116-3 (02/2015), in force | free PDF | AU-200, DP-ROOM-021 |
+| ITU-R BS.1116 — Subjective assessment of small impairments | BS.1116-3 (02/2015), in force; read on 2026-12-23 for the switching and listener clauses | free PDF | AU-141, AU-200, AU-201, DP-ROOM-021 |
 | ITU-R BS.1534 — MUSHRA | BS.1534-3 (10/2015), in force | free PDF | AU-200 |
 | ITU-R BS.468 — Noise weighting | BS.468-4 (07/1986), in force | free PDF | HM-092 |
 | AES69 — SOFA file format | AES69-2022 (revises AES69-2020; first edition 2015) | paywalled | SP-030 |

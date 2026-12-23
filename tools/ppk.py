@@ -283,6 +283,48 @@ def tube_family(name):
 
 # ---------------------------------------------------------------- spatial hearing (SP)
 
+def analog_group_delay_s(zeros, poles, w):   # AU-043: group delay in s of a rational transfer function at w (rad/s)
+    """Sum over the poles minus sum over the zeros of sigma / (sigma^2 + (w - w0)^2), with a root at -sigma + j*w0.
+    Zeros at the origin add nothing; a zero in the right half-plane adds delay (all-pass)."""
+    gd = 0.0
+    for p in poles:
+        gd += -p.real / (p.real ** 2 + (w - p.imag) ** 2)
+    for z in zeros:
+        if z != 0:
+            gd -= -z.real / (z.real ** 2 + (w - z.imag) ** 2)
+    return gd
+
+
+def second_order_roots(w0, damping):          # roots of s^2 + damping*w0*s + w0^2
+    d = damping
+    if d * d < 4.0:
+        im = math.sqrt(1.0 - d * d / 4.0)
+        return [complex(-d / 2.0, im) * w0, complex(-d / 2.0, -im) * w0]
+    r = math.sqrt(d * d / 4.0 - 1.0)
+    return [complex(-d / 2.0 + r, 0.0) * w0, complex(-d / 2.0 - r, 0.0) * w0]
+
+
+def allpass2_group_delay_s(f, f0, q):         # AU-043: second-order all-pass; the zeros mirror the poles
+    poles = second_order_roots(2 * math.pi * f0, 1.0 / q)
+    return analog_group_delay_s([-p.conjugate() for p in poles], poles, 2 * math.pi * f)
+
+
+def bell_group_delay_s(f, f0, gain_db, q):    # AU-043: analogue prototype of the peaking equaliser,
+    a = 10.0 ** (gain_db / 40.0)              # H(s) = (s^2 + s*A/Q + 1) / (s^2 + s/(A*Q) + 1), s normalised to w0
+    w0 = 2 * math.pi * f0
+    return analog_group_delay_s(second_order_roots(w0, a / q), second_order_roots(w0, 1.0 / (a * q)), 2 * math.pi * f)
+
+
+def butterworth_highpass_group_delay_s(f, fc, order):   # AU-043: zeros at the origin, poles on a circle of radius 2*pi*fc
+    wc = 2 * math.pi * fc
+    poles = [wc * cmath.exp(1j * math.pi * (2 * k + order + 1) / (2 * order)) for k in range(order)]
+    return analog_group_delay_s([], poles, 2 * math.pi * f)
+
+
+def peak_on_log_grid(fn, lo, hi, n=4000):     # largest value of fn(f) for f on a logarithmic grid from lo to hi
+    return max(fn(lo * (hi / lo) ** (i / (n - 1.0))) for i in range(n))
+
+
 def itd_woodworth(theta_deg, a=0.0875, c=343.0):      # SP-010, high-frequency (ray) ITD, seconds
     th = math.radians(theta_deg)
     return a / c * (th + math.sin(th))
