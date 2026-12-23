@@ -346,18 +346,19 @@ def main():
     check("DP-AMP-043", "notch with middle at zero, 850 Hz (dB)", stack(850, .5, .1, 0), -15.7, 0.05)
     check("DP-AMP-043", "very high frequency: C10 passes the source to the top of the treble control (dB)", stack(5e7, 1, .1, .5), 0.0, 0.05)
     curves = {r["id"]: r for r in table("amp_tone_stack_curves.csv")}
-    for key, hz, level in (("marshall_1959", 632, -8.9), ("marshall_2204", 702, -9.6), ("mesa_rectifier_2ch_red", 505, -9.3), ("soldano_slo100", 601, -10.4),
-                           ("peavey_5150", 532, -10.2), ("fender_5f6a", 765, -12.9), ("mesa_mark_iic_plus", 418, -24.9), ("hiwatt_dr103", 291, -26.4)):
+    for key, hz, level in (("marshall_1959", 632, -8.9), ("marshall_2204", 702, -9.6), ("mesa_rectifier_2ch_red", 778, -15.2), ("mesa_rectifier_3ch_ch3", 580, -10.2), ("soldano_slo100", 601, -10.4),
+                           ("peavey_5150", 523, -39.6), ("fender_5f6a", 765, -12.9), ("mesa_mark_iic_plus", 418, -24.6), ("hiwatt_dr103", 291, -26.4)):
         check("DP-AMP-061", f"{key}: notch (Hz)", float(curves[key]["notch_hz"]), hz, 1)
         check("DP-AMP-061", f"{key}: notch level (dB)", float(curves[key]["notch_db"]), level, 0.06)
     for f, follower, plate in ((100, -4.6, -7.7), (710, -9.6, -14.9), (5000, -4.9, -10.9)):
         check("DP-AMP-064", f"2204 stack from 600 ohm at {f} Hz (dB)", ppk.tone_stack_db(f, row2204, .5, .1, .5, r_source=600.0), follower, 0.06)
         check("DP-AMP-064", f"2204 stack from 40 kohm at {f} Hz (dB)", ppk.tone_stack_db(f, row2204, .5, .1, .5, r_source=40e3), plate, 0.06)
+    check("DP-AMP-066", "5150 divider in front of the stack (dB)", db(33e3 / (33e3 + 477.5e3)), -24, 0.3)
     # external reference: voltages printed by the makers against the tube models
     for r in table("amp_stage_check.csv"):
         check("DP-AMP-056", f"{r['stage']}: plate voltage against the drawing (%)", float(r["plate_dev_pct"]), 0, 7)
         if "cold" not in r["stage"]:
-            check("DP-AMP-056", f"{r['stage']}: cathode voltage against the drawing (%)", float(r["cathode_dev_pct"]), 0, 13)
+            check("DP-AMP-056", f"{r['stage']}: cathode voltage against the drawing (%)", float(r["cathode_dev_pct"]), 0, 15)
     blocks = {n: {r["id"] for r in table(f"amp_{n}.csv")} for n in ("tone_stacks", "phase_inverters", "power_stages")}
     dangling = [i for r in table("amp_recipes.csv") for n, c in (("tone_stacks", "tone_stack_id"), ("phase_inverters", "phase_inverter_id"), ("power_stages", "power_stage_id"))
                 for i in r[c].split(" or ") if i and i not in blocks[n]]

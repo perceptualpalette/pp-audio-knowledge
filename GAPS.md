@@ -270,10 +270,11 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 ## 14. Amplifier modelling guide (2026-12-23)
 
 - The ratings of DP-AMP-030 are judgement. No study was found that compares all methods on one amplifier for sound, feel and load.
-- The worked example covers one amplifier; the building blocks (DP-AMP-055…083) cover more, but only six amplifiers are complete from makers' drawings read in this run. The grade B rows (Mesa, Soldano, Peavey, ENGL, Ampeg) come from the owner's earlier reading: re-open the drawing before coding. The Soldano values come from a redrawn schematic.
-- Not read or missing: Peavey 5150 network at the input of the tone stack; ENGL preamp stages; Mesa Mark phase inverter and power stage; bias voltages of 5150 and SLO; Peavey Invective (no official schematic found); Orange, Laney, Ampeg preamps.
+- The worked example covers one amplifier; the building blocks (DP-AMP-055…084) cover more. Ten amplifiers are complete from makers' drawings read in this run. Still weak: Soldano (redrawn schematic), Ampeg (owner's earlier reading), Mark IIC+ sheet 2 (scan hardly legible; read together with the Mark V sheet), and the resistor between the lead stages of the IIC+ (470 kΩ read, first digit weak; 270 kΩ in the Mark V).
+- Not read or missing: relay logic of the ENGL amplifiers (second sheets), so the mode names in the recipes are taken from the switch labels; bias voltages of 5150 and SLO; Peavey Invective (no official schematic found); Orange, Laney, Ampeg preamps.
+- The two-channel Dual Rectifier prints voltages of its cold stage that contradict each other (DP-AMP-056).
 - Tapers of controls are printed on few drawings. The curves of DP-AMP-061 assume linear treble and middle and logarithmic bass where nothing is printed.
-- EF86: no model set checked; the gain in DP-AMP-057 is an estimate. Published 12AX7 sets fail near cut-off (DP-AMP-056).
+- EF86: no model set checked; the gain in DP-AMP-057 is an estimate. Published 12AX7 sets are untested near cut-off (DP-AMP-056).
 - The cathode voltage printed for the phase inverter of the Fender 5F6-A (34 V) does not fit the printed plate voltages.
 - No operating voltages, transformer data or supply resistance for the Marshall 2204 (DP-AMP-041); no value was assumed.
 - Read as abstract or excerpt only: PAIVA2011, EICHAS2017, EICHAS2018. The push-pull paper of Macak & Schimmel (DAFx-11, with output

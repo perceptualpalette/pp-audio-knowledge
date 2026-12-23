@@ -6,3 +6,7 @@ vox_top_boost,12AX7,180,189,5,1.65,1.51,-8
 mesa_rectifier_2ch V1a,12AX7,200,199,-1,1.6,1.66,4
 mesa_rectifier_2ch V3a,12AX7,213,209,-2,1.6,1.74,9
 "mesa_rectifier_2ch V2b, cold stage",12AX7,384,394,3,6,4.66,-22
+mesa_rectifier_3ch V1a,12AX7,207,205,-1,2,1.70,-15
+mesa_rectifier_3ch V2a,12AX7,277,272,-2,2,2.19,9
+mesa_rectifier_3ch V3a,12AX7,216,216,0,2,1.79,-11
+"mesa_rectifier_3ch V2b, cold stage",12AX7,380,382,1,5,4.53,-9

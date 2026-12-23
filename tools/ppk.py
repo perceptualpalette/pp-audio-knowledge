@@ -325,7 +325,7 @@ def network_db(f, parts, out, r_source=0.0):
     return 20 * math.log10(abs(y[idx[out]][n]))
 
 
-def tone_stack_parts(topology, t, b, m, r_slope, c_t, c_b, c_m, r_t, r_b, r_m, r_load, middle_fixed=False):
+def tone_stack_parts(topology, t, b, m, r_slope, c_t, c_b, c_m, r_t, r_b, r_m, r_load, middle_fixed=False, middle_rheostat=False):
     """Parts list of a tone stack (DP-AMP-061). t, b, m = resistance fractions 0...1, i.e. after the taper of the control."""
     if topology == "hiwatt":                   # further fixed parts as on the drawing of 1995 (DP-AMP-062)
         return [("C", "in", "a", 1000e-12), ("C", "a", "tt", c_t), ("R", "a", "j", 220e3), ("R", "tt", "w", r_t * (1 - t)), ("R", "w", "j", r_t * t),
@@ -337,6 +337,8 @@ def tone_stack_parts(topology, t, b, m, r_slope, c_t, c_b, c_m, r_t, r_b, r_m, r
         return parts + [("C", "s", "k", c_m), ("R", "k", "gnd", r_m), ("R", "k", "gnd", r_b * (1 - b))]
     if middle_fixed:
         return parts + [("C", "s", "k", c_m), ("R", "k", "gnd", r_m)]
+    if middle_rheostat:                       # Mesa Mark: the control is a variable resistor, c_m sits on its upper end
+        return parts + [("C", "s", "k", c_m), ("R", "k", "gnd", r_m * m)]
     return parts + [("R", "k", "mw", r_m * (1 - m)), ("C", "s", "mw", c_m), ("R", "mw", "gnd", r_m * m)]
 
 
@@ -344,7 +346,9 @@ def tone_stack_db(f, row, t, b, m, r_source=None):
     """Level of a row of data/amp_tone_stacks.csv relative to the unloaded driving stage."""
     v = lambda k: float(row[k])
     parts = tone_stack_parts(row["topology"], t, b, m, v("r_slope_ohm"), v("c_treble_f"), v("c_bass_f"), v("c_middle_f"), v("r_treble_ohm"),
-                             v("r_bass_ohm"), v("r_middle_ohm"), v("r_load_ohm"), row["middle"] == "fixed")
+                             v("r_bass_ohm"), v("r_middle_ohm"), v("r_load_ohm"), row["middle"] == "fixed", row["middle"] == "rheostat")
+    if row.get("extra_parts"):                 # further parts of the drawing: "R node node ohm; C node node farad"
+        parts += [(k, a, c, float(x)) for k, a, c, x in (p.split() for p in row["extra_parts"].split(";"))]
     return network_db(f, parts, "w", v("r_source_ohm") if r_source is None else r_source)
 
 

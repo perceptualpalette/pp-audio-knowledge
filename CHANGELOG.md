@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-23 — amplifier building blocks: Mesa, Peavey and ENGL drawings read
+
+Requested by the owner on 2026-12-23. 563 entries (A 62, B 243, P 5, E 71, L 49, C 116, X 17).
+
+### Changed (makers' drawings opened, values that rested on an earlier reading now grade A)
+
+- DP-AMP-056: eleven stages instead of seven; the claim that the tube models fail in the cold stage is withdrawn, because the printed values of that stage contradict each other.
+- DP-AMP-060, DP-AMP-061: Peavey 5150 corrected (treble capacitor 570 pF, 24 dB divider and 47 kΩ added), Mesa Mark type with its real middle control, Mark V treble capacitor 1000 pF, Rectifier Red with its presence network, ENGL loads and a second position. Curves recomputed; earlier curves of these rows are superseded.
+- DP-AMP-070, DP-AMP-075, DP-AMP-080, DP-AMP-081: Mark V, Mark IIC+ and Savage added; feedback of the 5150 and both ENGL amplifiers comes from the 8 Ω tap; the lead stages of the Mark IIC+ have 1000 pF (not 0.047 µF) and 0.22 µF (not 2.2 µF).
+
+### Added
+
+- DP-AMP-066 (Peavey 5150 divider), DP-AMP-084 (Mesa Mark lead chain); 4 source rows; column `extra_parts` in `data/amp_tone_stacks.csv`.
+
 ## 2026-12-23 — guide: from an official schematic to an amplifier in DSP
 
 Requested by the owner on 2026-12-23. 561 entries (A 60, B 243, P 5, E 71, L 49, C 116, X 17). No existing entry changed its content or grade.

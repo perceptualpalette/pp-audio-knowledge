@@ -32,7 +32,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv`, `data/speaker_drivers.csv`, `data/cabinets.csv` |
 | model a tube stage or a guitar amplifier | DP-TUBE-001…016, DP-XFMR-005, DP-XFMR-007, DP-XFMR-008, DP-SPK-030 · `data/tube_datasheet_points.csv`, `data/tube_model_sets.csv`, `data/tube_model_check.csv` |
 | build a guitar or bass amplifier in DSP from its schematic; choose between realistic sound, realistic playing feel and 0 ms latency | DP-AMP-001…050 (start with DP-AMP-002, DP-AMP-030, DP-AMP-037) · `data/amp_circuit_values.csv` |
-| rebuild a common amplifier from blocks, exchange a preamp tube, tone stack, phase inverter or power stage | DP-AMP-055…058 (tubes), DP-AMP-060…065 (tone stacks), DP-AMP-070…072 (phase inverters), DP-AMP-075…076 (power stages), DP-AMP-080…083 (recipes) · `data/amp_recipes.csv` |
+| rebuild a common amplifier from blocks, exchange a preamp tube, tone stack, phase inverter or power stage | DP-AMP-055…058 (tubes), DP-AMP-060…066 (tone stacks), DP-AMP-070…072 (phase inverters), DP-AMP-075…076 (power stages), DP-AMP-080…084 (recipes) · `data/amp_recipes.csv` |
 | model a transformer or a preamp | DP-XFMR-001…009, DP-ELEC-001…005 · `data/output_transformers.csv`, `data/studio_transformers.csv` |
 | model tape | DP-TAPE-001…035 · `data/tape_equalisation.csv`, `data/tapes.csv`, `data/tape_machines.csv` |
 | design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
@@ -71,7 +71,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 
 `knowledge/01-hearing-models-scales.md` (HM) · `02-spatial-hearing.md` (SP) · `03-device-physics.md` (DP) · `04-dsp-artifact-audibility.md` (AU) ·
 `05-body-conduction-ultrasound-tissue.md` (BC) · `06-hearing-health-listening-practice.md` (HH, LP) · `07-auditory-neuroscience-crossmodal.md` (NE, CM) ·
-`08-instruments-synthesis.md` (IN) · `09-transducers-gear-daw.md` (GD) · `10-design-rules-process-plausibility.md` (PL, DR; proposals) · `11-amp-modelling-guide.md` (DP-AMP-001…083; mostly proposals) ·
+`08-instruments-synthesis.md` (IN) · `09-transducers-gear-daw.md` (GD) · `10-design-rules-process-plausibility.md` (PL, DR; proposals) · `11-amp-modelling-guide.md` (DP-AMP-001…084; mostly proposals) ·
 `data/` (tables) · `tools/ppk.py` (the formulas as code) · `tools/verify.py` (numeric self-checks).
 
 Constants that live in our own code (the ISO 226:2023 parameter table) are referenced, not copied.
