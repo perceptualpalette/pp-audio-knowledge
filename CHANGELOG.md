@@ -63,7 +63,7 @@ A clause tagged [C] or [L] inside an entry of grade A or B was looked for and no
 
 - SOURCES.md: 109 sources of this stage (new section); the "Used for" column recomputed.
 - `tools/ppk.py`: shock distance, Gol'dberg number, humidity of maximum absorption, small-signal loudspeaker formulas, impedance
-  peak, closed-box resonance, load imprint of an amplifier's output impedance. `tools/verify.py`: 160 checks (before: 106).
+  peak, closed-box resonance, load imprint of an amplifier's output impedance. `tools/verify.py`: 190 checks (before: 106), among them the consistency of the two collected tables.
 - `tools/lint.py`: product names that look like entry IDs (two tape machines) and source keys with more than three digits are no
   longer mistaken for entry references.
 - STANDARDS.md: SMPTE RP 155, AES6 and the listening-room clauses of ITU-R BS.1116. GAPS.md: section 3 updated, new section 11.
