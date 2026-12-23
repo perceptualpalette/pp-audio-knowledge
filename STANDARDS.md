@@ -65,6 +65,12 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 | AES6 — Measurement of weighted peak flutter | AES6-2008 (r2012); preview only | paywalled | DP-TAPE-030 |
 | ITU-R BS.1116, listening-room clauses | read in BS.1116-1 (10/1997); the edition in force is BS.1116-3 and was not compared for these clauses | free PDF | DP-ROOM-021 |
 
+## Checked on 2026-12-23 in run 3 (stage 3)
+
+| Standard | Edition and status | Access | Used by |
+|---|---|---|---|
+| ITU-R BT.1359 — Relative timing of sound and vision for broadcasting | BT.1359-1 (11/1998), read by a research agent in the ITU's own PDF; whether a later edition exists was not checked | free PDF | CM-001 |
+
 ## Recalled, not yet confirmed
 
 | Standard | Edition as recalled | Entries |
@@ -75,7 +81,6 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 | DIN 45631/A1 — Loudness of time-variant sounds (Zwicker) | 2010 | HM-060 |
 | DIN 45681 — Tonality | 2005 | HM-126 |
 | ITU-R BS.1387 — PEAQ | BS.1387-2 | AU-025 |
-| ITU-R BT.1359 — Audio/video timing | BT.1359-1 (1998) | CM-001 |
 | EBU R37, ATSC IS-191 — lip-sync tolerances | — | CM-002 |
 | EBU R68 — alignment level | — | DP-COMP-022, LP-004 |
 | IEC 60268-10 / -17 — PPM and VU meters | — | DP-COMP-021 |

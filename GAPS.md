@@ -16,6 +16,7 @@ A session that works on our code must read that list there; sections 2–9 below
 - ISO 226:2023: the limits of validity were read in the public scope text on 2026-12-23 (HM-013); the parameter table of the standard stays unread (paywalled).
 - EBU Tech 3276 listening-level formula (LP-004): the sign was lost in extraction of the EBU Technical Review; minus and the ±0.25 dB tolerance were then read in Recommendation ITU-R BS.1116-1 (an edition of 1997). The Tech 3276 PDF itself could not be opened, and the BS.1116 edition in force was not compared.
 - Saberi & Perrott 1990 (SP-112) was read from a scan: the fastest velocity (320°/s in the abstract, 230°/s in the method section as extracted) and the vertical optimum are uncertain.
+- Run 3, stage 3, part 2: every row of `data/perception_catalogue.csv`, `data/modulation_thresholds.csv` and `data/timbre_words.csv` was read by research agents through a summarising fetch tool; rows whose `doubt` cell says so come from tables or figures (list in section 15). HM-169: the equation was read from the alternative text of the formula on the article page (twice, same result); the paper prints no worked example to check against.
 - No fetched page was seen verbatim (summarising tool). For every A or B number that becomes a constant or a test threshold, open the source yourself.
 - Moore's handbook chapter (MOORE-HB) and his textbook (MOORE-INTRO6, first 100 000 characters of a course copy) were read through a summarising fetch; re-read the page before a threshold becomes a test value.
 - Run 3, stage 1: the agents read their sources through a text-extraction tool that drops or garbles formulas and tables. Seen only in an equivalent form, in garbled form or as worked examples: the small-signal formulas of DP-SPK-001, the state equations of DP-SPK-024, the hysteresis equation of DP-XFMR-003, the resonator formula of DP-ROOM-005, the EBU part of DP-ROOM-021, the level tables behind DP-TAPE-004.
@@ -44,13 +45,14 @@ IN-021 (Stradivari explanations) · IN-044 (electric tonewood) · GD-008 (MEMS s
 BC-018 (soft-tissue conduction weight) · BC-019 (mechanism of ultrasonic hearing) · BC-061 (spike-timing pitch of vibration) · BC-063 (vibroacoustic therapy) ·
 BC-101 (adequacy of ultrasound limits) · LP-020 (the "missing 6 dB" of headphone listening) · BC-211 (LIPUS) · BC-212 (ultrasonic neuromodulation) · BC-301 (skull/brain conductivity ratio).
 Clauses marked X inside entries of other grades since run 3, stage 3: the duration of backward masking (HM-104, AU-060: about 1–2 ms in a review of perceptual coding, up to 20 ms on a course page) · the loudness formula below 40 phon (HM-050, one calculator page) · hard clipping against smooth curves (AU-023, one student project) · the true-peak recommendation for lossy codecs (AU-102, quoted third-hand).
+Clauses marked X in run 3, stage 3, part 2: agreement on the word *warm* (HM-128) · the order of two clicks (HM-142) · the best velocity for hearing movement (SP-112) · the fitted head radius of 11.5 cm (SP-035) · the just-noticeable change of the direct-to-reverberant ratio and of the early decay time (SP-115).
 
 ## 5. Not covered yet
 
-- Spectral (STFT) processing artefacts: musical noise, transient smearing, window/hop trade-offs, phase-vocoder phasiness (needed for spectral compressors and loudness detectors).
+- Spectral (STFT) processing artefacts: frame length against residual noise and against the smearing of transients in noise reduction is covered by model-based figures since run 3, stage 3 (AU-152…154); still missing: listening tests, window and hop in other spectral effects, phase-vocoder phasiness (needed for spectral compressors and loudness detectors).
 - Time-stretch and pitch-shift artefacts; formant preservation.
-- Limiter and clipper design: look-ahead, release shaping, true-peak limiting algorithms, clip-and-filter iteration (only AU-103 so far).
-- Crossovers and multiband splitting (filter types, summation, band linking), general filter-design practice, parameter scaling and control laws.
+- Limiter and clipper design: some figures since run 3, stage 3 (AU-122…126: playback hardware and codecs fed with overs, a high-pass after a clipper, the tolerated depth of fast limiting, time constants named in a patent); still missing: release shaping, true-peak limiting algorithms, clip-and-filter iteration, thresholds for pumping and intermodulation.
+- Crossovers and multiband splitting: the audibility of steep and of linear-phase splits, alignment between bands, lobing and overlap are covered since run 3, stage 3 (AU-048, AU-049, AU-064, AU-065, GD-027, GD-028); still missing: band linking, general filter-design practice, parameter scaling and control laws.
 - Noise-shaped dither curves; word-length handling in hosts.
 - Speech-intelligibility and hearing-loss models (STI, sEPSM, Cambridge hearing-loss simulation).
 - Reverberation perception in depth (mixing time, echo density thresholds, modulation in tails).
@@ -281,3 +283,69 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   transformer and loudspeaker) was found but its text could not be opened; it is the most useful next source for DP-AMP-034 and DP-AMP-035.
 - Computed here and checked in `tools/verify.py`, not read in a source: all figures of DP-AMP-021 (filters), DP-AMP-023, DP-AMP-042, DP-AMP-043, DP-AMP-044, DP-AMP-055, DP-AMP-061, DP-AMP-064.
 - The papers were read through a summarising tool: re-read the original before a figure of DP-AMP-012…016 becomes a requirement.
+
+## 15. Research run 3, stage 3 (2026-12-23), part 2: tables of the hearing stage
+
+What was done: ten collected tables and one collection of facts on artefacts, produced by nine runs of research agents, were merged into
+`data/perception_catalogue.csv` (649 rows from 134 addresses), `data/modulation_thresholds.csv` (34 rows) and `data/timbre_words.csv` (154 rows);
+24 collected facts on artefacts became 21 new entries and additions to AU-041, AU-043 and AU-044. The main session read every collected row and every
+proposed line, classified each row by the way its figure reached us (column `tier`) and re-read one source itself (HM-169).
+**No row has been re-read at its source by a second reader yet**; the spot check by a verification agent is the last step of this stage.
+
+- **How to use the tables.** `primary` (356 catalogue rows) and `secondary` (237) rows support grade B statements; `excerpt` rows (13) come from abstracts or search
+  excerpts; `computed` rows (18) were worked out by the collecting agent from printed fits, printed note names or printed single values, and the fourteen that rest
+  on a fit or on note names are worked out again in `tools/verify.py`; `weak` rows (25, all in group `sound`: two magazine articles that summarise older distortion studies, an anonymous web
+  review of resonance thresholds, the answer page of a recording magazine and a blog) must never become a constant. A figure with a non-empty `doubt`
+  cell needs its source re-read first.
+- **Rows left out** (71 of 720 catalogue rows, 2 of 36 modulation rows; the list with the reason for each row is kept in the private project notes):
+  38 rows of a model that the collector had evaluated or whose parameters it had listed (replaced by HM-169 and a generated table), 24 figures that
+  two collectors had both found, 4 rows whose unit was not reliable (panning rates of one study, printed by the tool as degrees), 3 rows without a figure,
+  2 rows that only state the size of a study; modulation: one figure that was probably garbled (rate of maximum roughness at 125 Hz given as 5 Hz, against
+  the ≈ 30 Hz of HM-122) and one duplicate.
+- **Incomplete bibliographic details.** 160 catalogue rows from 34 addresses carry no complete author string (the cell says so); the address is always given.
+  Inferred and to be confirmed: the tempo study behind eight rows (attributed to Drake & Botte 1993) and the study on the direct-to-reverberant ratio
+  (attributed to Larsen and colleagues 2008). Among the new source keys: MICHEYL2012 (authors as given by search results), CAPPE-EVAL (journal and year are not on the author's copy),
+  ARXIV-2005.10228 (title paraphrased, authors not captured), MOUTERDE2024 (number of listeners not captured), KORHOLA2008 and CROGHAN2013 (read in part; the sampling rate and the number of
+  headphone listeners of the first are unknown).
+- **Contested, both values recorded** (rule 7 of this repository): the order of two clicks (HM-142) · the best velocity for hearing movement (SP-112) ·
+  the level difference for full lateralisation, 15–20 dB against the earlier 10–15 dB (SP-054) · the just-noticeable change of the direct-to-reverberant
+  ratio and of the early decay time (SP-115) · agreement on the word *warm* (HM-128) · the decay of the acoustic reflex in sustained sound (HM-182) ·
+  effective quiet: 74–82 dB SPL per octave band against 55 dB(A) and 65–70 dB(A) for undisturbed recovery (group `body`; the page behind the first figures
+  contradicts itself) · loudness discomfort level: ≈ 101–104 dB HL for normal-hearing listeners against 107–115 dB HL in older data from hearing-impaired
+  listeners · slope of the Lombard effect: 0.65 against 0.19 dB per dB · advantage of musicians in pitch discrimination: a factor of 1.7 against more than 6 ·
+  Weber fraction of duration: 0.18–0.19 for students (pooled with vision) against the ≈ 0.06 that HM-147 implies at 1 s · typical flutter of professional tape
+  machines: 0.03 % in a vendor's text against the 0.02 % of DP-TAPE-030 · fitted head radius 11.5 cm against 8.75 cm (SP-035; another paper uses 8.5 cm for
+  the manikin) · gain change of one equaliser band: 3.5–7 dB measured against the unverified 0.25–0.5 dB of AU-150 (another task, other listeners).
+- **Marked doubtful in the tables, re-read before use:** the level-discrimination table of Schacknow & Raab (its figures are 10·log ΔI/I, not level steps);
+  the mistuned-harmonic table of Moore, Glasberg & Peters (the value for harmonic 6 is probably garbled); the two listener groups of one thesis on frequency
+  discrimination (labels possibly swapped: the musicians come out worse); minimum audible angles of one study (units lost in the extraction); the table per
+  instrument behind AU-081; the vibration thresholds of one study; the converter and codec tables behind AU-122 and AU-123; the preference shares behind
+  GD-004 (not tied to one test in the text read).
+- **Not found** (searched, no usable figure):
+  - Sound: measured frequency difference limens as a table over frequency, level and duration (only the model of HM-169); fundamental-frequency limens of
+    the classic kind for low resolved harmonics; just-noticeable change of spectral tilt, of a shelving filter, of bandwidth or Q and of the spectral centroid;
+    audibility of beats in cents or dB; distortion thresholds from a primary source; the smallest audible level change in music; the audibility of a noise
+    floor (only an informal blog); a second primary source on loudness doubling.
+  - Space: the smallest audible shift of a phantom source (only panning curves); minimum audible angle by azimuth and frequency as numbers (graphs only);
+    limens of apparent source width, envelopment and reverberation level; a true pre-delay limen (one preprint on the initial time-delay gap); ILD thresholds
+    by frequency in dB.
+  - Time and rhythm: tremolo rate and extent in performance; the range of vibrato extent that listeners accept; preferred tempo in beats per minute;
+    just-noticeable change of attack time other than the rise time of a 1 kHz tone; the perceptual effect of the swing ratio as a ratio; the full text of the
+    study on displaced tones (abstract only).
+  - Body: startle threshold in dB SPL; acoustic-reflex thresholds in dB HL by frequency and the reflex attenuation by frequency; simple reaction time by sound
+    level (slopes only); middle-ear gain of humans in dB; thresholds of body vibration caused by airborne sound, by frequency; the upper frequency limit of
+    listeners under 21.
+  - Heads and headphones: the spread of the largest ITD and of the head radius over people; ILD by frequency and angle for measured heads; the effect of a
+    leak on bass in dB; the spread between headphone models and between measurement rigs in dB; re-seating figures for on-ear models and for models of Sony,
+    AKG, Audio-Technica and Shure; one figure (largest ITD of the measured heads of one data base) was garbled and not entered.
+  - Modulation: thresholds of frequency modulation over rate for several carriers (nothing above 20 Hz); amplitude-modulation thresholds above 64 Hz (slopes
+    only) and their dependence on carrier level; the weighting table of the flutter standards; listening studies on flutter with numbers (two older studies are
+    known by title only); thresholds for pitch drift in music and for vibrato extent.
+  - Sound words: curves or parameters per word in numbers (they sit in open data sets or in graphs); the weights of the published timbre models; correlates
+    of most words used for compressors.
+  - Artefacts: measured distortion against release time at low frequencies (the rule of DP-COMP-004 stays unverified); thresholds for pumping and for
+    intermodulation of limiters and multiband compressors; listening studies on the pre-ringing of linear-phase equalisers (found for crossovers only);
+    window length and overlap in current spectral effects; clip-and-filter iteration and true-peak limiting algorithms.
+- **Where more data sits** (seen, not read off; nothing was downloaded): values per condition in figures of several studies, named in the `note` cells;
+  open data sets of measured heads and of headphone responses (some with headphone transfer functions measured on people) and of sound words with their
+  effect settings. Large collections of other people stay outside this repository; only evaluations and scripts go in.

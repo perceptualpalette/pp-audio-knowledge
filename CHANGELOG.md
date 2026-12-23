@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 3 (hearing), part 2: tables and facts on artefacts
+
+Owner's decision of 2026-12-23: merge the collections of the research agents. The agents read their sources through a summarising fetch tool; the main
+session read every collected row and every proposed line, classified the rows and re-read one source itself (HM-169). No second reader has checked the
+rows at their sources yet (`GAPS.md` section 15). State: 593 entries (A 73, B 267, P 5, E 71, L 47, C 113, X 17).
+
+### Added
+
+- `data/perception_catalogue.csv` (649 rows: smallest audible changes and key figures in the groups sound, space, time and rhythm, body, heads and
+  headphones), `data/modulation_thresholds.csv` (34 rows), `data/timbre_words.csv` (154 rows), each row with source, address, mode, date and the column
+  `tier`; the generated `data/frequency_dl_model.csv` (168 rows).
+- Entries that describe the tables: HM-128, HM-149, HM-150, HM-168, SP-035, SP-074, SP-115, NE-010 (grade B).
+- HM-169 (grade A): frequency difference limen of pure tones as a function of frequency, duration and level, with `ppk.frequency_dl_hz`.
+- Artefacts, from sources read by a research agent: AU-007, AU-008, AU-009, AU-026, AU-027, AU-047, AU-048, AU-049, AU-050, AU-064, AU-065, AU-122, AU-123, AU-124, AU-125, AU-126, AU-152, AU-153, AU-154, GD-027, GD-028.
+- `tools/ppk.py`: `frequency_dl_hz`, `level_dl_db_jesteadt`, `square_wave_peak_after_highpass`, `linkwitz_riley_edge`, `power_law_delay_ms`;
+  `tools/verify.py`: checks of the row counts, of the tiers, of every entry named in a table, of the headline figures and of every computed number.
+- `SOURCES.md`: 17 keys, three of them for whole tables; `STANDARDS.md`: ITU-R BT.1359-1 moved from "recalled" to "checked".
+
+### Changed (content, grade or both)
+
+- Grade C or L to B: HM-161, SP-054, NE-006, CM-001, GD-004.
+- Grade B to A: AU-041 (the manuscript was read; figures for 2 ms, for the bass and the number of listeners added).
+- Grade kept, a sourced clause added or a clause corrected or marked: HM-142, HM-160, HM-182, HM-183, SP-002, SP-003, SP-034, SP-112, AU-043, AU-044, AU-062, AU-081, AU-102, AU-150, IN-081, IN-083, LP-024.
+- Corrections of content: SP-054 (level difference for full lateralisation 15–20 dB instead of 10–15 dB), GD-004 (bass steps of the three groups of
+  listeners), HM-142 (naming the order of two sounds needs far more than 2 ms), AU-102 (the ≈ 1 dB of lossy coding is not an upper bound), AU-062 (linear
+  phase is not safe for splits whose branches do not recombine), AU-081 (figures per instrument).
+- `INDEX.md`: thirteen task rows point to the new entries and tables; the rows on limiters and on spectral processing no longer say "not covered".
+- `GAPS.md`: section 15 (how to use the tables, rows left out, contested items, what was not found); sections 2, 4 and 5 updated.
+
 ## 2026-12-23 — amplifier building blocks: Mesa, Peavey and ENGL drawings read
 
 Requested by the owner on 2026-12-23. 563 entries (A 62, B 243, P 5, E 71, L 49, C 116, X 17).

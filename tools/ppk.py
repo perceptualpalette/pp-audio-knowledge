@@ -444,3 +444,37 @@ def sound_exposure_pa2h(level_dba, hours):   # HH-006, A-weighted sound exposure
 
 def ebu_listening_level(n_channels):  # LP-004, dB(A) per loudspeaker
     return 85.0 - 10.0 * math.log10(n_channels)
+
+
+def frequency_dl_hz(f_hz, duration_ms, level_db_sl):   # HM-169: Micheyl, Xiao & Oxenham 2012, model A, maximum-likelihood values
+    """Frequency difference limen of a pure tone in Hz for a typical listener at d' = 1.
+    Fitted to 583 thresholds from 12 studies; valid for 125 Hz to 8 kHz, 5 to 500 ms and 5 to 80 dB above threshold only."""
+    return 10.0 ** (-0.29 + 0.38 * (f_hz / 1000.0) ** 0.82 + 0.33 * (duration_ms / 100.0) ** -0.48
+                    + 0.36 * (level_db_sl / 10.0) ** -1.16)
+
+
+def level_dl_db_jesteadt(level_db_sl):   # HM-160: Jesteadt, Wier & Green 1977 (quoted second-hand), two successive tone bursts
+    """Just-noticeable level step in dB from dI/I = 0.463 * (I/I0)^-0.072, I0 = intensity at threshold (level in dB SL)."""
+    return 10.0 * math.log10(1.0 + 0.463 * 10.0 ** (-0.0072 * level_db_sl))
+
+
+def square_wave_peak_after_highpass(half_period_over_tau):   # AU-124: first-order high-pass after a clipper
+    """Steady-state peak of a +-1 square wave after a first-order high-pass. The argument is the half period divided by the
+    time constant, which equals pi * fc / f. 2 (+6.02 dB) when the corner fc lies far above the fundamental f, 1 when far below."""
+    return 2.0 / (1.0 + math.exp(-half_period_over_tau))
+
+
+def linkwitz_riley_edge(order, db_down):   # GD-028: f/fc at which the low-pass branch is db_down below 0 dB
+    """A Linkwitz-Riley low-pass of even order N is a squared Butterworth of order N/2: |H| = 1/(1 + x^N), x = f/fc.
+    The high-pass branch mirrors it at 1/x."""
+    return (10.0 ** (db_down / 20.0) - 1.0) ** (1.0 / order)
+
+
+def power_law_delay_ms(f_hz, a_ms, exponent):   # NE-010: fits of the form delay = a * (f in kHz)^exponent, used by table rows of tier 'computed'
+    return a_ms * (f_hz / 1000.0) ** exponent
+
+
+def note_hz(name, a4_hz=440.0):   # equal temperament; name like C4, F#3 or Bb2 (C4 = middle C); used by table rows of tier 'computed'
+    semitone = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[name[0]] + name.count("#") - name[1:].count("b")
+    midi = 12 * (int(name.lstrip("ABCDEFG#b")) + 1) + semitone
+    return a4_hz * 2.0 ** ((midi - 69) / 12.0)

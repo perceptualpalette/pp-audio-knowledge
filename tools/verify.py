@@ -392,6 +392,121 @@ def main():
     check("DP-AMP-023", "one sample at 20 kHz, 384 kHz rate (degrees)", 360 * 20 / 384, 19, 0.3)
     check("DP-AMP-023", "one sample at 50 kHz, 384 kHz rate (degrees)", 360 * 50 / 384, 47, 0.2)
 
+    # --- run 3, stage 3, part 2: tables of the hearing stage and facts on artefacts
+    cat, mod, tim, fdl = table("perception_catalogue.csv"), table("modulation_thresholds.csv"), table("timbre_words.csv"), table("frequency_dl_model.csv")
+    check("HM-168", "rows of the catalogue", len(cat), 649, 0)
+    for group, entry, want in (("sound", "HM-168", 141), ("space", "SP-115", 145), ("time_rhythm", "HM-149", 153), ("body", "NE-010", 122),
+                               ("head", "SP-035", 36), ("headphones", "SP-074", 52)):
+        check(entry, f"catalogue rows of group {group}", sum(1 for d in cat if d["group"] == group), want, 0)
+    check("HM-150", "rows of the modulation table", len(mod), 34, 0)
+    check("HM-128", "rows of the table of sound words", len(tim), 154, 0)
+    check("HM-128", "distinct words in it", len({d["word"] for d in tim}), 69, 0)
+    tiers = ("primary", "secondary", "excerpt", "computed", "weak")
+    check("HM-168", "rows with a tier outside the five defined ones", sum(1 for d in cat + mod + tim if d["tier"] not in tiers), 0, 0)
+    check("HM-168", "rows from abstracts or search excerpts that are not marked excerpt or weak", sum(1 for d in cat + mod + tim if d["mode"] == "snippet" and d["tier"] not in ("excerpt", "weak")), 0, 0)
+    check("HM-168", "catalogue rows without figure, address, mode or date", sum(1 for d in cat if not (d["value"] or d["value_low"] or d["value_high"]) or not d["source_url"].startswith("http") or d["mode"] not in ("fetched", "snippet") or not d["accessed"]), 0, 0)
+    check("HM-168", "catalogue rows of tier weak (never for a constant)", sum(1 for d in cat if d["tier"] == "weak"), 25, 0)
+    known = set()
+    kdir = os.path.join(data, "..", "knowledge")
+    for name in os.listdir(kdir):
+        known |= set(re.findall(r"^- \*\*([A-Z]{2}(?:-[A-Z]{2,5})?-\d{3})\*\*", open(os.path.join(kdir, name), encoding="utf-8").read(), flags=re.M))
+    named = {i for d in cat + mod + tim for i in re.findall(r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}", d["related_entry"])}
+    check("HM-168", "entries named in the three tables that do not exist", len(named - known), 0, 0)
+
+    def one(quantity, **where):   # the single catalogue value that matches
+        hit = [float(d["value"]) for d in cat if d["quantity"] == quantity and all(v in d[k] for k, v in where.items())]
+        return hit[0] if len(hit) == 1 else float("nan")
+
+    # HM-169: the model as a regression value, against the generated table and against literature ranges quoted in another source
+    check("HM-169", "frequency DL at 1 kHz, 200 ms, 40 dB SL (Hz)", ppk.frequency_dl_hz(1000, 200, 40), 2.50, 0.01)
+    check("HM-169", "the same in cents", 1200 * math.log2(1 + ppk.frequency_dl_hz(1000, 200, 40) / 1000), 4.3, 0.05)
+    for f, want in ((250, 9.5), (500, 5.9), (2000, 4.2), (4000, 6.9)):
+        check("HM-169", f"frequency DL at {f} Hz, 200 ms, 40 dB SL (cents)", 1200 * math.log2(1 + ppk.frequency_dl_hz(f, 200, 40) / f), want, 0.1)
+    check("HM-169", "frequency DL at 1 kHz, 10 ms, 40 dB SL (Hz)", ppk.frequency_dl_hz(1000, 10, 40), 14.4, 0.05)
+    check("HM-169", "rows of the generated table", len(fdl), 168, 0)
+    row = [d for d in fdl if (d["f_hz"], d["duration_ms"], d["level_db_sl"]) == ("1000", "200", "40")][0]
+    check("HM-169", "generated table at 1 kHz, 200 ms, 40 dB SL (Hz)", float(row["dl_hz"]), ppk.frequency_dl_hz(1000, 200, 40), 0.005)
+    quoted = [d for d in cat if d["quantity"] == "frequency_jnd" and d["source_author_year"] == "Powner 2014" and d["tier"] == "secondary" and d["unit"] == "Hz"]
+    check("HM-169", "literature ranges quoted in a thesis (0.5, 1, 2 and 4 kHz at 40 dB SL)", len(quoted), 4, 0)
+    missed = [d for d in quoted if not 0.95 * float(d["value_low"]) <= ppk.frequency_dl_hz(float(d["frequency_hz"]), 500, 40) <= 1.05 * float(d["value_high"])]
+    check("HM-169", "of these, ranges the model misses at 500 ms by more than 5 %", len(missed), 0, 0)
+    for sl, dur, want in ((20, 100, 0.38), (80, 500, 0.19), (10, 100, 0.60)):
+        check("HM-161", f"frequency DL at 1 kHz, {dur} ms, {sl} dB SL (% of the frequency)", ppk.frequency_dl_hz(1000, dur, sl) / 10, want, 0.005)
+    check("HM-161", "frequency DL at 1 kHz, 10 ms, 40 dB SL (%)", ppk.frequency_dl_hz(1000, 10, 40) / 10, 1.44, 0.005)
+    check("HM-161", "frequency DL at 4 kHz, 200 ms, 40 dB SL (%)", ppk.frequency_dl_hz(4000, 200, 40) / 40, 0.40, 0.005)
+    check("HM-161", "frequency DL at 8 kHz, 200 ms, 40 dB SL (%)", ppk.frequency_dl_hz(8000, 200, 40) / 80, 1.61, 0.01)
+    # HM-160: the quoted fit turned into level steps
+    for sl, want in ((20, 1.25), (40, 0.93), (60, 0.69), (80, 0.50)):
+        check("HM-160", f"level step from dI/I = 0.463*(I/I0)^-0.072 at {sl} dB SL (dB)", ppk.level_dl_db_jesteadt(sl), want, 0.005)
+    check("HM-160", "level step for dI/I = 0.1 (dB)", 10 * math.log10(1.1), 0.41, 0.005)
+    check("HM-160", "coefficient of the quoted fit as it stands in the catalogue", one("level_jnd", unit="coefficient a"), 0.463, 1e-9)
+    # HM-149: headline figures as they stand in the catalogue
+    check("HM-149", "tempo change noticed with six intervals (%)", one("tempo_jnd", other_condition="6 intervals per sequence", unit="%"), 3, 1e-9)
+    check("HM-149", "displaced kick and snare in a groove (ms)", one("onset_asynchrony_threshold", stimulus="kick and snare"), 19, 1e-9)
+    check("HM-149", "mean asynchrony between the hands of a pianist (ms)", one("between_hand_asynchrony"), 4.4, 1e-9)
+    # HM-150: depths and deviations converted
+    check("HM-150", "peak deviation of 0.3 % in cents", 1200 * math.log2(1.003), 5.2, 0.05)
+    check("HM-150", "peak deviation of 0.4 % in cents", 1200 * math.log2(1.004), 6.9, 0.05)
+    for db, want in ((-17.6, 13.2), (-25.0, 5.6), (-19.0, 11.2), (-20.3, 9.7)):
+        check("HM-150", f"modulation index for 20 log m = {db} dB (%)", 100 * 10 ** (db / 20), want, 0.05)
+    check("HM-150", "level swing upwards for m = 5.6 % (dB)", 20 * math.log10(1.056), 0.47, 0.01)
+    check("HM-150", "level swing upwards for m = 11 % (dB)", 20 * math.log10(1.11), 0.91, 0.01)
+    am = sorted(float(d["threshold"]) for d in mod if d["source_author_year"].startswith("Whiteford") and d["tier"] == "primary" and d["modulation"] == "AM")
+    check("HM-150", "amplitude-modulation thresholds of the 100-listener study, lowest and highest summed (dB)", am[0] + am[-1], -42.6, 1e-9)
+    # SP-035, SP-115: headline figures as they stand in the catalogue
+    check("SP-035", "ITD error of the sphere against the manikin (us rms)", one("itd_rms_error_sphere"), 29, 1e-9)
+    best_itd = min(float(d["value"]) for d in cat if d["quantity"] == "itd_jnd" and d["source_author_year"].startswith("Brughera") and d["value"])
+    check("SP-002", "best ITD threshold in the catalogue (us)", best_itd, 10.8, 1e-9)
+    check("SP-035", "sphere error in units of that threshold", one("itd_rms_error_sphere") / best_itd, 2.7, 0.05)
+    check("SP-115", "level change of one lateral reflection plus that of both (dB)", sum(float(d["value"]) for d in cat if d["quantity"] == "early_reflection_level_jnd"), 3.63 + 6.23, 1e-9)
+    check("SP-115", "level differences of the panning data for 10, 20 and 30 degrees, summed (dB)", sum(float(d["value"]) for d in cat if d["quantity"] == "phantom_shift_level_difference" and "Lee" in d["source_author_year"]), 4.25 + 8.5 + 17, 1e-9)
+    # NE-010 and the rows of tier 'computed': the printed fits evaluated again
+    for quantity, a, ex in (("cochlear_delay_abr_estimate", 2.37, -0.39), ("cochlear_delay_oae_estimate", 3.19, -0.34)):
+        worst = max(abs(ppk.power_law_delay_ms(float(d["frequency_hz"]), a, ex) - float(d["value"])) for d in cat if d["quantity"] == quantity)
+        check("NE-010", f"{quantity}: largest difference between the table and the fit evaluated here (ms)", worst, 0.0, 0.006)
+    worst = 0.0
+    singing = [d for d in cat if d["quantity"].startswith("singing_range_")]
+    for d in singing:                 # "notated range C4-A5": the two note names turned into Hz again
+        low, high = d["statistic"].replace("notated range ", "").split("-")
+        worst = max(worst, abs(ppk.note_hz(low) - float(d["value_low"])), abs(ppk.note_hz(high) - float(d["value_high"])))
+    check("NE-010", "singing ranges in the catalogue", len(singing), 6, 0)
+    check("NE-010", "singing ranges: largest difference between the table and the note names converted here (Hz)", worst, 0.0, 0.6)
+    check("NE-010", "A4 and middle C in equal temperament (Hz), summed", ppk.note_hz("A4") + ppk.note_hz("C4"), 440 + 261.63, 0.005)
+    check("HM-168", "catalogue rows of tier computed", sum(1 for d in cat if d["tier"] == "computed"), 18, 0)
+    band = {d["frequency_hz"]: float(d["value"]) for d in cat if d["quantity"] == "cochlear_delay_derived_band"}
+    check("NE-010", "derived-band latency at 710 Hz minus that at 5700 Hz (ms)", band["710"] - band["5700"], 3.4, 1e-6)
+    # AU-081: the table per instrument
+    good = [float(d["value"]) for d in cat if d["quantity"] == "monitoring_latency_tolerance" and "rated good" in d["statistic"]]
+    fair = [float(d["value"]) for d in cat if d["quantity"] == "monitoring_latency_tolerance" and "rated fair" in d["statistic"]]
+    check("AU-081", "rows 'still rated good' (six instruments, two kinds of monitor)", len(good), 12, 0)
+    check("AU-081", "largest delay still rated good (ms)", max(good), 27, 1e-9)
+    check("AU-081", "smallest and largest delay still rated fair, summed (ms)", min(fair) + max(fair), 46, 1e-9)
+    # AU-044: low-frequency group delay of a second-order all-pass, and the 35 us of the listening test
+    check("AU-044", "all-pass 1 kHz, Q 1: group delay near 0 Hz against 2/(w0*Q) (us)", 1e6 * ppk.allpass2_group_delay_s(1.0, 1000, 1.0), 1e6 * 2 / (2 * math.pi * 1000), 0.01)
+    check("AU-044", "f0*Q at which that delay is 35 us (Hz)", 1 / (math.pi * 35e-6), 9095, 1)
+    # AU-124: square wave after a first-order high-pass, formula and sample-by-sample simulation
+    check("AU-124", "peak rise, corner far above the fundamental (dB)", 20 * math.log10(ppk.square_wave_peak_after_highpass(50.0)), 6.02, 0.005)
+    check("AU-124", "peak rise of a clipped 100 Hz tone after a 20 Hz DC blocker (dB)", 20 * math.log10(ppk.square_wave_peak_after_highpass(math.pi * 20 / 100)), 2.3, 0.05)
+    check("AU-124", "the same for a clipped 50 Hz tone (dB)", 20 * math.log10(ppk.square_wave_peak_after_highpass(math.pi * 20 / 50)), 3.8, 0.05)
+    fs, fc, f0 = 48000.0, 20.0, 100.0
+    k = math.exp(-2 * math.pi * fc / fs)
+    y = xp = peak = 0.0
+    for i in range(int(fs)):          # one-pole high-pass y[n] = k*(y[n-1] + x[n] - x[n-1]) on a square wave; peak of the second half second
+        x = 1.0 if (i * f0 / fs) % 1.0 < 0.5 else -1.0
+        y = k * (y + x - xp)
+        xp = x
+        if i > fs / 2:
+            peak = max(peak, abs(y))
+    check("AU-124", "the 100 Hz case simulated sample by sample at 48 kHz (dB)", 20 * math.log10(peak), 2.3, 0.05)
+    check("AU-125", "threshold of -12 dBFS under peaks at -4 dBFS (dB of limiting)", -4 - (-12), 8, 0)
+    # AU-049, GD-028
+    check("AU-049", "a sixth of the period at 100 Hz (ms)", 1000 / 100 / 6, 1.67, 0.005)
+    for order, lo, hi, octaves in ((4, 591, 1691, 1.52), (8, 769, 1301, 0.76)):
+        x = ppk.linkwitz_riley_edge(order, 1.0)
+        check("GD-028", f"Linkwitz-Riley order {order} at 1 kHz: low-pass branch 1 dB down (Hz)", 1000 * x, lo, 1.0)
+        check("GD-028", f"order {order}: high-pass branch 1 dB down (Hz)", 1000 / x, hi, 1.5)
+        check("GD-028", f"order {order}: width between the two points (octaves)", 2 * math.log2(1 / x), octaves, 0.005)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

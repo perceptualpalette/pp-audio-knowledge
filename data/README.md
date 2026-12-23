@@ -31,5 +31,9 @@
 | `amp_stage_check.csv` | generated: computed against printed voltages | DP-AMP-056 |
 | `tape_equalisation.csv` | literature values, hand-written | DP-TAPE-002 |
 | `tissue_acoustic.csv`, `tissue_electrical.csv` | literature values, hand-written | BC-200 ff., BC-300 ff. |
+| `perception_catalogue.csv` | papers, reviews, theses, standards and web pages, collected by research agents on 2026-12-23, one row per figure and condition; groups `sound`, `space`, `time_rhythm`, `body`, `head`, `headphones`; the column `tier` says how the figure reached us (`primary`, `secondary`, `excerpt`, `computed`, `weak`); author, title, address, kind of source, mode and date per row; remarks in `note` and `doubt` that compare a figure with an entry describe that entry as it stood before the merge | HM-168, HM-149, SP-115, NE-010, SP-035, SP-074 |
+| `modulation_thresholds.csv` | the same kind of collection for amplitude and frequency modulation and for wow and flutter; the column `kind` says whether a row is a threshold, a characteristic rate, a typical value, a typical value of a device or a formula | HM-150 |
+| `timbre_words.csv` | studies and data sets on sound words (English), collected by a research agent on 2026-12-23, one row per word, study and finding | HM-128 |
+| `frequency_dl_model.csv` | generated: frequency difference limen of pure tones from the model of HM-169 (125 Hz–8 kHz, 10–500 ms, 10–80 dB above threshold) | HM-169 |
 
 Constants that already live in our own code (ISO 226:2023 parameter table) or in a free standard (ECMA-418-2 ear-filter coefficients) are deliberately **not** copied here.

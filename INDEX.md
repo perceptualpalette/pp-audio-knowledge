@@ -19,16 +19,16 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | apply equal-loudness contours or a hearing threshold, need the basics (range, decibels, spread between people) | HM-001…005, HM-010…017 |
 | apply a frequency weighting (A, C, K, 468) | HM-081, HM-082, HM-090…092 · `data/weighting_curves.csv` |
 | reason about masking (what may be hidden, what will be exposed) | HM-100…108 |
-| describe "rough", "harsh", "pumping", "bright", "tonal" in numbers | HM-120…127 |
+| describe "rough", "harsh", "pumping", "bright", "tonal" in numbers, label a control with a sound word | HM-120…128 · `data/timbre_words.csv` |
 | pick attack/release/integration/window times | HM-053, HM-104, HM-140…144, DP-COMP-001…004, DP-COMP-020 |
-| judge whether a level or pitch change is noticeable | HM-160…167, AU-150 |
-| judge whether a gap, a modulation or a timing difference is noticeable | HM-140…148, HM-005 |
+| judge whether a level or pitch change is noticeable, choose the step size of a control | HM-160…169, AU-150 · `data/perception_catalogue.csv` (group `sound`), `data/frequency_dl_model.csv` |
+| judge whether a gap, a modulation, a tempo change or a timing difference is noticeable (groove, swing, humanise) | HM-140…150, HM-005 · `data/perception_catalogue.csv` (group `time_rhythm`), `data/modulation_thresholds.csv` |
 | reason about what is heard as one object or as several (grouping, streams) | HM-200, HM-201, HM-148 |
 | widen, pan, decorrelate, set a Haas or early-reflection delay, make something mono-compatible | SP-050…060, SP-006 |
-| render over headphones, set ITD/ILD, model a head | SP-001…018, SP-030…034, SP-070…073, SP-113, SP-114, AU-006 · `data/itd_spherical_head.csv` |
-| need a spatial threshold (smallest audible angle, movement, echo threshold) or binaural unmasking | SP-110…114, SP-060, SP-080…082, HM-106, SP-002…004 |
+| render over headphones, set ITD/ILD, model a head | SP-001…018, SP-030…035, SP-070…074, SP-113, SP-114, AU-006 · `data/itd_spherical_head.csv`, `data/perception_catalogue.csv` (groups `head`, `headphones`) |
+| need a spatial threshold (smallest audible angle, movement, echo threshold) or binaural unmasking | SP-110…115, SP-060, SP-080…082, HM-106, SP-002…004 · `data/perception_catalogue.csv` (group `space`) |
 | model air (temperature, humidity, distance, high level) | DP-AIR-001…023 · `data/air_absorption_db_per_100m.csv` |
-| design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101 |
+| design reverb, measure an impulse response, place a source in depth (distance, pre-delay, envelopment) | DP-ROOM-001…040, SP-090, SP-100, SP-101, SP-115 |
 | model a loudspeaker, guitar cabinet or microphone position | DP-SPK-001…040, DP-MIC-001…004 · `data/guitar_speakers.csv`, `data/speaker_drivers.csv`, `data/cabinets.csv` |
 | model a tube stage or a guitar amplifier | DP-TUBE-001…016, DP-XFMR-005, DP-XFMR-007, DP-XFMR-008, DP-SPK-030 · `data/tube_datasheet_points.csv`, `data/tube_model_sets.csv`, `data/tube_model_check.csv` |
 | build a guitar or bass amplifier in DSP from its schematic; choose between realistic sound, realistic playing feel and 0 ms latency | DP-AMP-001…050 (start with DP-AMP-002, DP-AMP-030, DP-AMP-037) · `data/amp_circuit_values.csv` |
@@ -38,18 +38,18 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
 | build a chorus, BBD or modulated delay | DP-BBD-001…004, AU-006, AU-142 |
 | choose a virtual-analogue or neural modelling method, validate a model | DP-VA-001…006, DP-AMP-010…017, IN-001…004 |
-| decide on oversampling and anti-aliasing | AU-001…006, DP-VA-003 |
-| decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…025, AU-040…046, AU-060…063, PL-021 |
+| decide on oversampling and anti-aliasing | AU-001…009, DP-VA-003 |
+| decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…027, AU-040…050, AU-060…065, PL-021 |
 | decide whether latency matters | AU-080…084 |
 | mix wet and dry or run parallel paths (alignment, comb filtering, leakage) | AU-044, AU-151, AU-004, AU-005, AU-083 |
-| set a ceiling, measure true peak, dither, handle denormals and DC | AU-100…113 |
+| set a ceiling, measure true peak, dither, handle denormals and DC | AU-100…113, AU-122…124 |
 | smooth parameters, switch modes without clicks | AU-140…142 |
 | run a listening comparison | AU-200, AU-201, LP-047 |
 | set or state a monitoring level, calibrate a room, relate dBFS to dB SPL | HM-087, LP-001…008 |
 | quote a streaming or broadcast loudness target, reason about dynamics | LP-040…046, HM-080…085 |
 | show a noise dose, a level warning or a break hint; quote an exposure limit | HH-001…011, HH-021, DR-013, LP-020, LP-046, HM-087, HM-090, BC-071, BC-102 (**limits only from the current legal text**) |
 | reason about listening fatigue, annoyance, risk groups, what the ear itself does to a signal | HH-020…025, HH-040…042, HM-180…184 |
-| compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…073, GD-004 |
+| compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…074, GD-004 |
 | choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…014, DR-020…027 |
 | classify a process as natural, plausible or DSP-only (proposal, grade E) | PL-001…021 |
 | work with instruments, voice, pickups, synthesis | IN-001…101 |
@@ -59,13 +59,13 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | need electrical properties of tissue or current thresholds | BC-300…306 · `data/tissue_electrical.csv` |
 | are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves) | NE-020…025, BC-063 |
 | are tempted by a high-resolution, ultrasonic-hearing or jitter claim | HM-220…222, AU-120, AU-121 |
-| need background on the auditory pathway or on brain findings | NE-001…009 |
+| need background on the auditory pathway or on brain findings, or a figure of the body (latencies, reaction time, discomfort, age) | NE-001…010 · `data/perception_catalogue.csv` (group `body`) |
 | synchronise sound with picture or touch | CM-001…004, BC-062 |
 | touch other crossmodal effects (synaesthesia, speech and vision, sound and taste) | CM-005…011 |
 | need the current edition of a standard | `STANDARDS.md` |
 | work on a specific plugin or module of ours | the plugin map in the private project notes (not in this public repository) |
-| design a limiter or true-peak-safe clipper | AU-100…103, then `GAPS.md` section 5 (**mostly not covered yet**) |
-| do STFT/spectral processing, crossovers, multiband splitting, time-stretching | **not covered yet**: `GAPS.md` section 5; say so to the user instead of improvising numbers |
+| design a limiter or true-peak-safe clipper | AU-100…103, AU-122…126, AU-027, then `GAPS.md` section 5 (**partly covered**: release shaping, algorithms and thresholds for pumping are missing) |
+| do STFT/spectral processing, crossovers, multiband splitting, time-stretching | AU-152…154 (frame length and musical noise in spectral noise reduction), AU-048, AU-049, AU-064, AU-065, GD-027, GD-028 (crossovers and band splits); **time-stretching and other spectral effects are not covered**: `GAPS.md` section 5; say so to the user instead of improvising numbers |
 
 ## Files
 

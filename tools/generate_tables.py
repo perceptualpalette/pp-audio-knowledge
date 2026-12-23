@@ -325,6 +325,18 @@ def amp_stage_check():
                                       "cathode_dev_pct"], out)
 
 
+def frequency_dl_model():
+    """Frequency difference limen of pure tones from the model of Micheyl, Xiao & Oxenham 2012 (HM-169): typical listener, d' = 1.
+    The grid stays inside the range of the data the model was fitted to."""
+    rows = []
+    for f in (125, 250, 500, 1000, 2000, 4000, 8000):
+        for d in (10, 20, 50, 100, 200, 500):
+            for sl in (10, 20, 40, 80):
+                dl = ppk.frequency_dl_hz(f, d, sl)
+                rows.append([f, d, sl, f"{dl:.4g}", f"{100 * dl / f:.3g}", f"{1200 * math.log2(1 + dl / f):.3g}"])
+    write_csv("frequency_dl_model.csv", ["f_hz", "duration_ms", "level_db_sl", "dl_hz", "dl_percent", "dl_cents"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -339,6 +351,7 @@ if __name__ == "__main__":
     cabinets_estimated()
     tube_model_check()
     tube_loads()
+    frequency_dl_model()
     amp_tone_stack_curves()
     amp_preamp_tubes()
     amp_stage_check()

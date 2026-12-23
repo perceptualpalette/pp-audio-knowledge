@@ -1,7 +1,7 @@
 # 08 — Instruments, voice and synthesis methods
 
-Last research run: 2026-10-30 (legacy digest, migrated 2026-12-22 without new research).
-Grades: **L** (unrecorded source, 2026-10-30), **C** (textbook background), **X** (contested). Nothing here is A/B.
+Last research run: 2026-10-30 (legacy digest, migrated 2026-12-22 without new research); sourced clauses were added to IN-081 and IN-083 on 2026-12-23 (run 3, stage 3).
+Grades: **L** (unrecorded source, 2026-10-30), **C** (textbook background), **X** (contested). Nothing here is A/B except those two clauses.
 Known thin spot: wind/brass physics (see GAPS.md).
 
 ## Synthesis and virtual-analogue oscillators/filters
@@ -39,9 +39,9 @@ Known thin spot: wind/brass physics (see GAPS.md).
 ## Voice
 
 - **IN-080** [L] Vocal tract length 15–20 cm; F1 200–800 Hz, F2 800–2000 Hz.
-- **IN-081** [L] Speaking fundamental: men ~120 Hz (50–250), women ~220 Hz (120–480), children ~330 Hz.
+- **IN-081** [L] Speaking fundamental: men ~120 Hz (50–250), women ~220 Hz (120–480), children ~330 Hz. [B] Measured group means over five kinds of speech recording: men 116–125 Hz (71 talkers, individual means 78–182 Hz), women 200–213 Hz (83 talkers); older figures for women range from 181 to 229 Hz depending on study and year (quoted second-hand). Notated singing ranges by voice type, 82–880 Hz from bass to soprano, are in the same table. Src: PERCEPTION-CATALOGUE (`speech_f0_men`, `speech_f0_women`).
 - **IN-082** [L] Singer's formant: clustering of F3–F5 around ~3 kHz (2–4 kHz).
-- **IN-083** [L] Vibrato 5–7 Hz, extent < ±1 semitone. Register transition M1/M2 around ~350–370 Hz.
+- **IN-083** [L] Vibrato 5–7 Hz, extent < ±1 semitone. Register transition M1/M2 around ~350–370 Hz. [B] Read since (secondary sources): rate 5.5–8 Hz for singers and string players; extent 0.6–2 semitones for singers and 0.2–0.35 semitone for strings (whether peak-to-peak is not stated); a study of the violin gives ≈ 30 cents at 5–6 per second as typical. Src: PERCEPTION-CATALOGUE (`vibrato_rate`, `vibrato_extent`), MODULATION-TABLE.
 - **IN-084** [L] ~10–15% of people are poor-pitch singers.
 - **IN-085** [C] Sibilance energy sits at 5–10 kHz.
 
