@@ -129,6 +129,37 @@ def speaker_drivers_derived():
                "qts_recomputed", "fs_recomputed_hz", "qes_recomputed", "vas_recomputed_l", "flag"], rows)
 
 
+def cabinets_derived():
+    """Derived from the collected table data/cabinets.csv (DP-SPK-034): outer volume, outer volume per driver, weight per litre."""
+    import statistics
+    with open(os.path.join(DATA, "cabinets.csv"), encoding="utf-8", newline="") as fh:
+        cabs = list(csv.DictReader(fh))
+    def f(d, k):
+        try:
+            return float(d[k])
+        except ValueError:
+            return None
+    vol = {}
+    for i, d in enumerate(cabs):
+        if f(d, "height_mm") and f(d, "width_mm") and f(d, "depth_mm"):
+            vol[i] = f(d, "height_mm") * f(d, "width_mm") * f(d, "depth_mm") / 1e6
+    groups = {}
+    for i, v in vol.items():
+        groups.setdefault((cabs[i]["application"], cabs[i]["type"], cabs[i]["configuration"]), []).append(v)
+    rows = []
+    for i, d in enumerate(cabs):
+        if i not in vol:
+            continue
+        g = groups[(d["application"], d["type"], d["configuration"])]
+        med = statistics.median(g)
+        flag = f"outer volume {vol[i] / med:.2f} x the median of its group" if len(g) >= 5 and not 0.6 <= vol[i] / med <= 1.4 else ""
+        n = f(d, "speaker_count")
+        rows.append([d["brand"], d["model"], d["application"], d["type"], d["configuration"], f"{vol[i]:.1f}",
+                     f"{vol[i] / n:.1f}" if n else "", f"{f(d, 'weight_kg') / vol[i]:.3f}" if f(d, "weight_kg") else "", flag])
+    write_csv("cabinets_derived.csv", ["brand", "model", "application", "type", "configuration", "outer_volume_l",
+                                       "outer_volume_per_driver_l", "weight_per_litre_kg", "flag"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -139,3 +170,4 @@ if __name__ == "__main__":
     air_absorption()
     itd_table()
     speaker_drivers_derived()
+    cabinets_derived()

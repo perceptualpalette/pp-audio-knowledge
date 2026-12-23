@@ -231,6 +231,24 @@ def main():
                 matched += 1
     check("DP-SPK-010", "impedance versions of guitar_speakers.csv found with equal figures in speaker_drivers.csv", matched, 15, 0)
 
+    # --- collected cabinet table (DP-SPK-034)
+    cab = list(csv.DictReader(open(os.path.join(data, "cabinets.csv"), encoding="utf-8", newline="")))
+    cder = {(d["brand"], d["model"]): d for d in csv.DictReader(open(os.path.join(data, "cabinets_derived.csv"), encoding="utf-8", newline=""))}
+    check("DP-SPK-034", "rows of the cabinet table", len(cab), 139, 0)
+    check("DP-SPK-034", "makes in the cabinet table", len(set(d["brand"] for d in cab)), 26, 0)
+    check("DP-SPK-034", "rows with outer dimensions", sum(1 for d in cab if d["height_mm"] and d["width_mm"] and d["depth_mm"]), 133, 0)
+    check("DP-SPK-034", "rows with a wall thickness", sum(1 for d in cab if d["wall_thickness_mm"]), 31, 0)
+    check("DP-SPK-034", "rows with an internal volume", sum(1 for d in cab if d["internal_volume_l"]), 0, 0)
+    check("DP-SPK-034", "rows read on the maker's own page", sum(1 for d in cab if d["source_kind"] == "maker"), 123, 0)
+    check("DP-SPK-034", "rows with assumed axes", sum(1 for d in cab if d["axes"] == "assumed"), 16, 0)
+    for cfg, want in (("1x12", (445, 521, 279, 13, 64)), ("2x12", (559, 740, 305, 26, 127)), ("4x12", (762, 760, 358, 43, 206))):
+        g = [d for d in cab if d["application"] == "guitar" and d["type"] == "cabinet" and d["configuration"] == cfg and (d["brand"], d["model"]) in cder]
+        for k, w in zip(("height_mm", "width_mm", "depth_mm", "weight_kg"), want):
+            check("DP-SPK-034", f"median {k} of guitar {cfg} cabinets", statistics.median(float(d[k]) for d in g if d[k]), w, 0.5)
+        check("DP-SPK-034", f"median outer volume of guitar {cfg} cabinets (l)", statistics.median(float(cder[(d["brand"], d["model"])]["outer_volume_l"]) for d in g), want[4], 0.5)
+    wpl = [float(d["weight_per_litre_kg"]) for d in cder.values() if d["weight_per_litre_kg"]]
+    check("DP-SPK-034", "median weight per litre of outer volume (kg/l)", statistics.median(wpl), 0.20, 0.006)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

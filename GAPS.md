@@ -160,4 +160,18 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   Mojotone (titles of search results only), Electro-Voice (one model, not confirmed as current), Hesu (one model).
   Flagged as inconsistent in the derived table: Fane Ascension N30 8 Ω (fs -6%); Jensen Falcon 50 (12 inch) 8 Ω (vas -17%); ToneSpeak (Misco) Austin 1250 8 Ω (fs +5%; vas -11%); WGS Reaper HP 4 or 8 or 16 Ω (qes -13%). One figure differs from DP-SPK-010: the maker's page of the 16 Ω
   Swamp Thang gives 102.3 dB where the small table has 102 dB.
+- Cabinet table (DP-SPK-034), collected on 2026-12-23 with a small budget per group; most rows rest on a single page. Hardly
+  covered: famous discontinued cabinets (3 rows in all) and combos (18 rows of 7 makes; no back type for the Fender combos).
+  Per make, missing or doubtful: Marshall (8 of the 34 cabinets on its page; it publishes neither material nor back type; 1960BV,
+  Origin, Studio Vintage and all combos missing); Vox (V112TV, AC10, AC4 missing; depth of the V212C 266 or 268 mm; two combos with
+  unconfirmed status); Orange (PPC212OB, OBC115C and the combos missing; weight and wall thickness of the OBC810C differ between
+  pages); Blackstar (two pages of the maker give different dimensions for the St. James 412 and 212VOC; the St. James 112 row is
+  doubtful); Victory (most cabinets missing); Mesa/Boogie (1x12 models, straight 4x12 and further bass models missing); Fender
+  (Princeton missing; the two Bassbreaker rows come from a doubtful manual extraction and have an unconfirmed status); Peavey
+  (112-6 and combos missing; status of four PVH bass enclosures unconfirmed); PRS (no back type for seven rows); Supro (two rows
+  with depth only); Bogner, Bad Cat, Jackson Ampworks and TWS (dealer pages only; one Jackson row without dimensions);
+  Hughes & Kettner (TS 112 Pro, CC 412, MC 412 not found); Hiwatt (two rows without dimensions); Zilla Cabs (no weights; no 1x12
+  or 4x12); Barefaced (no plywood thickness); Hesu (B810 not read; one height label doubtful; its pages show two weights);
+  Engl (E412XXL not read). Marked in the derived table for an unusual outer volume: Blackstar HTV-112 MK III, BluGuitar NanoCab
+  (two rows), Peavey PVH 212, Peavey invective.412; check there whether the published figures describe the cabinet or its packaging.
 - Not yet done when this section was written: the independent spot check of these changes by a second agent.

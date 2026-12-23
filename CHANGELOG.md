@@ -1,12 +1,12 @@
 # Changelog
 
-## 2026-12-22 — research run 3, stage 1, part 1 (device physics checked at sources)
+## 2026-12-23 — research run 3, stage 1 (device physics checked at sources; driver and cabinet data collected)
 
 Owner's decision of 2026-12-22: verify the entries of file 03 that had no source first, with up to four research agents in parallel.
 Four agents checked 86 of those 94 entries clause by clause (296 clauses: 171 confirmed, 74 partly, 8 wrong, 43 not found in a
 source); the main session read every proposed text before taking it over. 82 entries changed; 80% of the entries of file 03
 now carry grade A or B (before: 10%). Not yet done at the time of this entry: the independent spot check by a second agent.
-State after this part: A 38, B 160, P 5, E 44, L 58, C 181, X 17 — 503 entries.
+State after this stage: 505 entries (A 38, B 162, P 5, E 44, L 58, C 181, X 17).
 
 ### Corrected facts (cite-relevant)
 
@@ -52,6 +52,10 @@ A clause tagged [C] or [L] inside an entry of grade A or B was looked for and no
 - DP-SPK-013 with `data/speaker_drivers.csv` (262 rows, 11 makes, collected by research agents from the makers' pages and
   sheets) and the generated `data/speaker_drivers_derived.csv` (impedance peak, closed-box values, self-consistency of each
   published parameter set). The existing small table of DP-SPK-010 is contained in it with equal figures.
+
+- DP-SPK-034 with `data/cabinets.csv` (139 rows, 26 makes: outer dimensions, weight, back type, material, wall thickness,
+  drivers loaded, as far as published) and the generated `data/cabinets_derived.csv` (outer volume, outer volume per driver, weight
+  per litre). The entry states typical outer sizes of 1x12, 2x12 and 4x12 guitar cabinets as medians of the table.
 
 ### Structure and tools
 

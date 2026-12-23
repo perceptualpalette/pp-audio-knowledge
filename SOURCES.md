@@ -292,8 +292,9 @@ The agents' full reports with every clause, verdict and address are kept in the 
 | FARINA2000 | A. Farina, "Simultaneous Measurement of Impulse Response and Distortion with a Swept-Sine Technique", AES convention paper, 2000. https://angelofarina.it/Public/Papers/134-AES00.PDF | fetched | DP-ROOM-010, DP-ROOM-011 |
 | JOS-REVERB | J. O. Smith, CCRMA (Stanford), "RealSimple" lecture slides on artificial reverberation. https://ccrma.stanford.edu/realsimple/Reverb/Reverb_2up.pdf | fetched | DP-ROOM-030, DP-ROOM-031 |
 
-## Research run 3, stage 1 (2026-12-22): data tables collected by research agents
+## Research run 3, stage 1 (2026-12-22 and 2026-12-23): data tables collected by research agents
 
 | Key | Source | Mode | Used for |
 |---|---|---|---|
 | MAKERS-DRIVER-DATA | Product pages, specification sheets and catalogues of the loudspeaker makers named in the entry (among them the Celestion guitar catalogue 2026, the Jensen specification sheets and the Eminence product pages); the address of every row is in `data/speaker_drivers.csv` | fetched by research agents on 2026-12-22 (252 rows) or read from a search excerpt (10 rows), see the column `mode` | DP-SPK-013 |
+| MAKERS-CABINET-DATA | Product pages, manuals and specification sheets of the cabinet makers named in the entry and, where a maker's page could not be read, other pages (mostly dealers); the address and the kind of source of every row are in `data/cabinets.csv` | fetched by research agents on 2026-12-23 (139 rows), see the columns `source_kind` and `mode` | DP-SPK-034 |
