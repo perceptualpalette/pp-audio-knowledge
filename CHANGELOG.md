@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-23 — research run 3, stage 3, part 4: the model check of the tube parameter sets, extended
+
+Owner's decision of 2026-12-23. State: 596 entries (A 73, B 269, P 5, E 71, L 47, C 114, X 17).
+
+### Changed (content)
+
+- DP-TUBE-016: the check now covers typical-operation rows of the data sheets (single-ended and push-pull, currents per tube) and sets for
+  triode-connected power tubes: 80 comparisons instead of 53, the earlier ones unchanged. New figures for 6L6GC, 6550, EL34 and KT88, the 6SL7
+  named, and the screen currents of Koren's pentode sets compared for the first time (far off: fit KG2 before relying on it).
+- `tools/generate_tables.py` (`tube_model_check`), `data/tube_model_check.csv` (three columns added at the end: `sheet_operation`,
+  `sheet_connection`, `tubes_in_sheet_row`), `tools/verify.py` (counts, ranges per set, one new row worked out step by step).
+- `data/README.md`: one row; `GAPS.md`: section 17.
+
 ## 2026-12-23 — research run 3, stage 3 (hearing), part 3: the exact sphere and two own evaluations
 
 Owner's decisions of 2026-12-23: evaluate a measured dummy head against the sphere models and an open collection of headphone measurements; keep

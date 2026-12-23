@@ -1,54 +1,81 @@
-family,set_for_tube,set_author,set_year,model_family,sheet_tube,sheet_maker,va_v,vg2_v,vg1_v,ia_sheet_ma,ia_model_ma,ia_deviation_pct,gm_sheet_ma_per_v,gm_model_ma_per_v,gm_deviation_pct,mu_sheet,mu_model,mu_deviation_pct,ig2_sheet_ma,ig2_model_ma,ig2_deviation_pct,sheet_doubt
-12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,100,,-1,3.0,2.8,-7,3.75,4.57,+22,62,55.6,-10,,,,
-12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,170,,-1,8.5,10,+18,5.9,6.98,+18,66,58,-12,,,,
-12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,200,,-1,11.5,13.8,+20,6.7,7.66,+14,70,58.3,-17,,,,
-12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,250,,-2,10,12.8,+28,5.5,7.22,+31,60,56.9,-5,,,,
-12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,JJ Electronic,250,,-2,10,12.8,+28,5.5,7.22,+31,60,56.9,-5,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated
-12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,100,,-1,3.0,2.36,-21,3.75,2.91,-22,62,52.8,-15,,,,
-12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,170,,-1,8.5,7.26,-15,5.9,4.58,-22,66,55.8,-15,,,,
-12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,200,,-1,11.5,9.84,-14,6.7,5.09,-24,70,56.6,-19,,,,
-12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,250,,-2,10,9.36,-6,5.5,4.7,-15,60,54.4,-9,,,,
-12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,JJ Electronic,250,,-2,10,9.36,-6,5.5,4.7,-15,60,54.4,-9,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated
-12AU7,12AU7,Norman L. Koren,1996,koren_triode,12AU7,GE,100,,0,11.8,12.6,+7,3.1,3.38,+9,20,20.7,+3,,,,
-12AU7,12AU7,Norman L. Koren,1996,koren_triode,12AU7,GE,250,,-8.5,10.5,10.4,-1,2.2,2.48,+13,17,18,+6,,,,
-12AU7,12AU7,Norman L. Koren,1996,koren_triode,ECC82,JJ Electronic,250,,-8.5,10.5,10.4,-1,2.2,2.48,+13,17,18,+6,,,,maker inferred from jj-electronic.com address on the sheet; year not stated
-12AU7,12AU7,Norman L. Koren,1996,koren_triode,ECC82,Mullard,100,,0,12,12.6,+5,3.1,3.38,+9,19,20.7,+9,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AU7,12AU7,Norman L. Koren,1996,koren_triode,ECC82,Mullard,250,,-8.5,10.5,10.4,-1,2.2,2.48,+13,17,18,+6,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,12AU7,GE,100,,0,11.8,11.2,-5,3.1,2.93,-6,20,19.4,-3,,,,
-12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,12AU7,GE,250,,-8.5,10.5,9.76,-7,2.2,2.32,+5,17,17.8,+5,,,,
-12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,ECC82,JJ Electronic,250,,-8.5,10.5,9.76,-7,2.2,2.32,+5,17,17.8,+5,,,,maker inferred from jj-electronic.com address on the sheet; year not stated
-12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,ECC82,Mullard,100,,0,12,11.2,-7,3.1,2.93,-6,19,19.4,+2,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,ECC82,Mullard,250,,-8.5,10.5,9.76,-7,2.2,2.32,+5,17,17.8,+5,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,12AX7,Norman L. Koren,1996,koren_triode,12AX7,GE,100,,-1,0.5,0.1,-80,1.25,0.588,-53,100,82.7,-17,,,,scan OCR partly garbled; column assignment read by fetch tool
-12AX7,12AX7,Norman L. Koren,1996,koren_triode,12AX7,GE,250,,-2,1.2,0.952,-21,1.6,1.67,+4,100,89.7,-10,,,,
-12AX7,12AX7,Norman L. Koren,1996,koren_triode,ECC83,JJ Electronic,250,,-2,1.2,0.952,-21,1.6,1.67,+4,100,89.7,-10,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated
-12AX7,12AX7,Norman L. Koren,1996,koren_triode,ECC83,Mullard,100,,-1,0.5,0.1,-80,1.25,0.588,-53,100,82.7,-17,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,12AX7,Norman L. Koren,1996,koren_triode,ECC83,Mullard,250,,-2,1.2,0.952,-21,1.6,1.67,+4,100,89.7,-10,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,12AX7,Norman L. Koren,2001,koren_triode,12AX7,GE,100,,-1,0.5,0.108,-78,1.25,0.679,-46,100,85.3,-15,,,,scan OCR partly garbled; column assignment read by fetch tool
-12AX7,12AX7,Norman L. Koren,2001,koren_triode,12AX7,GE,250,,-2,1.2,0.953,-21,1.6,1.71,+7,100,92.6,-7,,,,
-12AX7,12AX7,Norman L. Koren,2001,koren_triode,ECC83,JJ Electronic,250,,-2,1.2,0.953,-21,1.6,1.71,+7,100,92.6,-7,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated
-12AX7,12AX7,Norman L. Koren,2001,koren_triode,ECC83,Mullard,100,,-1,0.5,0.108,-78,1.25,0.679,-46,100,85.3,-15,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,12AX7,Norman L. Koren,2001,koren_triode,ECC83,Mullard,250,,-2,1.2,0.953,-21,1.6,1.71,+7,100,92.6,-7,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,7025,Norman L. Koren,2001,koren_triode,12AX7,GE,100,,-1,0.5,0.517,+3,1.25,1.34,+7,100,103,+3,,,,scan OCR partly garbled; column assignment read by fetch tool
-12AX7,7025,Norman L. Koren,2001,koren_triode,12AX7,GE,250,,-2,1.2,1.2,+0,1.6,1.56,-3,100,102,+2,,,,
-12AX7,7025,Norman L. Koren,2001,koren_triode,ECC83,JJ Electronic,250,,-2,1.2,1.2,+0,1.6,1.56,-3,100,102,+2,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated
-12AX7,7025,Norman L. Koren,2001,koren_triode,ECC83,Mullard,100,,-1,0.5,0.517,+3,1.25,1.34,+7,100,103,+3,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,7025,Norman L. Koren,2001,koren_triode,ECC83,Mullard,250,,-2,1.2,1.2,+0,1.6,1.56,-3,100,102,+2,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,12AX7,GE,100,,-1,0.5,0.66,+32,1.25,1.47,+17,100,108,+8,,,,scan OCR partly garbled; column assignment read by fetch tool
-12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,12AX7,GE,250,,-2,1.2,1.4,+17,1.6,1.82,+14,100,101,+1,,,,
-12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,ECC83,JJ Electronic,250,,-2,1.2,1.4,+17,1.6,1.82,+14,100,101,+1,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated
-12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,ECC83,Mullard,100,,-1,0.5,0.66,+32,1.25,1.47,+17,100,108,+8,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,ECC83,Mullard,250,,-2,1.2,1.4,+17,1.6,1.82,+14,100,101,+1,,,,"Mullard booklet scan, badly garbled OCR; year not stated"
-12AY7,12AY7,Derk Reefman,2015,koren_triode_half_scale,12AY7,JJ Electronic,250,,-4,3.0,2.99,-0,1.75,1.64,-6,40,42.5,+6,,,,maker inferred from JJ web address on the sheet; year not stated
-12AY7,12AY7,Derk Reefman,2015,koren_triode_half_scale,12AY7,RCA,250,,-4,3.0,2.99,-0,1.75,1.64,-6,44,42.5,-3,,,,
-6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,JJ Electronic,250,,-2,2.3,2.5,+9,1.6,1.91,+20,70,74.1,+6,,,,maker inferred from JJ web address on the sheet; year not stated
-6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,unknown,250,,-2,2.3,2.5,+9,1.6,1.91,+20,70,74.1,+6,,,,"museum summary table, not a data sheet; maker not stated; units not printed"
-6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,JJ Electronic,250,,-2,2.3,1.76,-23,1.6,1.52,-5,70,74.5,+6,,,,maker inferred from JJ web address on the sheet; year not stated
-6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,unknown,250,,-2,2.3,1.76,-23,1.6,1.52,-5,70,74.5,+6,,,,"museum summary table, not a data sheet; maker not stated; units not printed"
-6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,JJ Electronic,250,,-2,2.3,2.79,+21,1.6,1.81,+13,70,66.4,-5,,,,maker inferred from JJ web address on the sheet; year not stated
-6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,unknown,250,,-2,2.3,2.79,+21,1.6,1.81,+13,70,66.4,-5,,,,"museum summary table, not a data sheet; maker not stated; units not printed"
-6SN7,6SN7,Derk Reefman,2013,koren_triode_half_scale,6SN7,Hitachi,250,,-8,9,6.36,-29,2.6,2.03,-22,20,20.7,+4,,,,"Hitachi handbook scan, columns garbled; mapping by fetch tool"
-6SN7,6SN7,Derk Reefman,2013,koren_triode_half_scale,6SN7,JJ Electronic,250,,-8,9,6.36,-29,2.6,2.03,-22,20,20.7,+4,,,,maker inferred from JJ web address on the sheet; year not stated
-6SN7,6SN7,Derk Reefman,2013,koren_triode_half_scale,6SN7,Tung-Sol,250,,-8,9,6.36,-29,2.6,2.03,-22,,20.7,,,,,"museum summary table, not a data sheet; units not printed"
-EL34,EL34,Norman L. Koren,1996,koren_pentode,EL34,Mullard,250,250,-12.2,100,113,+13,11,13.1,+19,11,,,15,5.71,-62,ra and gm from a garbled block (gm also read as 11.5)
-KT88,KT88,Norman L. Koren,1996,koren_pentode,KT88,M-O Valve (GEC),250,250,-15,140,155,+11,11.5,12.1,+5,,,,3,7.92,+164,OCR-garbled scan; verify column alignment
+family,set_for_tube,set_author,set_year,model_family,sheet_tube,sheet_maker,va_v,vg2_v,vg1_v,ia_sheet_ma,ia_model_ma,ia_deviation_pct,gm_sheet_ma_per_v,gm_model_ma_per_v,gm_deviation_pct,mu_sheet,mu_model,mu_deviation_pct,ig2_sheet_ma,ig2_model_ma,ig2_deviation_pct,sheet_doubt,sheet_operation,sheet_connection,tubes_in_sheet_row
+12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,100,,-1,3.0,2.8,-7,3.75,4.57,+22,62,55.6,-10,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,170,,-1,8.5,10,+18,5.9,6.98,+18,66,58,-12,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,200,,-1,11.5,13.8,+20,6.7,7.66,+14,70,58.3,-17,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,Ei Nis,250,,-2,10,12.8,+28,5.5,7.22,+31,60,56.9,-5,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Norman L. Koren,1996,koren_triode,ECC81,JJ Electronic,250,,-2,10,12.8,+28,5.5,7.22,+31,60,56.9,-5,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated,characteristics class A1,each section,1
+12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,100,,-1,3.0,2.36,-21,3.75,2.91,-22,62,52.8,-15,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,170,,-1,8.5,7.26,-15,5.9,4.58,-22,66,55.8,-15,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,200,,-1,11.5,9.84,-14,6.7,5.09,-24,70,56.6,-19,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,Ei Nis,250,,-2,10,9.36,-6,5.5,4.7,-15,60,54.4,-9,,,,,characteristics class A1,each section,1
+12AT7,12AT7,Derk Reefman,2013,koren_triode_half_scale,ECC81,JJ Electronic,250,,-2,10,9.36,-6,5.5,4.7,-15,60,54.4,-9,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated,characteristics class A1,each section,1
+12AU7,12AU7,Norman L. Koren,1996,koren_triode,12AU7,GE,100,,0,11.8,12.6,+7,3.1,3.38,+9,20,20.7,+3,,,,,characteristics class A1,each section,1
+12AU7,12AU7,Norman L. Koren,1996,koren_triode,12AU7,GE,250,,-8.5,10.5,10.4,-1,2.2,2.48,+13,17,18,+6,,,,,characteristics class A1,each section,1
+12AU7,12AU7,Norman L. Koren,1996,koren_triode,ECC82,JJ Electronic,250,,-8.5,10.5,10.4,-1,2.2,2.48,+13,17,18,+6,,,,maker inferred from jj-electronic.com address on the sheet; year not stated,characteristics class A1,each section,1
+12AU7,12AU7,Norman L. Koren,1996,koren_triode,ECC82,Mullard,100,,0,12,12.6,+5,3.1,3.38,+9,19,20.7,+9,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AU7,12AU7,Norman L. Koren,1996,koren_triode,ECC82,Mullard,250,,-8.5,10.5,10.4,-1,2.2,2.48,+13,17,18,+6,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,12AU7,GE,100,,0,11.8,11.2,-5,3.1,2.93,-6,20,19.4,-3,,,,,characteristics class A1,each section,1
+12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,12AU7,GE,250,,-8.5,10.5,9.76,-7,2.2,2.32,+5,17,17.8,+5,,,,,characteristics class A1,each section,1
+12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,ECC82,JJ Electronic,250,,-8.5,10.5,9.76,-7,2.2,2.32,+5,17,17.8,+5,,,,maker inferred from jj-electronic.com address on the sheet; year not stated,characteristics class A1,each section,1
+12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,ECC82,Mullard,100,,0,12,11.2,-7,3.1,2.93,-6,19,19.4,+2,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AU7,12AU7,Derk Reefman,2013,koren_triode_half_scale,ECC82,Mullard,250,,-8.5,10.5,9.76,-7,2.2,2.32,+5,17,17.8,+5,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,1996,koren_triode,12AX7,GE,100,,-1,0.5,0.1,-80,1.25,0.588,-53,100,82.7,-17,,,,scan OCR partly garbled; column assignment read by fetch tool,characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,1996,koren_triode,12AX7,GE,250,,-2,1.2,0.952,-21,1.6,1.67,+4,100,89.7,-10,,,,,characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,1996,koren_triode,ECC83,JJ Electronic,250,,-2,1.2,0.952,-21,1.6,1.67,+4,100,89.7,-10,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated,characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,1996,koren_triode,ECC83,Mullard,100,,-1,0.5,0.1,-80,1.25,0.588,-53,100,82.7,-17,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,1996,koren_triode,ECC83,Mullard,250,,-2,1.2,0.952,-21,1.6,1.67,+4,100,89.7,-10,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,2001,koren_triode,12AX7,GE,100,,-1,0.5,0.108,-78,1.25,0.679,-46,100,85.3,-15,,,,scan OCR partly garbled; column assignment read by fetch tool,characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,2001,koren_triode,12AX7,GE,250,,-2,1.2,0.953,-21,1.6,1.71,+7,100,92.6,-7,,,,,characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,2001,koren_triode,ECC83,JJ Electronic,250,,-2,1.2,0.953,-21,1.6,1.71,+7,100,92.6,-7,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated,characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,2001,koren_triode,ECC83,Mullard,100,,-1,0.5,0.108,-78,1.25,0.679,-46,100,85.3,-15,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,12AX7,Norman L. Koren,2001,koren_triode,ECC83,Mullard,250,,-2,1.2,0.953,-21,1.6,1.71,+7,100,92.6,-7,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,7025,Norman L. Koren,2001,koren_triode,12AX7,GE,100,,-1,0.5,0.517,+3,1.25,1.34,+7,100,103,+3,,,,scan OCR partly garbled; column assignment read by fetch tool,characteristics class A1,each section,1
+12AX7,7025,Norman L. Koren,2001,koren_triode,12AX7,GE,250,,-2,1.2,1.2,+0,1.6,1.56,-3,100,102,+2,,,,,characteristics class A1,each section,1
+12AX7,7025,Norman L. Koren,2001,koren_triode,ECC83,JJ Electronic,250,,-2,1.2,1.2,+0,1.6,1.56,-3,100,102,+2,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated,characteristics class A1,each section,1
+12AX7,7025,Norman L. Koren,2001,koren_triode,ECC83,Mullard,100,,-1,0.5,0.517,+3,1.25,1.34,+7,100,103,+3,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,7025,Norman L. Koren,2001,koren_triode,ECC83,Mullard,250,,-2,1.2,1.2,+0,1.6,1.56,-3,100,102,+2,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,12AX7,GE,100,,-1,0.5,0.66,+32,1.25,1.47,+17,100,108,+8,,,,scan OCR partly garbled; column assignment read by fetch tool,characteristics class A1,each section,1
+12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,12AX7,GE,250,,-2,1.2,1.4,+17,1.6,1.82,+14,100,101,+1,,,,,characteristics class A1,each section,1
+12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,ECC83,JJ Electronic,250,,-2,1.2,1.4,+17,1.6,1.82,+14,100,101,+1,,,,maker inferred from jj-electronic.sk address on the sheet; year not stated,characteristics class A1,each section,1
+12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,ECC83,Mullard,100,,-1,0.5,0.66,+32,1.25,1.47,+17,100,108,+8,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AX7,12AX7,Derk Reefman,2013,koren_triode_half_scale,ECC83,Mullard,250,,-2,1.2,1.4,+17,1.6,1.82,+14,100,101,+1,,,,"Mullard booklet scan, badly garbled OCR; year not stated",characteristics class A1,each section,1
+12AY7,12AY7,Derk Reefman,2015,koren_triode_half_scale,12AY7,JJ Electronic,250,,-4,3.0,2.99,-0,1.75,1.64,-6,40,42.5,+6,,,,maker inferred from JJ web address on the sheet; year not stated,characteristics class A1,each section,1
+12AY7,12AY7,Derk Reefman,2015,koren_triode_half_scale,12AY7,RCA,250,,-4,3.0,2.99,-0,1.75,1.64,-6,44,42.5,-3,,,,,characteristics class A1,each section,1
+6550,6550,Norman L. Koren,1996,koren_pentode,6550A,not named (tube database),250,250,-14.0,140,160,+15,11.0,12.1,+10,,,,12.0,11.5,-4,"database row, the data sheet behind it is not named",single-ended class A,tetrode,1
+6550,6550,Norman L. Koren,1996,koren_pentode,6550A,not named (tube database),400,225,-16.5,87.0,98.7,+13,,10.5,,,,,4.0,6.8,+70,"database row, the data sheet behind it is not named",single-ended class A,tetrode,1
+6550,6550,Norman L. Koren,1996,koren_pentode,6550A,not named (tube database),400,270,-23.0,85,92.2,+8,,9.96,,,,,4.5,6.19,+38,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (400 V x 170 mA = 68 W)","push-pull class AB1, two tubes, fixed bias",tetrode,2
+6550,6550,Norman L. Koren,1996,koren_pentode,6550A,not named (tube database),450,310,-29.5,75,81.2,+8,,9.09,,,,,4.5,5.14,+14,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (450 V x 150 mA = 67.5 W)","push-pull class AB1, two tubes, fixed bias",tetrode,2
+6550,6550,Norman L. Koren,1996,koren_pentode,6550A,not named (tube database),600,300,-32.5,50,46.8,-6,,6.85,,,,,2.5,2.36,-5,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (600 V x 100 mA = 60 W)","push-pull class AB1, two tubes, fixed bias",tetrode,2
+6550,6550,Norman L. Koren,2001,koren_pentode,6550A,not named (tube database),250,250,-14.0,140,145,+4,11.0,10.9,-1,,,,12.0,6.83,-43,"database row, the data sheet behind it is not named",single-ended class A,tetrode,1
+6550,6550,Norman L. Koren,2001,koren_pentode,6550A,not named (tube database),400,225,-16.5,87.0,89.9,+3,,9.51,,,,,4.0,3.99,-0,"database row, the data sheet behind it is not named",single-ended class A,tetrode,1
+6550,6550,Norman L. Koren,2001,koren_pentode,6550A,not named (tube database),400,270,-23.0,85,82.9,-2,,8.68,,,,,4.5,3.42,-24,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (400 V x 170 mA = 68 W)","push-pull class AB1, two tubes, fixed bias",tetrode,2
+6550,6550,Norman L. Koren,2001,koren_pentode,6550A,not named (tube database),450,310,-29.5,75,73,-3,,7.69,,,,,4.5,2.6,-42,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (450 V x 150 mA = 67.5 W)","push-pull class AB1, two tubes, fixed bias",tetrode,2
+6550,6550,Norman L. Koren,2001,koren_pentode,6550A,not named (tube database),600,300,-32.5,50,44,-12,,5.74,,,,,2.5,0.876,-65,"database row, the data sheet behind it is not named; the page does not say one tube or two: two follows from the plate dissipation limit of 42 W (600 V x 100 mA = 60 W)","push-pull class AB1, two tubes, fixed bias",tetrode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),250,250,-16,60,67.7,+13,5.5,6.39,+16,,,,5,6.9,+38,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC","push-pull class A1, two tubes",pentode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),270,270,-17.5,67,73.9,+10,5.7,6.52,+14,,,,5.5,7.49,+36,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC","push-pull class A1, two tubes",pentode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),360,270,-22.5,44,44.9,+2,,5.16,,,,,2.5,4.02,+61,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC","push-pull class AB1, two tubes",pentode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),360,270,-22.5,44,44.9,+2,,5.16,,,,,2.5,4.02,+61,"second AB1 column: 18 W at 3800 ohm looks inconsistent; headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC","push-pull class AB1, two tubes",pentode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),360,225,-18,39,38.9,-0,,5.1,,,,,1.75,3.6,+105,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC","push-pull class AB2, two tubes",pentode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),360,270,-22.5,44,44.9,+2,,5.16,,,,,2.5,4.02,+61,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC","push-pull class AB2, two tubes",pentode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),250,250,-14,72,81,+12,6,6.87,+14,,,,5,8.4,+68,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC; 16.5 W as extracted, implausible: the RCA 6L6 sheet (https://w140.com/tekwiki/images/a/a8/RCA_6L6_data_sheet.pdf) gives 6.5 W for this point",single-ended class A,pentode,1
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),300,200,-12.5,48,52.2,+9,5.3,6.03,+14,,,,2.5,5.31,+112,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC",single-ended class A,pentode,1
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Ei (Nis),350,250,-18,54,56,+4,5.2,5.9,+13,,,,2.5,5.48,+119,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC",single-ended class A,pentode,1
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Svetlana,450,400,-37,58,56.6,-2,,5,,,,,2.8,4.3,+54,,"push-pull class AB1, two tubes",tetrode,2
+6L6GC,6L6GC,Norman L. Koren,1996,koren_pentode,6L6GC,Svetlana,350,250,-18,54,56,+4,5.2,5.9,+13,,,,2.5,5.48,+119,,single-ended class A,tetrode,1
+6L6GC,6L6GC,Derk Reefman,2013,koren_triode_half_scale,6L6GC,Ei (Nis),250,,-20,40,40.3,+1,4.7,4.94,+5,,8.31,,,,,"headed 6L6GC but ratings (19 W) are those of the older 6L6/6L6G, not the 30 W GC",single-ended class A,triode connected,1
+6L6GC,6L6GC,Derk Reefman,2013,koren_triode_half_scale,6L6GC,Svetlana,250,,-20,40,40.3,+1,4.7,4.94,+5,,8.31,,,,,,single-ended class A,triode,1
+6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,JJ Electronic,250,,-2,2.3,2.5,+9,1.6,1.91,+20,70,74.1,+6,,,,maker inferred from JJ web address on the sheet; year not stated,characteristics class A1,each section,1
+6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,unknown,250,,-2,2.3,2.5,+9,1.6,1.91,+20,70,74.1,+6,,,,"museum summary table, not a data sheet; maker not stated; units not printed",characteristics class A1,each section,1
+6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,JJ Electronic,250,,-2,2.3,1.76,-23,1.6,1.52,-5,70,74.5,+6,,,,maker inferred from JJ web address on the sheet; year not stated,characteristics class A1,each section,1
+6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,unknown,250,,-2,2.3,1.76,-23,1.6,1.52,-5,70,74.5,+6,,,,"museum summary table, not a data sheet; maker not stated; units not printed",characteristics class A1,each section,1
+6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,JJ Electronic,250,,-2,2.3,2.79,+21,1.6,1.81,+13,70,66.4,-5,,,,maker inferred from JJ web address on the sheet; year not stated,characteristics class A1,each section,1
+6SL7,6SL7,Derk Reefman,2014,koren_triode_half_scale,6SL7,unknown,250,,-2,2.3,2.79,+21,1.6,1.81,+13,70,66.4,-5,,,,"museum summary table, not a data sheet; maker not stated; units not printed",characteristics class A1,each section,1
+6SN7,6SN7,Derk Reefman,2013,koren_triode_half_scale,6SN7,Hitachi,250,,-8,9,6.36,-29,2.6,2.03,-22,20,20.7,+4,,,,"Hitachi handbook scan, columns garbled; mapping by fetch tool",characteristics class A1,each section,1
+6SN7,6SN7,Derk Reefman,2013,koren_triode_half_scale,6SN7,JJ Electronic,250,,-8,9,6.36,-29,2.6,2.03,-22,20,20.7,+4,,,,maker inferred from JJ web address on the sheet; year not stated,characteristics class A1,each section,1
+6SN7,6SN7,Derk Reefman,2013,koren_triode_half_scale,6SN7,Tung-Sol,250,,-8,9,6.36,-29,2.6,2.03,-22,,20.7,,,,,"museum summary table, not a data sheet; units not printed",characteristics class A1,each section,1
+EL34,EL34,Norman L. Koren,1996,koren_pentode,EL34,Mullard,250,250,-12.2,100,113,+13,11,13.1,+19,11,,,15,5.71,-62,ra and gm from a garbled block (gm also read as 11.5),characteristics,pentode,1
+EL34,EL34,Norman L. Koren,1996,koren_pentode,EL34,Svetlana,250,250,-14,100,90.9,-9,,11.9,,,,,15,4.44,-70,,single-ended class A,pentode,1
+EL34,EL34,Derk Reefman,2013,koren_triode_half_scale,EL34,Mullard,250,,-15.5,70,60.3,-14,11.5,9.55,-17,10.5,10.4,-1,,,,ra garbled,characteristics,triode connected,1
+KT88,KT88,Norman L. Koren,1996,koren_pentode,KT88,M-O Valve (GEC),250,250,-15,140,155,+11,11.5,12.1,+5,,,,3,7.92,+164,OCR-garbled scan; verify column alignment,characteristics class A1,tetrode,1
+KT88,KT88,Norman L. Koren,1996,koren_pentode,KT88,M-O Valve (GEC),521,300,-30,64,79.1,+24,,7.4,,,,,1.7,1.59,-6,OCR-garbled scan; verify column alignment,"push-pull class AB1, two tubes, cathode bias",tetrode,2
+KT88,KT88,Norman L. Koren,1996,koren_pentode,KT88,M-O Valve (GEC),552,300,-34,60,53.3,-11,,5.53,,,,,1.7,0.00935,-99,OCR-garbled scan; verify column alignment,"push-pull class AB1, two tubes, fixed bias",tetrode,2

@@ -204,13 +204,19 @@ def cabinets_estimated():
 
 
 def tube_model_check():
-    """Evaluates every published Koren-type parameter set (data/tube_model_sets.csv) at the data-sheet operating points of the
-    same tube family (data/tube_datasheet_points.csv, rows "characteristics ...") and lists model value against sheet value (DP-TUBE-016)."""
+    """Evaluates every published Koren-type parameter set (data/tube_model_sets.csv) at the points that the data sheets of the same tube
+    family print with their electrode voltages and plate current (data/tube_datasheet_points.csv) and lists model value against sheet
+    value (DP-TUBE-016). Used rows: "characteristics ..." and typical operation of single-ended and push-pull stages. A push-pull row
+    prints the currents of two tubes; they are halved here (column tubes_in_sheet_row). A set for a pentode or beam tetrode is used at
+    pentode-connected rows with a printed screen voltage; a triode set is used at triodes and at rows for the triode-connected tube.
+    Left out: rows without a printed grid voltage (cathode bias given as a resistor), ultralinear rows, and sheets that are filed
+    under a family without describing its type (DP-TUBE-015)."""
+    not_of_the_family = {("6550", "6550C")}
     pts_path, sets_path = os.path.join(DATA, "tube_datasheet_points.csv"), os.path.join(DATA, "tube_model_sets.csv")
     if not (os.path.exists(pts_path) and os.path.exists(sets_path)):
         return
     with open(pts_path, encoding="utf-8", newline="") as fh:
-        points = [d for d in csv.DictReader(fh) if d["operation"].startswith("characteristics") and "push-pull" not in d["operation"]]   # push-pull rows give the currents of two tubes
+        points = [d for d in csv.DictReader(fh) if d["operation"].startswith(("characteristics", "single-ended", "push-pull"))]
     with open(sets_path, encoding="utf-8", newline="") as fh:
         sets = [d for d in csv.DictReader(fh) if d["model_family"] in ("koren_triode", "koren_triode_half_scale", "koren_pentode")]
 
@@ -222,6 +228,9 @@ def tube_model_check():
 
     def pct(model, sheet):
         return "" if model is None or not sheet else f"{100.0 * (model / sheet - 1.0):+.0f}"
+
+    def per_tube(d, k, tubes):        # a printed current of the row, for one tube; the printed text is kept where nothing is divided
+        return d[k] if tubes == 1 or f(d, k) is None else f"{f(d, k) / tubes:.4g}"
     rows = []
     for s in sets:
         p = ppk.model_parameters(s["parameters"])
@@ -232,20 +241,26 @@ def tube_model_check():
         for d in points:
             if d["family"] != s["family"] or f(d, "va_v") is None or f(d, "vg1_v") is None or f(d, "ia_ma") is None:
                 continue
-            if triode != (d["element"] == "triode") or (not triode and f(d, "vg2_v") is None):
+            if (d["family"], d["tube"]) in not_of_the_family:
                 continue
-            if not triode and "triode" in d["connection"].lower():
+            connection = d["connection"].lower()
+            as_triode = d["element"] == "triode" or connection in ("triode", "triode connected")
+            if triode != as_triode or (not triode and (f(d, "vg2_v") is None or "triode" in connection or "ultralinear" in connection)):
                 continue
+            tubes = 2 if "two tubes" in d["operation"] or "currents are for two tubes" in d["note"] else 1
+            ia, ig2 = per_tube(d, "ia_ma", tubes), per_tube(d, "ig2_ma", tubes)
             m = ppk.koren_point(p, f(d, "va_v"), f(d, "vg1_v"), None if triode else f(d, "vg2_v"), scale)
             rows.append([s["family"], s["tube"], s["author"], s["year"], s["model_family"], d["tube"], d["sheet_maker"], d["va_v"], d["vg2_v"], d["vg1_v"],
-                         d["ia_ma"], f"{m['ia_ma']:.3g}", pct(m["ia_ma"], f(d, "ia_ma")),
+                         ia, f"{m['ia_ma']:.3g}", pct(m["ia_ma"], float(ia)),
                          d["gm_ma_per_v"], f"{m['gm_ma_per_v']:.3g}", pct(m["gm_ma_per_v"], f(d, "gm_ma_per_v")),
                          d["mu"], f"{m['mu']:.3g}" if "mu" in m else "", pct(m.get("mu"), f(d, "mu")),
-                         d["ig2_ma"], f"{m['ig2_ma']:.3g}" if "ig2_ma" in m else "", pct(m.get("ig2_ma"), f(d, "ig2_ma")), d["doubt"]])
+                         ig2, f"{m['ig2_ma']:.3g}" if "ig2_ma" in m else "", pct(m.get("ig2_ma"), float(ig2) if ig2 else None), d["doubt"],
+                         d["operation"], d["connection"], tubes])
     write_csv("tube_model_check.csv",
               ["family", "set_for_tube", "set_author", "set_year", "model_family", "sheet_tube", "sheet_maker", "va_v", "vg2_v", "vg1_v",
                "ia_sheet_ma", "ia_model_ma", "ia_deviation_pct", "gm_sheet_ma_per_v", "gm_model_ma_per_v", "gm_deviation_pct",
-               "mu_sheet", "mu_model", "mu_deviation_pct", "ig2_sheet_ma", "ig2_model_ma", "ig2_deviation_pct", "sheet_doubt"], rows)
+               "mu_sheet", "mu_model", "mu_deviation_pct", "ig2_sheet_ma", "ig2_model_ma", "ig2_deviation_pct", "sheet_doubt",
+               "sheet_operation", "sheet_connection", "tubes_in_sheet_row"], rows)
 
 
 def tube_loads():

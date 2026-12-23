@@ -380,3 +380,18 @@ commands in the heads of the two scripts.
   Whether that table should stay public is the owner's decision.
 - **Still not found or not done:** the same unit measured on several rigs; the spread between units of one model; re-seating figures for on-ear models;
   responses measured on people for the five makers; a check of the group medians against published target curves.
+
+## 17. Research run 3, stage 3 (2026-12-23), part 4: the model check of the tube parameter sets, extended
+
+What was done: `data/tube_model_check.csv` now also evaluates the sets at the typical-operation rows of the data sheets (single-ended and
+push-pull, currents per tube) and the sets for triode-connected power tubes at triode-connected rows: 80 comparisons instead of 53; the
+53 earlier ones are unchanged. One new row was worked out step by step (`tools/verify.py`).
+
+- **Rows of these tube types that no set could be evaluated at** (53): 19 no printed grid voltage, plate voltage or plate current; 15 pentode connection, only a triode set exists; 7 no printed screen voltage; 5 sheet of another type; 4 ultralinear; 3 triode connection, only a pentode set exists. A cathode-bias row would need the voltages at the
+  electrodes to be derived from the resistor, the supply voltage and the currents; that was not done.
+- **Most of the new points come from sheets with a remark in `doubt`**: the points of the 6550 from a tube database that does not name its sheet, nine
+  of the eleven points of the 6L6GC from a sheet whose ratings are those of an older type, the points of the KT88 from a scan whose columns are
+  uncertain. The deviations of DP-TUBE-016 for these types are therefore indications, not tolerances.
+- **Screen currents.** Koren's pentode sets use nearly one KG2 for all types; against the sheets the screen current is off by −99 to +164 %. No set
+  with a fitted screen current in Koren's form was found; the sets of other equation families (recorded, not evaluated) may do better.
+- Still without any set: 5881, KT66, KT77, 7591; no set in Koren's pentode form for 6V6 and EL84 (only sets for the triode-connected tube).
