@@ -272,8 +272,9 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 ## 14. Amplifier modelling guide (2026-12-23)
 
 - The ratings of DP-AMP-030 are judgement. No study was found that compares all methods on one amplifier for sound, feel and load.
-- The worked example covers one amplifier; the building blocks (DP-AMP-055…084) cover more. Ten amplifiers are complete from makers' drawings read in this run. Still weak: Soldano (redrawn schematic), Ampeg (owner's earlier reading), Mark IIC+ sheet 2 (scan hardly legible; read together with the Mark V sheet), and the resistor between the lead stages of the IIC+ (470 kΩ read, first digit weak; 270 kΩ in the Mark V).
-- Not read or missing: relay logic of the ENGL amplifiers (second sheets), so the mode names in the recipes are taken from the switch labels; bias voltages of 5150 and SLO; Peavey Invective (no official schematic found); Orange, Laney, Ampeg preamps.
+- The worked example covers one amplifier; the building blocks (DP-AMP-055…085) cover more. Twelve amplifiers are complete from makers' drawings read in this run. Still weak: Soldano (redrawn schematic), Mark IIC+ sheet 2 (scan hardly legible; read together with the Mark V sheet), and the resistor between the lead stages of the IIC+ (470 kΩ read, first digit weak; 270 kΩ in the Mark V).
+- Not read or missing: relay logic of the ENGL amplifiers (second sheets), so the mode names in the recipes are taken from the switch labels; bias voltages of 5150 and SLO; Peavey Invective (no official schematic found); Orange and Laney; Ampeg V-4B (only a redrawn schematic with missing values was found).
+- Ampeg SVT: inductance of the mid-control coil not known (values in DP-AMP-068 are calculated from the frequencies of a later manual); the voltages printed at V3a (200 V, 3.2 V) do not fit the printed 4.7 kΩ but fit 1.5 kΩ, the value of another version with the 12DW7 tube.
 - The two-channel Dual Rectifier prints voltages of its cold stage that contradict each other (DP-AMP-056).
 - Tapers of controls are printed on few drawings. The curves of DP-AMP-061 assume linear treble and middle and logarithmic bass where nothing is printed.
 - EF86: no model set checked; the gain in DP-AMP-057 is an estimate. Published 12AX7 sets are untested near cut-off (DP-AMP-056).
@@ -281,7 +282,7 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 - No operating voltages, transformer data or supply resistance for the Marshall 2204 (DP-AMP-041); no value was assumed.
 - Read as abstract or excerpt only: PAIVA2011, EICHAS2017, EICHAS2018. The push-pull paper of Macak & Schimmel (DAFx-11, with output
   transformer and loudspeaker) was found but its text could not be opened; it is the most useful next source for DP-AMP-034 and DP-AMP-035.
-- Computed here and checked in `tools/verify.py`, not read in a source: all figures of DP-AMP-021 (filters), DP-AMP-023, DP-AMP-042, DP-AMP-043, DP-AMP-044, DP-AMP-055, DP-AMP-061, DP-AMP-064.
+- Computed here and checked in `tools/verify.py`, not read in a source: all figures of DP-AMP-021 (filters), DP-AMP-023, DP-AMP-042, DP-AMP-043, DP-AMP-044, DP-AMP-055, DP-AMP-061, DP-AMP-064, and the marked parts of DP-AMP-067, DP-AMP-068, DP-AMP-077.
 - The papers were read through a summarising tool: re-read the original before a figure of DP-AMP-012…016 becomes a requirement.
 
 ## 15. Research run 3, stage 3 (2026-12-23), part 2: tables of the hearing stage

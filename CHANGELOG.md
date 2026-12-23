@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-23 — Ampeg SVT and B-15-N: factory drawings read
+
+Requested by the owner on 2026-12-23. 601 entries (A 77, B 270, P 5, E 72, L 47, C 113, X 17).
+
+### Changed
+
+- DP-AMP-056 (four SVT stages added), DP-AMP-060, DP-AMP-070, DP-AMP-075, DP-AMP-080: Ampeg rows now grade A. Corrected: output capacitors of the SVT inverter 0.1 µF (not 0.01 µF), feedback of the SVT from the 4 Ω output, rectifier and screen supply of the SVT.
+
+### Added
+
+- DP-AMP-067 (tone network), DP-AMP-068 (SVT mid control), DP-AMP-073 (two inverters), DP-AMP-077 (level plan of the SVT power amplifier), DP-AMP-085 (bass amplifiers compared); two rows in `data/amp_tone_stacks.csv`, two recipes, 2 source rows.
+
 ## 2026-12-23 — research run 3, stage 3, part 6: corrections after the verification of the stage
 
 A verification agent (read-only; 42 searches, 45 pages read) checked parts 2 to 4; its findings are applied here (`GAPS.md` section 18).

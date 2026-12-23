@@ -10,3 +10,7 @@ mesa_rectifier_3ch V1a,12AX7,207,205,-1,2,1.70,-15
 mesa_rectifier_3ch V2a,12AX7,277,272,-2,2,2.19,9
 mesa_rectifier_3ch V3a,12AX7,216,216,0,2,1.79,-11
 "mesa_rectifier_3ch V2b, cold stage",12AX7,380,382,1,5,4.53,-9
+ampeg_svt V1a,12AX7,170,182,7,1.75,1.77,1
+ampeg_svt V2b,12AX7,230,234,2,2.2,2.19,-0
+ampeg_svt V4a,12AX7,130,119,-9,1.2,1.27,6
+ampeg_svt power amp V1a,12AX7,207,199,-4,1.7,1.79,5

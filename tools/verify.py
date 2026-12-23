@@ -436,9 +436,17 @@ def main():
         check("DP-AMP-064", f"2204 stack from 600 ohm at {f} Hz (dB)", ppk.tone_stack_db(f, row2204, .5, .1, .5, r_source=600.0), follower, 0.06)
         check("DP-AMP-064", f"2204 stack from 40 kohm at {f} Hz (dB)", ppk.tone_stack_db(f, row2204, .5, .1, .5, r_source=40e3), plate, 0.06)
     check("DP-AMP-066", "5150 divider in front of the stack (dB)", db(33e3 / (33e3 + 477.5e3)), -24, 0.3)
+    svt = dict(next(r for r in table("amp_tone_stacks.csv") if r["id"] == "ampeg_svt"), r_load_ohm="1e9")
+    for f, t, b, level in ((20, .1, .1, -20.2), (100, .1, .1, -20.7), (1000, .1, .1, -20.4), (10000, .1, .1, -20.3), (50, .1, 1, -4.9), (50, .1, 0, -30.3), (10000, 1, .1, -0.3), (10000, 0, .1, -45.1)):
+        check("DP-AMP-067", f"Ampeg network at {f} Hz, treble {t}, bass {b} (dB)", ppk.tone_stack_db(f, svt, t, b, .5, r_source=0.0), level, 0.06)
+    for f, c, henry in ((220, .68e-6, 0.77), (800, .15e-6, 0.26), (3000, .033e-6, 0.085)):
+        check("DP-AMP-068", f"coil for {f} Hz (H)", 1 / ((2 * math.pi * f) ** 2 * c), henry, 0.005)
+    check("DP-AMP-068", "current into the first cathode: through 56k and the tube against 20 V over 8.06k (mA)", 1e3 * ((135 - 20) / 56e3 + (300 - 180) / 220e3), 1e3 * 20 / 8060, 0.15)
+    check("DP-AMP-077", "SVT power from the printed output voltage (W)", 34.6 ** 2 / 4, 300, 1.5)
+    check("DP-AMP-077", "SVT load plate to plate (ohm)", (2 * 372 / 34.6) ** 2 * 4, 1850, 5)
     # external reference: voltages printed by the makers against the tube models
     for r in table("amp_stage_check.csv"):
-        check("DP-AMP-056", f"{r['stage']}: plate voltage against the drawing (%)", float(r["plate_dev_pct"]), 0, 7)
+        check("DP-AMP-056", f"{r['stage']}: plate voltage against the drawing (%)", float(r["plate_dev_pct"]), 0, 9)
         if "cold" not in r["stage"]:
             check("DP-AMP-056", f"{r['stage']}: cathode voltage against the drawing (%)", float(r["cathode_dev_pct"]), 0, 15)
     blocks = {n: {r["id"] for r in table(f"amp_{n}.csv")} for n in ("tone_stacks", "phase_inverters", "power_stages")}

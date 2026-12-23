@@ -331,6 +331,9 @@ def tone_stack_parts(topology, t, b, m, r_slope, c_t, c_b, c_m, r_t, r_b, r_m, r
         return [("C", "in", "a", 1000e-12), ("C", "a", "tt", c_t), ("R", "a", "j", 220e3), ("R", "tt", "w", r_t * (1 - t)), ("R", "w", "j", r_t * t),
                 ("R", "j", "mt", 22e3), ("R", "mt", "d", r_m * m), ("C", "mt", "d", 1000e-12), ("R", "d", "gnd", r_b * b),
                 ("R", "in", "s", r_slope), ("C", "s", "d", c_b), ("C", "s", "gnd", c_m), ("R", "w", "gnd", r_load)]
+    if topology == "baxandall":                # Ampeg SVT and B-15-N: c_b and c_m lie across the two parts of the bass control (DP-AMP-067)
+        return [("R", "in", "a", r_slope), ("R", "a", "bw", r_b * (1 - b)), ("C", "a", "bw", c_b), ("R", "bw", "c", r_b * b), ("C", "bw", "c", c_m), ("R", "c", "gnd", r_m),
+                ("R", "bw", "w", 120e3), ("C", "in", "tt", c_t), ("R", "tt", "w", r_t * (1 - t)), ("R", "w", "tb", r_t * t), ("C", "tb", "gnd", 4.7e-9), ("R", "w", "gnd", r_load)]
     parts = [("C", "in", "tt", c_t), ("R", "in", "s", r_slope), ("R", "tt", "w", r_t * (1 - t)), ("R", "w", "j", r_t * t), ("R", "w", "gnd", r_load),
              ("C", "s", "j", c_b), ("R", "j", "k", r_b * b)]
     if topology == "top_boost":                # wiper of the bass control on the junction of c_m and the fixed resistor; other end grounded
