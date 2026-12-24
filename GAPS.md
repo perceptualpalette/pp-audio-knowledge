@@ -700,3 +700,32 @@ text of the body that sets it.
   review was read a second time with the same figures (CM-003); the original stays behind a paywall. Addresses of record for the
   sources that were read from copies: a search returned them for three of thirteen; they go into the table with part E.
 - **Slip, as the agent reported it:** one page read more than the budget allowed.
+
+**Part E: what the critic of section 21 found missing.** Two research agents on a smaller model, read-only (71 searches, 110 page
+reads; every page through the summarising tool, each source read once). 31 new entries and 140 table rows.
+- **Interfaces** (CM-056, CM-090…106): when a picture helps hearing (CM-090…094), when it takes over (answers to the picture only,
+  CM-095…097; capture of the heard position, CM-098, CM-099), colour as a code (CM-100…102), meters and warnings as displays
+  (CM-103…106), the look of plug-ins (CM-056).
+- **Popular claims** (NE-070…082): the "Mozart effect", noise for sleep and attention, bursts of noise in sleep, subliminal and
+  backward messages, "solfeggio" tones, music at 60 beats per minute for learning. NE-053 names a second text on 528 Hz.
+- **Looked for and not found:** a study with a level meter or a spectrogram as the cue for detecting a sound · visual dominance with
+  meters or warnings of software · panning with objects on the screen · peak-hold times in a standard · the refresh rate at which a
+  meter looks continuous · how fast a changing number can be read when it is only watched · how long a warning light must be lit to
+  be noticed (only the 150 ms of one Recommendation, CM-103) · how reliably colour-deficient people read colour codes · the share of
+  people with a blue-yellow deficiency · a study that varies the look of a plug-in, a control that does nothing or a brand name
+  (CM-056) · a study of listening and intelligence in infants (NE-073) · a study of brown noise and concentration (NE-078) · a
+  controlled study of isochronic tones (NE-022, second attempt) · a test that isolates 60 beats per minute (NE-082).
+- **Not reached (originals):** the early papers on seeing the talker, on visual dominance and on ventriloquism that reviews cite
+  (CM-090, CM-096, CM-098) · IEC 60268-18 (CM-103) · the first study of the "Mozart effect", the abstract of the meta-analysis of 2010
+  and the two sleep studies behind NE-074 and NE-075 · the publication that made the "solfeggio" series popular.
+- **Weak or second-hand, said in the entries:** a magazine blog and a press release (NE-071), an editorial and a news release
+  (NE-075), a fact-checking site and a broadcaster's article (NE-081), an encyclopaedia article (NE-070, NE-073, CM-103), a company's
+  blog (CM-056), abstracts (CM-091, CM-100, NE-080).
+- **A conflict between two rules, recorded:** a military design criterion asks for warnings that flash 3–5 times per second
+  (CM-104); the accessibility criterion of CM-046 allows at most three (DR-010).
+- **Re-read before use:** the figures of CM-101 come from informative texts of the W3C, not from the normative wording; ITU-R BS.1771
+  exists in a later edition; MIL-STD-1472F is superseded (`STANDARDS.md`).
+- **Addresses of record** for the sources read from copies (section 21): a search returned them for three of thirteen (two
+  identifiers of the publishers and two open copies); they stand in the column `note` of the rows, not opened.
+- **Slips, as the agents reported them:** one followed a redirect to another host once and tried one address again after a redirect
+  notice; the other proposed 18 lines where 8 to 15 were asked for and used a reporting tool beside the two web tools once.

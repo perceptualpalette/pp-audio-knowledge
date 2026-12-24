@@ -856,17 +856,19 @@ def main():
 
     # --- seeing and hearing, attention, interfaces, brain rhythms (collected 2026-12-23): the second catalogue and two tables of plain arithmetic
     xcat, tempo_tab, pitch_tab = table("crossmodal_catalogue.csv"), table("eeg_band_tempo_rates.csv"), table("eeg_band_low_pitches.csv")
-    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 440, 0)
+    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 580, 0)
     for group, entry, want in (("attention", "CM-033", 122), ("capture", "CM-040", 27), ("flashing", "CM-044", 15), ("vision_bias", "CM-050", 30),
                                ("interface", "CM-060", 66), ("labels", "CM-065", 32), ("av_timing", "CM-070", 41), ("correspondence", "CM-080", 27), ("beat_rhythm", "NE-030", 17),
-                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 24), ("bands_regions", "NE-020", 23)):
+                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 76), ("bands_regions", "NE-020", 23),
+                               ("av_benefit", "CM-090", 21), ("visual_dominance", "CM-095", 20), ("spatial_capture", "CM-098", 10), ("colour_coding", "CM-100", 19),
+                               ("meter_behaviour", "CM-103", 15), ("plugin_look", "CM-056", 3)):
         check(entry, f"its rows of group {group}", sum(1 for d in xcat if d["group"] == group), want, 0)
     check("CM-033", "its rows with a tier outside the four used there", sum(1 for d in xcat if d["tier"] not in ("primary", "secondary", "excerpt", "weak")), 0, 0)
     check("CM-033", "its rows from abstracts or search excerpts that are not marked excerpt or weak", sum(1 for d in xcat if d["mode"] == "snippet" and d["tier"] not in ("excerpt", "weak")), 0, 0)
     check("CM-033", "its rows without address, mode or date", sum(1 for d in xcat if not d["source_url"].startswith("http") or " " in d["source_url"] or d["mode"] not in ("fetched", "snippet") or not d["accessed"]), 0, 0)
     check("CM-033", "its rows with neither a figure nor a statement", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"] or d["statistic"] or d["note"])), 0, 0)
     check("CM-033", "its rows without a figure (a finding in words only)", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"])), 23, 0)
-    check("CM-033", "its rows of tier weak (never for a constant)", sum(1 for d in xcat if d["tier"] == "weak"), 3, 0)
+    check("CM-033", "its rows of tier weak (never for a constant)", sum(1 for d in xcat if d["tier"] == "weak"), 12, 0)
     xnamed = {i for d in xcat for i in re.findall(r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}", d["related_entry"])}
     check("CM-033", "entries named in it that do not exist", len(xnamed - known), 0, 0)
     citing = {}
@@ -875,7 +877,7 @@ def main():
         if m and "CROSSMODAL-CATALOGUE" in line:
             citing[m.group(1)] = set(re.findall(r"`([a-z0-9_]+)`", line.split("CROSSMODAL-CATALOGUE", 1)[1]))
     quantities = {d["quantity"] for d in xcat}
-    check("CM-033", "entries that cite the table", len(citing), 76, 0)
+    check("CM-033", "entries that cite the table", len(citing), 107, 0)
     check("CM-033", "quantities named in those entries that the table does not hold", sum(len(q - quantities) for q in citing.values()), 0, 0)
     check("CM-033", "entries that cite the table without a row that names them", len(set(citing) - xnamed), 0, 0)
     check("CM-033", "rows that name an entry which does not cite the table", len(xnamed - set(citing)), 0, 0)
@@ -1048,6 +1050,18 @@ def main():
         check("SP-056", f"side signal at {phi:.0f} deg: left and right equally loud (1 = yes)", float(abs(abs(mid + s_) - abs(mid - s_)) < 1e-12), equal, 0)
     check("SP-052", "tangent law over sine law at 15 deg between loudspeakers at 30 deg",
           (math.tan(math.radians(15)) / math.tan(math.radians(30))) / (math.sin(math.radians(15)) / math.sin(math.radians(30))), 0.897, 0.001)
+
+
+    # --- run 3, stage 4, part E: figures of the new entries against their rows, and arithmetic
+    check("CM-100", "one man in twelve as a share (%), against the 8 % of the row", 100 / 12 - xone("red_green_deficiency_european_men"), 0.0, 0.4)
+    check("CM-095", "picture-only answers over sound-only answers, first experiment", xone("vision_only_response_share_exp1") / xone("auditory_only_response_share_exp1"), 2.9, 0.05)
+    check("CM-097", "both signals faster than the sound alone at high load (ms)", xone("warning_rt_sound_high_load") - xone("warning_rt_both_high_load"), 21, 0)
+    check("CM-103", "overload lamp: shortest time lit (ms)", xone("overload_lamp_min_on_time"), 150, 0)
+    check("CM-104", "upper flash rate of the military criterion over the three per second of DR-010",
+          max(float(d["value_high"]) for d in xcat if d["quantity"] == "warning_flash_rate") / 3.0, 5 / 3, 1e-9)
+    check("NE-074", "studies with better sleep, from the share and the number of studies", xone("sleep_improved_all") / 100 * xone("sleep_review_studies_capezuti"), 19, 0.1)
+    check("NE-076", "word pairs gained with stimulation over sham", xone("ngo_words_stimulation") / xone("ngo_words_sham"), 1.71, 0.005)
+    check("NE-082", "recall with music over silence, first password scheme", xone("baroque_passpoints_recall_music") / xone("baroque_passpoints_recall_silence"), 2.6, 0.01)
 
     print()
     if FAILS:

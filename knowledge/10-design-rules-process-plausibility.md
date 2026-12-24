@@ -60,4 +60,4 @@ The facts they lean on are cited by ID and carry their own grades.
 
 ## F. Words about brain and health (proposal)
 
-- **DR-040** [E] Names of products, presets and controls, manuals and marketing carry no words of brain state, health or healing (alpha, theta, entrainment, focus, healing, therapy, dopamine): the facts behind such words are contested or absent (NE-022, NE-023, NE-031, NE-050…054, NE-056, NE-060). What may be written is what a feature does to the sound: a tempo in beats per minute, a reference pitch in hertz and cents, a beat rate between the ears.
+- **DR-040** [E] Names of products, presets and controls, manuals and marketing carry no words of brain state, health or healing (alpha, theta, entrainment, focus, sleep, learning, intelligence, healing, therapy, dopamine, subliminal): the facts behind such words are contested or absent (NE-022, NE-023, NE-031, NE-050…054, NE-056, NE-060, NE-070…082). What may be written is what a feature does to the sound: a tempo in beats per minute, a reference pitch in hertz and cents, a beat rate between the ears.

@@ -78,6 +78,10 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 | ITU-R BT.1702 — Guidance for the reduction of photosensitive epileptic seizures caused by television | BT.1702-3 (11/2023), read by a research agent and again by a verifying agent in the ITU's own PDF; in force according to the ITU's page of the recommendation, read on 2026-12-24 (earlier editions 2005, 2018 and 2019) | free PDF | CM-044 |
 | EBU R 037 — Relative timing of sound and vision components of a tv signal (title as on the catalogue page) | edition of February 2007 (first issued 1986, revised 1997, 2002 and 2006), read in the EBU's own PDF by a re-check agent on 2026-12-24 | free PDF | CM-002 |
 | ATSC IS-191 — Relative timing of sound and vision for broadcast operations (finding of the Implementation Subcommittee) | dated June 2003 by a government technical memorandum that cites it; the finding itself was not reached (the old address no longer answers; five searches in two runs on 2026-12-24 returned no copy); the figures of CM-002 come from two trade articles and that memorandum | — | CM-002 |
+| W3C WCAG, success criteria 1.4.1 (use of colour), 1.4.3 (contrast of text) and 1.4.11 (contrast of non-text parts) | WCAG 2.2 "Understanding" pages read by a research agent on 2026-12-24 (informative texts, not the normative wording); levels A, AA and AA | free | CM-101 |
+| ITU-R BS.1771 — meters that indicate loudness and true peak (title not recorded) | BS.1771-0 (07/2006) read by a research agent on 2026-12-24; a later edition appeared in the search and was not read | free PDF | CM-103 |
+| IEC 60268-18 — digital peak level meters (title not recorded) | not read; the figures of CM-103 come from an encyclopaedia article | paywalled | CM-103 |
+| MIL-STD-1472 — human engineering (US Department of Defense) | edition F read in part by a research agent on 2026-12-24; superseded; edition D of 1989 gives the same figures for the items checked | free | CM-104 |
 
 ## Recalled, not yet confirmed
 

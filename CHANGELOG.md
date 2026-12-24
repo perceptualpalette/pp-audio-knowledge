@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part E: interfaces and further popular claims
+
+Two collections of research agents (`GAPS.md` section 22). State: 702 entries (A 145, B 407, P 5, E 79, L 4, C 23, X 39).
+
+### Added
+
+- CM-056 (the look of plug-ins: no study found), CM-090…094 (a picture that helps hearing), CM-095…099 (the picture taking over:
+  dominance, capture of position), CM-100…102 (colour as a code, contrast), CM-103…106 (meters and warnings as displays).
+- NE-070…082 (the "Mozart effect", noise for sleep and attention, subliminal and backward messages, "solfeggio" tones, music for
+  learning).
+- `data/crossmodal_catalogue.csv`: 140 rows in the groups `av_benefit`, `visual_dominance`, `spatial_capture`, `colour_coding`,
+  `meter_behaviour`, `plugin_look` and `popular_claims` (580 rows now); three sources read from copies name their address of record in `note`.
+
+### Changed
+
+- NE-022 (isochronic tones: looked for twice), NE-053 (a second text on 528 Hz, a preprint), DR-040 (more words, more entries named).
+- `STANDARDS.md`: WCAG criteria 1.4.1, 1.4.3 and 1.4.11, ITU-R BS.1771, IEC 60268-18, MIL-STD-1472. `INDEX.md`, `data/README.md`: the new
+  entries and groups. `tools/verify.py`: counts of the table and eight checks of the new entries against their rows.
+
 ## 2026-12-24 — run 3, stage 4, part C: the remaining entries without a source in files 01, 02, 03, 04 and 07
 
 Two research agents checked 48 entries clause by clause (`GAPS.md` section 22). State: 671 entries (A 135, B 396, P 5, E 79, L 4, C 23, X 29).
