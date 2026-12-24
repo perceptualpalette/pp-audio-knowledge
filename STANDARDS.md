@@ -51,7 +51,7 @@ Paywalled standards were never read in full; only catalogue pages and free previ
 | ISO 1999 — Estimation of noise-induced hearing loss | 3rd edition 2013-10, confirmed 2025 (catalogue page); the directive cites the 1990 edition | paywalled | HH-002, HH-003 |
 | WHO Global standard for safe listening venues and events | published 2 March 2022 (news release and a trade article read, not the standard) | free | HH-008 |
 | Health Canada Safety Code 24 — Ultrasound, industrial and commercial applications | 1991, Table 5 read | free | BC-102 |
-| W3C WCAG, success criterion 2.3.1 (three flashes or below threshold) | WCAG 2.2 "Understanding" page read; level A | free | DR-010 |
+| W3C WCAG, success criterion 2.3.1 (three flashes or below threshold) | WCAG 2.2 "Understanding" page read on 2026-12-22 and again on 2026-12-23 with the definitions of the general and the red flash; level A | free | CM-046, DR-010 |
 
 ## Re-checked on 2026-12-22 (audit after run 2)
 
@@ -76,7 +76,6 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 | Standard | Edition and status | Access | Used by |
 |---|---|---|---|
 | ITU-R BT.1702 — limits for flashing images in television (title not recorded in this run) | BT.1702-3 (11/2023), read by a research agent and again by a verifying agent in the ITU's own PDF; whether a later edition exists was not checked | free PDF | CM-044 |
-| W3C WCAG, success criterion 2.3.1 (three flashes or below threshold) | WCAG 2.2 "Understanding" page read again, with the definitions of the general and the red flash | free | CM-046, DR-010 |
 | EBU R 037 — Relative timing of sound and vision components of a tv signal (title as on the catalogue page) | edition of February 2007 (first issued 1986, revised 1997, 2002 and 2006), read in the EBU's own PDF by a re-check agent on 2026-12-24 | free PDF | CM-002 |
 | ATSC IS-191 — Relative timing of sound and vision for broadcast operations (finding of the Implementation Subcommittee) | dated June 2003 by a government technical memorandum that cites it; the finding itself was not reached (the old address no longer answers, three searches on 2026-12-24 returned no copy); the figures of CM-002 come from two trade articles and that memorandum | — | CM-002 |
 

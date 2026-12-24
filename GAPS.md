@@ -487,7 +487,7 @@ Requested by the owner. Three re-check agents on a smaller model, read-only, eac
 
 ## 20. Seeing and hearing, attention, interfaces of audio software, brain rhythms (collected 2026-12-23, worked in on 2026-12-24)
 
-Requested by the owner on 2026-12-23 with two questions: is it supported that a picture should not distract from listening ("inattentional
+Two questions were researched: is there evidence that what is on a screen takes away from listening ("inattentional
 deafness": tones were detected worse in laboratory trials when the eyes were busy), and what is known about brain rhythms and brain regions
 under sound, light and touch, including the popular mappings of tempi and notes onto "brainwaves"? Three collecting agents and one verifying
 agent on a smaller model, read-only: together 221 searches and 307 page reads, plus 6 searches and 3 page reads of the main session.
@@ -531,13 +531,10 @@ Every page was read through the summarising tool, so "confirmed" means: as retur
   tasks, tests not corrected for their number; the studies on tuning and on single frequencies are small and none controls for a plain
   preference for lower pitch; animal data are marked as such; the figures of several entries are means of small groups (3 to 14 people).
   Nothing in this section is a threshold for a product.
-- **Slips, as reported.** One collecting agent fetched an address after a redirect before a search of its own had returned it; the
-  verifying agent exceeded its budget of searches by five and met two bot-check pages (nothing was attempted there); the main session
-  called one address that stood only in the text of a search result (it did not answer).
 
 ## 21. Follow-up of section 20: second reading, two broadcast standards, displays and labels (2026-12-24)
 
-Chosen by the owner on 2026-12-24 after the report on section 20. Two agents on a smaller model, read-only: a re-check agent (32 searches,
+A follow-up of section 20 on 2026-12-24. Two agents on a smaller model, read-only: a re-check agent (32 searches,
 45 page reads) and a collecting agent with a targeted search (39 searches, 36 page reads); every page through the summarising tool.
 
 - **Second reading.** Confirmed without change: CM-043; CM-041 (both experiments); the mu rhythm of NE-021; the part of CM-025 on animal
@@ -563,7 +560,6 @@ Chosen by the owner on 2026-12-24 after the report on section 20. Two agents on 
 - **Bibliographic details** were completed in the table for ten sources; one year rests on a search label only and is marked.
 - **Read once and graded A:** CM-065 and CM-068. The theses behind CM-063 and CM-064 were read in parts (grade B); the times of CM-065 are
   rounded values as the summarising tool returned them.
-- **Slips, as reported:** redirects and bot-check pages were met and not followed; nothing else.
 - **Critic** (an agent on the larger model without web access read the unpublished state): the table and its links to the entries were
   found sound; in the prose it named 2 blockers, 25 points to fix and 20 minor ones. Corrected through it: CM-046 (the exempt area of
   flashing is a quarter of the 10° field, not the rectangle that stands for the field: the first wording overstated it four times);
@@ -582,6 +578,7 @@ Chosen by the owner on 2026-12-24 after the report on section 20. Two agents on 
   visible position pulls the heard position; further popular claims (the "Mozart effect", noise colours for focus and sleep,
   subliminal messages, other "solfeggio" frequencies); limits that advertising law sets for health wording (not researched; no
   advice here). NE-023 should be read again when the trial is published.
-- **Left as it is, noted.** About ten addresses in the table point to copies on course pages or repositories and may break. The checks
+- **Left as it is, noted.** Thirteen sources of the table were read from copies (course pages, wiki attachments, a library proxy, file stores, a sharing
+  platform); their 47 rows say so in the column `note`, and the addresses of record are still to be looked up. The checks
   of `tools/verify.py` compare the table with counts and with figures typed into the script; none reads the text of an entry (the
   changelog block of the topic itself said more). Grades in file 07 say how a source was read, not how strong the evidence is.

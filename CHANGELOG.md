@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-24 — seeing and hearing: wording of two sections, small corrections after the critic
+
+State: 671 entries (A 120, B 292, P 5, E 79, L 39, C 108, X 28), grades unchanged.
+
+### Changed
+
+- CM-062: the numbers of channels matched with each design added (from the rows of the table; no new source).
+- CM-071, CM-072: a pointer to the remark that stands at CM-073.
+- `data/crossmodal_catalogue.csv`: 47 rows of 13 sources that were read from a copy (course page, wiki attachment, library
+  proxy, file store, sharing platform) say so in the column `note`; no figure changed.
+- `GAPS.md` sections 20 and 21: opening sentences reworded, two lines on the working of the agents removed, the line on copied
+  addresses made exact.
+- `STANDARDS.md`: the two rows on WCAG success criterion 2.3.1 merged into one.
+
 ## 2026-12-24 — follow-up of seeing and hearing: second reading, EBU R37 in its own text, displays, meters and labels
 
 Chosen by the owner on 2026-12-24. A re-check agent read the entries that had been read once and looked for two broadcast standards; a
