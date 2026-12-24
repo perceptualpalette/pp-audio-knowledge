@@ -1,6 +1,6 @@
 # Gaps, open checks and contested items
 
-State after research run 2 and the audit of 2026-12-22. This file is the honest remainder: what the knowledge base does **not** yet know or has
+Sections 1 to 5 give the present state (brought up to date on 2026-12-24, after run 3, stage 4); sections 6 to 22 are the log of the runs, each as it stood when it was written. This file is the honest remainder: what the knowledge base does **not** yet know or has
 not verified. Work it down in later runs; delete a line only when the corresponding entry has been upgraded.
 
 ## 1. Deviations between this knowledge and our code
@@ -42,13 +42,14 @@ A session that works on our code must read that list there; sections 2–9 below
 
 ## 4. Contested or weak (grade X): never present as established
 
-HM-051 (10 dB per loudness doubling as a universal rule) · HM-220 (hypersonic effect) · HM-221 / AU-120 (high-resolution playback audibility) ·
-NE-004 (human phase-locking limit) · NE-008 (oscillator entrainment) · NE-022 (binaural-beat efficacy) · NE-023 (40 Hz stimulation) · NE-025 (hidden hearing loss in humans) ·
-SP-058 (low-frequency decorrelation and envelopment) · AU-045 (absolute polarity) · DP-SPK-021 (alnico "sag" by demagnetisation) · DP-ROOM-040 (frontier acoustics) ·
-IN-021 (Stradivari explanations) · IN-044 (electric tonewood) · GD-008 (MEMS speaker claims) ·
-BC-018 (soft-tissue conduction weight) · BC-019 (mechanism of ultrasonic hearing) · BC-061 (spike-timing pitch of vibration) · BC-063 (vibroacoustic therapy) ·
-BC-101 (adequacy of ultrasound limits) · LP-020 (the "missing 6 dB" of headphone listening) · BC-211 (LIPUS) · BC-212 (ultrasonic neuromodulation) · BC-301 (skull/brain conductivity ratio).
-Clauses marked X inside entries of other grades since run 3, stage 3: the duration of backward masking (HM-104, AU-060: about 1–2 ms in a review of perceptual coding, up to 20 ms on a course page) · the loudness formula below 40 phon (HM-050, one calculator page) · hard clipping against smooth curves (AU-023, one student project) · the true-peak recommendation for lossy codecs (AU-102, quoted third-hand).
+Entries graded X as a whole: HM-051 (10 dB per loudness doubling as a universal rule) · HM-220 (hypersonic effect) · HM-221 / AU-120 (high-resolution playback audibility) ·
+HM-222 and NE-025 (hidden hearing loss in humans) · NE-022 (binaural-beat efficacy) · NE-023 (40 Hz stimulation) ·
+SP-058 (low-frequency decorrelation and envelopment) · AU-023 (the level dependence of a distortion against its amount) · AU-045 (absolute polarity) · DP-SPK-021 (alnico "sag" by demagnetisation) · DP-ROOM-040 (frontier acoustics) ·
+IN-021 (Stradivari explanations) · IN-044 (electric tonewood) · GD-008 (MEMS speaker claims) · BC-018 (soft-tissue conduction weight) · BC-063 (vibroacoustic therapy) ·
+NE-071, NE-073, NE-074, NE-076, NE-078…082 (popular claims on music, noise and hidden messages) · CM-056 (the look of plug-ins).
+Entries of another grade with one clause marked X: NE-004 (human phase-locking limit) · NE-008 (oscillator entrainment) · BC-019 (mechanism of ultrasonic hearing) · BC-061 (spike-timing pitch of vibration) ·
+BC-101 (adequacy of ultrasound limits) · LP-020 (the "missing 6 dB" of headphone listening) · BC-211 (LIPUS) · BC-212 (ultrasonic neuromodulation) · BC-301 (skull/brain conductivity ratio) · HH-010 (hidden hearing loss in humans) ·
+the duration of backward masking (HM-104, AU-060: about 1–2 ms in a review of perceptual coding, up to 20 ms on a course page) · the loudness formula below 40 phon (HM-050: two web pages against an open implementation, constants ten times apart) · the true-peak recommendation for lossy codecs (AU-102, quoted third-hand).
 Clauses marked X in run 3, stage 3, part 2: agreement on the word *warm* (HM-128) · the order of two clicks (HM-142) · the best velocity for hearing movement (SP-112) · the just-noticeable change of the direct-to-reverberant ratio and of the early decay time (SP-115).
 Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillator reading of beat-rate peaks in the EEG (NE-031) · the popular mappings of tempo, drumming, tuning and single frequencies onto brain states (NE-050…054, NE-056) · whether a visual task weakens the early processing of sound (CM-022) · one attention capacity or one per sense (CM-027) · sight over sound in music competitions (CM-052) · optimal weighting of what is seen and heard (CM-008) · capture of attention by salience (clause of CM-040).
 
@@ -57,6 +58,7 @@ Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillat
 - Spectral (STFT) processing artefacts: frame length against residual noise and against the smearing of transients in noise reduction is covered by model-based figures since run 3, stage 3 (AU-152…154); still missing: listening tests, window and hop in other spectral effects, phase-vocoder phasiness (needed for spectral compressors and loudness detectors).
 - Time-stretch and pitch-shift artefacts; formant preservation.
 - Limiter and clipper design: some figures since run 3, stage 3 (AU-122…126: playback hardware and codecs fed with overs, a high-pass after a clipper, the tolerated depth of fast limiting, time constants named in a patent); still missing: release shaping, true-peak limiting algorithms, clip-and-filter iteration, thresholds for pumping and intermodulation.
+- Found missing by the critic of run 3 (section 22), each for a task that a session may meet: a rule that turns a level of aliasing or of distortion into "heard or not" for music (AU-010 and DP-COMP-023 give levels for sines only); aliasing of two tones; a listening test of pre-ringing, and shelves and tilt filters in the table of AU-066; the parameters of the equal-loudness contours of 2023 (HM-013) and a coded, verified model of spectral loudness (HM-060…063 name the methods, HM-062 is unverified, HM-063 lacks its constants); the 468 weighting as a formula (HM-092 only names it); hysteresis parameters fitted to one of the tapes of `data/tapes.csv` and a spectrum of wow and flutter (only weighted totals); small-signal sets (Qms, Vas, Bl) for many guitar loudspeakers, the saturation level of guitar output transformers and a model of a cone above its breakup; a table of the interaural level difference by frequency and angle under a name of its own (it stands in the octave columns of `data/dummy_head_vs_sphere.csv`, for one manikin); for interfaces: smallest sizes of text, controls and click targets, dark backgrounds, the refresh rate and the peak-hold time of meters, a tested palette.
 - Crossovers and multiband splitting: the audibility of steep and of linear-phase splits, alignment between bands, lobing and overlap are covered since run 3, stage 3 (AU-048, AU-049, AU-064, AU-065, GD-027, GD-028); still missing: band linking, general filter-design practice, parameter scaling and control laws.
 - Noise-shaped dither curves; word-length handling in hosts.
 - Speech-intelligibility and hearing-loss models (STI, sEPSM, Cambridge hearing-loss simulation).
@@ -84,7 +86,7 @@ Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillat
 ## 7. Known weak spots of the legacy digest
 
 - Corrected on 2026-12-22 after verification: BC-070 (infrasound thresholds were off by up to 12 dB), GD-003 (the two Olive correlations are not conflicting), GD-006 (wave-field-synthesis spacing), HM-221 (percentage).
-- CM-001: lip-sync values were read on a vendor page, not in ITU-R BT.1359-1.
+- CM-001: the lip-sync values were first read on a vendor page; since 2026-12-23 the entry rests on ITU-R BT.1359-1 itself.
 - All remaining "L" entries: the 2026-10-30 run did not record which source a number came from. Files 08 and 09 were checked at
   sources on 2026-12-24 (section 22); the tags L and C that remain there mark single clauses that were looked for and not found.
 
@@ -97,7 +99,7 @@ SP-017 (regression coefficients, paywalled) · DP-TUBE-014 (12AT7 and EL34 param
 AU-081 (thresholds per instrument) · AU-110 (attribution) · AU-121 (figure for test tones) · BC-305 (body impedance, leakage limits) · GD-003 (r = 0.86).
 Standards not opened: ITU-R BS.1387, ISO 3382-2, ISO 389-3, IEC 60479-1 status, current catalogue status of ISO 532-1/-2 and ISO 9613-1.
 A/B entries not re-opened by the verifier: HM-010, HM-012, HM-061, HM-075, SP-010, BC-012, BC-015, BC-301, DP-AIR-020.
-`tools/verify.py` checks DP-AIR-010 at nominal instead of exact mid-band frequencies and against two of the six table rows only.
+`tools/verify.py` checked DP-AIR-010 at nominal instead of exact mid-band frequencies and against two of the six table rows only; since run 3, stage 4 it also compares the formula with printed values at exact mid-band frequencies (section 22, part A).
 
 Run 3, stage 1: see section 11. Verified there and no longer open from the run-1 list above: DP-TUBE-014, DP-TAPE-021, DP-AIR-020.
 Run 3, stage 3: see section 13. No longer open from the run-1 list above: the formula of SP-017 (seen in an equivalent form) and the attribution of AU-110 (the survey paper was read).
@@ -669,8 +671,8 @@ text of the body that sets it.
 (82 searches, 111 page reads; every page through the summarising tool). 48 entries: 7 confirmed as they stood, 29 confirmed in part,
 2 wrong, 1 contested, 7 not found, 2 not checked.
 - **Wrong and corrected:** DP-ELEC-003 (the current data sheet of the TL07x gives 20 V/µs and 5.25 MHz, the revision of 2005 gave
-  13 V/µs and 3 MHz; the falling treble of a "Tube Screamer"-type stage comes from the capacitor across its clipping diodes, not from
-  the gain-bandwidth product) · DP-SPK-025 (the cone of a guitar loudspeaker breaks up from a few hundred hertz, not from 1–2 kHz;
+  13 V/µs and 3 MHz; the falling treble of a "Tube Screamer"-type stage comes from the capacitor across its clipping diodes; that the
+  gain-bandwidth product plays no part was added here first and is not in the source, see the second reading below) · DP-SPK-025 (the cone of a guitar loudspeaker breaks up from a few hundred hertz, not from 1–2 kHz;
   two magazine articles).
 - **Figures or statements corrected:** DP-COMP-004 (3–5 periods of 100 Hz are 30–50 ms, not 20–50 ms; the rule itself was not found
   at a source) · NE-003 (about 11,000 outer hair cells in the source read, not 12,000) · DP-SPK-033 (inside the near field the level is
@@ -774,3 +776,72 @@ Two scripts were written by a coding agent on a larger model and read and run ag
   tones are uncertain by about 2 phon at the lowest playback level; in the library the last range of its low-frequency correction is
   never applied (no row of the table is affected, two cells of one column are empty for that reason). The computation contradicts
   one half of what HM-086 said before (that the level measure under-reads bass-heavy material): HM-086 was reworded.
+
+**Second reading of the stage.** Three verifying agents on a smaller model, read-only (107 searches, 121 page reads; every page through
+the summarising tool) read 49 entries of parts B, C and E a second time at sources found by their own searches: 228 clauses, of which
+202 confirmed, 14 confirmed in part, 5 wrong, 4 not found and 3 not reached.
+- **Wrong and corrected:** DP-SPK-033 (the conventions for the end of the near field run from 1 to 2π times a²/λ on axis, not from
+  0.75 to 4; the 0.75 was not found again and is dropped) · HM-016 (the report does say which editions of the standard it tabulates:
+  1984 and 2000, not 2017; the 50 dB of less screened populations are for men in their sixties and in dB HL) · CM-097 (the lower
+  accuracy with sound and picture together is significant, p = 0.007) · CM-095 (both signals were not reported "in most trials" in every
+  condition: with attention biased towards seeing 55.5 % of the trials with two signals were errors) · HH-023 (the numbers of
+  listeners are known: 30 in each of two experiments).
+- **A condition was missing:** LP-025 (the two ends of the range are the figures for devices and for venues, not a sum) · LP-006
+  (the ±1 dB with an external microphone come from a follow-up of 2016) · LP-022 (8.7 dB is the figure for the chest; on the head
+  more) · CM-105 (the figures are the level of a fitted model below an age break point) · CM-099 (13.2 degrees belongs to objects
+  41.2 degrees to the side and to one direction of the offset) · NE-082 (a third password scheme without a gain; the Russian course
+  was taught for 10 weeks against 15) · CM-091 (the 0.5 dB for a written sentence come from 6 of the 10 people) · DP-VA-006 (against
+  a small network with the same number of operations the grey-box model had the lower error) · HM-181 (the measurement used three
+  harmonics, not two tones) · AU-142 (the noise was filtered with head-related transfer functions) · DP-SPK-020 (the two
+  coercivities of NdFeB are minima) · DP-MIC-003, AU-150 (small additions).
+- **Not found at the second reading and dropped from the entry:** that the three best apps of LP-006 were all for one phone system
+  (the page as summarised does not say) · the 12 listeners of the student project in AU-023 (the part read gives nine for its first
+  experiment; its second experiment was not reached) · in DP-ELEC-003 the words "not because of the gain-bandwidth product" (the
+  article does not discuss it).
+- **A lead followed by the main session:** the verifier of NE-079 named an unread paper whose title speaks against the clause "without
+  an effect of its meaning". It was read (one page read, through the summarising tool, from a stored copy): with words that were only
+  made quiet, an effect of meaning appeared in the slower half of 24 listeners. NE-079 now gives both findings.
+- **Not reached:** the later edition of ITU-R BS.1771 (its file came back unreadable; CM-103 says that it was not read) · the number
+  of people and the p value of one meta-analysis in NE-076 (seen only as a later paper quotes them) · the supplier comparison and the
+  lower end of the temperature coefficient in DP-SPK-020 · the 3.7–9.6 dB of hearing-impaired listeners in AU-150 · whether the means of
+  BC-100 at 18 and 20 kHz include the entries of 105 dB for missing responses (about four fifths of the page were read; the warning in the
+  entry holds either way).
+- **Grades:** CM-095 and CM-104 are B now, because their sources were read in part (the README asks for the full text for an A).
+- Authors, titles and years that the first reading had not returned were added to 14 rows of `SOURCES.md`, each marked as coming from
+  the second reading.
+- **Slips, as the agents reported them:** each agent went over its limit of three page reads or searches for one entry once.
+
+**Critique of the whole run.** One critic on a larger model, without web access, read the base as a coding session would (eight tasks from
+the four fields the owner had named) and checked it against itself. What could be settled by computing or by reading the base was
+corrected at once:
+- **HM-082 could not be coded from its text.** It gave three figures of the shelf of K-weighting but not the form of the filter. The
+  form and the fourth constant are in the entry now. The usual cookbook high shelf with the same three figures is up to 0.45 dB off
+  near 1.6 kHz (computed; `tools/verify.py`). The rounded constants reproduce the coefficients of 48 kHz to about 2e-6, the full ones
+  to 1e-9; `data/k_weighting.json` holds the fourth constant now.
+- **DP-COMP-023 showed one attack time only.** With an attack of 10 ms the order of the two peak detectors reverses; the entry says
+  so, and that these are not the detectors of DP-COMP-001. The table has two new columns: the third harmonic and the sum of all
+  harmonics that the ripple adds to the tone in a 4:1 compressor (controls: a closed form for the RMS detector; a ratio of 1:1 adds
+  none).
+- **AU-010 said that a cubic soft clipper "lies between".** In 28 of the 120 combinations with drive it aliases more than the hard
+  clipper, and the advantage of tanh is gone at 24 dB up to a factor of 4. The entry says so.
+- **Older rules against today's figures:** AU-062 (linear phase "safe above 1 kHz") now gives the frequencies that follow from
+  AU-066 for a limit of 5 ms; reminders 6, 7 and 8 of the index say no more than their entries; DR-005 names AU-124; DR-012 names
+  HM-089; DR-016 and DR-018 point to the figures of CM-095…105; IN-007 points to AU-010.
+- **Parameter sets of tubes:** DP-TUBE-002 and DP-TUBE-003 now say that the printed sets of 1996 are far from the data sheets
+  (DP-TUBE-016).
+- **Statements corrected from the base itself:** HM-001 (greatest sensitivity near 3–4 kHz, as HM-015 and HM-183 have it) ·
+  DP-TUBE-006 (a cathode capacitor makes a step of about 6 dB over about an octave, not a slope of 6 dB per octave; computed) ·
+  BC-102 (a clause that read as a safe level of ultrasound without a source) · HM-089 (the change of level that would match pink
+  noise; the model follows the contours of 1987) · HM-086 · AU-066 (what the reference of its figures is) · HH-008 (wording).
+- **One formula with two readings:** HM-050 gave N = (LN/40)^2.86 − 0.005 from one calculator page; the critic remembered 0.0005. A
+  second page gives 0.005 as well, the open library used for HM-089 computes with 0.0005. Both are in the entry, graded X; the standard
+  was not read.
+- **Recall of the critic, entered as such (tag C):** another form of the pleasantness formula (HM-127) · interaural time differences
+  below 80 Hz under headphones (SP-006). HM-063 now says that it lacks the constants needed for coding.
+- **Checks:** one function of `tools/formula_checks.csv` was listed as compared with a printed value although its check compares a
+  maker's data with itself (`driver_recomputed`: now `consistency`; 37 functions with a printed value, 162 such checks); two
+  tolerances in `tools/verify.py` were wider than what the entries state (HM-024, HM-026). The lists of sections 4, 5, 7 and 8 above
+  follow the present state.
+- **Left for a decision of the owner or for the restructuring that follows:** the grade of own computations (B at present, the
+  README has no rule for a computation published with its script) · the split of this file into state and log · the length of
+  entries · the rows of the index for interfaces · entries in which a clause without a source still stands before the source list.

@@ -36,7 +36,7 @@ impedance_peak_ohm,DP-SPK-002,arithmetic,,no printed worked example was found
 closed_box_fc,DP-SPK-032,published,DP-SPK-032; ESP-PIKKU9,one worked example of an article
 closed_box_qtc,DP-SPK-032,published,DP-SPK-032; ESP-PIKKU9,one worked example of an article
 vas_litres,DP-SPK-001,none,,"not checked by itself; enters driver_recomputed, whose pooled median does not show an error of one of the four quantities"
-driver_recomputed,DP-SPK-013,published,DP-SPK-013,each published driver set recomputed from its own other figures; only the median disagreement of all quantities is checked (0 to 1 %)
+driver_recomputed,DP-SPK-013,consistency,,"each published driver set recomputed from its own other figures: the data against itself, no outside value; only the median disagreement of all quantities is checked (0 to 1 %)"
 driver_flags,DP-SPK-013,none,,"verify.py counts the flagged rows of the generated table, but does not call the function"
 amp_load_imprint_db,DP-SPK-030,arithmetic,,no printed example was found
 koren_triode_ia,DP-TUBE-002,published,DP-TUBE-016,"published set of 2001 for the 7025 at 250 V, -2 V against the data sheets (1.2 mA, amplification factor 100)"

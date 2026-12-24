@@ -18,7 +18,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | build or use an auditory filterbank | HM-040…044 |
 | measure or match loudness, write a detector, build automatic gain matching or a loudness-matched bypass | HM-050…054, HM-060…063, HM-070…075, HM-080…089, DR-007, DR-012, LP-047 · `data/k_weighting.json`, `data/loudness_equal_lufs.csv` |
 | apply equal-loudness contours or a hearing threshold, need the basics (range, decibels, spread between people) | HM-001…005, HM-010…017 |
-| apply a frequency weighting (A, C, K, 468) | HM-081, HM-082, HM-090…092 · `data/weighting_curves.csv` |
+| apply a frequency weighting (A, C, K; 468 is only named) | HM-081, HM-082, HM-090…092 · `data/weighting_curves.csv` |
 | reason about masking (what may be hidden, what will be exposed) | HM-100…108 |
 | describe "rough", "harsh", "pumping", "bright", "tonal" in numbers, label a control with a sound word | HM-120…128 · `data/timbre_words.csv` |
 | pick attack/release/integration/window times | HM-053, HM-104, HM-140…144, DP-COMP-001…004, DP-COMP-020, DP-COMP-023 · `data/detector_time_constants.csv` |
@@ -85,8 +85,8 @@ Constants that live in our own code (the ISO 226:2023 parameter table) are refer
 3. One sample of wet/dry misalignment costs 3 dB at fs/4 in a 50% mix (AU-044).
 4. Sample peak is not true peak (3 dB for an fs/4 sine; AU-102); a 4× detector still under-reads by up to 0.69 dB (AU-100); a ceiling set before down-sampling does not hold after it (AU-103).
 5. How much aliasing suppression is needed depends on pitch and masking, not on one number (AU-001, AU-002).
-6. Linear phase at low frequencies means long pre-ringing; only ≈ 5 ms before a transient is safely masked (AU-060, AU-061, AU-066).
-7. Group-delay differences below ≈ 0.5 ms were inaudible even with impulses (AU-040).
-8. ITD below ≈ 1.5 kHz dominates direction; nothing gives direction below ≈ 80 Hz (SP-001, SP-006, SP-072).
+6. Linear phase at low frequencies means long pre-ringing (AU-066: count it in periods of the frequency); how much of it is masked is contested, from 1–2 ms to about 20 ms (AU-060, HM-104).
+7. One group-delay peak below ≈ 0.5 ms (500 Hz to 4 kHz, headphones) was inaudible even with impulses (AU-040); a difference between the two ears shifts the image from about 35 µs (AU-044).
+8. ITD below ≈ 1.5 kHz dominates direction; below ≈ 80 Hz direction is hardly usable with loudspeakers in rooms, as one encyclopaedia article puts it (SP-001, SP-006, SP-072).
 9. A side signal added as +S/−S cancels in mono; delay-based widening combs (SP-055, SP-056).
 10. 4 Hz modulation is the most noticeable fluctuation, 70 Hz the roughest (HM-121, HM-124).

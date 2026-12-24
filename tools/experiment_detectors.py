@@ -28,6 +28,12 @@ Columns of the table:
     rise_to_minus_1db_ms      ... and within 1 dB; empty if the ripple itself leaves that range, so that it never stays inside
     fall_10db_ms, fall_20db_ms   time after the end of the sine from which the output is 10 dB and 20 dB below the settled mean
     gain_ripple_db_at_4to1    ripple_db * (1 - 1/4): the ripple of the gain of a 4:1 compressor that stays above its threshold
+    third_harmonic_percent_at_4to1, thd_percent_at_4to1
+                              what that ripple does to the tone itself: the sine is multiplied by the gain of a 4:1 compressor that stays
+                              above its threshold and takes its level from this detector (gain = level to the power -(1 - 1/4), hard knee,
+                              feed-forward, no make-up needed for a ratio of amplitudes). Amplitude of the third harmonic, and root of the
+                              summed squares of all harmonics up to 20 kHz, in percent of the fundamental at the output. The ripple has
+                              twice the frequency of the tone, so only odd harmonics appear.
 
 All of 50, 100 and 1000 Hz have a whole number of half periods in 10, 50, 100 and 300 ms, so the rectangular window shows no ripple
 there. That is a property of these round numbers: at other frequencies its ripple follows from m = |sin(wT)| / (wT) below.
@@ -50,6 +56,12 @@ Formulas used as controls (w = 2 pi f; the script stops if one is not met):
      output after the end of the sine equals the sum of two exponentials
      y = (y0 - K) exp(-t/tauA) + K exp(-t/tauR), K = y1 tauR / (tauR - tauA) (sampled form, 1e-9).
   6. Every row is settled: the last two stretches of 0.2 s differ by less than 0.001 dB.
+  7. Harmonics of the compressed tone. (a) One-pole RMS: the mean square is 1/2 - 1/2 |H| cos(2wt + arg H), H the response of the sampled
+     smoother at 2f, so the output is known in closed form without running the detector; third harmonic and sum of harmonics of every
+     row agree with it within 1e-4 of their value or 1e-7. (b) For a small ripple the third harmonic tends to half the depth of the gain
+     modulation, i.e. to the gain ripple in dB divided by 40 / ln 10 * 2 = 34.74: met within 2 % by the one-pole RMS rows whose gain
+     ripple is below 0.3 dB. The ripple of the peak detectors is not sinusoidal; their third harmonic lies above that estimate (the
+     print-out gives the range). (c) A ratio of 1:1 leaves no harmonic (below 1e-9).
 """
 import csv
 import os
@@ -124,7 +136,21 @@ def ripple_from_depth(m):
     return 10.0 * np.log10((1.0 + m) / (1.0 - m))
 
 
-def measure(y, reference):
+RATIO = 4.0                              # the compressor of the last three columns
+
+
+def harmonics(settled, f, ratio=RATIO):
+    """Third harmonic and sum of all harmonics up to 20 kHz, relative to the fundamental, of the tone compressed with this level.
+    `settled` holds a whole number of periods, so every harmonic falls on one bin of the transform."""
+    n = np.arange(HOLD - STRETCH, HOLD)
+    tone = np.sin(2.0 * np.pi * ((n * f) % FS) / FS)
+    spectrum = np.abs(np.fft.rfft(tone * (settled / settled.mean()) ** -(1.0 - 1.0 / ratio)))
+    step = f * STRETCH // FS
+    orders = np.arange(2, int(20000 // f) + 1)
+    return spectrum[3 * step] / spectrum[step], np.sqrt(np.sum(spectrum[orders * step] ** 2)) / spectrum[step]
+
+
+def measure(y, reference, f):
     settled = y[HOLD - STRETCH:HOLD]
     drift = 20.0 * np.log10(settled.mean() / y[HOLD - 2 * STRETCH:HOLD - STRETCH].mean())
     assert abs(drift) < 1e-3, ("control 6: not settled", drift)
@@ -141,8 +167,10 @@ def measure(y, reference):
         above = np.nonzero(y[HOLD:] > mean * 10.0 ** (-db / 20.0))[0]
         assert above.size and above[-1] < TAIL - 1, "the silence after the sine is too short"
         falls.append((above[-1] + 1) * 1e3 / FS)
+    third, total = harmonics(settled, f)
+    assert harmonics(settled, f, 1.0)[1] < 1e-9, "control 7c: a ratio of 1:1 must leave no harmonic"
     return dict(steady=20.0 * np.log10(mean / reference), ripple=ripple, frequency=frequency, rise3=rises[0], rise1=rises[1],
-                fall10=falls[0], fall20=falls[1])
+                fall10=falls[0], fall20=falls[1], third=third, total=total)
 
 
 # ---------------------------------------------------------------- independent solutions for the controls
@@ -233,14 +261,16 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
     controls_without_table()
     signals = {f: tone_burst(f) for f in FREQUENCIES}
-    rows, ripples = [], {}
+    rows, ripples, estimates = [], {}, {}
 
     def add(detector, attack, release, rms, f, m):
         ripples[(detector, attack, release, rms, f)] = m["ripple"]
         text = lambda v, digits: "" if v is None else f"{v:.{digits}f}"
         zero = lambda s: s[1:] if s.startswith("-") and float(s) == 0.0 else s
         rows.append([detector, attack, release, rms, f, zero(text(m["steady"], 2)), text(m["ripple"], 3), text(m["frequency"], 0),
-                     text(m["rise3"], 2), text(m["rise1"], 2), text(m["fall10"], 1), text(m["fall20"], 1), text(0.75 * m["ripple"], 3)])
+                     text(m["rise3"], 2), text(m["rise1"], 2), text(m["fall10"], 1), text(m["fall20"], 1), text(0.75 * m["ripple"], 3),
+                     text(100.0 * m["third"], 3), text(100.0 * m["total"], 3)])
+        estimates[(detector, attack, release, rms, f)] = (0.75 * m["ripple"] * np.log(10.0) / 80.0, m["third"])
 
     # peak branching: all settings and frequencies in one run
     settings = [(a, r, f) for a, r in PAIRS for f in FREQUENCIES]
@@ -251,7 +281,7 @@ def main():
         settled = y[HOLD - STRETCH:HOLD, k]
         for got, want in zip((settled.min(), settled.max()), branching_extremes(f, a, r)):
             worst = max(worst, abs(20.0 * np.log10(got / want)))
-        add("peak branching", a, r, "", f, measure(y[:, k], 1.0))
+        add("peak branching", a, r, "", f, measure(y[:, k], 1.0, f))
     assert worst < 0.05, ("control 4: table rows", worst)
     print(f"control 4b: branching detector at 48 kHz against the continuous-time solution, largest difference {worst:.4f} dB: passed")
 
@@ -266,12 +296,12 @@ def main():
             ca, cr, n = coefficient(a), coefficient(r), np.arange(1, TAIL + 1)
             k = stage1[HOLD - 1] * (1.0 - ca) * cr / (cr - ca)                      # sampled form of y1 tauR / (tauR - tauA)
             worst_tail = max(worst_tail, np.max(np.abs(z[HOLD:] - ((z[HOLD - 1] - k) * ca ** n + k * cr ** n))))
-            add("peak decoupled", a, r, "", f, measure(z, 1.0))
+            add("peak decoupled", a, r, "", f, measure(z, 1.0, f))
     assert worst < 1e-6 and worst_tail < 1e-9, ("control 5", worst, worst_tail)
     print(f"control 5: decoupled detector against its Fourier series ({worst:.1e}) and its two exponentials ({worst_tail:.1e}): passed")
 
     # RMS one-pole
-    worst_mean = worst_m = worst_exact = worst_db = 0.0
+    worst_mean = worst_m = worst_exact = worst_db = worst_closed = 0.0
     for tau in RMS_MS:
         for f in FREQUENCIES:
             z = rms_one_pole(signals[f], tau)
@@ -282,8 +312,14 @@ def main():
             exact = (1.0 - a) / abs(1.0 - a * np.exp(-4j * np.pi * f / FS))
             worst_mean = max(worst_mean, abs(square.mean() / 0.5 - 1.0))
             worst_m, worst_exact = max(worst_m, abs(component / want - 1.0)), max(worst_exact, abs(component / exact - 1.0))
-            m = measure(z, np.sqrt(0.5))
+            m = measure(z, np.sqrt(0.5), f)
             assert close(m["ripple"], one_pole_ripple(f, tau), 0.01, 0.002), ("control 1: ripple in dB", tau, f, m["ripple"])
+            response = (1.0 - a) / (1.0 - a * np.exp(-4j * np.pi * f / FS))         # of the smoother at 2f
+            phase = 4.0 * np.pi * ((np.arange(HOLD - STRETCH, HOLD) * f) % FS) / FS
+            closed = harmonics(np.sqrt(0.5 - 0.5 * np.abs(response) * np.cos(phase + np.angle(response))), f)
+            for got, want in zip((m["third"], m["total"]), closed):
+                assert close(got, want, 1e-4, 1e-7), ("control 7a", tau, f, got, want)
+            worst_closed = max(worst_closed, abs(m["third"] - closed[0]))
             worst_db = max(worst_db, abs(m["ripple"] - one_pole_ripple(f, tau)))
             add("RMS one-pole", "", "", tau, f, m)
     assert worst_mean < 1e-5 and worst_m < 5e-3 and worst_exact < 1e-5, ("control 1", worst_mean, worst_m, worst_exact)
@@ -293,7 +329,7 @@ def main():
     # RMS rectangular window
     for window in RMS_MS:
         for f in FREQUENCIES:
-            m = measure(rms_window(signals[f], window), np.sqrt(0.5))
+            m = measure(rms_window(signals[f], window), np.sqrt(0.5), f)
             if (2 * f * window) % 1000 == 0:
                 assert m["ripple"] < 1e-6, ("control 3: whole number of half periods", window, f, m["ripple"])
             else:
@@ -303,12 +339,19 @@ def main():
             add("RMS rectangular", "", "", window, f, m)
     print("control 3a: rectangular RMS has no ripple over whole numbers of half periods: passed")
     print("control 6: every row settled within 0.001 dB: passed")
+    small = [got / want for key, (want, got) in estimates.items() if key[0] == "RMS one-pole" and 0.0 < 80.0 * want / np.log(10.0) < 0.3]
+    assert small and max(abs(q - 1.0) for q in small) < 0.02, ("control 7b", small)
+    peaks = {name: [got / want for key, (want, got) in estimates.items() if key[0] == name and got > 1e-6] for name in ("peak branching", "peak decoupled")}
+    print(f"control 7: harmonics of the compressed tone. One-pole RMS against the closed form ({worst_closed:.1e}); third harmonic over "
+          f"gain ripple / 34.74 for {len(small)} one-pole RMS rows with a gain ripple below 0.3 dB: {min(small):.3f} to {max(small):.3f}; "
+          + "; ".join(f"{name}: {min(q):.2f} to {max(q):.2f}" for name, q in peaks.items()) + "; a ratio of 1:1 leaves none: passed")
 
     path = os.path.join(out, "detector_time_constants.csv")
     with open(path, "w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["detector", "attack_ms", "release_ms", "rms_time_ms", "f_hz", "steady_reading_db", "ripple_db", "ripple_frequency_hz",
-                         "rise_to_minus_3db_ms", "rise_to_minus_1db_ms", "fall_10db_ms", "fall_20db_ms", "gain_ripple_db_at_4to1"])
+                         "rise_to_minus_3db_ms", "rise_to_minus_1db_ms", "fall_10db_ms", "fall_20db_ms", "gain_ripple_db_at_4to1",
+                         "third_harmonic_percent_at_4to1", "thd_percent_at_4to1"])
         writer.writerows(rows)
     print(f"{len(rows)} rows written to {path}")
 

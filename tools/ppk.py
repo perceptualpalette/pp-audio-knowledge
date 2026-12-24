@@ -83,13 +83,13 @@ K48_STAGE1 = ([1.53512485958697, -2.69169618940638, 1.19839281085285], [1.0, -1.
 K48_STAGE2 = ([1.0, -2.0, 1.0], [1.0, -1.99004745483398, 0.99007225036621])
 
 K_PROTO = dict(shelf_f0=1681.974450955533, shelf_gain_db=3.999843853973347, shelf_q=0.7071752369554196,
-               hp_f0=38.13547087602444, hp_q=0.5003270373238773)                                                  # HM-082
+               shelf_vb_exponent=0.4996667741545416, hp_f0=38.13547087602444, hp_q=0.5003270373238773)           # HM-082
 
 def k_weighting_coeffs(fs):         # HM-082: any sampling rate
     p = K_PROTO
     K = math.tan(math.pi * p["shelf_f0"] / fs)
     vh = 10.0 ** (p["shelf_gain_db"] / 20.0)
-    vb = vh ** 0.4996667741545416
+    vb = vh ** p["shelf_vb_exponent"]     # the band gain of this shelf form; with vb = sqrt(vh) it would be another filter (HM-082)
     q = p["shelf_q"]
     a0 = 1.0 + K / q + K * K
     s1 = ([(vh + vb * K / q + K * K) / a0, 2.0 * (K * K - vh) / a0, (vh - vb * K / q + K * K) / a0],

@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4: second reading of 49 entries and critique of the whole run
+
+Three verifying agents read 49 entries of this stage a second time at sources; one critic without web access read the whole base
+against itself (`GAPS.md` section 22). State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39).
+
+### Changed
+
+- Entries (47): HM-001, HM-016, HM-050, HM-060, HM-063, HM-082, HM-086, HM-089, HM-127, HM-181, SP-006, DP-SPK-020, DP-SPK-033, DP-MIC-003, DP-TUBE-002, DP-TUBE-003, DP-TUBE-006, DP-COMP-023, DP-ELEC-003, DP-VA-006, AU-010, AU-023, AU-062, AU-066, AU-142, AU-150, BC-102, BC-302, HH-008, HH-023, LP-006, LP-022, LP-025, NE-079, NE-082, CM-091, CM-095, CM-097, CM-099, CM-104, CM-105, IN-007, IN-100, DR-005, DR-012, DR-016, DR-018.
+- Grade: CM-095 (A to B), CM-104 (A to B) (sources read in part).
+- Figures or statements corrected: HM-082 (form of the shelf of K-weighting and its fourth constant), DP-COMP-023 (a second attack
+  time; harmonics of the compressed tone), AU-010 (cubic clipper, drive), AU-062, DP-SPK-033, HM-016, CM-095, CM-097, CM-099,
+  CM-105, LP-025, LP-006, LP-022, HH-023, NE-079, NE-082, HM-001, HM-050, DP-TUBE-006, BC-102, DP-ELEC-003, AU-023.
+- `data/detector_time_constants.csv` and `tools/experiment_detectors.py`: two new columns (third harmonic and sum of harmonics of a
+  tone compressed 4:1) with their controls. `data/crossmodal_catalogue.csv`: conditions added to 16 rows, one new row (581 rows).
+  `data/k_weighting.json` and `tools/ppk.py`: the exponent of the band gain of the shelf is a named constant.
+- `tools/verify.py`: checks for the corrected entries; two tolerances tightened (HM-024, HM-026). `tools/formula_checks.csv`:
+  `driver_recomputed` is a consistency check, not a comparison with a printed value.
+- `INDEX.md`: reminders 6, 7 and 8 and one task row. `GAPS.md`: lists of sections 4, 5, 7 and 8. `LIESMICH.md`: grades and checks.
+  `SOURCES.md`: two sources added, bibliographic details of 14 rows.
+
 ## 2026-12-24 — run 3, stage 4, part D: four own computations
 
 State: 706 entries (A 145, B 411, P 5, E 79, L 4, C 23, X 39).

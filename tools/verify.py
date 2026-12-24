@@ -152,8 +152,8 @@ def main():
     check("HM-021", "ERB number round trip 1 kHz", ppk.erb_number_to_hz(ppk.erb_number(1000)), 1000, 1e-6)
     worst_zt = max(abs(ppk.bark_zwicker_terhardt(f) - i) for i, f in enumerate(ppk.BARK_EDGES) if i > 0)
     worst_v = max(abs(ppk.bark_voelk(f) - i) for i, f in enumerate(ppk.BARK_EDGES) if i > 0)
-    published("bark_zwicker_terhardt", "HM-024", "Zwicker-Terhardt max error at table edges (Bark)", worst_zt, 0.0, 0.25)
-    published("bark_voelk", "HM-026", "Voelk max error at table edges (Bark)", worst_v, 0.0, 0.10)
+    published("bark_zwicker_terhardt", "HM-024", "Zwicker-Terhardt max error at table edges (Bark)", worst_zt, 0.0, 0.20)
+    published("bark_voelk", "HM-026", "Voelk max error at table edges (Bark)", worst_v, 0.0, 0.08)
     published("bark_zwicker_terhardt", "HM-024", "Zwicker-Terhardt at 20 kHz", ppk.bark_zwicker_terhardt(20000), 24.58, 0.01)
     published("bark_voelk", "HM-026", "Voelk at 20 kHz", ppk.bark_voelk(20000), 24.86, 0.01)
     check("HM-026", "Voelk round trip 3 kHz", ppk.bark_voelk_inv(ppk.bark_voelk(3000)), 3000, 1e-6)
@@ -371,7 +371,7 @@ def main():
     check("DP-SPK-013", "rows with a complete small-signal set", sum(1 for d in drv if all(d[k] for k in keys)), 144, 0)
     check("DP-SPK-013", "rows flagged as inconsistent", sum(1 for d in der if d["flag"]), 7, 0)
     devs = [abs(v) for d in drv for v in ppk.driver_recomputed(d)[1].values()]
-    published("driver_recomputed", "DP-SPK-013", "median disagreement inside the published sets (%)", 100 * statistics.median(devs), 0.5, 0.5)
+    check("DP-SPK-013", "median disagreement inside the published driver sets, the data against itself (%)", 100 * statistics.median(devs), 0.5, 0.5)
     matched = 0
     for srow in small:
         brand, model = srow["model"].split(" ", 1)
@@ -983,10 +983,10 @@ def main():
 
     # --- seeing and hearing, attention, interfaces, brain rhythms (collected 2026-12-23): the second catalogue and two tables of plain arithmetic
     xcat, tempo_tab, pitch_tab = table("crossmodal_catalogue.csv"), table("eeg_band_tempo_rates.csv"), table("eeg_band_low_pitches.csv")
-    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 580, 0)
+    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 581, 0)
     for group, entry, want in (("attention", "CM-033", 122), ("capture", "CM-040", 27), ("flashing", "CM-044", 15), ("vision_bias", "CM-050", 30),
                                ("interface", "CM-060", 66), ("labels", "CM-065", 32), ("av_timing", "CM-070", 41), ("correspondence", "CM-080", 27), ("beat_rhythm", "NE-030", 17),
-                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 76), ("bands_regions", "NE-020", 23),
+                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 77), ("bands_regions", "NE-020", 23),
                                ("av_benefit", "CM-090", 21), ("visual_dominance", "CM-095", 20), ("spatial_capture", "CM-098", 10), ("colour_coding", "CM-100", 19),
                                ("meter_behaviour", "CM-103", 15), ("plugin_look", "CM-056", 3)):
         check(entry, f"its rows of group {group}", sum(1 for d in xcat if d["group"] == group), want, 0)
@@ -1195,7 +1195,7 @@ def main():
     # so that an edit by hand is noticed; the figures quoted in the entries are read from the tables; and when PPK_RUN_EXPERIMENTS is set, the
     # scripts are run again and must reproduce the tables byte for byte (they need numpy and scipy, the last one also two libraries)
     experiments = (("aliasing_by_oversampling.csv", "experiment_aliasing.py", "AU-010", 0x0482c45806bf), ("prering_linear_phase.csv", "experiment_prering.py", "AU-066", 0xcc680d0cf465),
-                   ("detector_time_constants.csv", "experiment_detectors.py", "DP-COMP-023", 0x5ddc64b63b91), ("loudness_equal_lufs.csv", "experiment_loudness.py", "HM-089", 0xd1fc1827321c))
+                   ("detector_time_constants.csv", "experiment_detectors.py", "DP-COMP-023", 0x5d2297b74d8d), ("loudness_equal_lufs.csv", "experiment_loudness.py", "HM-089", 0xd1fc1827321c))
     for name, script, entry, want in experiments:
         check(entry, f"{name}: first 12 hex digits of its SHA-256", int(hashlib.sha256(open(os.path.join(data, name), "rb").read()).hexdigest()[:12], 16), want, 0)
         if os.environ.get("PPK_RUN_EXPERIMENTS"):
@@ -1255,6 +1255,75 @@ def main():
     check("HM-089", "every signal at -23.0 LUFS", max(abs(float(d["lufs"]) + 23.0) for d in loud), 0.0, 1e-9)
     dba = [float(d["spl_dba"]) for d in loud if d["anchor_db_spl"] == "73"]
     check("HM-089", "span of the A-weighted levels (dB)", max(dba) - min(dba), 26, 0.5)
+
+
+    # --- run 3, stage 4, second reading and critique: what the corrected entries state
+    def shelf_cookbook(fs, f0, gain_db, q):           # the usual second-order high shelf of the audio-EQ cookbook, for comparison only
+        amp, w = 10 ** (gain_db / 40), 2 * math.pi * f0 / fs
+        alpha, cw = math.sin(w) / (2 * q), math.cos(w)
+        s = 2 * math.sqrt(amp) * alpha
+        a0 = (amp + 1) - (amp - 1) * cw + s
+        return ([amp * ((amp + 1) + (amp - 1) * cw + s) / a0, -2 * amp * ((amp - 1) + (amp + 1) * cw) / a0, amp * ((amp + 1) + (amp - 1) * cw - s) / a0],
+                [1.0, 2 * ((amp - 1) - (amp + 1) * cw) / a0, ((amp + 1) - (amp - 1) * cw - s) / a0])
+    kp = ppk.K_PROTO
+    cook = shelf_cookbook(48000.0, kp["shelf_f0"], kp["shelf_gain_db"], kp["shelf_q"])
+    diff = {f: ppk.biquad_mag_db(*cook, f, 48000.0) - ppk.biquad_mag_db(*ppk.K48_STAGE1, f, 48000.0) for f in range(200, 8001, 4)}
+    worst_f = max(diff, key=lambda f: abs(diff[f]))
+    check("HM-082", "cookbook high shelf with the same f0, gain and Q against the shelf of BS.1770: largest difference (dB)", diff[worst_f], -0.45, 0.005)
+    check("HM-082", "frequency of that largest difference (Hz)", worst_f, 1590, 30)
+    check("HM-082", "the same difference at 1 kHz (dB)", diff[1000], -0.22, 0.005)
+    kr = math.tan(math.pi * 1681.974 / 48000.0)
+    vh = 10 ** (3.99984 / 20)
+    vb, a0 = vh ** 0.49966677, 1 + kr / 0.70718 + kr * kr
+    rounded = [(vh + vb * kr / 0.70718 + kr * kr) / a0, 2 * (kr * kr - vh) / a0, (vh - vb * kr / 0.70718 + kr * kr) / a0, 1.0, 2 * (kr * kr - 1) / a0, (1 - kr / 0.70718 + kr * kr) / a0]
+    check("HM-082", "error of the 48 kHz shelf coefficients with the rounded constants of the entry", max(abs(g - w) for g, w in zip(rounded, ppk.K48_STAGE1[0] + ppk.K48_STAGE1[1])), 2e-6, 1e-6)
+    check("HM-082", "exponent of the band gain in the code", kp["shelf_vb_exponent"], 0.49966677, 5e-9)
+    for attack, want in (("10", {"peak decoupled": (0.183, 0.096), "peak branching": (0.486, 0.263)}),):
+        for detector, values in want.items():
+            got = [float(d["ripple_db"]) for d in det_rows(detector, attack_ms=attack, f_hz="50") if d["release_ms"] in ("50", "100")]
+            check("DP-COMP-023", f"{detector}, attack 10 ms, 50 Hz: ripple for releases of 50 and 100 ms as in the table, largest difference (dB)", max(abs(g - w) for g, w in zip(got, values)) + abs(len(got) - 2), 0.0, 1e-9)
+    third = {}
+    for label, detector, where, want50, want100 in (("branching 1/100", "peak branching", dict(attack_ms="1", release_ms="100"), 0.812, 0.408), ("branching 10/100", "peak branching", dict(attack_ms="10", release_ms="100"), 0.659, 0.330),
+                                                     ("decoupled 10/100", "peak decoupled", dict(attack_ms="10", release_ms="100"), 0.224, 0.058), ("one-pole RMS 100", "RMS one-pole", dict(rms_time_ms="100"), 0.298, 0.149)):
+        for f, want in (("50", want50), ("100", want100)):
+            row = det_rows(detector, f_hz=f, **where)[0]
+            third[(label, f)] = float(row["third_harmonic_percent_at_4to1"]) / (100 * float(row["gain_ripple_db_at_4to1"]) * math.log(10) / 80)
+            check("DP-COMP-023", f"{label} ms at {f} Hz: third harmonic of the compressed tone as in the table (%)", float(row["third_harmonic_percent_at_4to1"]), want, 1e-9)
+    check("DP-COMP-023", "gain ripple in dB per unit of third harmonic for a small sinusoidal ripple: 80 / ln 10", 80 / math.log(10), 34.7, 0.05)
+    check("DP-COMP-023", "one-pole RMS, 100 ms, 50 Hz: third harmonic over that estimate", third[("one-pole RMS 100", "50")], 1.0, 0.01)
+    ratios = [float(d["third_harmonic_percent_at_4to1"]) / (100 * float(d["gain_ripple_db_at_4to1"]) * math.log(10) / 80) for d in det
+              if d["detector"].startswith("peak") and float(d["third_harmonic_percent_at_4to1"]) > 1e-4 and float(d["gain_ripple_db_at_4to1"]) >= 0.01]
+    check("DP-COMP-023", "peak detectors: smallest third harmonic over the estimate (rows with a gain ripple of 0.01 dB or more)", min(ratios), 0.97, 0.03)
+    check("DP-COMP-023", "peak detectors: largest third harmonic over the estimate", max(ratios), 1.30, 0.03)
+    got = alias_dbc("tanh", 24, 4186)
+    check("AU-010", "tanh, 24 dB over, 4186 Hz: aliases at 1x, 2x, 4x and 8x as in the table, largest difference (dB)", max(abs(g - w) for g, w in zip(got, (-13.9, -26.0, -47.2, -84.6))) + abs(len(got) - 4), 0.0, 1e-9)
+    by_setting = {}
+    for d in alias:
+        by_setting.setdefault((d["base_rate_hz"], d["drive_db"], d["f0_hz"], d["oversampling"]), {})[d["curve"]] = float(d["alias_dbc"])
+    driven = {k: v for k, v in by_setting.items() if k[1] in ("6", "12", "24")}
+    check("AU-010", "combinations of rate, note and factor at 6, 12 and 24 dB", len(driven), 120, 0)
+    check("AU-010", "of these, the cubic soft clipper aliases more than the hard clipper in", sum(1 for v in driven.values() if v["cubic soft clip"] > v["hard clip"]), 28, 0)
+    check("AU-010", "of those 28, at 24 dB", sum(1 for k, v in driven.items() if v["cubic soft clip"] > v["hard clip"] and k[1] == "24"), 19, 0)
+    for periods, want in ((0.52, 105), (1.29, 260), (2.29, 460), (1.00, 200), (2.38, 480), (4.84, 970), (9.82, 1960), (20.58, 4100)):
+        check("AU-062", f"frequency above which a lead of {periods} periods is shorter than 5 ms (Hz)", periods / 0.005, want, 0.012 * want)
+    step = (100e3 + 62.5e3 + 1.5e3 * 101) / (100e3 + 62.5e3)           # DP-TUBE-006: gain with over gain without the cathode capacitor
+    check("DP-TUBE-006", "gain with a bypassed cathode over the gain without (100 kohm, 62.5 kohm, 1.5 kohm, mu 100)", step, 1.93, 0.005)
+    check("DP-TUBE-006", "that step in dB", 20 * math.log10(step), 6, 0.3)
+    check("DP-TUBE-006", "upper end of the shelf of 0.68 uF and 1.5 kohm (Hz)", step / (2 * math.pi * 1.5e3 * 0.68e-6), 300, 3)
+    check("HM-050", "loudness at 8 phon from N = (LN/40)^2.86 - 0.005 (sone)", (8 / 40) ** 2.86 - 0.005, 0.005, 0.0005)
+    check("HM-050", "loudness at 8 phon from LN = 40 (N + 0.0005)^0.35 (sone)", (8 / 40) ** (1 / 0.35) - 0.0005, 0.010, 0.0005)
+    check("LP-025", "lower over upper end of the range, against the ratio of the two prevalences (23.81 % and 48.20 %)", 0.67 / 1.35 - 23.81 / 48.20, 0.0, 0.005)
+    check("IN-100", "a source three times as far away, in dB", 20 * math.log10(3), 9.5, 0.05)
+    check("DP-VA-006", "parameters of the grey-box model over those of the small baseline (10126 and 369)", 10126 / 369, 27, 0.5)
+    check("HM-181", "ratio of the 8th to the 7th harmonic", 8 / 7, 1.14, 0.005)
+    for signal, want in (("sine 1000 Hz", (15.3, 14.3, 13.1)), ("pink noise, low-pass 200 Hz", (18.9, 17.5, 16.5)), ("pink noise, high-pass 4 kHz", (11.6, 12.2, 12.3))):
+        got = [float(d["gain_to_match_pink_db"]) for d in loud if d["signal"] == signal]
+        check("HM-089", f"{signal}: change of level that matches pink noise at the three playback levels as in the table, largest difference (dB)", max(abs(g - w) for g, w in zip(got, want)) + abs(len(got) - 3), 0.0, 1e-9)
+    for a, b, errors in (("vision_only_response_share_exp1", "auditory_only_response_share_exp1", 13.0), ("vision_only_response_share_exp4", "auditory_only_response_share_exp4", 37.8),
+                         ("vision_only_response_share_aud_bias", "auditory_only_response_share_aud_bias", 41.9), ("vision_only_response_share_vis_bias", "auditory_only_response_share_vis_bias", 55.5)):
+        check("CM-095", f"{a}: answers to one signal only, not more than the errors on the trials with two signals (1 = yes)", float(xone(a) + xone(b) <= errors), 1, 0)
+    check("CM-095", "trials with both signals reported when attention was biased towards seeing (%)", 100 - 55.5, 44.5, 1e-9)
+    check("NE-079", "effect of meaning in the later study, from its two response times (ms)", 1153 - 1105, xone("quiet_prime_semantic_effect"), 1e-9)
 
     print()
     if FAILS:

@@ -33,7 +33,7 @@ privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Noti
 | C | Lehrbuchwissen aus dem Modell, nicht gegen eine Quelle geprüft | erst nach Prüfung |
 | X | strittig oder nur Herstellerangabe | nur mit deiner ausdrücklichen Entscheidung |
 
-Die meisten Einträge sind C. Das ist Absicht: lieber ehrlich „ungeprüft" als eine Stufe, die nicht stimmt.
+Die meisten Einträge sind inzwischen A oder B; wie viele je Stufe, steht oben im `CHANGELOG.md`. Eine Stufe sagt, wie eine Quelle gelesen wurde, nicht wie stark der Beleg ist: ein A über einer einzelnen kleinen Studie bleibt eine einzelne kleine Studie.
 Die Zeile „DSP:" in einem Eintrag ist eine technische Empfehlung, kein Beleg.
 Grenzwerte (Lärm, Ultraschall) in den Dateien 05 und 06 sind nur zur Orientierung: vor jeder Verwendung im Produkt aus dem aktuellen Gesetzes- oder Normtext nehmen.
 
@@ -42,4 +42,7 @@ Grenzwerte (Lärm, Ultraschall) in den Dateien 05 und 06 sind nur zur Orientieru
 - `python3 tools/verify.py`: rechnet Formeln und abgeleitete Zahlen nach (ERB, Bark, A-/K-Bewertung, Luftabsorption, ITD, Lärmdosis …).
 - `python3 tools/lint.py`: prüft Nummern, Querverweise, Quellenschlüssel, die Spalte „Used for" der Quellenliste, ob jeder Eintrag über den Index erreichbar ist, und einige bekannte Muster privater Bezeichner (Produktnamen nur mit einer Sperrliste, die außerhalb des Repos liegt).
 - `python3 tools/check_ledger.py`: jeder der 122 Werte aus deinen beiden Paketen hat einen Eintrag oder einen notierten Grund.
+- `python3 tools/check_text_tables.py`: vergleicht die Zahlen im Text der Einträge mit den Tabellenzeilen, die sie zitieren. Der Stand ist in `tools/text_table_baseline.csv` festgehalten; das Skript meldet jede Abweichung davon.
+- `python3 tools/generate_tables.py`: muss die erzeugten Tabellen in `data/` unverändert lassen.
+- `tools/formula_checks.csv`: sagt für jede Formel in `tools/ppk.py`, womit sie verglichen wurde (gedruckter Fremdwert, zweite Methode, nur eigene Rechnung, gar nicht).
 - Was sich je Lauf geändert hat: `CHANGELOG.md`.
