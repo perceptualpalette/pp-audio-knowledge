@@ -638,3 +638,28 @@ found, none wrong as a whole. The file stays basic reference knowledge: nothing 
   names for speed of sound.
 - **Slips, as the agents reported them:** one agent tried two page reads a second time after a rate limit; two agents wrote their
   report at the end instead of after every entry.
+
+**Part B, last part: file 06 checked clause by clause.** One research agent on a smaller model, read-only (34 searches, 55 page reads;
+every page through the summarising tool). 17 entries: 1 confirmed as it stood, 14 confirmed in part, 2 not found, none wrong as a
+whole. The file stays reference knowledge: no entry says what is safe for a listener, and a limit must be taken from the current
+text of the body that sets it.
+- **Corrected:** LP-025 (both estimates of people at risk count personal devices and loud venues together, not personal listening
+  alone; the newer one is for ages 12–34) · HH-040 (a higher ear-canal resonance is shown for infants: about 6 kHz at birth, the adult
+  value by the second year; ages 3–13 average 2.8 kHz) · HH-009 (140 dB peak is a convention of regulation; one review calls the level
+  that injures a human ear unknown) · LP-040 (crest factor depends on the source more than on the genre; the figures by genre were not
+  found) · LP-006 (the accuracy of phone apps as one test found it) · HH-023 (one database of sounds relates annoyance to sharpness,
+  not to roughness or tonality) · LP-022 (chosen levels in noise, with and without noise cancelling, with figures) · LP-020 (the
+  difference between the level at the eardrum and the field level by frequency).
+- **Looked for and not found** (the clause stays, tagged C inside its entry, or the entry keeps grade C): damage from distortion as
+  such and its share in the dose (HH-011) · a measured drift of the monitoring level over a session (HH-021) · a validated measure of
+  listening fatigue for reproduced sound (HH-022) · energy at 2–5 kHz, distortion and aliasing as factors of annoyance (HH-023) · most of
+  the contributors to fatigue and the support for breaks (HH-025: studio custom) · a clinical consensus on narrow tones (HH-041) ·
+  louder monitoring by older engineers or engineers with hearing loss (HH-042) · the subwoofer rule of LP-006 · the tiring effect of
+  headphones without crossfeed (LP-023) · the bass shelf of LP-024 as a range · loudness range by genre and the often quoted crest
+  factors (LP-040).
+- **Weak sources, named as such in the entries:** tutorials of one maker of audio software (HH-021, HH-025, LP-040) and articles of a
+  trade magazine (HH-025, LP-006, LP-023).
+- **Re-read before use:** the table behind LP-020 (level at the eardrum minus field level) arrived through the summarising tool; it
+  is a table of literature means, not the table of ISO 11904, which was not seen.
+- **Not checked:** the "missing 6 dB" of LP-020 (contested); LP-024 was compared with other entries of the base only.
+- **Slip, as the agent reported it:** one page was read after a redirect to another host; nothing from it is used.

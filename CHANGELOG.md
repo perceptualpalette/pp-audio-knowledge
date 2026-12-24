@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part B (last part): hearing health and listening practice checked at sources
+
+One research agent checked the unsourced entries of file 06 clause by clause (`GAPS.md` section 22). State: 671 entries (A 134, B 363, P 5, E 79, L 6, C 56, X 28).
+
+### Changed
+
+- Grade and text: HH-009 (C to B), HH-010 (C to B), HH-023 (C to B), HH-040 (C to B), LP-006 (C to B), LP-020 (C to B), LP-022 (C to B), LP-023 (C to B), LP-025 (C to A), LP-040 (C to B).
+- Text only, grade unchanged: HH-008, HH-011, HH-021, HH-022, HH-025, HH-041, HH-042, LP-024.
+- Statements corrected: HH-009, HH-023, HH-040, LP-006, LP-022, LP-025, LP-040. HH-008: its unchecked clause now names two sources.
+- `SOURCES.md`: 33 sources added.
+
 ## 2026-12-24 — run 3, stage 4, part B (second half): bone conduction, vibration, ultrasound and tissue checked at sources
 
 Two research agents checked the unsourced entries of file 05 clause by clause (`GAPS.md` section 22). State: 671 entries (A 133, B 354, P 5, E 79, L 6, C 66, X 28).
