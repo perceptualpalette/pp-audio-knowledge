@@ -614,3 +614,27 @@ GD-028 were sourced before and were left.
   loudspeaker of GD-008 (one search); a listening test on damping factor; a measurement study of drum spectra; maker data or a
   metrological study of pickup inductance; Fritz et al. in the original (read in an encyclopaedia article).
 - REAPER facts (GD-040…048) were read on the maker's pages on 2026-12-24 and age within weeks.
+
+**Part B, second half: file 05 checked clause by clause.** Two research agents on a smaller model, read-only (71 searches, 110 page
+reads; every page through the summarising tool). 34 entries without a source, 98 clauses: 46 confirmed, 31 confirmed in part, 21 not
+found, none wrong as a whole. The file stays basic reference knowledge: nothing in it is medical advice or a limit to work by.
+- **Figures corrected:** BC-064 (thorax and abdomen resonate at 3–6 Hz in the sources read, not 4–8 Hz) · BC-066 (vestibular potentials
+  are evoked best at 500–1000 Hz, not 400–800 Hz; thresholds about 114 dB peak SPL) · BC-016 (the bone-conducted part of the own voice
+  dominates at about 1–2 kHz, not 0.7–1.2 kHz) · BC-013 (no attenuation between the cochleae from 0.5 to 1.8 kHz) · BC-204 (fat 1.34
+  MRayl, bone 5.7–7.8; the reflections recomputed) · BC-303 (muscle: about 2 between the two directions in the living body, 15 in excised
+  muscle, not 2–5) · BC-211 (ranges of frequency and intensity as a review of 2024 gives them) · BC-200 (ranges by application;
+  intravascular 20–60 MHz) · BC-110 (constants of the ceramics) · BC-111 (one maker's sheet in place of a range) · BC-100 (thresholds
+  by age, with the ceiling of the equipment named) · BC-302 (four dispersions with their ranges).
+- **Confirmed as it stood:** BC-060 (all six thresholds of the fingertip, now with probe size, surround and number of people).
+- **Looked for and not found** (the clause stays, tagged C or L inside its entry): the chest-wall resonance of BC-065 (it was not in
+  the article the legacy line named; a figure of that article may hold it) · the weighting statement of BC-064 · the infrasound clause
+  of BC-066 · the simultaneity window and the cochlear-implant figures of BC-062 · consumer devices in BC-017 · the comb-filter clause
+  of BC-016 · the band edges of BC-061 as a set · the equation of BC-303 as printed · the model of Gabriel in BC-302 · the lateral
+  resolution of BC-201 · the focal intensities of BC-211 · single-sideband modulation and the level pairing in BC-120 · the usual
+  modulation range of BC-121 · "low sensitivity" in BC-110 · the figures of BC-304, which keeps grade C.
+- **Not reached** (no page reads left): BC-011, BC-063, BC-071.
+- **Sources with gaps:** the author lists or titles of five sources did not come back from the reading tool; `SOURCES.md` says so in
+  each row. Compilations of the attenuation of bone differ by a factor of two and more (BC-203), far more than the 5–10 % that BC-202
+  names for speed of sound.
+- **Slips, as the agents reported them:** one agent tried two page reads a second time after a rate limit; two agents wrote their
+  report at the end instead of after every entry.

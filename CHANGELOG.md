@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part B (second half): bone conduction, vibration, ultrasound and tissue checked at sources
+
+Two research agents checked the unsourced entries of file 05 clause by clause (`GAPS.md` section 22). State: 671 entries (A 133, B 354, P 5, E 79, L 6, C 66, X 28).
+
+### Changed
+
+- Grade and text: BC-013 (C to B), BC-014 (C to B), BC-016 (C to B), BC-017 (C to B), BC-019 (L to B), BC-021 (C to B), BC-060 (L to A), BC-061 (L to B), BC-062 (L to A), BC-064 (C to B), BC-065 (C to B), BC-066 (C to B), BC-100 (C to B), BC-110 (C to B), BC-111 (C to B), BC-120 (C to B), BC-121 (C to B), BC-200 (C to B), BC-201 (C to B), BC-203 (C to B), BC-204 (C to B), BC-205 (C to B), BC-206 (C to B), BC-207 (C to B), BC-211 (C to B), BC-212 (C to B), BC-302 (C to B), BC-303 (C to B), BC-306 (C to B).
+- Text only, grade unchanged: BC-018, BC-304.
+- Figures corrected: BC-013, BC-016, BC-064, BC-066, BC-100, BC-110, BC-111, BC-200, BC-204, BC-211, BC-302, BC-303.
+- Unchanged: BC-011, BC-063, BC-071 (not reached).
+- `SOURCES.md`: 58 sources added. `tools/verify.py`: checks for BC-060, BC-110, BC-111, BC-121, BC-201, BC-203, BC-204.
+
 ## 2026-12-24 — run 3, stage 4, part B (first half): instruments, voice, synthesis, transducers, gear and REAPER checked at sources
 
 Two research agents checked the entries of files 08 and 09 clause by clause (`GAPS.md` section 22). State: 671 entries (A 131, B 327, P 5, E 79, L 10, C 91, X 28).

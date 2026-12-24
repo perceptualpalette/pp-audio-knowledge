@@ -43,7 +43,7 @@ Paywalled standards are listed in STANDARDS.md, not here, unless a free preview 
 | STENFELT2005 | Stenfelt, Goode: "Bone-conducted sound: physiological and clinical aspects", Otology & Neurotology 26(6), 1245–1261, 2005 (abstract). https://research.chalmers.se/en/publication/?id=106625 | snippet | BC-010 |
 | STENFELT1999 | Stenfelt: "Hearing by Bone Conduction. Physical and Physiological Aspects", doctoral thesis, Chalmers 1999 (abstract). https://research.chalmers.se/en/publication/918 | snippet | BC-012 |
 | STENFELT2007 | Stenfelt, Reinfeldt: "A model of the occlusion effect with bone-conducted stimulation", 2007 (abstract). https://research.chalmers.se/en/publication/?id=77419 | snippet | BC-015 |
-| KYRIAKOU2015-T3 | Table 3 "acoustic tissue properties" in a 2015 focused-ultrasound modelling paper, J. Ther. Ultrasound 3:11, doi 10.1186/s40349-015-0032-9. https://pmc.ncbi.nlm.nih.gov/articles/PMC4521448/table/Tab3 | snippet | BC-202 |
+| KYRIAKOU2015-T3 | Table 3 "acoustic tissue properties" in a 2015 focused-ultrasound modelling paper, J. Ther. Ultrasound 3:11, doi 10.1186/s40349-015-0032-9. https://pmc.ncbi.nlm.nih.gov/articles/PMC4521448/table/Tab3 | snippet | BC-202, BC-203 |
 | PMC3233242-T3 | Table of mass density and speed of sound of biological tissues (compiled from Goss et al., Mast 2000 and others). https://pmc.ncbi.nlm.nih.gov/articles/PMC3233242/table/T3 | snippet | BC-202 |
 | ITIS-DB | IT'IS Foundation tissue-properties database (density, acoustic, dielectric, low-frequency conductivity). https://itis.swiss/database  | snippet | BC-202 |
 | ITIS-LFC | IT'IS Foundation, low-frequency conductivity page (notes on skin values and on changes up to a factor of two). https://itis.swiss/virtual-population/tissue-properties/database/low-frequency-conductivity | snippet | BC-301 |
@@ -567,3 +567,61 @@ The agents' full reports with every clause and verdict are kept in the private p
 | REAPER-SCRIPT | Cockos: ReaScript page. https://www.reaper.fm/sdk/reascript/reascript.php | fetched | GD-048 |
 | REAIMGUI | Listing of the project ReaImGui (binding of Dear ImGui for ReaScript) on a software index. https://awesome.ecosyste.ms/projects/github.com%2Fcfillion%2Freaimgui | fetched | GD-048 |
 | GIOIA-COURSE | CreativeLive: title of the course "Reaper Fast Start with Kenneth Gioia". https://www.creativelive.com/class/reaper-fast-start-kenneth-gioia | snippet | GD-048 |
+| CULLING2017 | Culling and co-workers: paper on listening through bone-conduction transducers, J. Acoust. Soc. Am., volume 141 by the file name (accepted manuscript in a university repository; title and year not confirmed); quotes Stenfelt 2012. https://orca.cardiff.ac.uk/id/eprint/100811/1/Culling.pdf_archiveJASMANvol_141iss_53421_1.pdf | fetched | BC-013 |
+| STENFELT2005-CADAVER | Stenfelt, Goode: "Transmission properties of bone conducted sound: measurements in cadaver heads", 2005 (abstract on a university's research portal). https://research.chalmers.se/en/publication/114976 | snippet | BC-013 |
+| RIGATO2019 | Rigato, Reinfeldt, Håkansson, Jansson, Renvall, Eeg-Olofsson, Hear. Res. 381, 2019. https://research.chalmers.se/publication/512370/file/512370_Fulltext.pdf | fetched | BC-013 |
+| MCLEOD2018 | McLeod, Roberts, Perry, Richardson, Culling, Applied Acoustics 142, 53–58, 2018. https://orca.cardiff.ac.uk/114438/1/Mcleod.%20Scanning%20laser%20doppler.pdf | fetched | BC-014 |
+| HAKANSSON1994 | Håkansson, Brandt, Carlsson, Tjellström, J. Acoust. Soc. Am. 95(3):1474–1481, 1994 (abstract). https://scilit.com/publications/42bb77a33f4a4f880cd751985fd96992 | snippet | BC-014 |
+| PURIA2012 | Puria, Rosowski, Békésy's contributions, Hear. Res. 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3449028 | fetched | BC-016 |
+| REINFELDT2010 | Reinfeldt, Östli, Håkansson, Stenfelt, J. Acoust. Soc. Am. 128(2):751–762, 2010 (abstract). https://research.chalmers.se/en/publication/125312 | snippet | BC-016 |
+| SELFVOICE2023 | "Bone conduction facilitates self-other voice discrimination", Royal Society Open Science, 2023 (authors not returned; first part read). https://pmc.ncbi.nlm.nih.gov/articles/PMC9929504 | fetched (first part) | BC-016 |
+| JANSSON-B81 | Electro-acoustic performance of the bone vibrator Radioear B81 compared with the B71 (abstract on a university's research portal; authors and year not returned). https://research.chalmers.se/en/publication/216808 | snippet | BC-017 |
+| JANSSON2017 | Fredén Jansson, Håkansson, Reinfeldt, Fröhlich, Rahne, Ear Hear. 38(6):714–723, 2017. https://research.chalmers.se/publication/501681/file/501681_Fulltext.pdf | fetched | BC-017 |
+| REMENSCHNEIDER2022 | Remenschneider, Cheng, Herrmann, Rosowski, Hear. Res. 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9953386 | fetched | BC-017 |
+| ISO389-3-PREVIEW | ISO 389-3:2016, preview. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+389-3-2016.pdf | fetched | BC-017 |
+| NISHIMURA2021 | Nishimura, Okayasu, Yamashita, Hosoi, Kitahara, Audiol. Res. 11(2):244–253, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8261637 | fetched | BC-019 |
+| REINFELDT2007 | Reinfeldt, Stenfelt, Good, Håkansson, J. Acoust. Soc. Am. 121(3):1576–1587, 2007 (abstract). https://research.chalmers.se/en/publication/77412 | snippet | BC-021 |
+| CHORDEKAR2016 | Chordekar, Adelman, Sohmer, Kishon-Rabin, Noise & Health 18(84):274–279, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC5187656 | fetched | BC-018 |
+| MORIOKA2008-SITES | Morioka, Whitehouse, Griffin, Somatosens. Mot. Res. 25(2):101–112, 2008. https://eprints.soton.ac.uk/58637/1/14594_DJW_MM_MJG_2008_Vibrotactile_thresholds_at_finger_forearm_toe_and_heel.pdf | fetched | BC-060 |
+| HANDLER2021 | Handler, Ginty, Nat. Rev. Neurosci. 22(9):521–537, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8485761 | fetched | BC-061 |
+| BIRZNIEKS2017 | Birznieks, Vickery, Curr. Biol. 27(10):1485–1490, 2017 (abstract). https://researchers.westernsydney.edu.au/en/publications/spike-timing-matters-in-novel-neuronal-code-involved-in-vibrotact/ | snippet | BC-061 |
+| SIEDENBURG2024 | Siedenburg et al., Sci. Rep. 14:7764, 2024. https://link.springer.com/article/10.1038/s41598-024-57961-8 | fetched | BC-062 |
+| RASMUSSEN1982 | G. Rasmussen, Brüel & Kjær Technical Review 1, 1982. https://biomedialab.wiki.iat.sfu.ca/biomedialab/images/3/30/TechnicalReview1982-1.pdf | fetched | BC-064, BC-065 |
+| SOULE-VIBRATION | R. D. Soule, chapter 26 "Vibration" (book and year not shown). https://stacks.cdc.gov/view/cdc/178845/cdc_178845_DS1.pdf | fetched | BC-064, BC-065 |
+| ROSENGREN2019 | Rosengren et al., Clin. Neurophysiol. Pract. 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6430081 | fetched (first part) | BC-066 |
+| THRESH-EHF-PMC3606020 | A study of behavioural hearing thresholds from 0.125 to 20 kHz in 352 people aged 10 to 65 (open-access copy PMC3606020; authors and title not returned). https://pmc.ncbi.nlm.nih.gov/articles/PMC3606020 | fetched | BC-100 |
+| ASHIHARA2006 | Ashihara, Kurakata, Mizunami, Matsushita, Hearing threshold for pure tones above 20 kHz, Acoust. Sci. Technol. 27(1):12–19, 2006. https://www.jstage.jst.go.jp/article/ast/27/1/27_1_12/_article | fetched (abstract) | BC-100 |
+| IJOMEH-VHFS-REVIEW | Impact of very high frequency sound and low frequency ultrasound on people, Int. J. Occup. Med. Environ. Health. https://ijomeh.eu/Impact-of-very-high-frequency-sound-and-low-frequency-ultrasound-on-people-the-current,119850,0,2.html | fetched (abstract) | BC-100 |
+| MDPI-MATCHING2020 | A Review of Acoustic Impedance Matching Techniques for Piezoelectric Sensors and Transducers, Sensors 20:4051. https://www.mdpi.com/1424-8220/20/14/4051 | fetched | BC-110 |
+| PMC4522164-T1 | Table of properties of piezoelectric materials in an open-access article (PMC4522164, table 1; title of the article not returned). https://pmc.ncbi.nlm.nih.gov/articles/PMC4522164/table/T1 | fetched | BC-110 |
+| PMC2948242-T2 | Table of properties of piezoelectric materials in an open-access article (PMC2948242, table 2; title of the article not returned). https://pmc.ncbi.nlm.nih.gov/articles/PMC2948242/table/T2 | fetched | BC-110 |
+| PIEZO-MATERIALS | piezo.com support, Material Properties. https://support.piezo.com/article/62-material-properties | fetched | BC-110 |
+| PMC12987149 | Air-Coupled Ultrasound Systems for Biomedical Applications. https://pmc.ncbi.nlm.nih.gov/articles/PMC12987149/ | fetched (first part) | BC-110, BC-111 |
+| MURATA-MA40S4S | Murata product sheet MA40S4S. https://www.murata.com/products/productdata/8797589340190/MASPOPSE.pdf | fetched | BC-111 |
+| PMC4029622 | Three-Dimensional Mid-Air Acoustic Manipulation by Ultrasonic Phased Arrays. https://pmc.ncbi.nlm.nih.gov/articles/PMC4029622/ | fetched | BC-111, BC-121 |
+| SHI-KAJIKAWA2016 | Shi, Kajikawa, Volterra model of the parametric array loudspeaker operating at ultrasonic frequencies. https://eprints.soton.ac.uk/483683/1/JASA16_Third_Submission.pdf | fetched | BC-120 |
+| WIKI-SOUND-ULTRASOUND | Wikipedia, Sound from ultrasound. https://en.wikipedia.org/wiki/Sound_from_ultrasound | fetched | BC-120 |
+| WIKI-PARAMETRIC-ARRAY | Wikipedia, Parametric array. https://en.wikipedia.org/wiki/Parametric_array | fetched | BC-120 |
+| ARXIV-2002.02635 | Noncontact thermal and vibrotactile display using focused airborne ultrasound. https://arxiv.org/pdf/2002.02635 | fetched | BC-121 |
+| PMC10835795 | "Measuring tactile sensitivity and mixed-reality-assisted exercise for carpal tunnel syndrome by ultrasound mid-air haptics", Frontiers in Neuroscience, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10835795/ | fetched | BC-121 |
+| PMC12150002 | Ultrasound fundamentals and their clinical implications for interventional cytopathologists. https://pmc.ncbi.nlm.nih.gov/articles/PMC12150002/ | fetched | BC-200, BC-201, BC-203 |
+| NBK570593 | NCBI Bookshelf: chapter on the physics of ultrasound imaging (title not recorded). https://www.ncbi.nlm.nih.gov/books/NBK570593/ | fetched | BC-200 |
+| RADIOPAEDIA-US-FREQ | Radiopaedia, Ultrasound frequencies. https://radiopaedia.org/articles/ultrasound-frequencies?lang=gb | fetched | BC-200 |
+| CVIT-IVUS2021 | Clinical expert consensus document on intravascular ultrasound (Japanese Association of Cardiovascular Intervention and Therapeutics, 2021). https://pmc.ncbi.nlm.nih.gov/articles/PMC8789720/ | fetched (first part) | BC-200 |
+| PALNI-US-PHYSICS | Basic Principles of Ultrasound (pressbook). https://pressbooks.palni.org/ultrasoundphysicsanditsapplicationinmedicine/?p=5 | fetched | BC-201 |
+| WIKI-ATTENUATION | Wikipedia, Attenuation. https://en.wikipedia.org/wiki/Attenuation | fetched | BC-203 |
+| WIKIWAND-ACOUSTIC-ATTENUATION | Wikiwand copy of Wikipedia, Acoustic attenuation. https://wikiwand.com/en/articles/Acoustic_attenuation | fetched | BC-203 |
+| RADIOPAEDIA-IMPEDANCE | Radiopaedia, Acoustic impedance. https://radiopaedia.org/articles/acoustic-impedance?lang=us | fetched | BC-204 |
+| UCF-PRESSBOOK-US | University pressbook chapter, Ultrasound. https://pressbooks.online.ucf.edu/phy2053bc/chapter/ultrasound/ | fetched | BC-204, BC-205 |
+| RADIOPAEDIA-DOPPLER | Radiopaedia, Doppler shift. https://radiopaedia.org/articles/doppler-shift?lang=us | fetched | BC-205 |
+| PMC4954857 | Introduction to ultrasound elastography. https://pmc.ncbi.nlm.nih.gov/articles/PMC4954857/ | fetched | BC-207 |
+| PMC11796337 | Overview of Therapeutic Ultrasound Applications and Safety Considerations: 2024 Update. https://pmc.ncbi.nlm.nih.gov/articles/PMC11796337/ | fetched (first part) | BC-211 |
+| PMC9879416 | Safety Review and Perspectives of Transcranial Focused Ultrasound Brain Stimulation. https://pmc.ncbi.nlm.nih.gov/articles/PMC9879416/ | fetched (first part) | BC-212 |
+| PMC9886004 | "Bioelectrical Impedance Spectroscopy for Monitoring Mammalian Cells and Tissues under Different Frequency Domains: A Review" (first part read). https://pmc.ncbi.nlm.nih.gov/articles/PMC9886004 | fetched (first part) | BC-302 |
+| PMC2597841 | Electrical Impedance Spectroscopy Study of Biological Tissues. https://pmc.ncbi.nlm.nih.gov/articles/PMC2597841/ | fetched | BC-302 |
+| PMC13363839 | "Metrology in Bioelectrical Impedance Analysis (BIA)" (title as returned, shortened; first part read). https://pmc.ncbi.nlm.nih.gov/articles/PMC13363839/ | fetched (first part) | BC-303 |
+| PMC2742672 | Optimizing measurement of the electrical anisotropy of muscle. https://pmc.ncbi.nlm.nih.gov/articles/PMC2742672/ | fetched | BC-303 |
+| PMC8401560 | Human Body–Electrode Interfaces for Wide-Frequency Sensing and Communication: A Review. https://pmc.ncbi.nlm.nih.gov/articles/PMC8401560/ | fetched (first part) | BC-304 |
+| PMC4310472 | Characteristics of Skin-Electrode Impedance for a Novel Screw Electrode. https://pmc.ncbi.nlm.nih.gov/articles/PMC4310472/ | fetched | BC-304 |
+| PMC4186747 | Using TENS for pain control: the state of the evidence. https://pmc.ncbi.nlm.nih.gov/articles/PMC4186747/ | fetched (first part) | BC-306 |
+| PMC3190971 | Spatial Channel Interactions in Cochlear Implants. https://pmc.ncbi.nlm.nih.gov/articles/PMC3190971/ | fetched | BC-306 |

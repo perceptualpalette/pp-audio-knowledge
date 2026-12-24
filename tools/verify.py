@@ -129,7 +129,10 @@ def main():
 
     # --- BC: derived numbers
     check("BC-202", "Np/(m MHz) to dB/(cm MHz) factor", 8.686 / 100, 0.0869, 0.0001)
-    check("BC-204", "fat/muscle intensity reflection (%)", 100 * ((1.70 - 1.38) / (1.70 + 1.38)) ** 2, 1.08, 0.05)
+    check("BC-204", "fat/muscle intensity reflection (%), impedances 1.34 and 1.70 as read at the sources", 100 * ((1.70 - 1.34) / (1.70 + 1.34)) ** 2, 1.4, 0.01)
+    for bone, want in ((5.7, 30.8), (7.8, 42.8)):
+        check("BC-204", f"soft tissue (1.63) against bone ({bone}): intensity reflection (%)", 100 * ((bone - 1.63) / (bone + 1.63)) ** 2, want, 0.05)
+    check("BC-204", "tissue (1.63) against air (0.0004): intensity reflection (%)", 100 * ((1.63 - 0.0004) / (1.63 + 0.0004)) ** 2, 99.9, 0.01)
     check("BC-205", "Doppler shift 5 MHz, 1 m/s, 60 deg (Hz)", 2 * 5e6 * 1.0 * 0.5 / 1540, 3247, 2)
     check("BC-201", "round-trip time per cm at 1540 m/s (us)", 2 * 0.01 / 1540 * 1e6, 13.0, 0.05)
     check("BC-121", "half wavelength at 40 kHz in air (mm)", 343.0 / 40000 / 2 * 1e3, 4.29, 0.01)
@@ -1002,6 +1005,19 @@ def main():
 
     check("GD-025", "damping factor 20, loads of 6 and 40 ohm: level spread (dB)", spread_db(20, 6, 40), 0.47, 0.01)
     check("GD-025", "damping factor 20, loads of 2.6 and 30 ohm: level spread (dB)", spread_db(20, 2.6, 30), 1.13, 0.01)
+
+    # --- run 3, stage 4, part B (2026-12-24): figures that follow by arithmetic from statements checked at sources (file 05)
+    finger = (0.04, 0.06, 0.17, 0.22, 0.24, 0.47)                    # m/s2 rms at 8 ... 250 Hz, 6 mm probe (BC-060)
+    forearm = (0.56, 0.92, 1.86, 3.77, 5.13, 13.05)                  # volar forearm, same probe, from the same table
+    ratios = [b / a for a, b in zip(finger, forearm)]
+    check("BC-060", "forearm over fingertip threshold, smallest ratio", min(ratios), 11, 0.1)
+    check("BC-060", "forearm over fingertip threshold, largest ratio", max(ratios), 28, 0.3)
+    check("BC-111", "2585 Pa rms as a level re 20 uPa (dB)", 20 * math.log10(2585 / 20e-6), 162, 0.3)
+    for c, want in ((4000.0, 2.0), (4600.0, 2.3)):
+        check("BC-110", f"plate thickness for 1 MHz at {c:.0f} m/s (mm)", c / (2 * 1e6) * 1e3, want, 1e-9)
+    check("BC-201", "half the length of a 2-cycle pulse at 5 MHz, 1540 m/s (mm)", 2 * 1540.0 / 5e6 / 2 * 1e3, 0.3, 0.01)
+    check("BC-203", "water: 0.025 Np/(m MHz) in dB/(cm MHz)", 0.025 * 8.686 / 100, 0.0022, 0.00003)
+    check("BC-121", "wavelength at 40 kHz in air (mm)", 343.0 / 40000 * 1e3, 8.6, 0.03)
 
     print()
     if FAILS:
