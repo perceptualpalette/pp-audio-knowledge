@@ -75,9 +75,9 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 
 | Standard | Edition and status | Access | Used by |
 |---|---|---|---|
-| ITU-R BT.1702 — limits for flashing images in television (title not recorded in this run) | BT.1702-3 (11/2023), read by a research agent and again by a verifying agent in the ITU's own PDF; whether a later edition exists was not checked | free PDF | CM-044 |
+| ITU-R BT.1702 — Guidance for the reduction of photosensitive epileptic seizures caused by television | BT.1702-3 (11/2023), read by a research agent and again by a verifying agent in the ITU's own PDF; in force according to the ITU's page of the recommendation, read on 2026-12-24 (earlier editions 2005, 2018 and 2019) | free PDF | CM-044 |
 | EBU R 037 — Relative timing of sound and vision components of a tv signal (title as on the catalogue page) | edition of February 2007 (first issued 1986, revised 1997, 2002 and 2006), read in the EBU's own PDF by a re-check agent on 2026-12-24 | free PDF | CM-002 |
-| ATSC IS-191 — Relative timing of sound and vision for broadcast operations (finding of the Implementation Subcommittee) | dated June 2003 by a government technical memorandum that cites it; the finding itself was not reached (the old address no longer answers, three searches on 2026-12-24 returned no copy); the figures of CM-002 come from two trade articles and that memorandum | — | CM-002 |
+| ATSC IS-191 — Relative timing of sound and vision for broadcast operations (finding of the Implementation Subcommittee) | dated June 2003 by a government technical memorandum that cites it; the finding itself was not reached (the old address no longer answers; five searches in two runs on 2026-12-24 returned no copy); the figures of CM-002 come from two trade articles and that memorandum | — | CM-002 |
 
 ## Recalled, not yet confirmed
 

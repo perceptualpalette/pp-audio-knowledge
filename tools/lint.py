@@ -18,7 +18,8 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 GRADES = set("ABPELCX")
 ID = r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}"
-NOT_IDS = {"IS-191", "AG-440", "TC-260"}   # names that look like entry IDs: ATSC IS-191 (a standard), Ampex AG-440 and Sony TC-260 (tape machines)
+NOT_IDS = {"IS-191", "AG-440", "TC-260", "TR-338"}   # names that look like entry IDs: ATSC IS-191 (a standard), Ampex AG-440 and Sony TC-260 (tape machines),
+                                                     # TR-338 (a technical report, in the address of a source)
 
 
 def main():

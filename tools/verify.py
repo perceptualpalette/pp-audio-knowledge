@@ -1019,6 +1019,36 @@ def main():
     check("BC-203", "water: 0.025 Np/(m MHz) in dB/(cm MHz)", 0.025 * 8.686 / 100, 0.0022, 0.00003)
     check("BC-121", "wavelength at 40 kHz in air (mm)", 343.0 / 40000 * 1e3, 8.6, 0.03)
 
+
+    # --- run 3, stage 4, part C: arithmetic of the entries that were checked at sources
+    kt = 4 * 1.380649e-23 * 300.0
+    check("DP-ELEC-001", "thermal noise of 1 kohm at 300 K (nV per root Hz)", 1e9 * math.sqrt(kt * 1000.0), 4.07, 0.005)
+    check("DP-ELEC-001", "200 ohm over 20 kHz at 300 K (dBu)", 20 * math.log10(math.sqrt(kt * 200.0 * 20000.0) / 0.7746), -129.6, 0.05)
+    check("DP-ELEC-001", "150 ohm over 20 kHz at 300 K (dBu)", 20 * math.log10(math.sqrt(kt * 150.0 * 20000.0) / 0.7746), -131, 0.2)
+    check("DP-ELEC-003", "frequency at which 0.5 V/us limits a 10 V peak sine (kHz)", 0.5e6 / (2 * math.pi * 10.0) / 1e3, 8.0, 0.05)
+    check("DP-COMP-004", "three and five periods of 100 Hz (ms), summed", 3 * 10.0 + 5 * 10.0, 30 + 50, 1e-9)
+    check("DP-SPK-032", "first standing wave of a 0.7 m dimension (Hz)", 343.0 / (2 * 0.7), 245, 0.5)
+    check("DP-VA-006", "operations per sample of the grey-box model over the baseline", 1352 / 19872, 0.068, 0.001)
+    krinv = 343.0 / (2 * math.pi * 100.0 * 0.05)      # 1/(k r) at 100 Hz and 5 cm
+    check("DP-MIC-002", "figure-of-eight boost at 100 Hz, 5 cm (dB)", 10 * math.log10(1 + krinv ** 2), 20.8, 0.05)
+    check("DP-MIC-002", "cardioid boost at 100 Hz, 5 cm (dB)", 10 * math.log10(1 + (0.5 * krinv) ** 2), 14.9, 0.05)
+    check("DP-MIC-002", "figure-of-eight boost at c/(2 pi r) (dB)", 10 * math.log10(2.0), 3.01, 0.005)
+    check("HM-062", "specific loudness at the threshold excitation", 0.08 * ((0.5 + 0.5 * 1.0) ** 0.23 - 1.0), 0.0, 1e-12)
+    check("HM-015", "minimum of the threshold formula (dB SPL)", min(ppk.threshold_quiet_terhardt(f) for f in range(2500, 4500, 5)), -5.0, 0.05)
+    check("AU-142", "5 us in sample periods at 48 kHz", 5e-6 * 48000, 0.24, 0.005)
+    check("AU-142", "9.4 us in sample periods at 48 kHz", 9.4e-6 * 48000, 0.45, 0.005)
+    check("AU-111", "24 bits as a level range (dB)", 20 * math.log10(2 ** 24), 144.5, 0.05)
+    check("AU-111", "53 bits as a level range (dB)", 20 * math.log10(2 ** 53), 319.1, 0.05)
+    for samples, ms in ((64, 1.33), (256, 5.33), (960, 20.0)):
+        check("AU-083", f"{samples} samples at 48 kHz (ms)", samples / 48.0, ms, 0.005)
+    mid, side = 1.0, 0.4                              # SP-056: a side signal at angle phi to the mid
+    for phi, equal in ((90.0, 1.0), (0.0, 0.0), (45.0, 0.0)):
+        s_ = side * cmath.exp(1j * math.radians(phi))
+        check("SP-056", f"side signal at {phi:.0f} deg: mono sum unchanged", abs((mid + s_) + (mid - s_)), 2 * mid, 1e-12)
+        check("SP-056", f"side signal at {phi:.0f} deg: left and right equally loud (1 = yes)", float(abs(abs(mid + s_) - abs(mid - s_)) < 1e-12), equal, 0)
+    check("SP-052", "tangent law over sine law at 15 deg between loudspeakers at 30 deg",
+          (math.tan(math.radians(15)) / math.tan(math.radians(30))) / (math.sin(math.radians(15)) / math.sin(math.radians(30))), 0.897, 0.001)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

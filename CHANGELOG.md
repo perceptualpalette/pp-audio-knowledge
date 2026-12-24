@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part C: the remaining entries without a source in files 01, 02, 03, 04 and 07
+
+Two research agents checked 48 entries clause by clause (`GAPS.md` section 22). State: 671 entries (A 135, B 396, P 5, E 79, L 4, C 23, X 29).
+
+### Changed
+
+- Grade and text: HM-126 (C to B), HM-181 (C to B), SP-018 (C to A), SP-052 (C to B), SP-056 (C to B), SP-101 (C to B), SP-111 (C to B), DP-ROOM-002 (L to B), DP-ROOM-003 (C to B), DP-ROOM-020 (C to B), DP-SPK-020 (L to B), DP-SPK-025 (C to B), DP-SPK-032 (C to B), DP-SPK-033 (C to B), DP-MIC-002 (C to B), DP-MIC-003 (C to B), DP-COMP-004 (C to B), DP-COMP-020 (C to B), DP-ELEC-001 (C to B), DP-ELEC-003 (C to B), DP-ELEC-005 (C to B), DP-VA-006 (C to B), AU-022 (C to B), AU-023 (C to X), AU-083 (C to B), AU-103 (C to B), AU-111 (C to B), AU-140 (C to B), AU-141 (C to B), AU-142 (C to B), AU-150 (C to B), AU-200 (C to B), NE-001 (C to B), NE-002 (C to B), NE-003 (C to B).
+- Text only, grade unchanged: HM-015, HM-016, HM-062, HM-100, CM-003.
+- Figures or statements corrected: DP-ELEC-003 (slew rate and bandwidth of the current data sheet; cause of the falling treble),
+  DP-SPK-025 (onset of cone breakup), DP-COMP-004 (30–50 ms instead of 20–50 ms), NE-003 (11,000 instead of 12,000 outer hair cells),
+  DP-SPK-020, DP-SPK-032, DP-SPK-033, DP-VA-006, HM-181, AU-022, AU-150. AU-023 is graded X now.
+- `STANDARDS.md`: title and status of ITU-R BT.1702; note on ATSC IS-191. `tools/lint.py`: one more name that only looks like an entry ID. `GAPS.md`: the lists of sections 3 and 8 follow the new state.
+- `SOURCES.md`: 50 sources added; its section of stage 4 now covers files 01 to 09. `tools/verify.py`: arithmetic of
+  DP-ELEC-001, DP-ELEC-003, DP-COMP-004, DP-SPK-032, DP-VA-006, DP-MIC-002, HM-015, HM-062, AU-083, AU-111, AU-142, SP-052, SP-056.
+
 ## 2026-12-24 — run 3, stage 4, part B (last part): hearing health and listening practice checked at sources
 
 One research agent checked the unsourced entries of file 06 clause by clause (`GAPS.md` section 22). State: 671 entries (A 134, B 363, P 5, E 79, L 6, C 56, X 28).

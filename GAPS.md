@@ -28,12 +28,12 @@ A session that works on our code must read that list there; sections 2–9 below
 
 1. Tubes and transformers: checked at sources in run 3, stage 1 (section 11). The plate-current parameter sets are fits to published curves, not measurements; the supply sag figures are one worked example (DP-TUBE-011). DP-XFMR-005 keeps grade C.
 2. Tape: checked at sources in run 3, stage 1. Maximum-output and saturation figures come from one data sheet (DP-TAPE-011); every other tape type needs its own sheet.
-3. Compressors: the time constants of vari-mu, diode-bridge and PWM designs (DP-COMP-012, DP-COMP-014, DP-COMP-015) now rest on reviews and makers' notes (grade B), not on service documents. DP-COMP-004 and DP-COMP-020 keep grade C.
-4. Masking: the lower slope and the growth with level now rest on sources (HM-100, HM-101, grade B). Still unverified: the upper-slope formula in HM-100 (the sign of its level term was contradictory in the one source seen) and the bracket of the Zwicker specific-loudness formula (HM-062).
-5. Distortion, latency and spectral thresholds: checked in run 3, stage 3 (section 13). AU-020 rests on figures reported second-hand; the main claims of AU-022 and AU-023 and the dB figures of AU-150 keep grade C.
-6. Hearing-threshold formula (HM-015) and the 8 kHz figure of the age statistics (HM-016). The temporal-processing constants HM-140, HM-141 and HM-144 were checked in run 3, stage 3.
-7. Loudspeakers: DP-SPK-020 (magnets), DP-SPK-025 (cone breakup) and DP-SPK-033 (near field) were not reached in run 3; DP-SPK-032 keeps grade C except for its closed-box formula; DP-SPK-021 stays contested. Small-signal data beyond the manufacturers' sheets come from a third-party database (DP-SPK-011).
-8. Spatial: checked in run 3, stage 3 (section 13). Still grade C: the panning formulas of SP-052, the full-lateralisation values of SP-054 and the coherence JND near 0 (SP-057).
+3. Compressors: the time constants of vari-mu, diode-bridge and PWM designs (DP-COMP-012, DP-COMP-014, DP-COMP-015) now rest on reviews and makers' notes (grade B), not on service documents. DP-COMP-004 and DP-COMP-020 were checked in run 3, stage 4 (section 22): what a tutorial paper and makers' texts say is sourced now; the rule of 3–5 periods and the 5–50 ms of RMS detectors were not found.
+4. Masking: the lower slope and the growth with level now rest on sources (HM-100, HM-101, grade B). The upper-slope formula of HM-100 was found in a second source with the same sign (stage 4); that it is Terhardt's was not. Still unverified: the bracket of the Zwicker specific-loudness formula (HM-062; two flawed copies were seen).
+5. Distortion, latency and spectral thresholds: checked in run 3, stage 3 (section 13). AU-020 rests on figures reported second-hand; since stage 4 (section 22) AU-022 rests on a review, AU-023 is recorded as contested and AU-150 names a review for its figures.
+6. Hearing-threshold formula (HM-015) and the 8 kHz figure of the age statistics (HM-016): sourced second-hand in stage 4 (a dissertation; a university report that quotes the standard). The temporal-processing constants HM-140, HM-141 and HM-144 were checked in run 3, stage 3.
+7. Loudspeakers: DP-SPK-020 (magnets), DP-SPK-025 (cone breakup; two magazine articles) and DP-SPK-033 (near field) were checked in stage 4 (section 22); in DP-SPK-032 the closed-box formula and the coupling of several drivers are sourced, its open-back and standing-wave clauses are not; DP-SPK-021 stays contested. Small-signal data beyond the manufacturers' sheets come from a third-party database (DP-SPK-011).
+8. Spatial: checked in run 3, stage 3 (section 13). The panning laws of SP-052 are sourced since stage 4. Still grade C: the full-lateralisation values of SP-054 and the coherence JND near 0 (SP-057).
 9. Ultrasound exposure limits, medical output limits, electrical thresholds (BC-101, BC-102, BC-210, BC-305): quote only from the current standard.
 10. Noise-exposure limits and dose rules (HH-001…009, BC-071): quote only from the current legal text or standard, never from this file, in anything a user will read.
 11. Clauses whose grade B still rests only on the owner's research packages (source mode `package`, not re-opened): the H.870 editions in HH-006, the third study in HH-024, the EN 50332-1/-2 clause of HH-007, the appended clause of HM-182, the dynamic-range clause of HM-005, the 1000 Hz clause of HM-146, the interval clause of HM-167. LP-043 rests on third-party pages, not on the services themselves.
@@ -91,8 +91,8 @@ Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillat
 
 Run 2: see section 3, items 11 and 12. Run 1:
 
-HM-062 (textbook specific-loudness formula; the standard uses another parameterisation) · HM-092 (+12.2 dB at 6.3 kHz) · SP-013 (αmin = 0.1, θmin = 150° not legible in the paper copy; they rest on a patent quotation and on our code) ·
-SP-017 (regression coefficients, paywalled) · SP-052 (panning laws, not searched) · DP-TUBE-014 (12AT7 and EL34 parameter sets) · DP-TAPE-021 (thickness- and gap-loss formulas) ·
+HM-062 (textbook specific-loudness formula; the standard uses another parameterisation; two flawed copies seen in stage 4) · HM-092 (+12.2 dB at 6.3 kHz) · SP-013 (αmin = 0.1, θmin = 150° not legible in the paper copy; they rest on a patent quotation and on our code) ·
+SP-017 (regression coefficients, paywalled) · DP-TUBE-014 (12AT7 and EL34 parameter sets) · DP-TAPE-021 (thickness- and gap-loss formulas) ·
 AU-081 (thresholds per instrument) · AU-110 (attribution) · AU-121 (figure for test tones) · BC-305 (body impedance, leakage limits) · GD-003 (r = 0.86).
 Standards not opened: ITU-R BS.1387, ISO 3382-2, ISO 389-3, IEC 60479-1 status, current catalogue status of ISO 532-1/-2 and ISO 9613-1.
 A/B entries not re-opened by the verifier: HM-010, HM-012, HM-061, HM-075, SP-010, BC-012, BC-015, BC-301, DP-AIR-020.
@@ -127,7 +127,7 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 | Occlusion effect | up to 20–30 dB shallow, 0–5 dB deep | — | a source read gives more for a shallow seal (about 34–38 dB at 200 Hz); the package's figures kept as unverified (BC-020) (V) |
 | Variation of headphone response between people | ±5–10 dB above ≈ 2 kHz | above ≈ 6 kHz (SP-034) | both unverified; LP-024 names both |
 | Onset asynchrony | under 1 ms detectable | 20–40 ms segregate a partial (HM-201) | two different questions; both kept (HM-148) |
-| Audibility of small level changes | "broadband changes below about 0.5 dB are practically inaudible" (evaluation text of the second package) | 0.2–0.5 dB already bias a comparison (AU-200); broad spectral changes of 0.25–0.5 dB are audible to trained listeners (AU-150) | not taken over |
+| Audibility of small level changes | "broadband changes below about 0.5 dB are practically inaudible" (evaluation text of the second package) | a broad resonance is detectable from about 0.3 dB, as a review states (AU-150); that 0.2–0.5 dB already bias a comparison was not found at a source (AU-200) | not taken over |
 | ACGIH infrasound limit, band range | 1–80 Hz | — | 1–100 Hz in the one source seen; open (BC-071) (V) |
 
 ## 10. Audit of 2026-12-22 (after run 2): what it did and what it leaves open
@@ -152,10 +152,10 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
 - Four research agents checked 86 of the 94 entries of file 03 that had no source, clause by clause (296 clauses: 171 confirmed,
   74 partly, 8 wrong, 43 not found). 82 entries changed (CHANGELOG.md); 80% of the entries of file 03 now carry grade A or B.
 - Not reached (search and fetch budget used up): DP-SPK-020, DP-SPK-025, DP-SPK-033, DP-MIC-003, DP-MIC-004, DP-ROOM-003,
-  DP-ROOM-020, DP-ELEC-005.
+  DP-ROOM-020, DP-ELEC-005. Stage 4 reached all of them (section 22).
 - Looked for, nothing usable found, grade kept: DP-XFMR-005, DP-COMP-004, DP-COMP-020, DP-ELEC-001, DP-VA-006, DP-ROOM-002,
   DP-MIC-002 (its cardioid clause was corrected by calculation). Partly sourced with the entry's grade kept at C: DP-SPK-032,
-  DP-BBD-004, DP-ELEC-003.
+  DP-BBD-004, DP-ELEC-003. Stage 4 came back to these entries (section 22).
 - 46 entries of grade A or B contain a clause tagged [C] or [L]: that clause was looked for and not found, for example the
   15 dB attributed to shorting rings (DP-SPK-023), an output impedance of 4–6 Ω (DP-SPK-030), 3 dB as the typical thermal
   compression (DP-SPK-022), the Eyring formula (DP-ROOM-001). The entry's grade holds only for the clauses before that tag.
@@ -195,7 +195,7 @@ Each row was decided as shown; the ledger in `tools/ledger/` records the table v
   part, none differs. Not reached: seven cabinet rows (Fender, PRS, BluGuitar, Hughes & Kettner, Zilla Cabs, Revv, Soldano) and
   single clauses (the manual figure of the Vox V212C, Re and Qts of DP-SPK-011, parts of DP-VA-005, DP-ELEC-003, DP-BBD-001,
   DP-TUBE-006 and the EBU part of DP-ROOM-021). Its remarks, not followed up yet: the current revision of the TL07x data sheet is
-  said to print a higher typical slew rate (20 V/µs) than the revision cited in DP-ELEC-003, so re-read it before using the figure;
+  said to print a higher typical slew rate (20 V/µs) than the revision cited in DP-ELEC-003, so re-read it before using the figure (re-read in stage 4: DP-ELEC-003 gives both revisions);
   the maker's page of the Tone Tubby Humboldt Ceramic holds sensitivity, resonance and frequency range that the driver table lacks;
   the sheet of the Peavey invective.412 does not say whether its dimensions are those of the product or of the packed product.
 - Second spot check on 2026-12-23 (17 rows of the second driver collection against the makers' pages and sheets): all agree; its remarks are in the notes of the rows.
@@ -663,3 +663,40 @@ text of the body that sets it.
   is a table of literature means, not the table of ISO 11904, which was not seen.
 - **Not checked:** the "missing 6 dB" of LP-020 (contested); LP-024 was compared with other entries of the base only.
 - **Slip, as the agent reported it:** one page was read after a redirect to another host; nothing from it is used.
+
+**Part C: the remaining entries without a source in files 01, 02, 03, 04 and 07.** Two research agents on a smaller model, read-only
+(82 searches, 111 page reads; every page through the summarising tool). 48 entries: 7 confirmed as they stood, 29 confirmed in part,
+2 wrong, 1 contested, 7 not found, 2 not checked.
+- **Wrong and corrected:** DP-ELEC-003 (the current data sheet of the TL07x gives 20 V/µs and 5.25 MHz, the revision of 2005 gave
+  13 V/µs and 3 MHz; the falling treble of a "Tube Screamer"-type stage comes from the capacitor across its clipping diodes, not from
+  the gain-bandwidth product) · DP-SPK-025 (the cone of a guitar loudspeaker breaks up from a few hundred hertz, not from 1–2 kHz;
+  two magazine articles).
+- **Figures or statements corrected:** DP-COMP-004 (3–5 periods of 100 Hz are 30–50 ms, not 20–50 ms; the rule itself was not found
+  at a source) · NE-003 (about 11,000 outer hair cells in the source read, not 12,000) · DP-SPK-033 (inside the near field the level is
+  not simply constant) · DP-SPK-032 (drivers couple when closer than about half a wavelength) · DP-SPK-020 (the high coercivity quoted
+  for NdFeB is the intrinsic one) · DP-VA-006 (a grey-box model need not have fewer parameters) · HM-181 (the level of the cubic
+  difference tone, not a threshold of audibility) · AU-150 (0.3 dB for a broad resonance, from a review that names no conditions;
+  the earlier 0.25–0.5 dB "for trained listeners" was not found) · AU-022 (no general ranking of intermodulation against harmonic
+  distortion was found, only an early finding on difference tones).
+- **Now contested:** AU-023 (whether the level dependence of a distortion matters more than its amount: sources disagree).
+- **New with figures:** AU-142 (a repeated step of a delay became audible from about 5–9 µs; 21 listeners) · HM-016 (median loss at
+  8 kHz at age 60) · SP-052 (the two panning laws and the frequency range in which they hold) · AU-141 (spectra of rectangular and
+  raised-cosine edges).
+- **Looked for and not found** (the clause stays, tagged C or L inside its entry, or the entry keeps its grade): the comb-notch formula
+  of DP-MIC-004 · the kick-back clause of DP-XFMR-005 · the wording of DP-BBD-004 · reflection density (DP-ROOM-002) · targets for
+  clarity (DP-ROOM-020) · the 5–50 ms of RMS detectors (DP-COMP-020) · tolerances of old capacitors and of tubes (DP-ELEC-005) · the
+  bracket of HM-062 in a sound copy · Terhardt as the author of the slope formula (HM-100) · DIN 45681 and spectral flatness (HM-126) ·
+  the split image of alternating bands (SP-059) · a pre-delay of 10–30 ms (SP-101) · angles for broadband sounds and to the side
+  (SP-111) · the 0.2–0.5 dB preference (AU-200) · the usual fade of 5–10 ms (AU-141) · cross-fades of 20–50 ms (AU-142) · gain ramps
+  of 5–50 ms (AU-140) · the two cortical streams (NE-005).
+- **Not checked:** NE-004 and NE-024 (the budget of page reads was used up); HM-087 and HM-088 (advice and pointers).
+- **Weak sources:** magazines and trade sites (DP-SPK-025, DP-SPK-032, DP-MIC-002, DP-MIC-003, AU-200, SP-056), two flawed copies of
+  a formula, one of them the source file of a program (HM-062), a review that gives figures without conditions (AU-150), a manual of
+  an old version of one host program (AU-083).
+- **Sources whose author, title or year the reading tool did not return:** they are entered in `SOURCES.md` as what they are, without a
+  guessed name (for example TAN-MOORE-JAES, DATTORRO-EFFECT1, COCHAMP-REVIEW, CMJ-DPMUSIC, ISVR-TR338, KEELE-NEARFIELD).
+- **Leftovers of the follow-up of section 21.** ITU-R BT.1702: title and the edition in force are recorded in `STANDARDS.md`. ATSC
+  IS-191: looked for again, not found; the figures of CM-002 still rest on trade articles and a memorandum. Dixon & Spitz 1980: the
+  review was read a second time with the same figures (CM-003); the original stays behind a paywall. Addresses of record for the
+  sources that were read from copies: a search returned them for three of thirteen; they go into the table with part E.
+- **Slip, as the agent reported it:** one page read more than the budget allowed.
