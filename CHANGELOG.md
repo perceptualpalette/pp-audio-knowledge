@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part B (first half): instruments, voice, synthesis, transducers, gear and REAPER checked at sources
+
+Two research agents checked the entries of files 08 and 09 clause by clause (`GAPS.md` section 22). State: 671 entries (A 131, B 327, P 5, E 79, L 10, C 91, X 28).
+
+### Changed
+
+- Grade and text: IN-001 (L to A), IN-002 (L to A), IN-003 (L to A), IN-004 (L to B), IN-005 (C to A), IN-006 (C to B), IN-007 (C to B), IN-008 (C to B), IN-020 (C to B), IN-022 (C to B), IN-023 (C to B), IN-040 (L to B), IN-041 (L to B), IN-043 (C to B), IN-060 (L to B), IN-061 (L to B), IN-080 (L to B), IN-082 (L to B), IN-083 (L to B), IN-084 (L to B), IN-085 (C to B), IN-100 (L to B), IN-101 (C to B), GD-001 (L to B), GD-002 (L to B), GD-005 (L to B), GD-006 (L to A), GD-007 (L to B), GD-009 (L to B), GD-010 (C to B), GD-020 (L to B), GD-021 (C to B), GD-022 (C to B), GD-023 (L to B), GD-024 (L to B), GD-025 (C to B), GD-026 (C to B), GD-040 (L to A), GD-041 (L to A), GD-042 (L to A), GD-043 (L to B), GD-044 (L to A), GD-045 (L to A), GD-046 (L to A), GD-047 (C to B), GD-048 (C to B).
+- Text only, grade unchanged: IN-021, IN-042, IN-044, GD-008.
+- Wrong before: IN-100 (the 3:1 rule). Figures corrected: IN-008, IN-020, IN-041, IN-080, IN-085, GD-005, GD-020, GD-025, GD-026, GD-042, GD-045.
+- Unchanged: IN-062, IN-081 (no usable source), GD-003, GD-004, GD-027, GD-028 (sourced before).
+- `SOURCES.md`: 69 sources added (section of run 3, stage 4). `tools/verify.py`: checks for IN-020, IN-040, IN-060, GD-006 and GD-025.
+
 ## 2026-12-24 — seeing and hearing: wording of two sections, small corrections after the critic
 
 State: 671 entries (A 120, B 292, P 5, E 79, L 39, C 108, X 28), grades unchanged.

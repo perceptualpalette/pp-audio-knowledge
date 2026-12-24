@@ -17,6 +17,8 @@ A session that works on our code must read that list there; sections 2–9 below
 - EBU Tech 3276 listening-level formula (LP-004): the sign was lost in extraction of the EBU Technical Review; minus and the ±0.25 dB tolerance were then read in Recommendation ITU-R BS.1116-1 (an edition of 1997). The Tech 3276 PDF itself could not be opened, and the BS.1116 edition in force was not compared.
 - Saberi & Perrott 1990 (SP-112) was read from a scan: the fastest velocity (320°/s in the abstract, 230°/s in the method section as extracted) and the vertical optimum are uncertain.
 - Run 3, stage 3, part 2: every row of `data/perception_catalogue.csv`, `data/modulation_thresholds.csv` and `data/timbre_words.csv` was read by research agents through a summarising fetch tool; rows whose `doubt` cell says so come from tables or figures (list in section 15). HM-169: the equation was read from the alternative text of the formula on the article page (twice, same result); the paper prints no worked example to check against.
+- Run 3, stage 4: table VIII of the paper behind IN-001 (fundamentals up to which a corrected sawtooth is free of audible aliasing) and the
+  formula of the membrane fundamental (IN-060: an image on the page; the constant was recomputed instead) did not arrive as printed.
 - No fetched page was seen verbatim (summarising tool). For every A or B number that becomes a constant or a test threshold, open the source yourself.
 - Moore's handbook chapter (MOORE-HB) and his textbook (MOORE-INTRO6, first 100 000 characters of a course copy) were read through a summarising fetch; re-read the page before a threshold becomes a test value.
 - Run 3, stage 1: the agents read their sources through a text-extraction tool that drops or garbles formulas and tables. Seen only in an equivalent form, in garbled form or as worked examples: the small-signal formulas of DP-SPK-001, the state equations of DP-SPK-024, the hysteresis equation of DP-XFMR-003, the resonator formula of DP-ROOM-005, the EBU part of DP-ROOM-021, the level tables behind DP-TAPE-004.
@@ -82,7 +84,8 @@ Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillat
 
 - Corrected on 2026-12-22 after verification: BC-070 (infrasound thresholds were off by up to 12 dB), GD-003 (the two Olive correlations are not conflicting), GD-006 (wave-field-synthesis spacing), HM-221 (percentage).
 - CM-001: lip-sync values were read on a vendor page, not in ITU-R BT.1359-1.
-- All remaining "L" entries: the 2026-10-30 run did not record which source a number came from.
+- All remaining "L" entries: the 2026-10-30 run did not record which source a number came from. Files 08 and 09 were checked at
+  sources on 2026-12-24 (section 22); the tags L and C that remain there mark single clauses that were looked for and not found.
 
 ## 8. Checked by the verification agents and still unverified
 
@@ -582,3 +585,32 @@ A follow-up of section 20 on 2026-12-24. Two agents on a smaller model, read-onl
   platform); their 47 rows say so in the column `note`, and the addresses of record are still to be looked up. The checks
   of `tools/verify.py` compare the table with counts and with figures typed into the script; none reads the text of an entry (the
   changelog block of the topic itself said more). Grades in file 07 say how a source was read, not how strong the evidence is.
+
+## 22. Research run 3, stage 4 (2026-12-24): check and measure
+
+**Part B, first half: files 08 and 09 checked clause by clause.** Two research agents on a smaller model, read-only (80 searches, 110 page
+reads; every page through the summarising tool). All 28 entries of file 08 and 24 of file 09 have a verdict; GD-003, GD-004, GD-027 and
+GD-028 were sourced before and were left.
+- **Wrong and corrected:** IN-100 (the 3:1 rule compares the distance between the two microphones with the distance of the first
+  microphone to its source, not two distances to one source).
+- **Corrected in part:** IN-008 (MIDI 2.0 has 16-bit velocity and 32-bit controllers; MPE shares channels once all are in use) · IN-080
+  (the second formant reaches about 2.6 kHz in men and 2.8 kHz in young women, not 2 kHz) · IN-085 (sibilance from about 2 kHz, not
+  5 kHz) · IN-041 (air resonance 88–109 Hz on ten guitars; tops 2.5–3 mm) · IN-020 (two body resonances in place of one "top-plate
+  resonance") · IN-003 (the reference of the ladder-filter paper is a circuit simulation, not hardware) · GD-020 (Butterworth branches
+  sum to +3 dB only for even orders) · GD-002 (what the anechoic measurements predict, in the author's own wording) · GD-005 (20–40 dB of
+  active cancellation not found; sourced figures in its place) · GD-009 (the cable test of 1983: one test with 11 listeners; frequency
+  response differed as well as level) · GD-025 (origin and limits of "a damping factor above 20 is enough") · GD-026 (the efficiency of
+  class D depends on the output level) · GD-042, GD-045 (REAPER platforms and change-log items).
+- **Looked for and not found** (the clause stays, tagged L or C inside its entry): the constant of the membrane formula in IN-060 (it
+  follows from the first zero of the Bessel function: computed) · the Empa clause of IN-021 · the usual Fender scale beyond one model
+  (IN-040) · the piano range in IN-022 · the length of the vocal tract (IN-080) · which formants make up the singer's formant (IN-082) ·
+  the legacy figures of IN-083 (a laryngeal study puts the change of register at 250–300 Hz in two examples, the legacy line at
+  350–370 Hz) · "established" in IN-004. Unchanged for lack of any usable source: IN-062 (spectral landmarks of drums; one teaching page
+  gives other figures) and the unsourced ranges of IN-081. IN-042 stays grade L: its only close match is a private web page that may be
+  where the legacy line came from.
+- **Weak sources, named as such:** IN-085 (an encyclopaedia article with practical values), GD-010 (a retailer's overview), IN-007 (a
+  passing remark for band-limited wavetables), GD-047 (help pages of two plug-in makers and a blog), GD-048 (the title of a course page).
+- **Not reached:** the original papers of Thiele and of Small; the result tables of the cable test; independent measurements of the
+  loudspeaker of GD-008 (one search); a listening test on damping factor; a measurement study of drum spectra; maker data or a
+  metrological study of pickup inductance; Fritz et al. in the original (read in an encyclopaedia article).
+- REAPER facts (GD-040…048) were read on the maker's pages on 2026-12-24 and age within weeks.

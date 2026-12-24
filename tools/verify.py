@@ -978,6 +978,31 @@ def main():
     check("NE-052", "432 Hz against 440 Hz in cents", 1200 * math.log2(440 / 432), 31.8, 0.05)
     check("NE-052", "432 Hz against 443 Hz in cents", 1200 * math.log2(443 / 432), 43.5, 0.05)
 
+    # --- run 3, stage 4, part B (2026-12-24): figures that follow by arithmetic from statements checked at sources (files 08 and 09)
+    def bessel_zero(order, lo, hi):          # zero of the Bessel function J_order between lo and hi, by bisection on its power series
+        def f(x):
+            return sum((-1) ** k / (math.factorial(k) * math.factorial(k + order)) * (x / 2.0) ** (2 * k + order) for k in range(40))
+        for _ in range(60):
+            mid = (lo + hi) / 2.0
+            lo, hi = (mid, hi) if f(lo) * f(mid) > 0 else (lo, mid)
+        return (lo + hi) / 2.0
+
+    j01, j11, j21, j02 = bessel_zero(0, 2.0, 3.0), bessel_zero(1, 3.0, 4.5), bessel_zero(2, 4.5, 5.4), bessel_zero(0, 5.0, 6.0)
+    for name, got, want in (("(1,1)", j11 / j01, 1.593), ("(2,1)", j21 / j01, 2.135), ("(0,2)", j02 / j01, 2.295)):
+        check("IN-060", f"membrane mode {name} over (0,1), from the zeros of the Bessel functions, against the ratio printed by the source", got, want, 0.0006)
+    check("IN-060", "constant of the fundamental: first zero of J0 over pi", j01 / math.pi, 0.766, 0.0006)
+    for name, want in (("E1", 41.20), ("E2", 82.41), ("A2", 110.0), ("G3", 196.0), ("D4", 293.7), ("E5", 659.3)):
+        check("IN-040" if name[1] in "12" else "IN-020", f"{name} in equal temperament against the figure printed by the source (Hz)", ppk.note_hz(name), want, 0.05)
+    check("GD-006", "highest alias-free frequency for a spacing of 2 cm, worst case (kHz)", 343.0 / (2 * 0.02) / 1e3, 8.6, 0.03)
+    check("GD-006", "spacing for 20 kHz, worst case (cm)", 343.0 / (2 * 20000.0) * 100, 0.86, 0.005)
+
+    def spread_db(damping_factor, z_low, z_high, nominal=8.0):   # level difference between two loads fed from a source resistance nominal / damping factor
+        rs = nominal / damping_factor
+        return 20 * math.log10(z_high / (z_high + rs)) - 20 * math.log10(z_low / (z_low + rs))
+
+    check("GD-025", "damping factor 20, loads of 6 and 40 ohm: level spread (dB)", spread_db(20, 6, 40), 0.47, 0.01)
+    check("GD-025", "damping factor 20, loads of 2.6 and 30 ohm: level spread (dB)", spread_db(20, 2.6, 30), 1.13, 0.01)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))
