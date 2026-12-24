@@ -7,7 +7,7 @@ Explain the entries you rely on to the user in the language of their message, wi
 
 **Trust levels** (full definition in README.md): **A** primary source read in full · **B** secondary source, abstract or excerpt · **P** our own code or measurement ·
 **E** our engineering rule · **L** legacy, source not recorded · **C** textbook recall, unchecked · **X** contested.
-A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOORE-HB, re-open the source before a number becomes a test threshold (`GAPS.md` sections 2 and 3). C/L are the working default; verify before a number becomes a constant in SPEC, tests or code. X: only with the user's explicit decision.
+A/B may go into SPEC and tests (figures of our own computations, such as AU-010 or HM-089: as regression values only, README); for B entries with a `…-PKG` source key or MOORE-HB, re-open the source before a number becomes a test threshold (`GAPS.md` sections 2 and 3). C/L are the working default; verify before a number becomes a constant in SPEC, tests or code. X: only with the user's explicit decision.
 
 ## By task
 

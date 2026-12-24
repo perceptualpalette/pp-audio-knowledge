@@ -859,3 +859,9 @@ The index has four rows for interfaces instead of one, names the words that sess
 flutter, loudness range, crossfeed, detector ripple) and says where to start in its longest rows. `tools/lint.py` prints how many
 entries are longer than 900 characters (a note, not a failure). Not done, for a decision of the owner: the split of this file into
 state and log, a length limit for the entries of the other files, and a column of review in `tools/text_table_baseline.csv`.
+
+**Decisions of the owner after the critique (2026-12-24).** Own computations keep grade B; the README now says what that B covers (the
+arithmetic, for the stated model and signals) and that such figures are regression values for tests, not thresholds of audibility.
+This file stays one file. To follow as separate work: the long entries of the other files are shortened in the way of the
+restructuring above (figures move into tables, with a comparison of all numbers), and the numbers recorded in
+`tools/text_table_baseline.csv` are reviewed one by one.

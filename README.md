@@ -61,6 +61,9 @@ The first tag grades the entry. A second tag inside an entry grades only the cla
 A range such as `HM-020…030` means "every existing ID in that span".
 Numbers that follow by arithmetic from graded statements carry the grade of those statements and are checked in `tools/verify.py`
 (grade P numbers that need constants of our own code are checked privately). A check proves only as much as its reference: `tools/formula_checks.csv` says for every function of `tools/ppk.py` whether it was compared with a number that a source outside this repository prints.
+Own computations that are published here with their script and their table (at present AU-010, AU-066, DP-COMP-023, HM-089, SP-036 and SP-075) carry
+grade B for the arithmetic only. They hold for the stated model and the stated signals; a figure from them may serve as a regression value in a test,
+not as a threshold of audibility.
 
 - **Src** keys resolve in `SOURCES.md`.
 - A trailing **DSP:** remark is our own engineering advice derived from the fact. It is opinion (like grade E), not evidence.
@@ -68,7 +71,7 @@ Numbers that follow by arithmetic from graded statements carry the grade of thos
 ## Rules of use
 
 1. Cite the entry IDs you relied on in plans, SPEC drafts, commit messages and code comments (`// HM-081`).
-2. Grade A/B numbers may go into a SPEC and into tests. Grade C/L entries are the working default for reasoning and first designs;
+2. Grade A/B numbers may go into a SPEC and into tests (figures of our own computations: as regression values only, see above). Grade C/L entries are the working default for reasoning and first designs;
    verify them against a source before a number becomes a constant in a SPEC, a test threshold or code. Grade P is already our code.
    Grade E is advice. Grade X needs the owner's explicit decision. Files 05 (BC) and 06 (HH, LP) are exempt for exposure limits:
    no number there defines a safe exposure, and limits must be taken from the current legal text or standard before use.

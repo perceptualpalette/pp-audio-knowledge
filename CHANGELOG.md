@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-24 — rule of use for own computations (decision of the owner)
+
+State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no entry changed.
+
+### Changed
+
+- `README.md`: own computations published with script and table (AU-010, AU-066, DP-COMP-023, HM-089, SP-036, SP-075) carry grade B for the arithmetic only; their
+  figures are regression values for tests, not thresholds of audibility. `INDEX.md`: the line on trust levels says the same.
+  `GAPS.md` section 22: the decisions after the critique.
+
 ## 2026-12-24 — restructuring at the end of run 3: file 12 for interfaces, nine entries shortened
 
 State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no ID and no grade changed.
