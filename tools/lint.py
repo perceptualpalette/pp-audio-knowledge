@@ -137,6 +137,16 @@ def main():
     for g in defined.values():
         counts[g] = counts.get(g, 0) + 1
     print(f"{len(defined)} entries: " + ", ".join(f"{g} {counts.get(g, 0)}" for g in "ABPELCX"))
+    lengths = {}                         # a note, not a problem: entries are meant to be read as one line
+    for path in files:
+        for line in open(path, encoding="utf-8"):
+            m = re.match(r"- \*\*([A-Z]{2}(?:-[A-Z]{2,5})?-\d{3})\*\* ", line)
+            if m:
+                lengths[m.group(1)] = len(re.sub(r"-CATALOGUE \([^)]*\)", "-CATALOGUE", line.rstrip("\n")))
+    long_ones = sorted((n, i) for i, n in lengths.items() if n > 900)
+    if long_ones:
+        print(f"note: {len(long_ones)} entries are longer than 900 characters (lists of quantity names not counted); the longest: "
+              + ", ".join(f"{i} {n}" for n, i in long_ones[-3:][::-1]))
     for p in sorted(set(problems)):
         print("PROBLEM", p)
     print("lint passed" if not problems else f"{len(set(problems))} problems")

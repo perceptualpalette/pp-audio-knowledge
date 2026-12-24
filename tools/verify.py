@@ -999,10 +999,11 @@ def main():
     xnamed = {i for d in xcat for i in re.findall(r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}", d["related_entry"])}
     check("CM-033", "entries named in it that do not exist", len(xnamed - known), 0, 0)
     citing = {}
-    for line in open(os.path.join(kdir, "07-auditory-neuroscience-crossmodal.md"), encoding="utf-8"):
-        m = re.match(r"- \*\*([A-Z]{2}-\d{3})\*\* ", line)
-        if m and "CROSSMODAL-CATALOGUE" in line:
-            citing[m.group(1)] = set(re.findall(r"`([a-z0-9_]+)`", line.split("CROSSMODAL-CATALOGUE", 1)[1]))
+    for name in ("07-auditory-neuroscience-crossmodal.md", "12-interfaces-seeing-hearing.md"):
+        for line in open(os.path.join(kdir, name), encoding="utf-8"):
+            m = re.match(r"- \*\*([A-Z]{2}-\d{3})\*\* ", line)
+            if m and "CROSSMODAL-CATALOGUE" in line:
+                citing[m.group(1)] = set(re.findall(r"`([a-z0-9_]+)`", line.split("CROSSMODAL-CATALOGUE", 1)[1]))
     quantities = {d["quantity"] for d in xcat}
     check("CM-033", "entries that cite the table", len(citing), 107, 0)
     check("CM-033", "quantities named in those entries that the table does not hold", sum(len(q - quantities) for q in citing.values()), 0, 0)

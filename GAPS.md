@@ -845,3 +845,17 @@ corrected at once:
 - **Left for a decision of the owner or for the restructuring that follows:** the grade of own computations (B at present, the
   README has no rule for a computation published with its script) · the split of this file into state and log · the length of
   entries · the rows of the index for interfaces · entries in which a clause without a source still stands before the source list.
+
+**Restructuring at the end of run 3 (decision of the owner).** The 69 entries on interfaces, attention, picture against sound,
+simultaneity and correspondences moved from file 07 into the new file 12 (`knowledge/12-interfaces-seeing-hearing.md`), in a new order
+of sections that begins with the summary CM-033; their IDs and texts are unchanged. File 07 keeps the 49 NE entries and CM-005, CM-006,
+CM-010 and CM-011. Nine long entries were shortened: NE-010, CM-022, CM-033, CM-062, CM-063, CM-065, CM-066, DP-COMP-023, CM-064. Comparison of all numbers of all 706 entries before
+and after: none was added; 65 were dropped, all of them from the nine shortened entries. Each was looked up:
+51 stand literally in the rows of the table behind the entry; the other 14 stand there unrounded or in
+another unit (72 for 72.4, 1.4 kHz for 1400 Hz), follow from a row by a step that the row states (the latencies of NE-010 before a
+correction of 1.0 ms) or name a column (the fall by 20 dB of DP-COMP-023).
+In 19 entries of files 03, 04 and 11 the source list now stands in front of the clause that has no source (same words, other order).
+The index has four rows for interfaces instead of one, names the words that sessions search for (saturation, linear phase, wow and
+flutter, loudness range, crossfeed, detector ripple) and says where to start in its longest rows. `tools/lint.py` prints how many
+entries are longer than 900 characters (a note, not a failure). Not done, for a decision of the owner: the split of this file into
+state and log, a length limit for the entries of the other files, and a column of review in `tools/text_table_baseline.csv`.

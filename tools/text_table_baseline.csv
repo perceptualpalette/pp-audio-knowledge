@@ -12,7 +12,6 @@ CM-004,crossmodal_catalogue,numbers,2000
 CM-007,crossmodal_catalogue,numbers,37 (36.8)
 CM-008,crossmodal_catalogue,numbers,1.41 (1.414); 1.43 (1.425); 2002
 CM-020,crossmodal_catalogue,numbers,44 (43.75)
-CM-022,crossmodal_catalogue,numbers,72 (72.4)
 CM-023,crossmodal_catalogue,numbers,28.8 (28.76); 46.2 (46.21)
 CM-024,crossmodal_catalogue,numbers,19
 CM-025,crossmodal_catalogue,numbers,20; 31 (31.2); 37 (36.71)
@@ -25,10 +24,7 @@ CM-046,crossmodal_catalogue,numbers,12; 23; 256; 768; 2026; 21800
 CM-050,crossmodal_catalogue,numbers,4
 CM-060,crossmodal_catalogue,numbers,44.6 (44.58); 45.3 (45.33); 49.4 (49.41); 50.7 (50.66); 53.8 (53.83); 66.4 (66.41)
 CM-061,crossmodal_catalogue,numbers,1; 5 (5.11); 10
-CM-063,crossmodal_catalogue,numbers,7 (7.12)
-CM-064,crossmodal_catalogue,numbers,0.095 (0.0954)
 CM-065,crossmodal_catalogue,numbers,53 (53.17)
-CM-066,crossmodal_catalogue,numbers,"8 (7.76, 8.19); 27 (27.33)"
 CM-067,crossmodal_catalogue,numbers,12; 23; 24
 CM-068,crossmodal_catalogue,numbers,120 (120.3); 176 (176.4)
 CM-073,crossmodal_catalogue,numbers,195 (194.9); 295 (294.6)
@@ -59,7 +55,7 @@ IN-081,perception_catalogue,numbers,50; 181 (181.2); 250; 480
 IN-083,perception_catalogue + modulation_thresholds,numbers,1; 250; 300; 350; 370
 LP-024,perception_catalogue,numbers,3
 NE-006,perception_catalogue,numbers,7.4 (7.35); 99 (99.1); 107 (107.2); 108 (107.6)
-NE-010,perception_catalogue,numbers_any_row,"1.9 (1.86, 1.89, 1.93); 101 (100.9); 104 (103.5, 103.9); 122; 128 (127.9)"
+NE-010,perception_catalogue,numbers_any_row,"101 (100.9); 104 (103.5, 103.9); 122"
 NE-022,crossmodal_catalogue,numbers,4.5 (4.53); 57 (57.3)
 NE-023,crossmodal_catalogue,numbers,3
 NE-030,crossmodal_catalogue,numbers,1.67; 1.7; 50; 333 (333.3)

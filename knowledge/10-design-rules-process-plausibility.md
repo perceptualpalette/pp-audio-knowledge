@@ -1,6 +1,6 @@
 # 10 — Design rules and plausibility of processes (engineering proposals)
 
-Last research run: 2026-12-22 (run 2); DR-015…019 and DR-040 were added on 2026-12-24 from the research on seeing and hearing of 2026-12-23 (file 07); DR-005, DR-012, DR-016 and DR-018 got pointers to newer entries on 2026-12-24. Grades: see README.md. Source keys: SOURCES.md.
+Last research run: 2026-12-22 (run 2); DR-015…019 and DR-040 were added on 2026-12-24 from the research on seeing and hearing of 2026-12-23 (file 12 since 2026-12-24); DR-005, DR-012, DR-016 and DR-018 got pointers to newer entries on 2026-12-24. Grades: see README.md. Source keys: SOURCES.md.
 Everything in this file is grade **E**: engineering proposals, taken over on 2026-12-22 from the owner's "Hörergonomie"
 knowledge base v1.1 (which had them reviewed by a critic agent) by the owner's decision to take over all of it. DR-015…019 are not from that base: they are proposals drawn from this repository's own research.
 They are **not** facts and **not** binding project rules: which of them becomes a rule is decided in each project.

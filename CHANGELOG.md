@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-24 — restructuring at the end of run 3: file 12 for interfaces, nine entries shortened
+
+State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no ID and no grade changed.
+
+### Changed
+
+- New file `knowledge/12-interfaces-seeing-hearing.md`: CM-001…004, CM-007…009, CM-020…033, CM-040…046, CM-050…056, CM-060…068,
+  CM-070…073, CM-080…083 and CM-090…106 moved there from file 07 with unchanged text (69 entries). File 07 is now "Auditory
+  neuroscience, brain rhythms and popular claims".
+- Shortened (figures that stand in the table rows were taken out of the text; no figure added): NE-010, CM-022, CM-033, CM-062, CM-063, CM-065, CM-066, DP-COMP-023, CM-064.
+- Order of clauses only (source list in front of the clause without a source): DP-AIR-002, DP-AIR-004, DP-AIR-021, DP-TUBE-005, DP-TUBE-007, DP-TUBE-009, DP-TUBE-010, DP-TUBE-011, DP-TUBE-013, DP-XFMR-002, DP-XFMR-003, DP-BBD-001, DP-BBD-003, DP-ELEC-002, DP-ELEC-004, DP-VA-003, DP-VA-005, AU-121, DP-AMP-015.
+- `INDEX.md`: four rows for interfaces, wording and "start with" of seven other rows, the list of files. `README.md`, `LIESMICH.md`:
+  the list of files. `tools/verify.py` reads both files for the check of the catalogue. `tools/lint.py`: a note on long entries.
+
 ## 2026-12-24 — run 3, stage 4: second reading of 49 entries and critique of the whole run
 
 Three verifying agents read 49 entries of this stage a second time at sources; one critic without web access read the whole base
