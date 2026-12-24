@@ -13,6 +13,7 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 
 | If you are about to … | read |
 |---|---|
+| take a formula of `tools/ppk.py` into code or into a test | `tools/formula_checks.csv`: for every function whether it was compared with a printed value (`published`), with an independent method, only with its own arithmetic, or not at all · `GAPS.md` section 22 |
 | choose a frequency scale or band layout (ERB, Bark, mel, ECMA) | HM-020…030 · `data/erb_bands.csv`, `data/bark_bands.csv`, `data/ecma418_2_bands.csv` |
 | build or use an auditory filterbank | HM-040…044 |
 | measure or match loudness, write a detector, build automatic gain matching or a loudness-matched bypass | HM-050…054, HM-060…063, HM-070…075, HM-080…088, DR-007, DR-012, LP-047 · `data/k_weighting.json` |

@@ -114,7 +114,7 @@ def main():
     # this repository is public: private identifiers must not come back
     private = re.compile(r"\bpp-(?!audio-knowledge\b)[a-z]+(?:-[a-z]+)+|\bPP[A-Z][A-Za-z]+\.h\b|\bpp::|core-\d\.\d\.\d`|[A-Z]+_RAHMEN|\bE\d{2,3} \(")
     tracked = files + [p for p in others if os.path.exists(p)] + sorted(glob.glob(os.path.join(ROOT, "tools", "*.py"))) \
-        + sorted(glob.glob(os.path.join(ROOT, "tools", "ledger", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "data", "*")))
+        + sorted(glob.glob(os.path.join(ROOT, "tools", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "tools", "ledger", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "data", "*")))
     # Optional deny list kept OUTSIDE this repository (one term per line, case-insensitive): PPK_DENYLIST=/path/to/file
     deny = []
     deny_path = os.environ.get("PPK_DENYLIST", "")

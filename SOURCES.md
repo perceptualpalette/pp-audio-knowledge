@@ -65,7 +65,7 @@ only the site is given here; re-find the page before quoting it.
 | SALFORD-SQ | University of Salford, acoustics teaching page on sharpness. https://acoustics.salford.ac.uk/?p=717 | fetched | HM-125 |
 | SHEF-GAMMATONE | University of Sheffield (N. Ma), gammatone filterbank resource page (staffwww.dcs.shef.ac.uk) | fetched | HM-040 |
 | PMC2432090 | Open-access article giving the human Greenwood constants A, a, k. https://pmc.ncbi.nlm.nih.gov/articles/PMC2432090 | fetched | HM-029 |
-| PYFAR | pyfar documentation, frequency weighting (A/C formulas after IEC 61672-1) (pyfar.readthedocs.io) | fetched | HM-090, HM-091 |
+| PYFAR | pyfar documentation, frequency weighting (A/C formulas after IEC 61672-1) (pyfar.readthedocs.io); on 2026-12-24 the source of that module with the table of 34 values per curve was read: https://pyfar.readthedocs.io/en/stable/_modules/pyfar/constants/frequency_weighting.html | fetched | HM-090, HM-091 |
 | ARXIV-2305.13213 | arXiv preprint 2305.13213 (reference list cites ISO 532-1:2017, ISO 532-2:2017, DIN 45692:2009). https://arxiv.org/pdf/2305.13213 | fetched | HM-060 |
 | ISO9613-1-SAMPLE | Sample pages of ISO 9613-1:1993 (cdn.standards.iteh.ai) | fetched | DP-AIR-010, DP-AIR-012 |
 | ISO9613-2-1996-SCAN | Scan of ISO 9613-2:1996 filed as an exhibit with the South Dakota PUC (puc.sd.gov) | fetched | DP-AIR-010 |
@@ -324,7 +324,7 @@ The agents' full reports with every clause, verdict and address are kept in the 
 | ISO7029-2017 | ISO 7029:2017 (statistical distribution of hearing thresholds related to age and gender), public preview, front matter only. https://webstore.ansi.org/preview-pages/ISO/preview_ISO+7029-2017.pdf | fetched | HM-016 |
 | MOORE2014 | B. C. J. Moore, Development and current status of the "Cambridge" loudness models, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4227665/ | fetched (part) | HM-022, HM-053, HM-063, HM-107, HM-144 |
 | WIKI-MEL | Wikipedia "Mel scale". https://en.wikipedia.org/wiki/Mel_scale | fetched | HM-028 |
-| LIBROSA-MEL | librosa documentation, librosa.mel_frequencies. https://librosa.org/doc-playground/main/generated/librosa.mel_frequencies.html | fetched | HM-028 |
+| LIBROSA-MEL | librosa documentation, librosa.mel_frequencies. https://librosa.org/doc-playground/main/generated/librosa.mel_frequencies.html ; on 2026-12-24 the printed outputs of that page and of the pages of hz_to_mel and mel_to_hz were read at https://librosa.org/doc/main/generated/librosa.mel_frequencies.html | fetched | HM-028 |
 | ELLIS-HZ2MEL | D. Ellis: hz2mel.m, rastamat (LabROSA, Columbia University). https://www.ee.columbia.edu/~dpwe/LabROSA/matlab/rastamat/hz2mel.m | fetched | HM-028 |
 | DCGC-PMC2661063 | dynamic compressive gammachirp paper. https://pmc.ncbi.nlm.nih.gov/articles/PMC2661063 | fetched | HM-041 |
 | ARXIV-1705.10805 | auditory-filter excitation patterns preprint. https://arxiv.org/pdf/1705.10805 | fetched | HM-043 |
@@ -472,7 +472,7 @@ Opened by the verification agent of the stage; the other sources it re-read are 
 
 | Key | Source | Mode | Used for |
 |---|---|---|---|
-| AARONSON2014 | Aaronson, N. L., Hartmann, W. M.: "Testing, correcting, and extending the Woodworth model for interaural time difference", J. Acoust. Soc. Am. 135(2), 817–823, 2014. https://web.pa.msu.edu/acoustics/woodworth.pdf | fetched (through the summarising tool, by the verification agent on 2026-12-23) | SP-011, SP-019 |
+| AARONSON2014 | Aaronson, N. L., Hartmann, W. M.: "Testing, correcting, and extending the Woodworth model for interaural time difference", J. Acoust. Soc. Am. 135(2), 817–823, 2014. https://web.pa.msu.edu/acoustics/woodworth.pdf | fetched (through the summarising tool, by the verification agent on 2026-12-23) | SP-010, SP-011, SP-019 |
 
 ## Follow-up of the open check points of run 3, stage 3 (2026-12-23)
 
@@ -709,3 +709,7 @@ The agents' full reports with every clause and verdict are kept in the private p
 | COCHAMP-REVIEW | Review of the cochlear amplifier, the outer hair cells and prestin, a file on the site of a university hospital (its file name suggests P. Dallos as an author; authors and title not returned). https://www.uclahealth.org/sites/default/files/documents/CochAmp_OHC_Prestin_Dallos.pdf | fetched | NE-003 |
 | CUNY-HAIRCELLS | City University of New York, open textbook on sensation and perception: chapter "Inner and outer hair cells". https://pressbooks.cuny.edu/sensationandperception/chapter/inner-and-outer-hair-cells/ | fetched | NE-003 |
 | RS-PREPRINT-528 | Ravikumar, Sathyanarayanan: preprint on Research Square, 2025, on sound meditation with recordings at 528 Hz (not peer reviewed; title not returned; read by a research agent as context, 2026-12-24). https://assets-eu.researchsquare.com/files/rs-7554543/v1/bdba7a51-bbeb-444d-8e1c-9633a18af010.pdf | fetched | NE-053 |
+| METRICGATE-ERB | MetricGate, documentation page on the equivalent rectangular bandwidth with worked values (a calculator site; a weak source). https://metricgate.com/docs/erb-equivalent-rectangular-bandwidth/ | fetched | HM-020, HM-021 |
+| SFU-HANDBOOK-E | Simon Fraser University, Handbook for Acoustic Ecology, Appendix E (table of the critical bands). https://www.sfu.ca/sonic-studio-webdav/cmns/Handbook5/handbook/Appendix_E.htmL | fetched | HM-023 |
+| JOS-BARK | J. O. Smith, "Bark Frequency Scale" (CCRMA, Stanford). https://ccrma.stanford.edu/~jos/bbt/Bark_Frequency_Scale.html | fetched | HM-023 |
+| ESP-PIKKU9 | Elliott Sound Products, article with a worked example of a small sealed box. https://www.sound-au.com/articles/pikku9.htm | fetched | DP-SPK-032 |

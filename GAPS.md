@@ -23,6 +23,7 @@ A session that works on our code must read that list there; sections 2–9 below
 - Moore's handbook chapter (MOORE-HB) and his textbook (MOORE-INTRO6, first 100 000 characters of a course copy) were read through a summarising fetch; re-read the page before a threshold becomes a test value.
 - Run 3, stage 1: the agents read their sources through a text-extraction tool that drops or garbles formulas and tables. Seen only in an equivalent form, in garbled form or as worked examples: the small-signal formulas of DP-SPK-001, the state equations of DP-SPK-024, the hysteresis equation of DP-XFMR-003, the resonator formula of DP-ROOM-005, the EBU part of DP-ROOM-021, the level tables behind DP-TAPE-004.
 - Seeing and hearing, brain rhythms (collected 2026-12-23): every row of `data/crossmodal_catalogue.csv` and every entry that cites it was read by research agents through the summarising tool, long pages only in their first part. The entries first graded A after one reading were read a second time on 2026-12-24 (section 21). Read once and graded A now: CM-065 and CM-068; the theses behind CM-063 and CM-064 were read in parts. Figures that came from garbled tables: the six percentages behind CM-061 (they fit multiples of 1/13, which the check script tests) and the times behind CM-060 (no unit in the paper).
+- Run 3, stage 4: the test signals and expected readings of EBU Tech 3341 and 3342 (HM-084, HM-085, AU-101), the table values behind the checks of HM-090 and the sample table of ISO 9613-1 (DP-AIR-010) were read through the summarising tool; compare them with the documents before a test of a product relies on them.
 
 ## 3. Grade C numbers that a SPEC or a test would lean on (verify first, highest value first)
 
@@ -729,3 +730,32 @@ reads; every page through the summarising tool, each source read once). 31 new e
   identifiers of the publishers and two open copies); they stand in the column `note` of the rows, not opened.
 - **Slips, as the agents reported them:** one followed a redirect to another host once and tried one address again after a redirect
   notice; the other proposed 18 lines where 8 to 15 were asked for and used a reporting tool beside the two web tools once.
+
+**Part A: formulas against printed values.** A research agent collected printed reference values from free sources (390 rows; kept in the
+private notes); a coding agent on a larger model wrote the checks, and the main session read the code. `tools/verify.py` now marks every
+comparison with a number that a source outside this repository prints as `[published]` (163 of its checks), and
+`tools/formula_checks.csv` says for each of the 80 functions of `tools/ppk.py` how it is checked: 38 against a printed value, 11 against
+an independent method, 4 only against another function of the file, 23 only against their own arithmetic, 4 not at all.
+- **New: programme loudness.** Integrated loudness with both gates, momentary and short-term loudness and loudness range, for signals
+  whose power is known in closed form; checked against the worked example of ITU-R BS.1770 and against the tests 1–6, 9 and 12 of EBU
+  Tech 3341 and 1–4 of EBU Tech 3342 (HM-080, HM-084, HM-085). These are steady sines without filter transients: they test the formula
+  and the gates, not a meter for real signals (the measurement on samples: part D).
+- **Agreed with printed values:** A and C weighting (ten values per curve, at the exact third-octave frequencies; at the nominal labels
+  the formula differs by up to 0.27 dB, HM-090) · air absorption (sample table of ISO 9613-1, DP-AIR-010) · the Slaney mel formula
+  (HM-028) · ERB and ERB-number (a calculator site, weak; HM-020, HM-021) · the Bark formulas against the table of 1961 (HM-024…026) ·
+  Greenwood (one worked example, HM-029) · the closed box (one worked example, DP-SPK-032) · the two ITD formulas (SP-010, SP-011).
+- **Did not agree, left out:** C weighting at 12.5 Hz and at 20 kHz misses the tolerance of 0.05 dB by 0.001 dB (printed −11.2, formula
+  −11.251); collected and unusable as a test: a variant of the mel formula, a filter-length example with another rule than AU-061,
+  parameters of the 2003 edition of ISO 226.
+- **Still without a printed value** (`tools/formula_checks.csv` has the list): the equal-loudness formula of HM-011 (the values of 2023
+  are behind a paywall; kind `none`), the threshold formula of HM-015, speed of sound, shock distance and Gol'dberg number, impedance at
+  resonance, the load imprint of an amplifier, the gain of a triode stage, the pentode equations, group delays of bell and Butterworth
+  filters, the filter-length rule of AU-061, the level step of HM-160, the ECMA band formulas.
+- **Weak among the published ones:** ERB (a site that evaluates the same formula), the operating points of preamp stages (within 9 %
+  and 15 %), the recomputed driver data (median only), the frequency step of HM-169 (wide ranges).
+- **New check of entry text against table rows** (`tools/check_text_tables.py`): for the three collected tables it lists the numbers
+  of an entry that stand in none of the rows naming it and compares the list with `tools/text_table_baseline.csv`. The baseline records
+  the state of 2026-12-24; it is not a claim that every listed number is right (96 lines, 179 numbers). It accepts 34 entries that rows name
+  without the entry citing the table. Differences between studies that it shows and that the entries already state: SP-112 (optimum velocity,
+  angles at high velocity), HM-160 and HM-161 (model against measured steps), IN-081 (ranges of the speaking voice against group means),
+  IN-083 (two figures for the register transition), HM-183 (gain and frequency of the ear-canal resonance).

@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part A: formulas against printed values
+
+State: 702 entries (A 145, B 407, P 5, E 79, L 4, C 23, X 39).
+
+### Added
+
+- `tools/ppk.py`: `k_weighted_sine_power`, `power_to_lkfs`, `window_powers`, `gated_loudness_lkfs`, `loudness_range_lu` (HM-080, HM-084, HM-085).
+- `tools/verify.py`: 75 checks, 73 of them against printed values; 90 existing checks marked as comparisons with printed values;
+  the inventory `tools/formula_checks.csv` (one row per function of `tools/ppk.py`) and its check.
+- `tools/check_text_tables.py` with `tools/text_table_baseline.csv`; it runs with the other checks (`CLAUDE.md` rule 6, the workflow).
+
+### Changed
+
+- One sentence on what was compared with what: HM-020, HM-021, HM-023, HM-025, HM-028, HM-029, HM-080, HM-084, HM-085, HM-090, SP-010, SP-011, DP-AIR-010, DP-SPK-032, AU-101, NE-022, IN-081.
+- `data/perception_catalogue.csv`: eleven rows name the entry that quotes them (HM-142, HM-182, IN-081, IN-083, SP-002).
+- `tools/lint.py` also scans `tools/*.csv`. `README.md`, `CLAUDE.md`, `INDEX.md`, the workflow: the new checks.
+
 ## 2026-12-24 — run 3, stage 4, part E: interfaces and further popular claims
 
 Two collections of research agents (`GAPS.md` section 22). State: 702 entries (A 145, B 407, P 5, E 79, L 4, C 23, X 39).

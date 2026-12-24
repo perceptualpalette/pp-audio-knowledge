@@ -34,7 +34,7 @@ to the few entries that matter. Do not read the whole repository.
 | `STANDARDS.md` | Every standard we rely on: current edition, status, date checked, free or paywalled |
 | `SOURCES.md` | Bibliography; only sources actually opened, with access date and access mode |
 | `GAPS.md` | Open gaps, contested items, standards that would have to be bought |
-| `tools/` | `ppk.py` (formulas), `generate_tables.py`, `verify.py` (numeric self-checks), `lint.py` (IDs, references, source keys and the source list, index coverage, known private patterns), `check_ledger.py` with `ledger/` (which imported value went into which entry) |
+| `tools/` | `ppk.py` (formulas), `generate_tables.py`, `verify.py` (numeric self-checks), `lint.py` (IDs, references, source keys and the source list, index coverage, known private patterns), `check_ledger.py` with `ledger/` (which imported value went into which entry), `formula_checks.csv` (how each formula of `ppk.py` is checked: against a number that a source prints, against an independent method, only against its own arithmetic, or not at all), `check_text_tables.py` with `text_table_baseline.csv` (the numbers of the entries against the rows of the collected tables they cite), `experiment_*.py` (own computations behind tables of `data/`; they need numpy) |
 | `LIESMICH.md` | German overview for the owner |
 
 ## Entry format
@@ -59,7 +59,7 @@ to the few entries that matter. Do not read the whole repository.
 The first tag grades the entry. A second tag inside an entry grades only the clause that follows it.
 A range such as `HM-020…030` means "every existing ID in that span".
 Numbers that follow by arithmetic from graded statements carry the grade of those statements and are checked in `tools/verify.py`
-(grade P numbers that need constants of our own code are checked privately).
+(grade P numbers that need constants of our own code are checked privately). A check proves only as much as its reference: `tools/formula_checks.csv` says for every function of `tools/ppk.py` whether it was compared with a number that a source outside this repository prints.
 
 - **Src** keys resolve in `SOURCES.md`.
 - A trailing **DSP:** remark is our own engineering advice derived from the fact. It is opinion (like grade E), not evidence.

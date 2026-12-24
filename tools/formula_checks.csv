@@ -1,0 +1,81 @@
+function,entries,check,reference,note
+erb_hz,HM-020,published,HM-020; METRICGATE-ERB,"weak source (calculator site that evaluates the same formula): guards the coding, not the model"
+erb_number,HM-021,published,HM-021; METRICGATE-ERB,"weak source (calculator site that evaluates the same formula): guards the coding, not the model"
+erb_number_to_hz,HM-021,consistency,,round trip through erb_number at 1 kHz
+bark_zwicker_terhardt,HM-024,published,HM-023 (band edges); HM-024 (24.58 Bark at 20 kHz); SFU-HANDBOOK-E; VOELK2015,
+cbw_zwicker_terhardt,HM-024,published,HM-023; SFU-HANDBOOK-E,160 Hz for the band centred at 1 kHz only (tolerance 5 Hz); the other expected numbers come from the formula
+bark_traunmueller,HM-025,published,HM-025; VOELK2015,largest deviations from the band-edge table as the source states them (0.05 and 0.73 Bark)
+bark_traunmueller_inv,HM-025,consistency,,round trip through bark_traunmueller at 1 kHz
+bark_voelk,HM-026,published,HM-023 (band edges); HM-026 (24.86 Bark at 20 kHz); SFU-HANDBOOK-E; VOELK2015,
+bark_voelk_inv,HM-026,consistency,,round trip through bark_voelk at 3 kHz
+cbw_voelk,HM-026,arithmetic,,factor 0.94 at 100 Hz: origin of the reference value not recorded
+mel_htk,HM-028,independent,definition of the scale: 1000 Hz = 1000 mel,one point only; no printed value of this variant was found
+mel_slaney,HM-028,published,HM-028; LIBROSA-MEL,printed outputs of the reference implementation
+greenwood_hz,HM-029,published,HM-029; WIKI-GREENWOOD,513 Hz at 10 mm of 35 mm; the values at apex and base come from the formula
+ecma_centre_hz,HM-030,arithmetic,,18.4 kHz for the last band: origin of the reference value not recorded
+ecma_bandwidth_hz,HM-030,arithmetic,,"checked at z = 0 only, where it returns its own constant"
+threshold_quiet_terhardt,HM-015,arithmetic,,minimum near 3.3 kHz and 3.4 dB at 1 kHz: origin of the reference value not recorded
+a_weighting_db,HM-090,published,HM-090; PYFAR,"table of IEC 61672-1 by way of an open-source library, at the exact third-octave frequencies"
+c_weighting_db,HM-090,published,HM-090; PYFAR,"table of IEC 61672-1 by way of an open-source library, at the exact third-octave frequencies"
+k_weighting_coeffs,HM-082,published,HM-081,48 kHz coefficients of BS.1770; other rates have no printed coefficients
+biquad_mag_db,HM-081 HM-082,published,HM-080,through k_weighting_db only
+k_weighting_db,HM-080 HM-082,published,HM-080,"0.691 dB at 997 Hz, which the constant of the loudness formula cancels"
+k_weighted_sine_power,HM-080 HM-081,published,"HM-080, HM-084; BS1770-5; T3341-V4",worked example of BS.1770 and the EBU tests; steady tones only
+power_to_lkfs,HM-080,published,"HM-080, HM-084; BS1770-5; T3341-V4",
+window_powers,HM-080 HM-084 HM-085,published,"HM-084, HM-085; T3341-V4; T3342-V4",tests 9 and 12 test the windows; the filter transients are left out
+gated_loudness_lkfs,HM-080,published,HM-084; T3341-V4,tests 1 to 6; tests 7 and 8 need the audio files of the EBU
+loudness_range_lu,HM-085,published,HM-085; T3342-V4,tests 1 to 4 (tolerance 1 LU); tests 5 and 6 need the audio files of the EBU
+iso226_spl,HM-011,none,,"the 2023 values are behind a paywall, and only parameters of 2003 were found, no printed levels"
+speed_of_sound,DP-AIR-001,arithmetic,,343.2 m/s at 20 C: origin of the reference value not recorded; the sources of the entry print 343
+air_absorption_db_per_m,DP-AIR-010,published,DP-AIR-010; ISO9613-1-SAMPLE,sample table of ISO 9613-1 and the octave-band table of ISO 9613-2
+shock_distance_m,DP-AIR-021,arithmetic,,no printed numerical example was found
+goldberg_number,DP-AIR-023,arithmetic,,no printed numerical example was found
+rh_of_max_absorption,DP-AIR-011,arithmetic,,computed figures of the entry; the absorption it searches is checked against printed tables
+ts_small_signal,DP-SPK-001,arithmetic,,"the labels quote a database (77 Hz, 0.80, 0.74), but the expected numbers are the recomputed ones (77.7, 0.81, 0.75)"
+impedance_peak_ohm,DP-SPK-002,arithmetic,,no printed worked example was found
+closed_box_fc,DP-SPK-032,published,DP-SPK-032; ESP-PIKKU9,one worked example of an article
+closed_box_qtc,DP-SPK-032,published,DP-SPK-032; ESP-PIKKU9,one worked example of an article
+vas_litres,DP-SPK-001,none,,"not checked by itself; enters driver_recomputed, whose pooled median does not show an error of one of the four quantities"
+driver_recomputed,DP-SPK-013,published,DP-SPK-013,each published driver set recomputed from its own other figures; only the median disagreement of all quantities is checked (0 to 1 %)
+driver_flags,DP-SPK-013,none,,"verify.py counts the flagged rows of the generated table, but does not call the function"
+amp_load_imprint_db,DP-SPK-030,arithmetic,,no printed example was found
+koren_triode_ia,DP-TUBE-002,published,DP-TUBE-016,"published set of 2001 for the 7025 at 250 V, -2 V against the data sheets (1.2 mA, amplification factor 100)"
+koren_pentode_ia,DP-TUBE-003,arithmetic,,"step-by-step evaluation of the same equation; the deviations from the data sheets are recorded, not required to be small"
+koren_screen_ig2,DP-TUBE-003,arithmetic,,"step-by-step evaluation of the same equation; the deviations from the data sheets are recorded, not required to be small"
+spice_number,DP-TUBE-002,independent,meaning of the suffixes K and P,"the suffixes MEG, M, U and N are not checked"
+model_parameters,DP-TUBE-016,independent,the values 4200 and 4500 of KG2 in the table of published sets,also used by every check of koren_point
+koren_point,DP-TUBE-016,published,DP-TUBE-016,"plate current and amplification factor of a triode; transconductance, plate resistance and pentodes only by arithmetic"
+tube_family,DP-TUBE-016,none,,"a table of names, not a formula; not called by verify.py"
+triode_stage_gain,DP-TUBE-006 DP-AMP-042,arithmetic,,no comparison with a printed gain of an unloaded stage
+rc_hz,DP-AMP-042 DP-AMP-044,arithmetic,,
+kaiser_group_delay_s,AU-061 DP-AMP-021,arithmetic,,the only printed example found uses another length formula
+network_db,DP-AMP-043 DP-AMP-061,independent,limit at very high frequency: the treble capacitor passes the source to the output (0 dB),the limit alone is independent; the levels in the audio band are arithmetic
+tone_stack_parts,DP-AMP-061 DP-AMP-062 DP-AMP-067,independent,"the same limit, for one topology",the other topologies are arithmetic or appear in the generated table only
+tone_stack_db,DP-AMP-043 DP-AMP-061 DP-AMP-064 DP-AMP-067,independent,"the same limit, for one topology",no printed curve was compared
+triode_operating_point,DP-AMP-055 DP-AMP-056,published,DP-AMP-056,"voltages printed on the drawings of amplifier makers; coarse (9 % plate, 15 % cathode, one cold stage left out) and by way of the generated table"
+analog_group_delay_s,AU-043,independent,closed forms of a second-order all-pass: 2Q/(pi f0) at f0 and 2/(w0 Q) towards 0 Hz,
+second_order_roots,AU-043,independent,the same closed forms,complex roots only; real roots (damping of 2 and more) are not checked
+allpass2_group_delay_s,AU-043 AU-044,independent,closed forms 2Q/(pi f0) at f0 and 2/(w0 Q) towards 0 Hz,
+bell_group_delay_s,AU-043,arithmetic,,no printed value was found
+butterworth_highpass_group_delay_s,AU-043,arithmetic,,no printed value was found
+peak_on_log_grid,AU-043,arithmetic,,search helper; the exact peak of the all-pass (0.69 ms) comes from the same search
+itd_woodworth,SP-010,published,SP-010; AARONSON2014,654 us at 90 deg; also against the exact sphere at high frequency
+itd_low_frequency,SP-011,published,SP-011; AARONSON2014,largest error of 16 us at 500 Hz (approximate); also against the exact sphere at 50 Hz
+itd_slope_per_degree,SP-114,arithmetic,,the derivative is not compared with a finite difference
+itd_lf_slope_per_degree,SP-114,consistency,,finite difference of itd_low_frequency at 30 deg
+head_shadow_filter,SP-013,independent,"limits at 0 Hz and at high frequency (gain 1, +6 dB, -20 dB)",
+sphere_terms,SP-019,published,SP-019; AARONSON2014,through sphere_interaural; distant source only
+sphere_pressure,SP-019,published,SP-019; AARONSON2014,"through sphere_interaural; distant source only, phase only; the level has the limits 0 and 6 dB"
+sphere_interaural,SP-019,published,SP-019; AARONSON2014,phase for a distant source; level differences of near sources are arithmetic
+pa_to_db,HH-005,published,HH-005,three peak conversions in the footnotes of the directive
+dose_percent,HH-005,published,HH-005,88 dB(A) for 4 h; the exchange rate of 5 dB is checked through permitted_hours only
+permitted_hours,HH-005,published,HH-005,
+sound_exposure_pa2h,HH-006,published,HH-006,
+ebu_listening_level,LP-004,published,LP-004,two channels; the value for five channels is arithmetic
+frequency_dl_hz,HM-169,published,HM-169,"literature ranges quoted in a thesis at four frequencies, wide; the paper of the model prints no worked example"
+level_dl_db_jesteadt,HM-160,arithmetic,,"the source prints the fit, no level steps"
+square_wave_peak_after_highpass,AU-124,independent,sample-by-sample simulation of the filter; limit of 6.02 dB,
+linkwitz_riley_edge,GD-028,published,GD-028,figures of a maker's note; also against the filter built from its poles
+power_law_delay_ms,NE-010,arithmetic,,the table values it is compared with were computed with the same formula
+note_hz,NE-010 IN-020 IN-040 NE-055,published,"IN-020, IN-040",note frequencies printed by the sources
+eeg_band,NE-020 NE-055,arithmetic,,the expected names follow from the limits written into the function; the limits are those of the glossary (NE-020)

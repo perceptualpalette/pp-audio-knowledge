@@ -13,7 +13,9 @@ format and the evidence grades. These rules apply to any session that **edits** 
 5. **Write in your own words.** Formulas and constants are facts; prose from papers and standards is not to be copied.
    Do not reproduce tables from paywalled standards; state where the table lives and what it contains.
 6. **Tables are generated.** Change `tools/generate_tables.py`, run it, commit script and output together.
-   Run `python3 tools/verify.py`, `python3 tools/lint.py` and `python3 tools/check_ledger.py` before every commit; all must pass.
+   Run `python3 tools/verify.py`, `python3 tools/lint.py`, `python3 tools/check_ledger.py` and `python3 tools/check_text_tables.py` before every commit;
+   all must pass. The last one compares the numbers of entries with the table rows they cite; after a reviewed change of such an entry or row, record
+   the new state with `--write-baseline`. A new function in `tools/ppk.py` needs a row in `tools/formula_checks.csv`.
    A GitHub Action (`.github/workflows/checks.yml`) repeats them on every push; a red run means: fix it before anything else.
 7. **Contested stays contested.** If sources disagree, record both and grade X; put the disagreement in `GAPS.md`.
 8. **Ask before pushing.** The user's working rules apply: show the plan once, get one OK, then do it and verify.

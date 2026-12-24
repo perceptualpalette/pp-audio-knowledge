@@ -109,6 +109,64 @@ def k_weighting_db(f, fs=48000.0):
     s1, s2 = k_weighting_coeffs(fs)
     return biquad_mag_db(*s1, f, fs) + biquad_mag_db(*s2, f, fs)
 
+LOUDNESS_OFFSET_DB = -0.691         # HM-080: constant of the loudness formula of BS.1770
+SURROUND_WEIGHT = 1.41              # HM-080: channel weight of Ls and Rs; L, R and C have 1.0, the LFE channel is left out
+
+def k_weighted_sine_power(peak_dbfs, weights=(1.0, 1.0), f_hz=1000.0, fs=48000.0):   # HM-080, HM-081
+    """Sum over the channels of weight * mean square after K-weighting, for one sine tone played in every channel (steady state).
+    peak_dbfs: peak level of the sine re full scale, one number for all channels or one number per channel."""
+    peaks = [peak_dbfs] * len(weights) if isinstance(peak_dbfs, (int, float)) else list(peak_dbfs)
+    if len(peaks) != len(weights):
+        raise ValueError("one peak level per channel is needed")
+    gain_db = k_weighting_db(f_hz, fs)
+    return sum(w * 0.5 * 10.0 ** ((p + gain_db) / 10.0) for w, p in zip(weights, peaks))   # 0.5 = mean square of a sine of peak 1
+
+def power_to_lkfs(power):           # HM-080: loudness of a K-weighted, channel-weighted mean power
+    return LOUDNESS_OFFSET_DB + 10.0 * math.log10(power) if power > 0.0 else -math.inf
+
+def window_powers(sections, window_s=0.4, step_s=0.1):   # HM-080 (400 ms blocks, 75 % overlap), HM-084, HM-085 (3 s windows)
+    """Mean power of every complete rectangular window of a signal whose power is constant inside each section.
+    sections: [(duration_s, power), ...]. Only windows that lie completely inside the signal are returned.
+    The switching transients of the K-weighting filter at the section borders are left out: the power is taken to jump."""
+    starts, energies = [0.0], [0.0]                    # start time of each section and energy (power * time) before it
+    for duration, power in sections:
+        starts.append(starts[-1] + duration)
+        energies.append(energies[-1] + duration * power)
+
+    def energy_until(t):
+        for i, (duration, power) in enumerate(sections):
+            if t <= starts[i + 1]:
+                return energies[i] + (t - starts[i]) * power
+        return energies[-1]
+
+    count = math.floor((starts[-1] - window_s) / step_s + 1e-9) + 1        # 1e-9: 20 s is not to lose its last window by rounding
+    return [max(energy_until(k * step_s + window_s) - energy_until(k * step_s), 0.0) / window_s for k in range(max(count, 0))]
+
+def gated_loudness_lkfs(block_powers, absolute_gate=-70.0, relative_gate_lu=-10.0):   # HM-080: integrated loudness
+    """Loudness of the mean power of the blocks above both gates. The relative gate lies relative_gate_lu below the loudness of the
+    blocks above the absolute gate. Minus infinity if no block passes."""
+    loud = [p for p in block_powers if power_to_lkfs(p) > absolute_gate]
+    if not loud:
+        return -math.inf
+    gate = max(power_to_lkfs(sum(loud) / len(loud)) + relative_gate_lu, absolute_gate)
+    kept = [p for p in loud if power_to_lkfs(p) > gate]
+    return power_to_lkfs(sum(kept) / len(kept))
+
+def loudness_range_lu(short_term_powers, absolute_gate=-70.0, relative_gate_lu=-20.0, low_pct=10.0, high_pct=95.0):   # HM-085
+    """Loudness range: difference of two percentiles of the short-term loudness after an absolute and a relative gate; values at a gate
+    are kept. Percentile p of n sorted values = value number round((n - 1) * p / 100 + 1), counted from 1, halves rounded up.
+    0 if no value passes the absolute gate."""
+    loud = [p for p in short_term_powers if power_to_lkfs(p) >= absolute_gate]
+    if not loud:
+        return 0.0
+    gate = power_to_lkfs(sum(loud) / len(loud)) + relative_gate_lu
+    levels = sorted(v for v in map(power_to_lkfs, loud) if v >= gate)
+
+    def percentile(pct):
+        return levels[math.floor((len(levels) - 1) * pct / 100.0 + 1.0 + 0.5) - 1]
+
+    return percentile(high_pct) - percentile(low_pct)
+
 def iso226_spl(af, lu, tf, ln, ar=0.300, tr=2.4):   # HM-011
     x = (4.0e-10) ** (ar - af) * (10.0 ** (ar * ln / 10.0) - 10.0 ** (ar * tr / 10.0)) + 10.0 ** (af * (tf + lu) / 10.0)
     return 10.0 / af * math.log10(x) - lu

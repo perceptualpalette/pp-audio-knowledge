@@ -4,6 +4,8 @@
 Each check names the entry it protects. A failing check means the entry or the formula in ppk.py is wrong.
 """
 import cmath
+import csv
+import inspect
 import math
 import os
 import sys
@@ -12,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ppk  # noqa: E402
 
 FAILS = []
+PUBLISHED = set()          # functions of ppk.py whose result was compared with a printed number, see published()
 
 
 def check(entry, what, got, want, tol):
@@ -21,7 +24,126 @@ def check(entry, what, got, want, tol):
         FAILS.append(entry)
 
 
+def published(function, entry, what, got, want, tol):
+    """Like check(), for a wanted number that a source outside this repository prints; records the function of ppk.py that it tests.
+    function: one name, or several separated by spaces if the number is the direct output of the whole chain, or "" if the figure is
+    worked out here without ppk.py. The kinds of checks per function are listed in formula_checks.csv, see check_inventory()."""
+    PUBLISHED.update(function.split())
+    check(entry, "[published] " + what, got, want, tol)
+
+
+def exact_midband_hz(nominal_hz):      # exact third-octave (base 10) frequency 1000 * 10^(n/10) that belongs to a nominal label
+    return 1000.0 * 10.0 ** (round(10.0 * math.log10(nominal_hz / 1000.0)) / 10.0)
+
+
+def published_checks():
+    """Formulas against numbers printed outside this repository (collected 2026-12-24, run 3, stage 4)."""
+    # HM-090: the table of IEC 61672-1 as an open-source library prints it (PYFAR); ten values per curve, a sample over the range. The table holds
+    # at the exact third-octave frequencies; at the nominal labels the formula differs by up to 0.27 dB (last line, 16 Hz)
+    for nominal, want in ((10, -70.4), (16, -56.7), (31.5, -39.4), (100, -19.1), (250, -8.6), (500, -3.2), (1000, 0.0), (2500, 1.3), (10000, -2.5), (20000, -9.3)):
+        published("a_weighting_db", "HM-090", f"A-weighting, third octave {nominal} Hz at its exact frequency (dB)", ppk.a_weighting_db(exact_midband_hz(nominal)), want, 0.05)
+    for nominal, want in ((10, -14.3), (16, -8.5), (31.5, -3.0), (63, -0.8), (125, -0.2), (1000, 0.0), (4000, -0.8), (8000, -3.0), (12500, -6.2), (16000, -8.5)):
+        published("c_weighting_db", "HM-090", f"C-weighting, third octave {nominal} Hz at its exact frequency (dB)", ppk.c_weighting_db(exact_midband_hz(nominal)), want, 0.05)
+    check("HM-090", "A-weighting at the nominal 16.0 Hz minus the printed -56.7 dB, which belongs to 15.85 Hz (dB)", ppk.a_weighting_db(16.0) + 56.7, 0.27, 0.01)
+
+    # DP-AIR-010: sample table of ISO 9613-1:1993, which is computed at the exact midband frequencies; dB/km, 101.325 kPa
+    for t_c, rh, nominal, want in ((15, 30, 100, 0.441), (15, 50, 250, 1.22), (15, 70, 500, 2.36), (15, 30, 1000, 5.45), (10, 70, 1000, 3.66), (15, 70, 2000, 8.75),
+                                   (15, 50, 4000, 36.2), (15, 30, 10000, 257.0)):
+        published("air_absorption_db_per_m", "DP-AIR-010", f"ISO 9613-1 sample table, {t_c} C / {rh} % / {nominal} Hz (dB/km)",
+                  1000.0 * ppk.air_absorption_db_per_m(exact_midband_hz(nominal), t_c, rh), want, 0.01 * want)
+
+    # HM-028: outputs printed in the documentation of librosa (default, not HTK)
+    for f, want in ((60, 0.9), (110, 1.65), (220, 3.3), (440, 6.6)):
+        published("mel_slaney", "HM-028", f"Slaney mel of {f} Hz, librosa documentation", ppk.mel_slaney(f), want, 0.0005)
+
+    def mel_slaney_inverse(mel):       # by bisection on the forward function
+        lo, hi = 0.0, 20000.0
+        for _ in range(60):
+            mid = (lo + hi) / 2.0
+            lo, hi = (mid, hi) if ppk.mel_slaney(mid) < mel else (lo, mid)
+        return (lo + hi) / 2.0
+    for band, want in ((3, 255.952), (8, 682.538), (12, 1024.856), (17, 1591.187), (22, 2470.470), (28, 4188.417), (34, 7101.009), (38, 10096.408)):
+        published("mel_slaney", "HM-028", f"band {band} of 40 bands equally spaced in Slaney mel from 0 to 11025 Hz, librosa documentation (Hz)",
+                  mel_slaney_inverse(band / 39.0 * ppk.mel_slaney(11025.0)), want, 0.0006)
+
+    # HM-020, HM-021: a calculator site that evaluates the same formulas: guards the coding, says nothing about hearing
+    for f, erb, cam in ((250, 51.68, 6.862), (1000, 132.64, 15.621), (4000, 456.46, 27.107)):
+        published("erb_hz", "HM-020", f"ERB at {f} Hz, calculator site, weak source (Hz)", ppk.erb_hz(f), erb, 0.0051)
+        published("erb_number", "HM-021", f"ERB number at {f} Hz, calculator site, weak source (Cam)", ppk.erb_number(f), cam, 0.00051)
+
+    # HM-025: deviations of Traunmueller's formula from the table of 1961 (HM-023) as VOELK2015 states them: up to 0.05 Bark between 200 Hz and
+    # 6.7 kHz, up to 0.73 Bark outside
+    deviation = {f: abs(ppk.bark_traunmueller(f) - i) for i, f in enumerate(ppk.BARK_EDGES)}
+    published("bark_traunmueller", "HM-025", "Traunmueller against the band edges between 200 Hz and 6.7 kHz, largest deviation (Bark)",
+              max(d for f, d in deviation.items() if 200 < f < 6700), 0.05, 0.01)
+    published("bark_traunmueller", "HM-025", "the same outside that range (Bark)", max(d for f, d in deviation.items() if not 200 < f < 6700), 0.73, 0.005)
+
+    published("greenwood_hz", "HM-029", "electrode 10 mm from the apex of a 35 mm cochlea (Hz)", ppk.greenwood_hz(10.0 / 35.0), 513.0, 0.5)
+    published("closed_box_qtc", "DP-SPK-032", "worked example: Qts 0.38, Vas 5 l in a 2 l box: Qtc", ppk.closed_box_qtc(0.38, 5.0, 2.0), 0.71, 0.005)
+    published("closed_box_fc", "DP-SPK-032", "worked example: fs 60 Hz, Vas 5 l in a 2 l box: fc (Hz)", ppk.closed_box_fc(60.0, 5.0, 2.0), 112.0, 0.5)
+    published("itd_woodworth", "SP-010", "largest ITD, at 90 deg, a = 87.5 mm, c = 344 m/s (us)", 1e6 * ppk.itd_woodworth(90.0, 0.0875, 344.0), 654.0, 0.5)
+    # SP-011: the same paper: at 500 Hz the low-frequency formula is too low against the exact sphere by about 16 us at most, near 30 deg
+    excess = {az: cmath.phase(ppk.sphere_interaural(500.0, az, 90.0, 0.0875, None, 344.0)) / (2 * math.pi * 500.0) - ppk.itd_low_frequency(az, 0.0875, 344.0)
+              for az in range(5, 91, 5)}
+    published("itd_low_frequency", "SP-011", "largest amount by which 3(a/c)sin is too low at 500 Hz (us)", 1e6 * max(excess.values()), 16.0, 1.0)
+
+    # HM-080, HM-084, HM-085: loudness. The levels are peak levels of a 1 kHz sine per channel, the signals stereo unless stated otherwise
+    published("k_weighted_sine_power power_to_lkfs", "HM-080", "997 Hz sine at 0 dB FS in one front channel, worked example of BS.1770 (LKFS)",
+              ppk.power_to_lkfs(ppk.k_weighted_sine_power(0.0, (1.0,), 997.0)), -3.01, 0.005)
+
+    def steps(*duration_and_level):    # sections of a stereo sine as input for window_powers
+        return [(duration, ppk.k_weighted_sine_power(level)) for duration, level in duration_and_level]
+    surround = [(20.0, ppk.k_weighted_sine_power((-28.0, -28.0, -24.0, -30.0, -30.0), (1.0, 1.0, 1.0, ppk.SURROUND_WEIGHT, ppk.SURROUND_WEIGHT)))]
+    integrated = "k_weighted_sine_power power_to_lkfs window_powers gated_loudness_lkfs"
+    for number, sections in ((1, steps((20, -23))), (2, steps((20, -33))), (3, steps((10, -36), (60, -23), (10, -36))),
+                             (4, steps((10, -72), (10, -36), (60, -23), (10, -36), (10, -72))), (5, steps((20, -26), (20.1, -20), (20, -26))), (6, surround)):
+        published(integrated, "HM-084", f"EBU Tech 3341 test {number}: integrated loudness (LUFS)", ppk.gated_loudness_lkfs(ppk.window_powers(sections)),
+                  -33.0 if number == 2 else -23.0, 0.1)
+    # tests 9 and 12: a pattern as long as the window (3 s, 0.4 s), so that the reading must not move once the first window is full
+    for number, name, sections, window_s in ((9, "short-term", steps((1.34, -20), (1.66, -30)) * 5, 3.0), (12, "momentary", steps((0.18, -20), (0.22, -30)) * 25, 0.4)):
+        readings = [ppk.power_to_lkfs(p) for p in ppk.window_powers(sections, window_s)]
+        for which, reading in (("lowest", min(readings)), ("highest", max(readings))):
+            published("k_weighted_sine_power power_to_lkfs window_powers", "HM-084", f"EBU Tech 3341 test {number}: {name} loudness, {which} reading (LUFS)", reading, -23.0, 0.1)
+    for number, levels, want in ((1, (-20, -30), 10), (2, (-20, -15), 5), (3, (-40, -20), 20), (4, (-50, -35, -20, -35, -50), 15)):
+        published("loudness_range_lu window_powers k_weighted_sine_power", "HM-085", f"EBU Tech 3342 test {number}: loudness range (LU)",
+                  ppk.loudness_range_lu(ppk.window_powers(steps(*((20, level) for level in levels)), 3.0)), want, 1.0)
+
+    # AU-101: true-peak tests 15 to 19 of EBU Tech 3341, tolerance +0.2/-0.4 dB; the narrower side is used here. A sine of amplitude a sampled at
+    # fs = N * f has the samples a * sin(p + 2 pi n / N). Counting the phase p from a zero crossing is our reading: what was read of the document
+    # does not state the convention. The largest sample is what a meter without oversampling shows.
+    for number, n_per_period, amplitude, phase_deg, want in ((15, 4, 0.50, 0.0, -6.0), (16, 4, 0.50, 45.0, -6.0), (17, 6, 0.50, 60.0, -6.0), (18, 8, 0.50, 67.5, -6.0), (19, 4, 1.41, 45.0, 3.0)):
+        sample_peak = max(abs(amplitude * math.sin(math.radians(phase_deg) + 2 * math.pi * n / n_per_period)) for n in range(n_per_period))
+        published("", "AU-101", f"EBU Tech 3341 test {number}: sine at fs/{n_per_period}, {phase_deg:g} deg, amplitude {amplitude:.2f}, true peak (dBTP); "
+                  f"the samples alone show {20 * math.log10(sample_peak):.2f}", 20 * math.log10(amplitude), want, 0.2)
+
+
+def check_inventory():
+    """formula_checks.csv names for every function of ppk.py how it is checked. Runs after all other checks, because it compares the rows of
+    kind 'published' with the functions that went through published()."""
+    kinds = ("published", "independent", "consistency", "arithmetic", "none")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "formula_checks.csv")
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    functions = {name for name, f in inspect.getmembers(ppk, inspect.isfunction) if f.__module__ == ppk.__name__ and not name.startswith("_")}
+    names = [r["function"] for r in rows]
+    listed = {r["function"] for r in rows if r["check"] == "published"}
+    problems = [f"function {n} has no row" for n in sorted(functions - set(names))]
+    problems += [f"row {n} names no function of ppk.py" for n in sorted(set(names) - functions)]
+    problems += [f"function {n} has more than one row" for n in sorted({n for n in names if names.count(n) > 1})]
+    problems += [f"{r['function']}: unknown kind '{r['check']}'" for r in rows if r["check"] not in kinds]
+    problems += [f"{n} is listed as published, but no check of it goes through published()" for n in sorted(listed - PUBLISHED)]
+    problems += [f"{n} goes through published(), but is not listed as published" for n in sorted(PUBLISHED - listed)]
+    print(f"formula_checks.csv: {len(rows)} functions: " + ", ".join(f"{k} {sum(1 for r in rows if r['check'] == k)}" for k in kinds))
+    for p in problems:
+        print("PROBLEM formula_checks.csv:", p)
+    if problems:
+        sys.exit(1)
+    print("inventory of the formula checks passed")
+
+
 def main():
+    published_checks()
+
     # --- HM: scales
     check("HM-020", "ERB at 1 kHz (Hz)", ppk.erb_hz(1000), 132.6, 0.05)
     check("HM-020", "ERB at 4 kHz (Hz)", ppk.erb_hz(4000), 456.5, 0.1)
@@ -30,14 +152,14 @@ def main():
     check("HM-021", "ERB number round trip 1 kHz", ppk.erb_number_to_hz(ppk.erb_number(1000)), 1000, 1e-6)
     worst_zt = max(abs(ppk.bark_zwicker_terhardt(f) - i) for i, f in enumerate(ppk.BARK_EDGES) if i > 0)
     worst_v = max(abs(ppk.bark_voelk(f) - i) for i, f in enumerate(ppk.BARK_EDGES) if i > 0)
-    check("HM-024", "Zwicker-Terhardt max error at table edges (Bark)", worst_zt, 0.0, 0.25)
-    check("HM-026", "Voelk max error at table edges (Bark)", worst_v, 0.0, 0.10)
-    check("HM-024", "Zwicker-Terhardt at 20 kHz", ppk.bark_zwicker_terhardt(20000), 24.58, 0.01)
-    check("HM-026", "Voelk at 20 kHz", ppk.bark_voelk(20000), 24.86, 0.01)
+    published("bark_zwicker_terhardt", "HM-024", "Zwicker-Terhardt max error at table edges (Bark)", worst_zt, 0.0, 0.25)
+    published("bark_voelk", "HM-026", "Voelk max error at table edges (Bark)", worst_v, 0.0, 0.10)
+    published("bark_zwicker_terhardt", "HM-024", "Zwicker-Terhardt at 20 kHz", ppk.bark_zwicker_terhardt(20000), 24.58, 0.01)
+    published("bark_voelk", "HM-026", "Voelk at 20 kHz", ppk.bark_voelk(20000), 24.86, 0.01)
     check("HM-026", "Voelk round trip 3 kHz", ppk.bark_voelk_inv(ppk.bark_voelk(3000)), 3000, 1e-6)
     check("HM-025", "Traunmueller round trip 1 kHz", ppk.bark_traunmueller_inv(ppk.bark_traunmueller(1000)), 1000, 1e-6)
     check("HM-025", "Traunmueller at 1 kHz (Bark)", ppk.bark_traunmueller(1000), 8.5, 0.1)
-    check("HM-024", "critical bandwidth at 1 kHz (Hz)", ppk.cbw_zwicker_terhardt(1000), 160, 5)
+    published("cbw_zwicker_terhardt", "HM-024", "critical bandwidth at 1 kHz (Hz)", ppk.cbw_zwicker_terhardt(1000), 160, 5)
     check("HM-026", "Voelk CBW factor at 100 Hz", ppk.cbw_voelk(100) / ppk.cbw_zwicker_terhardt(100), 0.94, 0.01)
     check("HM-028", "mel (HTK) at 1 kHz", ppk.mel_htk(1000), 1000, 0.1)
     check("HM-029", "Greenwood at apex (Hz)", ppk.greenwood_hz(0.0), 19.8, 0.1)
@@ -49,26 +171,26 @@ def main():
     check("HM-015", "threshold in quiet at 1 kHz (dB SPL)", ppk.threshold_quiet_terhardt(1000), 3.4, 0.3)
 
     # --- HM: weightings
-    check("HM-090", "A-weighting at 1 kHz (dB)", ppk.a_weighting_db(1000), 0.0, 0.01)
-    check("HM-090", "A-weighting at 100 Hz (dB)", ppk.a_weighting_db(100), -19.1, 0.1)
-    check("HM-090", "A-weighting at 10 kHz (dB)", ppk.a_weighting_db(10000), -2.5, 0.1)
-    check("HM-090", "C-weighting at 1 kHz (dB)", ppk.c_weighting_db(1000), 0.0, 0.01)
-    check("HM-090", "C-weighting at 31.5 Hz (dB)", ppk.c_weighting_db(31.5), -3.0, 0.1)
+    published("a_weighting_db", "HM-090", "A-weighting at 1 kHz (dB)", ppk.a_weighting_db(1000), 0.0, 0.01)
+    published("a_weighting_db", "HM-090", "A-weighting at 100 Hz (dB)", ppk.a_weighting_db(100), -19.1, 0.1)
+    published("a_weighting_db", "HM-090", "A-weighting at 10 kHz (dB)", ppk.a_weighting_db(10000), -2.5, 0.1)
+    published("c_weighting_db", "HM-090", "C-weighting at 1 kHz (dB)", ppk.c_weighting_db(1000), 0.0, 0.01)
+    published("c_weighting_db", "HM-090", "C-weighting at 31.5 Hz (dB)", ppk.c_weighting_db(31.5), -3.0, 0.1)
     s1, s2 = ppk.k_weighting_coeffs(48000.0)
     for name, got, want in (("stage1 b", s1[0], ppk.K48_STAGE1[0]), ("stage1 a", s1[1], ppk.K48_STAGE1[1]),
                             ("stage2 a", s2[1], ppk.K48_STAGE2[1])):
-        check("HM-082", f"K prototype reproduces BS.1770 48 kHz {name}", max(abs(g - w) for g, w in zip(got, want)), 0.0, 1e-9)
-    check("HM-080", "K-weighting gain at 997 Hz (dB)", ppk.k_weighting_db(997.0), 0.691, 0.002)
+        published("k_weighting_coeffs", "HM-082", f"K prototype reproduces BS.1770 48 kHz {name}", max(abs(g - w) for g, w in zip(got, want)), 0.0, 1e-9)
+    published("k_weighting_db biquad_mag_db", "HM-080", "K-weighting gain at 997 Hz (dB)", ppk.k_weighting_db(997.0), 0.691, 0.002)
     check("HM-082", "K-weighting at 96 kHz vs 48 kHz at 1 kHz (dB)", ppk.k_weighting_db(1000.0, 96000.0) - ppk.k_weighting_db(1000.0), 0.0, 0.03)
 
     # --- DP-AIR: ISO 9613-1 against the octave-band table of ISO 9613-2 (dB/km)
     check("DP-AIR-001", "speed of sound at 20 C (m/s)", ppk.speed_of_sound(20.0), 343.2, 0.1)
     table_10c_70 = {63: 0.1, 125: 0.4, 250: 1.0, 500: 1.9, 1000: 3.7, 2000: 9.7, 4000: 32.8, 8000: 117.0}
     for f, want in table_10c_70.items():
-        check("DP-AIR-010", f"absorption 10 C / 70 % at {f} Hz (dB/km)", 1000 * ppk.air_absorption_db_per_m(f, 10, 70), want, max(0.06, 0.02 * want))
+        published("air_absorption_db_per_m", "DP-AIR-010", f"absorption 10 C / 70 % at {f} Hz (dB/km)", 1000 * ppk.air_absorption_db_per_m(f, 10, 70), want, max(0.06, 0.02 * want))
     table_20c_70 = {63: 0.1, 125: 0.3, 250: 1.1, 500: 2.8, 1000: 5.0, 2000: 9.0, 4000: 22.9, 8000: 76.6}
     for f, want in table_20c_70.items():
-        check("DP-AIR-010", f"absorption 20 C / 70 % at {f} Hz (dB/km)", 1000 * ppk.air_absorption_db_per_m(f, 20, 70), want, max(0.06, 0.02 * want))
+        published("air_absorption_db_per_m", "DP-AIR-010", f"absorption 20 C / 70 % at {f} Hz (dB/km)", 1000 * ppk.air_absorption_db_per_m(f, 20, 70), want, max(0.06, 0.02 * want))
 
     # --- DP: Fubini solution and tape equalisation corners
     def bessel_j(n, x):
@@ -117,7 +239,7 @@ def main():
     check("HM-027", "ERB at 400 Hz (% of f)", 100 * ppk.erb_hz(400) / 400, 17.0, 0.05)
     check("HM-027", "critical bandwidth at 400 Hz (Hz)", ppk.cbw_zwicker_terhardt(400), 111, 0.5)
     check("HM-091", "A-weighting at 50 Hz (dB)", ppk.a_weighting_db(50), -30.3, 0.05)
-    check("HM-091", "C-weighting at 8 kHz (dB)", ppk.c_weighting_db(8000), -3.0, 0.06)
+    published("c_weighting_db", "HM-091", "C-weighting at 8 kHz (dB)", ppk.c_weighting_db(8000), -3.0, 0.06)
     check("HM-091", "A under-weights 50 Hz against the 80-phon contour of HM-017 (+22 dB) by (dB)", -ppk.a_weighting_db(50) - 22, 8.3, 0.05)
     check("HM-091", "A under-weights 100 Hz against the 80-phon contour of HM-017 (+13 dB) by (dB)", -ppk.a_weighting_db(100) - 13, 6.1, 0.05)
     check("HM-105", "CD bit rate over 192 kbit/s", 1411.2 / 192, 7.35, 0.01)
@@ -148,18 +270,18 @@ def main():
     # Independent reference values (published figures): the three peak conversions (directive footnotes), 88 dB(A)/4 h and
     # 100 dB(A)/15 min (NIOSH table), the OSHA 2 h example, 1.6 and 0.51 Pa2h (WHO-ITU), 82 dB(A) (EBU), 17.8 kHz (band edge).
     # The other checks only guard the arithmetic that the entries print.
-    check("HH-005", "200 Pa peak re 20 uPa (dB), directive footnote 140", ppk.pa_to_db(200), 140.0, 0.05)
-    check("HH-005", "140 Pa peak (dB), directive footnote 137", ppk.pa_to_db(140), 137.0, 0.15)
-    check("HH-005", "112 Pa peak (dB), directive footnote 135", ppk.pa_to_db(112), 135.0, 0.05)
-    check("HH-005", "dose of 88 dB(A) for 4 h, 3 dB rule (%)", ppk.dose_percent(88, 4), 100.0, 0.5)
+    published("pa_to_db", "HH-005", "200 Pa peak re 20 uPa (dB), directive footnote 140", ppk.pa_to_db(200), 140.0, 0.05)
+    published("pa_to_db", "HH-005", "140 Pa peak (dB), directive footnote 137", ppk.pa_to_db(140), 137.0, 0.15)
+    published("pa_to_db", "HH-005", "112 Pa peak (dB), directive footnote 135", ppk.pa_to_db(112), 135.0, 0.05)
+    published("dose_percent", "HH-005", "dose of 88 dB(A) for 4 h, 3 dB rule (%)", ppk.dose_percent(88, 4), 100.0, 0.5)
     check("HH-005", "dose of 85 dB(A) for 10 h (%)", ppk.dose_percent(85, 10), 125.0, 0.01)
     check("HH-005", "dose of 79 dB(A) for 8 h (%)", ppk.dose_percent(79, 8), 25.0, 0.2)
     check("HH-005", "dose of 79 dB(A) for 10 h (%)", ppk.dose_percent(79, 10), 31.0, 0.5)
-    check("HH-005", "time to 100% at 100 dB(A), 3 dB rule (min)", 60 * ppk.permitted_hours(100), 15.0, 0.3)
-    check("HH-005", "OSHA 5 dB rule: hours at 100 dB(A), published example 2 h", ppk.permitted_hours(100, criterion=90, exchange=5), 2.0, 1e-9)
-    check("HH-006", "80 dB(A) for 40 h (Pa2h), WHO-ITU figure 1.6", ppk.sound_exposure_pa2h(80, 40), 1.6, 0.001)
-    check("HH-006", "75 dB(A) for 40 h (Pa2h), WHO-ITU figure 0.51", ppk.sound_exposure_pa2h(75, 40), 0.51, 0.005)
-    check("LP-004", "EBU listening level, 2 channels (dB(A)), published 82", ppk.ebu_listening_level(2), 82.0, 0.02)
+    published("permitted_hours", "HH-005", "time to 100% at 100 dB(A), 3 dB rule (min)", 60 * ppk.permitted_hours(100), 15.0, 0.3)
+    published("permitted_hours", "HH-005", "OSHA 5 dB rule: hours at 100 dB(A), published example 2 h", ppk.permitted_hours(100, criterion=90, exchange=5), 2.0, 1e-9)
+    published("sound_exposure_pa2h", "HH-006", "80 dB(A) for 40 h (Pa2h), WHO-ITU figure 1.6", ppk.sound_exposure_pa2h(80, 40), 1.6, 0.001)
+    published("sound_exposure_pa2h", "HH-006", "75 dB(A) for 40 h (Pa2h), WHO-ITU figure 0.51", ppk.sound_exposure_pa2h(75, 40), 0.51, 0.005)
+    published("ebu_listening_level", "LP-004", "EBU listening level, 2 channels (dB(A)), published 82", ppk.ebu_listening_level(2), 82.0, 0.02)
     check("LP-004", "EBU listening level, 5 channels (dB(A))", ppk.ebu_listening_level(5), 78.0, 0.02)
     check("LP-046", "8 dB as an energy ratio", 10 ** 0.8, 6.3, 0.02)
     check("LP-046", "8 dB under the 5 dB rule (ratio of permitted time)", 2 ** (8 / 5), 3.0, 0.05)
@@ -188,7 +310,7 @@ def main():
     check("DP-TUBE-011", "its time constant with 16 uF (ms)", 590 * 16e-6 * 1e3, 10, 1)
     check("DP-XFMR-004", "bass corner, 10 H with 610 ohm (Hz)", 610 / (2 * math.pi * 10), 10, 0.5)
     check("DP-XFMR-004", "leakage corner, 20 mH with 6.6 k (kHz)", 6600 / (2 * math.pi * 0.020) / 1e3, 52.5, 0.1)
-    check("DP-TAPE-021", "spacing loss, 100 uin at 0.5 mil wavelength (dB), published 10.92", 54.6 * 2.54 / 12.7, 10.92, 0.01)
+    published("", "DP-TAPE-021", "spacing loss, 100 uin at 0.5 mil wavelength (dB), published 10.92", 54.6 * 2.54 / 12.7, 10.92, 0.01)
     check("DP-TAPE-021", "20 log10 of exp(2 pi) (dB per wavelength of spacing)", 20 * math.log10(math.exp(2 * math.pi)), 54.6, 0.05)
     check("DP-TAPE-031", "print-through peak for 50 um layer distance at 15 ips (kHz)", 381.0 / (2 * math.pi * 0.050) / 1e3, 1.2, 0.02)
     check("DP-TAPE-032", "16-track against 24-track width, 70 vs 37 mil (dB)", 10 * math.log10(70 / 37), 2.8, 0.05)
@@ -249,7 +371,7 @@ def main():
     check("DP-SPK-013", "rows with a complete small-signal set", sum(1 for d in drv if all(d[k] for k in keys)), 144, 0)
     check("DP-SPK-013", "rows flagged as inconsistent", sum(1 for d in der if d["flag"]), 7, 0)
     devs = [abs(v) for d in drv for v in ppk.driver_recomputed(d)[1].values()]
-    check("DP-SPK-013", "median disagreement inside the published sets (%)", 100 * statistics.median(devs), 0.5, 0.5)
+    published("driver_recomputed", "DP-SPK-013", "median disagreement inside the published sets (%)", 100 * statistics.median(devs), 0.5, 0.5)
     matched = 0
     for srow in small:
         brand, model = srow["model"].split(" ", 1)
@@ -405,8 +527,8 @@ def main():
     k96 = ppk.koren_point(ppk.model_parameters("MU=100;EX=1.4;KG1=1060;KP=600;KVB=300"), 250.0, -2.0)
     check("DP-TUBE-016", "Koren 1996 12AX7 set at 250 V, -2 V (mA); the sheets print 1.2", k96["ia_ma"], 0.95, 0.005)
     k7025 = ppk.koren_point(ppk.model_parameters("MU=103.44;EX=1.245;KG1=1515.4;KP=903.23;KVB=99.2;VCT=0.50"), 250.0, -2.0)
-    check("DP-TUBE-016", "Koren 2001 7025 set at 250 V, -2 V (mA); the sheets print 1.2", k7025["ia_ma"], 1.2, 0.01)
-    check("DP-TUBE-016", "its amplification factor there; the sheets print 100", k7025["mu"], 100, 3)
+    published("koren_point koren_triode_ia", "DP-TUBE-016", "Koren 2001 7025 set at 250 V, -2 V (mA); the sheets print 1.2", k7025["ia_ma"], 1.2, 0.01)
+    published("koren_point koren_triode_ia", "DP-TUBE-016", "its amplification factor there; the sheets print 100", k7025["mu"], 100, 3)
     # DP-TUBE-016: the twelve circuits with worked-out voltages, solved with the model's own currents (the recipes of the table; a damped fixed
     # point: the voltages follow from the currents through the printed resistors, the currents from the model at these voltages)
     import generate_tables as recipes
@@ -485,9 +607,14 @@ def main():
     check("DP-AMP-077", "SVT load plate to plate (ohm)", (2 * 372 / 34.6) ** 2 * 4, 1850, 5)
     # external reference: voltages printed by the makers against the tube models
     for r in table("amp_stage_check.csv"):
-        check("DP-AMP-056", f"{r['stage']}: plate voltage against the drawing (%)", float(r["plate_dev_pct"]), 0, 9)
+        published("triode_operating_point", "DP-AMP-056", f"{r['stage']}: plate voltage against the drawing (%)", float(r["plate_dev_pct"]), 0, 9)
         if "cold" not in r["stage"]:
-            check("DP-AMP-056", f"{r['stage']}: cathode voltage against the drawing (%)", float(r["cathode_dev_pct"]), 0, 15)
+            published("triode_operating_point", "DP-AMP-056", f"{r['stage']}: cathode voltage against the drawing (%)", float(r["cathode_dev_pct"]), 0, 15)
+    worst = 0.0                                   # the table above is generated: the function itself must still give its voltages
+    for r, printed in zip(table("amp_stage_check.csv"), table("amp_stage_voltages.csv")):
+        point = ppk.triode_operating_point(*recipes.preamp_set(printed["tube"]), *(float(printed[k]) for k in ("supply_v", "ra_ohm", "rk_ohm", "triodes_on_rk")))
+        worst = max(worst, abs(point["plate_v"] - float(r["plate_v_computed"])) / 0.5, abs(point["cathode_v"] - float(r["cathode_v_computed"])) / 0.005)
+    check("DP-AMP-056", "computed voltages of that table worked out again, largest difference (half steps of the last digit)", worst, 0.0, 1.001)
     blocks = {n: {r["id"] for r in table(f"amp_{n}.csv")} for n in ("tone_stacks", "phase_inverters", "power_stages")}
     dangling = [i for r in table("amp_recipes.csv") for n, c in (("tone_stacks", "tone_stack_id"), ("phase_inverters", "phase_inverter_id"), ("power_stages", "power_stage_id"))
                 for i in r[c].split(" or ") if i and i not in blocks[n]]
@@ -558,7 +685,7 @@ def main():
     quoted = [d for d in cat if d["quantity"] == "frequency_jnd" and d["source_author_year"] == "Powner 2014" and d["tier"] == "secondary" and d["unit"] == "Hz"]
     check("HM-169", "literature ranges quoted in a thesis (0.5, 1, 2 and 4 kHz at 40 dB SL)", len(quoted), 4, 0)
     missed = [d for d in quoted if not 0.95 * float(d["value_low"]) <= ppk.frequency_dl_hz(float(d["frequency_hz"]), 500, 40) <= 1.05 * float(d["value_high"])]
-    check("HM-169", "of these, ranges the model misses at 500 ms by more than 5 %", len(missed), 0, 0)
+    published("frequency_dl_hz", "HM-169", "of these, ranges the model misses at 500 ms by more than 5 %", len(missed), 0, 0)
     for sl, dur, want in ((20, 100, 0.38), (80, 500, 0.19), (10, 100, 0.60)):
         check("HM-161", f"frequency DL at 1 kHz, {dur} ms, {sl} dB SL (% of the frequency)", ppk.frequency_dl_hz(1000, dur, sl) / 10, want, 0.005)
     check("HM-161", "frequency DL at 1 kHz, 10 ms, 40 dB SL (%)", ppk.frequency_dl_hz(1000, 10, 40) / 10, 1.44, 0.005)
@@ -636,8 +763,8 @@ def main():
     check("AU-049", "a sixth of the period at 100 Hz (ms)", 1000 / 100 / 6, 1.67, 0.005)
     for order, lo, hi, octaves in ((4, 591, 1691, 1.52), (8, 769, 1301, 0.76)):
         x = ppk.linkwitz_riley_edge(order, 1.0)
-        check("GD-028", f"Linkwitz-Riley order {order} at 1 kHz: low-pass branch 1 dB down (Hz)", 1000 * x, lo, 1.0)
-        check("GD-028", f"order {order}: high-pass branch 1 dB down (Hz)", 1000 / x, hi, 1.5)
+        published("linkwitz_riley_edge", "GD-028", f"Linkwitz-Riley order {order} at 1 kHz: low-pass branch 1 dB down (Hz)", 1000 * x, lo, 1.0)
+        published("linkwitz_riley_edge", "GD-028", f"order {order}: high-pass branch 1 dB down (Hz)", 1000 / x, hi, 1.5)
         check("GD-028", f"order {order}: width between the two points (octaves)", 2 * math.log2(1 / x), octaves, 0.005)
 
     # --- run 3, stage 3, part 3: the exact sphere (SP-019) and two own evaluations (SP-036, SP-075)
@@ -667,7 +794,7 @@ def main():
             phase = cmath.phase(ppk.sphere_interaural(f, az, 90.0, 0.0875, None, 344.0))
             phase += two_pi * round((two_pi * f * wood - phase) / two_pi)
             worst = max(worst, 1e6 * (phase / (two_pi * f) - wood))
-        check("SP-019", f"largest excess over Woodworth at {f:.0f} Hz against the printed figure (us)", worst, printed, tolerance)
+        published("sphere_interaural sphere_pressure sphere_terms", "SP-019", f"largest excess over Woodworth at {f:.0f} Hz against the printed figure (us)", worst, printed, tolerance)
 
     def sphere_ild(radii, az, f=62.4, ear=100.0):    # level difference of the two ears, source at the given number of radii
         return 20 * math.log10(abs(ppk.sphere_interaural(f, az, ear, a_head, radii * a_head)))
@@ -994,10 +1121,10 @@ def main():
 
     j01, j11, j21, j02 = bessel_zero(0, 2.0, 3.0), bessel_zero(1, 3.0, 4.5), bessel_zero(2, 4.5, 5.4), bessel_zero(0, 5.0, 6.0)
     for name, got, want in (("(1,1)", j11 / j01, 1.593), ("(2,1)", j21 / j01, 2.135), ("(0,2)", j02 / j01, 2.295)):
-        check("IN-060", f"membrane mode {name} over (0,1), from the zeros of the Bessel functions, against the ratio printed by the source", got, want, 0.0006)
+        published("", "IN-060", f"membrane mode {name} over (0,1), from the zeros of the Bessel functions, against the ratio printed by the source", got, want, 0.0006)
     check("IN-060", "constant of the fundamental: first zero of J0 over pi", j01 / math.pi, 0.766, 0.0006)
     for name, want in (("E1", 41.20), ("E2", 82.41), ("A2", 110.0), ("G3", 196.0), ("D4", 293.7), ("E5", 659.3)):
-        check("IN-040" if name[1] in "12" else "IN-020", f"{name} in equal temperament against the figure printed by the source (Hz)", ppk.note_hz(name), want, 0.05)
+        published("note_hz", "IN-040" if name[1] in "12" else "IN-020", f"{name} in equal temperament against the figure printed by the source (Hz)", ppk.note_hz(name), want, 0.05)
     check("GD-006", "highest alias-free frequency for a spacing of 2 cm, worst case (kHz)", 343.0 / (2 * 0.02) / 1e3, 8.6, 0.03)
     check("GD-006", "spacing for 20 kHz, worst case (cm)", 343.0 / (2 * 20000.0) * 100, 0.86, 0.005)
 
@@ -1072,3 +1199,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    check_inventory()
