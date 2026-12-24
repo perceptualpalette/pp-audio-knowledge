@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-24 — the baseline of the check of text against tables reviewed (decision of the owner)
+
+State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no entry changed.
+
+### Changed
+
+- `tools/text_table_baseline.csv`: new column `review` with a mark for each of its 172 numbers and 34 lines
+  (2 open: NE-032, AU-080; `GAPS.md` section 22 has the counts and the open points).
+- `tools/check_text_tables.py` reads, keeps and prints the marks; a new number is written as `unreviewed`; an unknown mark is an error.
+  `CLAUDE.md` rule 6 and `LIESMICH.md` say so.
+
 ## 2026-12-24 — DP-COMP-023 shortened, the detector experiment writes a second table
 
 State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no ID and no grade changed.

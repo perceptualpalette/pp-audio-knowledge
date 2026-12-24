@@ -881,3 +881,21 @@ stood in no table; the experiment now writes them as `data/detector_release_in_p
 2238 characters (9 numbers left it, each stands in a column of the two tables). What left the texts besides numbers:
 lists that the tables hold (makes, tube types, flagged rows), second and third conditions of comparisons, and remarks on how an entry
 was corrected earlier (the changelog has them).
+
+**Review of the baseline of the check of text against tables (decision of the owner, 2026-12-24).** `tools/text_table_baseline.csv`
+has a column `review`. Each of the 172 numbers that an entry carries without a row behind it was read in its clause and
+has a mark: `rounded` 63 (a row holds the unrounded value), `other_source` 28 (the clause cites
+another source than the table), `label` 20 (a date, a year, an edition, a count of rows, part of a name), `derived`
+16 (follows from rows or by arithmetic that the entry states), `no_source` 14 (a clause that the entry
+itself grades C or L, or a remark after the sources), `unit` 12 (the value of a row in another unit or inside a text of the
+row), `condition` 7 (a condition or sample size of the study, read at the source but not carried by the row as a
+number), `advice` 6 (the DSP remark), two reasons at once 5, `open` 1. The 34 lines of
+entries that rows name without being cited by them are `related` (33): the rows compare themselves with the entry,
+which has its own sources; 1 is open. The check prints the marks and names the open ones; a number that appears later
+is recorded as `unreviewed` until it gets its mark. Open:
+- NE-032: the row gives 190 ms for the minimum of the beta power after a tone, the entry 190–200 ms.
+- AU-080: one row (a piano duo that could still play with a delay of 50–75 ms, quoted second-hand) lies above the 20–30 ms at which
+  the entry sees timing disturbed; the entry does not mention it.
+- Not read again: the notes in which rows of the catalogues compare themselves with an entry (about 40 say that they differ, about
+  80 that they agree). They were written when the rows were collected, and some describe a wording that the entry no longer has (one
+  row still says that SP-054 gives 10–15 dB, the entry now says 15–20 dB).

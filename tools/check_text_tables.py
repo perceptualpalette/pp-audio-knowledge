@@ -16,14 +16,28 @@ Compared with tools/text_table_baseline.csv, by kind of finding:
 
 The check fails when the present state differs from the baseline in any way, also when a finding has disappeared.
 
-The baseline is a RECORD OF THE STATE, not a claim that every listed number is right. Most listed numbers are harmless: they come from another
-source of the entry, are worked out from the rows (a ratio, another unit) or are rounded; others may be mistakes that nobody has reviewed yet.
-The check only notices that an entry or a row has changed so that they no longer fit together as before.
+The baseline is a RECORD OF THE STATE, not a claim that every listed number is right. Its last column, `review`, says why a listed
+number is acceptable: one mark per item for the kinds `numbers` and `numbers_any_row`, in the order of the items, and one mark per line for
+the other kinds. Two reasons are joined with "+" when a number stands in two places of an entry. The marks:
+- rounded        a row holds the unrounded value
+- unit           the value of a row in another unit, or inside a text of the row (2.3 s for 2300 ms)
+- derived        follows from values of the rows or by plain arithmetic that the entry states
+- other_source   stands in a clause that cites another source than the table
+- no_source      stands in a clause that the entry itself grades C or L, or in a remark after the sources
+- advice         stands in the DSP remark
+- label          a date, a year, an edition, a count of rows or part of a name
+- condition      a condition or a sample size of the study, read at the source but not carried by the row as a number
+- related        (lines of `named_but_not_citing`) the rows compare themselves with the entry, which has its own sources
+- open           looked at and not explained: the text or the row should change (listed in GAPS.md)
+- unreviewed     new since the last review; written by --write-baseline for every item that had no mark
+The check only notices that an entry or a row has changed so that they no longer fit together as before; it prints the marks, and
+`open` and `unreviewed` items by name, but does not fail because of them. An unknown mark is an error.
 A number of the entry in another unit than the row (1.2 kHz for 1200 Hz) is listed, but a change of that row is not noticed.
 Signs are ignored, and a number counts as found wherever it stands in a row, so agreement here is no proof of agreement in meaning.
 
 After a change of an entry or a table: read what the check prints, correct the text or the row if it is a mistake, and accept the rest with
     python3 tools/check_text_tables.py --write-baseline
+Marks of unchanged items are kept. Then replace every `unreviewed` in the file by the mark that fits, after reading the clause and the rows.
 """
 import csv
 import glob
@@ -148,18 +162,66 @@ def findings():
     return dict(found), summary
 
 
+MARKS = ("rounded", "unit", "derived", "other_source", "no_source", "advice", "label", "condition", "related", "open", "unreviewed")
+PER_ITEM = ("numbers", "numbers_any_row")       # kinds whose items carry one mark each; a line of another kind carries one mark
+
+
+def ordered(items):
+    return sorted(items, key=lambda i: (0, float(i.split()[0]), i) if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?: \(.*\))?", i) else (1, 0.0, i))
+
+
 def as_text(items):
-    return "; ".join(sorted(items, key=lambda i: (0, float(i.split()[0]), i) if re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?: \(.*\))?", i) else (1, 0.0, i)))
+    return "; ".join(ordered(items))
+
+
+def name_of(item):                     # an item without the unrounded value in brackets: the name under which its mark is kept
+    return item.split(" (")[0]
+
+
+def read_baseline():
+    """Returns {key: set of items} and {key: {name of the item: mark}}; the one mark of a line of another kind is kept under the name ""."""
+    baseline, reviews = {}, {}
+    if os.path.exists(BASELINE):
+        with open(BASELINE, encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                key, items = (r["entry"], r["table"], r["kind"]), r["items"].split("; ")
+                marks = [m for m in (r.get("review") or "").split("; ") if m]
+                baseline[key] = set(items)
+                if key[2] not in PER_ITEM:
+                    reviews[key] = {"": marks[0] if marks else "unreviewed"}
+                elif len(marks) == len(items):
+                    reviews[key] = {name_of(i): m for i, m in zip(items, marks)}
+                elif marks:
+                    sys.exit(f"{BASELINE}: {key[0]} ({key[1]}), {key[2]}: {len(items)} items but {len(marks)} marks")
+    return baseline, reviews
+
+
+def marks_of(key, items, reviews):     # the marks of a line in the order of its items
+    kept = reviews.get(key, {})
+    return [kept.get(name_of(i), "unreviewed") for i in ordered(items)] if key[2] in PER_ITEM else [kept.get("", "unreviewed")]
+
+
+def print_review(state, reviews):
+    counts, attention, unknown = defaultdict(int), [], []
+    for key in sorted(state):
+        names = [name_of(i) for i in ordered(state[key])] if key[2] in PER_ITEM else [""]
+        for name, mark in zip(names, marks_of(key, state[key], reviews)):
+            counts[mark] += 1
+            unknown += [f"{key[0]} ({key[1]}): {mark}" for part in mark.split("+") if part not in MARKS]
+            if mark == "unreviewed" or "open" in mark.split("+"):
+                attention.append(f"{mark}: {key[0]} ({key[1]}), {key[2]}" + (f": {name}" if name else ""))
+    print("review marks: " + ", ".join(f"{mark} {n}" for mark, n in sorted(counts.items(), key=lambda c: (-c[1], c[0]))))
+    for line in attention:
+        print("  " + line)
+    if unknown:
+        sys.exit("unknown review marks in tools/text_table_baseline.csv: " + "; ".join(unknown))
 
 
 def main():
     found, summary = findings()
     for line in summary:
         print(line)
-    baseline = {}
-    if os.path.exists(BASELINE):
-        with open(BASELINE, encoding="utf-8", newline="") as fh:
-            baseline = {(r["entry"], r["table"], r["kind"]): set(r["items"].split("; ")) for r in csv.DictReader(fh)}
+    baseline, reviews = read_baseline()
     differences = []
     for key in sorted(set(found) | set(baseline)):
         new, gone = found.get(key, set()) - baseline.get(key, set()), baseline.get(key, set()) - found.get(key, set())
@@ -173,15 +235,17 @@ def main():
     if write:
         with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
             out = csv.writer(fh, lineterminator="\n")
-            out.writerow(["entry", "table", "kind", "items"])
-            out.writerows([*key, as_text(found[key])] for key in sorted(found))
+            out.writerow(["entry", "table", "kind", "items", "review"])
+            out.writerows([*key, as_text(found[key]), "; ".join(marks_of(key, found[key], reviews))] for key in sorted(found))
         print(f"baseline written: {len(found)} lines")
+        print_review(found, reviews)
         return
     if differences:
         print(f"{len(differences)} differences from tools/text_table_baseline.csv. Correct the entry or the table if this is a mistake; accept a reviewed "
               "change with: python3 tools/check_text_tables.py --write-baseline")
         sys.exit(1)
     print("text and tables agree with the baseline")
+    print_review(baseline, reviews)
 
 
 if __name__ == "__main__":

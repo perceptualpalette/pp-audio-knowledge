@@ -15,7 +15,7 @@ format and the evidence grades. These rules apply to any session that **edits** 
 6. **Tables are generated.** Change `tools/generate_tables.py`, run it, commit script and output together.
    Run `python3 tools/verify.py`, `python3 tools/lint.py`, `python3 tools/check_ledger.py` and `python3 tools/check_text_tables.py` before every commit;
    all must pass. The last one compares the numbers of entries with the table rows they cite; after a reviewed change of such an entry or row, record
-   the new state with `--write-baseline`. A new function in `tools/ppk.py` needs a row in `tools/formula_checks.csv`.
+   the new state with `--write-baseline` and give every number that it lists as `unreviewed` its mark in the column `review`. A new function in `tools/ppk.py` needs a row in `tools/formula_checks.csv`.
    A GitHub Action (`.github/workflows/checks.yml`) repeats them on every push; a red run means: fix it before anything else.
 7. **Contested stays contested.** If sources disagree, record both and grade X; put the disagreement in `GAPS.md`.
 8. **Ask before pushing.** The user's working rules apply: show the plan once, get one OK, then do it and verify.
