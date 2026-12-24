@@ -876,7 +876,8 @@ last column `ia_solved_deviation_pct` of `data/tube_model_check.csv`; until now 
 SP-019 for near sources (`data/sphere_near_field.csv`, 5 rows) and the figures of SP-036 over bands and
 azimuths (`data/dummy_head_vs_sphere_summary.csv`, 35 rows, generated from the two tables of
 the evaluation). The doubt about the lower limit of the tapping range moved from HM-149 into the row of the catalogue
-(`synchronisation_ioi_range`, column `doubt`). DP-COMP-023, the sixteenth, stays as it is: its figures for a release of 3 to 5 periods
-are printed by the script and stand in no table, and without them about 50 characters could go. What left the texts besides numbers:
+(`synchronisation_ioi_range`, column `doubt`). DP-COMP-023, the sixteenth, followed in a second step: its figures for a release of 3 to 5 periods were printed by the script and
+stood in no table; the experiment now writes them as `data/detector_release_in_periods.csv` (14 rows), and the entry went from 2343 to
+2238 characters (9 numbers left it, each stands in a column of the two tables). What left the texts besides numbers:
 lists that the tables hold (makes, tube types, flagged rows), second and third conditions of comparisons, and remarks on how an entry
 was corrected earlier (the changelog has them).

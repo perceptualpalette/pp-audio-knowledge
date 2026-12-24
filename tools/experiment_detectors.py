@@ -35,6 +35,14 @@ Columns of the table:
                               summed squares of all harmonics up to 20 kHz, in percent of the fundamental at the output. The ripple has
                               twice the frequency of the tone, so only odd harmonics appear.
 
+Second table, detector_release_in_periods.csv: the rule of DP-COMP-004 and the release that a given ripple needs, for 50 and 100 Hz.
+One row per detector, attack and frequency (one-pole RMS: its time constant takes the place of the release).
+    ripple_db_release_3_periods, ripple_db_release_5_periods
+                              ripple_db with a release of 3 and of 5 periods of the sine
+    release_ms_for_ripple_1_db, release_periods_for_ripple_1_db, release_ms_for_ripple_0.1_db, release_periods_for_ripple_0.1_db
+                              the release that leaves a ripple of 1 dB and of 0.1 dB, in ms and in periods of the sine; empty if the
+                              ripple is below that for every release from 1 ms (or 1.01 times the attack) on
+
 All of 50, 100 and 1000 Hz have a whole number of half periods in 10, 50, 100 and 300 ms, so the rectangular window shows no ripple
 there. That is a property of these round numbers: at other frequencies its ripple follows from m = |sin(wT)| / (wT) below.
 
@@ -355,19 +363,24 @@ def main():
         writer.writerows(rows)
     print(f"{len(rows)} rows written to {path}")
 
-    # Not in the table: the rule of DP-COMP-004 and the release time that a given ripple needs (from the solutions checked above)
-    print("\nripple in dB with a release (RMS: time constant) of 3 and 5 periods, and the time in ms that leaves 1 dB and 0.1 dB:")
+    # Second table: the rule of DP-COMP-004 (a release of 3 to 5 periods) and the release that a given ripple needs (from the solutions checked above)
+    by_periods = []
     for f in (50, 100):
         three, five = 3e3 / f, 5e3 / f
-        for name, function in (("peak branching", branching_ripple), ("peak decoupled", decoupled_ripple)):
-            for a in ATTACKS_MS:
-                need = [brentq(lambda t: function(f, a, t) - limit, max(1.01 * a, 1.0), 20000.0, rtol=1e-6) if function(f, a, max(1.01 * a, 1.0)) > limit else None
-                        for limit in (1.0, 0.1)]
-                print(f"    {name}, attack {a} ms, {f} Hz: {function(f, a, three):.2f} / {function(f, a, five):.2f} dB; "
-                      + " / ".join("always below" if t is None else f"{t:.0f} ms" for t in need))
-        need = [brentq(lambda t: one_pole_ripple(f, t) - limit, 0.01, 20000.0) for limit in (1.0, 0.1)]
-        print(f"    RMS one-pole, {f} Hz: {one_pole_ripple(f, three):.2f} / {one_pole_ripple(f, five):.2f} dB; {need[0]:.0f} ms / {need[1]:.0f} ms")
-
+        cases = [(name, a, (lambda t, function=function, a=a: function(f, a, t)), max(1.01 * a, 1.0))
+                 for name, function in (("peak branching", branching_ripple), ("peak decoupled", decoupled_ripple)) for a in ATTACKS_MS]
+        cases.append(("RMS one-pole", "", (lambda t: one_pole_ripple(f, t)), 0.01))         # its "release" is its time constant
+        for name, a, ripple, shortest in cases:
+            need = [brentq(lambda t: ripple(t) - limit, shortest, 20000.0, rtol=1e-6) if ripple(shortest) > limit else None for limit in (1.0, 0.1)]
+            by_periods.append([name, a, f, f"{ripple(three):.2f}", f"{ripple(five):.2f}"]
+                              + [cell for t in need for cell in (("", "") if t is None else (f"{t:.0f}", f"{t * f / 1e3:.1f}"))])
+    path = os.path.join(out, "detector_release_in_periods.csv")
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh, lineterminator="\n")
+        writer.writerow(["detector", "attack_ms", "f_hz", "ripple_db_release_3_periods", "ripple_db_release_5_periods", "release_ms_for_ripple_1_db",
+                         "release_periods_for_ripple_1_db", "release_ms_for_ripple_0.1_db", "release_periods_for_ripple_0.1_db"])
+        writer.writerows(by_periods)
+    print(f"{len(by_periods)} rows written to {path}")
 
 if __name__ == "__main__":
     main()

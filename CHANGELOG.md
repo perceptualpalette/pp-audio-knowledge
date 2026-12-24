@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-24 — DP-COMP-023 shortened, the detector experiment writes a second table
+
+State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no ID and no grade changed.
+
+### Changed
+
+- DP-COMP-023: 2343 characters before, 2238 after; no number added; the 9 numbers that left it (ripple at a release of 50 ms, two third
+  harmonics, the one-pole RMS detector with a time constant of 3 to 5 periods) stand in the two tables. The statements are the same.
+- `tools/experiment_detectors.py`: what it printed about a release of 3 to 5 periods and about the release that a given ripple needs is
+  now written as a second table; the first table is unchanged byte for byte.
+
+### Added
+
+- `data/detector_release_in_periods.csv` (14 rows), pinned in `tools/verify.py` like the other tables of the experiments, with checks of
+  the figures that DP-COMP-023 quotes from it.
+
 ## 2026-12-24 — the longest entries shortened, their figures moved into tables (decision of the owner)
 
 State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no ID and no grade changed.

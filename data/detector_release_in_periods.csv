@@ -1,0 +1,15 @@
+detector,attack_ms,f_hz,ripple_db_release_3_periods,ripple_db_release_5_periods,release_ms_for_ripple_1_db,release_periods_for_ripple_1_db,release_ms_for_ripple_0.1_db,release_periods_for_ripple_0.1_db
+peak branching,0.1,50,0.50,0.31,29,1.5,312,15.6
+peak branching,1,50,0.49,0.30,28,1.4,308,15.4
+peak branching,10,50,0.41,0.26,21,1.1,285,14.3
+peak decoupled,0.1,50,1.18,0.74,72,3.6,799,39.9
+peak decoupled,1,50,0.88,0.54,52,2.6,565,28.3
+peak decoupled,10,50,0.15,0.10,,,96,4.8
+RMS one-pole,,50,0.23,0.14,14,0.7,138,6.9
+peak branching,0.1,100,0.50,0.31,15,1.5,156,15.6
+peak branching,1,100,0.47,0.29,13,1.3,152,15.2
+peak branching,10,100,0.38,0.24,,,135,13.5
+peak decoupled,0.1,100,1.15,0.72,35,3.5,383,38.3
+peak decoupled,1,100,0.63,0.39,18,1.8,202,20.2
+peak decoupled,10,100,0.08,0.05,,,23,2.3
+RMS one-pole,,100,0.23,0.14,7,0.7,69,6.9

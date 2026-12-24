@@ -1218,7 +1218,8 @@ def main():
     # so that an edit by hand is noticed; the figures quoted in the entries are read from the tables; and when PPK_RUN_EXPERIMENTS is set, the
     # scripts are run again and must reproduce the tables byte for byte (they need numpy and scipy, the last one also two libraries)
     experiments = (("aliasing_by_oversampling.csv", "experiment_aliasing.py", "AU-010", 0x0482c45806bf), ("prering_linear_phase.csv", "experiment_prering.py", "AU-066", 0xcc680d0cf465),
-                   ("detector_time_constants.csv", "experiment_detectors.py", "DP-COMP-023", 0x5d2297b74d8d), ("loudness_equal_lufs.csv", "experiment_loudness.py", "HM-089", 0xd1fc1827321c))
+                   ("detector_time_constants.csv", "experiment_detectors.py", "DP-COMP-023", 0x5d2297b74d8d),
+                   ("detector_release_in_periods.csv", "experiment_detectors.py", "DP-COMP-023", 0xcce4f9308c13), ("loudness_equal_lufs.csv", "experiment_loudness.py", "HM-089", 0xd1fc1827321c))
     for name, script, entry, want in experiments:
         check(entry, f"{name}: first 12 hex digits of its SHA-256", int(hashlib.sha256(open(os.path.join(data, name), "rb").read()).hexdigest()[:12], 16), want, 0)
         if os.environ.get("PPK_RUN_EXPERIMENTS"):
@@ -1249,6 +1250,23 @@ def main():
                               (("low-pass with raised-cosine transition", "transition 50 % of the cut-off", ""), "lead_periods_at_40_db", 2.09)):
         check("AU-066", f"{key[0]}, {key[1]}{' ' + key[2] + ' dB' if key[2] else ''}: {column}", float(ring[key][column]), want, 1e-9)
     det = table("detector_time_constants.csv")
+    per = table("detector_release_in_periods.csv")       # the rule "a release of 3 to 5 periods" and the release for a given ripple
+
+    def per_values(detector, *columns):
+        return [float(d[c]) for d in per if d["detector"] == detector for c in columns if d[c]]
+    for detector, low, high in (("peak branching", 0.24, 0.50), ("peak decoupled", None, 1.18), ("RMS one-pole", 0.14, 0.23)):
+        got = per_values(detector, "ripple_db_release_3_periods", "ripple_db_release_5_periods")
+        if low is not None:
+            check("DP-COMP-023", f"{detector}, release of 3 to 5 periods: smallest ripple in the table (dB)", min(got), low, 1e-9)
+        check("DP-COMP-023", f"{detector}, release of 3 to 5 periods: largest ripple in the table (dB)", max(got), high, 1e-9)
+    got = per_values("peak branching", "release_periods_for_ripple_0.1_db")
+    check("DP-COMP-023", "branching detector, rows with a release for 0.1 dB", len(got), 6, 0)
+    check("DP-COMP-023", "the same: fewest periods", min(got), 14, 0.5)
+    check("DP-COMP-023", "the same: most periods", max(got), 16, 0.5)
+    for f, tau_periods, column in ((50, 3, "ripple_db_release_3_periods"), (100, 5, "ripple_db_release_5_periods")):     # closed form, as above
+        m = 1 / math.sqrt(1 + (2 * 2 * math.pi * tau_periods) ** 2)
+        got = [float(d[column]) for d in per if d["detector"] == "RMS one-pole" and d["f_hz"] == str(f)]
+        check("DP-COMP-023", f"one-pole RMS with a time constant of {tau_periods} periods, row of {f} Hz, against the closed form (dB)", got[0] if len(got) == 1 else float("nan"), 10 * math.log10((1 + m) / (1 - m)), 0.006)
 
     def det_rows(detector, **where):
         return [d for d in det if d["detector"] == detector and all(d[k] == v for k, v in where.items())]
