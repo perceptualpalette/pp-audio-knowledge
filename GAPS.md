@@ -68,7 +68,7 @@ Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillat
 - Quantitative bone-conduction data (transfer functions, own-voice ratios): only abstracts were read.
 - Model-specific hardware data are not recorded here.
 - Conversion of headphone levels to free-field or diffuse-field equivalents (ISO 11904), needed for any dose display on headphones: only named (LP-020).
-- A measured comparison of minimum-phase and linear-phase impulse responses for narrow bass filters against backward masking (the demonstration that PL-021 and AU-060 ask for).
+- A measured comparison of minimum-phase and linear-phase impulse responses for narrow bass filters against backward masking (the demonstration that PL-021 and AU-060 ask for); how far ahead the pre-ringing reaches is computed since run 3, stage 4 (AU-066), a listening test is still missing.
 - Seeing and hearing (sections 20 and 21): what a spectrum analyser alone, a gain-reduction meter, a waveform display or a displayed setting value does to decisions made by ear; eye movements during mixing; finding one's own tracks by name, symbol or colour; cutting music or editing notes by eye against by ear; whether the laboratory effect of inattentional deafness carries over to mixing with clearly audible material; controlled tests of price or brand labels on headphones; the size of the sighted bias in loudspeaker tests; isochronic tones; any tested mapping of notes or tempi onto brain rhythms or regions.
 
 ## 6. Sources that could not be read in run 1
@@ -759,3 +759,18 @@ an independent method, 4 only against another function of the file, 23 only agai
   without the entry citing the table. Differences between studies that it shows and that the entries already state: SP-112 (optimum velocity,
   angles at high velocity), HM-160 and HM-161 (model against measured steps), IN-081 (ranges of the speaking voice against group means),
   IN-083 (two figures for the register transition), HM-183 (gain and frequency of the ear-canal resonance).
+
+**Part D: four own computations.** Scripts in `tools/experiment_*.py`, tables in `data/`; every script checks itself against closed
+forms before it writes its table, the tables are pinned in `tools/verify.py`, and the figures of the four entries are read from them.
+Two scripts were written by a coding agent on a larger model and read and run again by the main session.
+- **AU-010, aliasing by oversampling factor.** Ideal filters: a floor, not an implementation. A sine, not music; the audibility of
+  the figures is not computed (AU-001, AU-007).
+- **AU-066, pre-ringing of linear-phase filters.** Zero-phase versions of analogue prototypes and a tone switched on at the
+  characteristic frequency; other signals and frequencies give other figures. Whether a given lead is heard is not computed (AU-060).
+- **DP-COMP-023, time constants of level detectors.** Detectors on the level itself, not the smoothing of a gain reduction in dB as in
+  DP-COMP-001; steady sines; the rule-of-thumb figures are printed by the script and are not rows of the table.
+- **HM-089, loudness at equal LUFS.** One model (Zwicker, stationary, free field) through one open-source library, steady signals,
+  no music and no speech. The library's own tests could not be run; the model corrects low frequencies in steps, so the two lowest
+  tones are uncertain by about 2 phon at the lowest playback level; in the library the last range of its low-frequency correction is
+  never applied (no row of the table is affected, two cells of one column are empty for that reason). The computation contradicts
+  one half of what HM-086 said before (that the level measure under-reads bass-heavy material): HM-086 was reworded.

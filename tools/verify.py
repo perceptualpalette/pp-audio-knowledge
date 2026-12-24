@@ -1190,6 +1190,72 @@ def main():
     check("NE-076", "word pairs gained with stimulation over sham", xone("ngo_words_stimulation") / xone("ngo_words_sham"), 1.71, 0.005)
     check("NE-082", "recall with music over silence, first password scheme", xone("baroque_passpoints_recall_music") / xone("baroque_passpoints_recall_silence"), 2.6, 0.01)
 
+
+    # --- run 3, stage 4, part D: four own computations (tools/experiment_*.py). Their tables are pinned by the first 12 hex digits of their SHA-256,
+    # so that an edit by hand is noticed; the figures quoted in the entries are read from the tables; and when PPK_RUN_EXPERIMENTS is set, the
+    # scripts are run again and must reproduce the tables byte for byte (they need numpy and scipy, the last one also two libraries)
+    experiments = (("aliasing_by_oversampling.csv", "experiment_aliasing.py", "AU-010", 0x0482c45806bf), ("prering_linear_phase.csv", "experiment_prering.py", "AU-066", 0xcc680d0cf465),
+                   ("detector_time_constants.csv", "experiment_detectors.py", "DP-COMP-023", 0x5ddc64b63b91), ("loudness_equal_lufs.csv", "experiment_loudness.py", "HM-089", 0xd1fc1827321c))
+    for name, script, entry, want in experiments:
+        check(entry, f"{name}: first 12 hex digits of its SHA-256", int(hashlib.sha256(open(os.path.join(data, name), "rb").read()).hexdigest()[:12], 16), want, 0)
+        if os.environ.get("PPK_RUN_EXPERIMENTS"):
+            with tempfile.TemporaryDirectory() as tmp:
+                run = subprocess.run([sys.executable, os.path.join(tools, script), tmp], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                same = run.returncode == 0 and open(os.path.join(tmp, name), "rb").read() == open(os.path.join(data, name), "rb").read()
+            check(entry, f"{script} run again writes the stored table (1 = yes)", float(same), 1, 0)
+        else:
+            print(f"skip {entry:12s} {script} not run again (set PPK_RUN_EXPERIMENTS to run it)")
+    alias = table("aliasing_by_oversampling.csv")
+
+    def alias_dbc(curve, drive, f0):
+        return [float(d["alias_dbc"]) for d in alias if (d["base_rate_hz"], d["curve"], d["drive_db"], d["f0_hz"]) == ("48000", curve, str(drive), str(f0))]
+    for curve, drive, f0, want in (("hard clip", 12, 1760, (-33.9, -49.8, -62.1, -73.4)), ("hard clip", 12, 4186, (-20.8, -37.0, -50.3, -61.9)), ("tanh", 12, 4186, (-24.7, -64.9, -145.2, -200.0)),
+                                   ("cubic soft clip", 12, 4186, (-17.7, -43.9, -64.6, -80.6)), ("hard clip", 12, 440, (-53.1, -67.0, -79.4, -91.8)), ("hard clip", 24, 4186, (-12.9, -23.0, -45.4, -51.8))):
+        got = alias_dbc(curve, drive, f0)
+        check("AU-010", f"{curve}, {drive} dB over, {f0} Hz: aliases at 1x, 2x, 4x and 8x as in the table, largest difference (dB)", max(abs(g - w) for g, w in zip(got, want)) + abs(len(got) - 4), 0.0, 1e-9)
+    steps = [a - b for f0 in (1760, 4186) for a, b in zip(alias_dbc("hard clip", 12, f0), alias_dbc("hard clip", 12, f0)[1:])]
+    check("AU-010", "hard clipper, 12 dB over: smallest gain per doubling of the rate (dB)", min(steps), 11, 0.5)
+    check("AU-010", "the same: largest gain per doubling (dB)", max(steps), 16, 0.5)
+    ring = {(d["filter"], d["parameter"], d["gain_db"]): d for d in table("prering_linear_phase.csv")}
+    for key, column, want in ((("Butterworth high-pass", "order 2", ""), "lead_periods_at_40_db", 0.52), (("Butterworth high-pass", "order 4", ""), "lead_periods_at_40_db", 1.29),
+                              (("Butterworth high-pass", "order 8", ""), "lead_periods_at_40_db", 2.29), (("Butterworth high-pass", "order 2", ""), "lead_periods_at_60_db", 1.12),
+                              (("Butterworth high-pass", "order 4", ""), "lead_periods_at_60_db", 1.95), (("Butterworth high-pass", "order 8", ""), "lead_periods_at_60_db", 4.24),
+                              (("bell", "Q 1", "+6"), "lead_periods_at_40_db", 1.00), (("bell", "Q 2", "+6"), "lead_periods_at_40_db", 2.38), (("bell", "Q 4", "+6"), "lead_periods_at_40_db", 4.84),
+                              (("bell", "Q 8", "+6"), "lead_periods_at_40_db", 9.82), (("bell", "Q 8", "+12"), "lead_periods_at_40_db", 14.80), (("bell", "Q 8", "-12"), "lead_periods_at_40_db", 11.31),
+                              (("low-pass with raised-cosine transition", "transition 5 % of the cut-off", ""), "lead_periods_at_40_db", 20.58),
+                              (("low-pass with raised-cosine transition", "transition 50 % of the cut-off", ""), "lead_periods_at_40_db", 2.09)):
+        check("AU-066", f"{key[0]}, {key[1]}{' ' + key[2] + ' dB' if key[2] else ''}: {column}", float(ring[key][column]), want, 1e-9)
+    det = table("detector_time_constants.csv")
+
+    def det_rows(detector, **where):
+        return [d for d in det if d["detector"] == detector and all(d[k] == v for k, v in where.items())]
+    for detector, want in (("peak branching", (2.512, 0.582, 0.300, 0.062)), ("peak decoupled", (4.280, 1.044, 0.541, 0.113))):
+        got = [float(d["ripple_db"]) for d in det_rows(detector, attack_ms="1", f_hz="50")]
+        check("DP-COMP-023", f"{detector}, attack 1 ms, 50 Hz: ripple for releases of 10, 50, 100 and 500 ms as in the table, largest difference (dB)", max(abs(g - w) for g, w in zip(got, want)) + abs(len(got) - 4), 0.0, 1e-9)
+    got = [float(d["ripple_db"]) for d in det_rows("RMS one-pole", f_hz="50") if d["rms_time_ms"] in ("10", "50", "100")]
+    check("DP-COMP-023", "one-pole RMS at 50 Hz: ripple for 10, 50 and 100 ms as in the table, largest difference (dB)", max(abs(g - w) for g, w in zip(got, (1.377, 0.276, 0.138))) + abs(len(got) - 3), 0.0, 1e-9)
+    for tau_ms, f, want in ((10, 50, 1.377), (50, 50, 0.276), (100, 1000, 0.007)):      # the closed form of the script's control 1, here without numpy
+        m = 1 / math.sqrt(1 + (2 * 2 * math.pi * f * tau_ms / 1000) ** 2)
+        check("DP-COMP-023", f"one-pole RMS, {tau_ms} ms at {f} Hz: ripple from 10 log10((1 + m)/(1 - m)), m = 1/sqrt(1 + (2 w tau)^2) (dB)", 10 * math.log10((1 + m) / (1 - m)), want, 0.003)
+    check("DP-COMP-023", "branching detector, 10 ms and 50 ms: steady reading at 50, 100 and 1000 Hz, summed (dB)", sum(float(d["steady_reading_db"]) for d in det_rows("peak branching", attack_ms="10", release_ms="50")), 3 * -1.72, 1e-9)
+    check("DP-COMP-023", "decoupled detector, 10 ms and 50 ms: steady reading at 50 Hz (dB)", float(det_rows("peak decoupled", attack_ms="10", release_ms="50", f_hz="50")[0]["steady_reading_db"]), -0.65, 1e-9)
+    check("DP-COMP-023", "the same at 1 kHz (dB)", float(det_rows("peak decoupled", attack_ms="10", release_ms="50", f_hz="1000")[0]["steady_reading_db"]), -0.04, 1e-9)
+    check("DP-COMP-023", "peak detector, release 50 ms: fall of 10 dB (ms)", float(det_rows("peak branching", attack_ms="1", release_ms="50", f_hz="100")[0]["fall_10db_ms"]), 57.5, 1e-9)
+    check("DP-COMP-023", "the same from the exponential: 50 ms times ln 10 / 2 (ms)", 50 * math.log(10) / 2, 57.5, 0.1)
+    check("DP-COMP-023", "one-pole RMS, 50 ms: fall of 10 dB (ms), and 50 ms times ln 10", float(det_rows("RMS one-pole", rms_time_ms="50", f_hz="100")[0]["fall_10db_ms"]) - 50 * math.log(10), 0.0, 0.05)
+    loud = table("loudness_equal_lufs.csv")
+    for anchor, want in (("60", 35.3), ("73", 30.0), ("83", 24.9)):
+        phon = [float(d["loudness_level_phon"]) for d in loud if d["anchor_db_spl"] == anchor]
+        check("HM-089", f"span of loudness level among the 17 signals, pink noise at {anchor} dB SPL (phon)", max(phon) - min(phon), want, 0.051)
+        check("HM-089", f"loudest signal at {anchor} dB SPL is the pink noise (1 = yes)", float(max(loud, key=lambda d: float(d["loudness_level_phon"]) if d["anchor_db_spl"] == anchor else -1e9)["signal"] == "pink noise"), 1, 0)
+    for signal, want in (("sine 1000 Hz", (-15.3, -14.5, -13.1)), ("pink noise, low-pass 200 Hz", (-19.5, -18.2, -16.4)), ("pink noise, high-pass 4 kHz", (-10.9, -10.8, -10.7)),
+                         ("white noise", (-4.3, -4.0, -3.9)), ("bass-heavy noise (pink with a further -3 dB per octave)", (-4.0, -3.6, -3.3))):
+        got = [float(d["phon_minus_pink"]) for d in loud if d["signal"] == signal]
+        check("HM-089", f"{signal}: loudness level against pink noise at the three playback levels as in the table, largest difference (phon)", max(abs(g - w) for g, w in zip(got, want)) + abs(len(got) - 3), 0.0, 1e-9)
+    check("HM-089", "every signal at -23.0 LUFS", max(abs(float(d["lufs"]) + 23.0) for d in loud), 0.0, 1e-9)
+    dba = [float(d["spl_dba"]) for d in loud if d["anchor_db_spl"] == "73"]
+    check("HM-089", "span of the A-weighted levels (dB)", max(dba) - min(dba), 26, 0.5)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

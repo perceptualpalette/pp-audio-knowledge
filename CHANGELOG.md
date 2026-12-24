@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-24 — run 3, stage 4, part D: four own computations
+
+State: 706 entries (A 145, B 411, P 5, E 79, L 4, C 23, X 39).
+
+### Added
+
+- AU-010 (aliasing of saturation curves by oversampling factor), AU-066 (how far ahead linear-phase filters ring), DP-COMP-023 (what
+  the time constants of level detectors do to a steady tone), HM-089 (loudness of signals with equal LUFS in a model of hearing).
+- `tools/experiment_aliasing.py`, `tools/experiment_prering.py`, `tools/experiment_detectors.py`, `tools/experiment_loudness.py` and
+  their tables in `data/`; `tools/verify.py` pins the tables and reads the figures of the entries from them.
+
+### Changed
+
+- HM-086 (reworded: the computation of HM-089 does not show that the level measure under-reads bass-heavy material); pointers in
+  DP-COMP-004, AU-009 and AU-061. `INDEX.md`, `data/README.md`, `SOURCES.md` (two libraries).
+
 ## 2026-12-24 — run 3, stage 4, part A: formulas against printed values
 
 State: 702 entries (A 145, B 407, P 5, E 79, L 4, C 23, X 39).

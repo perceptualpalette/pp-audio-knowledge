@@ -16,12 +16,12 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | take a formula of `tools/ppk.py` into code or into a test | `tools/formula_checks.csv`: for every function whether it was compared with a printed value (`published`), with an independent method, only with its own arithmetic, or not at all · `GAPS.md` section 22 |
 | choose a frequency scale or band layout (ERB, Bark, mel, ECMA) | HM-020…030 · `data/erb_bands.csv`, `data/bark_bands.csv`, `data/ecma418_2_bands.csv` |
 | build or use an auditory filterbank | HM-040…044 |
-| measure or match loudness, write a detector, build automatic gain matching or a loudness-matched bypass | HM-050…054, HM-060…063, HM-070…075, HM-080…088, DR-007, DR-012, LP-047 · `data/k_weighting.json` |
+| measure or match loudness, write a detector, build automatic gain matching or a loudness-matched bypass | HM-050…054, HM-060…063, HM-070…075, HM-080…089, DR-007, DR-012, LP-047 · `data/k_weighting.json`, `data/loudness_equal_lufs.csv` |
 | apply equal-loudness contours or a hearing threshold, need the basics (range, decibels, spread between people) | HM-001…005, HM-010…017 |
 | apply a frequency weighting (A, C, K, 468) | HM-081, HM-082, HM-090…092 · `data/weighting_curves.csv` |
 | reason about masking (what may be hidden, what will be exposed) | HM-100…108 |
 | describe "rough", "harsh", "pumping", "bright", "tonal" in numbers, label a control with a sound word | HM-120…128 · `data/timbre_words.csv` |
-| pick attack/release/integration/window times | HM-053, HM-104, HM-140…144, DP-COMP-001…004, DP-COMP-020 |
+| pick attack/release/integration/window times | HM-053, HM-104, HM-140…144, DP-COMP-001…004, DP-COMP-020, DP-COMP-023 · `data/detector_time_constants.csv` |
 | judge whether a level or pitch change is noticeable, choose the step size of a control | HM-160…169, AU-150 · `data/perception_catalogue.csv` (group `sound`), `data/frequency_dl_model.csv` |
 | judge whether a gap, a modulation, a tempo change or a timing difference is noticeable (groove, swing, humanise) | HM-140…150, HM-005 · `data/perception_catalogue.csv` (group `time_rhythm`), `data/modulation_thresholds.csv` |
 | reason about what is heard as one object or as several (grouping, streams) | HM-200, HM-201, HM-148 |
@@ -36,11 +36,11 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | rebuild a common amplifier from blocks, exchange a preamp tube, tone stack, phase inverter or power stage | DP-AMP-055…058 (tubes), DP-AMP-060…068 (tone stacks), DP-AMP-070…073 (phase inverters), DP-AMP-075…077 (power stages), DP-AMP-080…085 (recipes) · `data/amp_recipes.csv` |
 | model a transformer or a preamp | DP-XFMR-001…009, DP-ELEC-001…005 · `data/output_transformers.csv`, `data/studio_transformers.csv` |
 | model tape | DP-TAPE-001…035 · `data/tape_equalisation.csv`, `data/tapes.csv`, `data/tape_machines.csv` |
-| design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…022 |
+| design or emulate a compressor, set meter ballistics, reference levels | DP-COMP-001…023 |
 | build a chorus, BBD or modulated delay | DP-BBD-001…004, AU-006, AU-142 |
 | choose a virtual-analogue or neural modelling method, validate a model | DP-VA-001…006, DP-AMP-010…017, IN-001…004 |
-| decide on oversampling and anti-aliasing | AU-001…009, DP-VA-003 |
-| decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…027, AU-040…050, AU-060…065, PL-021 |
+| decide on oversampling and anti-aliasing | AU-001…010, DP-VA-003 · `data/aliasing_by_oversampling.csv` |
+| decide how much distortion, phase shift or pre-ringing is acceptable | AU-020…027, AU-040…050, AU-060…066, PL-021 · `data/prering_linear_phase.csv` |
 | decide whether latency matters | AU-080…084 |
 | mix wet and dry or run parallel paths (alignment, comb filtering, leakage) | AU-044, AU-151, AU-004, AU-005, AU-083 |
 | set a ceiling, measure true peak, dither, handle denormals and DC | AU-100…113, AU-122…124 |
@@ -80,12 +80,12 @@ Constants that live in our own code (the ISO 226:2023 parameter table) are refer
 
 ## Ten reminders (pointers only: cite the entries, never this list)
 
-1. Equal RMS is not equal loudness; a wider spectrum is louder (HM-052). BS.1770 is a weighted level meter, not a loudness model (HM-086).
+1. Equal RMS is not equal loudness; a wider spectrum is louder (HM-052). BS.1770 is a weighted level meter, not a loudness model (HM-086, HM-089).
 2. A psychoacoustic model needs a playback-level anchor (HM-087); without one, results are only relative.
 3. One sample of wet/dry misalignment costs 3 dB at fs/4 in a 50% mix (AU-044).
 4. Sample peak is not true peak (3 dB for an fs/4 sine; AU-102); a 4× detector still under-reads by up to 0.69 dB (AU-100); a ceiling set before down-sampling does not hold after it (AU-103).
 5. How much aliasing suppression is needed depends on pitch and masking, not on one number (AU-001, AU-002).
-6. Linear phase at low frequencies means long pre-ringing; only ≈ 5 ms before a transient is safely masked (AU-060, AU-061).
+6. Linear phase at low frequencies means long pre-ringing; only ≈ 5 ms before a transient is safely masked (AU-060, AU-061, AU-066).
 7. Group-delay differences below ≈ 0.5 ms were inaudible even with impulses (AU-040).
 8. ITD below ≈ 1.5 kHz dominates direction; nothing gives direction below ≈ 80 Hz (SP-001, SP-006, SP-072).
 9. A side signal added as +S/−S cancels in mono; delay-based widening combs (SP-055, SP-056).
