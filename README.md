@@ -25,7 +25,7 @@ to the few entries that matter. Do not read the whole repository.
 | `knowledge/04-dsp-artifact-audibility.md` | `AU-…` aliasing, distortion, phase, pre-ringing, latency, dither, true peak |
 | `knowledge/05-body-conduction-ultrasound-tissue.md` | `BC-…` bone/tissue conduction, ultrasonic transducers, medical ultrasound, tissue conductivity |
 | `knowledge/06-hearing-health-listening-practice.md` | `HH-…` noise dose and limits, threshold shift, fatigue; `LP-…` monitoring level, headphones vs loudspeakers, loudness practice |
-| `knowledge/07-auditory-neuroscience-crossmodal.md` | `NE-…`, `CM-…` auditory pathway, brain rhythms, crossmodal timing |
+| `knowledge/07-auditory-neuroscience-crossmodal.md` | `NE-…`, `CM-…` auditory pathway, brain rhythms and popular claims about them, attention between seeing and hearing, interfaces and listening, crossmodal timing and correspondences |
 | `knowledge/08-instruments-synthesis.md` | `IN-…` instruments, voice, synthesis methods |
 | `knowledge/09-transducers-gear-daw.md` | `GD-…` headphones/loudspeaker research, crossovers, REAPER |
 | `knowledge/10-design-rules-process-plausibility.md` | `PL-…` classification of processes, `DR-…` design rules and failure cases. Grade E throughout: proposals, not facts |

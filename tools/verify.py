@@ -851,6 +851,117 @@ def main():
             lo, hi = (mid, hi) if linkwitz_riley_db(order, mid) > -1.0 else (lo, mid)
         check("GD-028", f"Linkwitz-Riley order {order} from its poles: low-pass branch 1 dB down for a crossover at 1 kHz (Hz)", 1000 * lo, want, 1.0)
 
+    # --- seeing and hearing, attention, interfaces, brain rhythms (collected 2026-12-23): the second catalogue and two tables of plain arithmetic
+    xcat, tempo_tab, pitch_tab = table("crossmodal_catalogue.csv"), table("eeg_band_tempo_rates.csv"), table("eeg_band_low_pitches.csv")
+    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 366, 0)
+    for group, entry, want in (("attention", "CM-033", 116), ("capture", "CM-040", 26), ("flashing", "CM-044", 15), ("vision_bias", "CM-050", 30),
+                               ("interface", "CM-060", 34), ("av_timing", "CM-070", 39), ("correspondence", "CM-080", 27), ("beat_rhythm", "NE-030", 17),
+                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 24), ("bands_regions", "NE-020", 22)):
+        check(entry, f"its rows of group {group}", sum(1 for d in xcat if d["group"] == group), want, 0)
+    check("CM-033", "its rows with a tier outside the four used there", sum(1 for d in xcat if d["tier"] not in ("primary", "secondary", "excerpt", "weak")), 0, 0)
+    check("CM-033", "its rows from abstracts or search excerpts that are not marked excerpt or weak", sum(1 for d in xcat if d["mode"] == "snippet" and d["tier"] not in ("excerpt", "weak")), 0, 0)
+    check("CM-033", "its rows without address, mode or date", sum(1 for d in xcat if not d["source_url"].startswith("http") or " " in d["source_url"] or d["mode"] not in ("fetched", "snippet") or not d["accessed"]), 0, 0)
+    check("CM-033", "its rows with neither a figure nor a statement", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"] or d["statistic"] or d["note"])), 0, 0)
+    check("CM-033", "its rows without a figure (a finding in words only)", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"])), 13, 0)
+    check("CM-033", "its rows of tier weak (never for a constant)", sum(1 for d in xcat if d["tier"] == "weak"), 5, 0)
+    xnamed = {i for d in xcat for i in re.findall(r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}", d["related_entry"])}
+    check("CM-033", "entries named in it that do not exist", len(xnamed - known), 0, 0)
+    citing = {}
+    for line in open(os.path.join(kdir, "07-auditory-neuroscience-crossmodal.md"), encoding="utf-8"):
+        m = re.match(r"- \*\*([A-Z]{2}-\d{3})\*\* ", line)
+        if m and "CROSSMODAL-CATALOGUE" in line:
+            citing[m.group(1)] = set(re.findall(r"`([a-z0-9_]+)`", line.split("CROSSMODAL-CATALOGUE", 1)[1]))
+    quantities = {d["quantity"] for d in xcat}
+    check("CM-033", "entries that cite the table", len(citing), 70, 0)
+    check("CM-033", "quantities named in those entries that the table does not hold", sum(len(q - quantities) for q in citing.values()), 0, 0)
+    check("CM-033", "entries that cite the table without a row that names them", len(set(citing) - xnamed), 0, 0)
+    check("CM-033", "rows that name an entry which does not cite the table", len(xnamed - set(citing)), 0, 0)
+    loose = [d for d in xcat if d["related_entry"] and not any(d["quantity"] in citing.get(e, ()) for e in d["related_entry"].split())]
+    check("CM-033", "rows linked to an entry that does not name their quantity", len(loose), 0, 0)
+    check("CM-033", "rows linked to no entry", sum(1 for d in xcat if not d["related_entry"]), 1, 0)
+
+    def xvals(quantity, **where):   # sorted figures of one quantity of the second catalogue
+        return sorted(float(d["value"]) for d in xcat if d["quantity"] == quantity and d["value"] and all(v in d[k] for k, v in where.items()))
+
+    def xone(quantity, **where):
+        hit = xvals(quantity, **where)
+        return hit[0] if len(hit) == 1 else float("nan")
+
+    # CM-020: three experiments, counts as read three times
+    for got, want in zip(xvals("tone_missed_unexpected"), (100 * 3 / 24, 100 * 4 / 32, 100 * 7 / 28, 100 * 14 / 32, 100 * 21 / 28, 100 * 19 / 24)):
+        check("CM-020", "share that missed the tone, from the counts of the paper (%)", got, want, 0.2)
+    raveh = "Raveh"
+    check("CM-021", "d' with the hard search in noise, highest of three experiments", xvals("tone_sensitivity", source_author_year=raveh, other_condition="high visual load", stimulus="expected")[2], 1.79, 0)
+    check("CM-021", "d' with the easy search in noise, lowest of three experiments", xvals("tone_sensitivity", source_author_year=raveh, other_condition="low visual load")[0], 3.22, 0)
+    check("CM-021", "d' without noise, hard search", xone("tone_sensitivity", source_author_year=raveh, other_condition="high visual load, exp 4"), 2.66, 0)
+    check("CM-022", "pooled reduction of the mismatch response (microvolt)", abs(xone("mmn_reduction_visual_load_meta")), 0.46, 0)
+    check("CM-023", "missed tones, low and high thinking load (%)", sum(xvals("alarm_missed")), 28.76 + 46.21, 0.001)
+    check("CM-024", "13 of 20 reported the voice: share that did not (%)", 100 * (20 - 13) / 20, xvals("unexpected_voice_not_noticed")[1], 0)
+    check("CM-025", "conference report: 1 of 29 non-musicians noticed the solo while counting (% missed)", 100 * 28 / 29, 97, 0.5)
+    check("CM-025", "conference report: 15 of 29 non-musicians noticed it without a task (% missed)", 100 * 14 / 29, 48, 0.5)
+    check("CM-025", "conference report: 11 of 29 musicians, counting (% missed)", 100 * 18 / 29, 62, 0.5)
+    check("CM-025", "conference report: 19 of 28 musicians, no task (% missed)", 100 * 9 / 28, 32, 0.5)
+    check("CM-025", "animal sounds missed: 101 of 320 excerpts (%)", 100 * 101 / 320, xone("inserted_animal_sound_missed"), 0.4)
+    check("CM-026", "pilots: 100 minus the hit rate (%)", 100 - 61.9, xone("flight_tone_missed"), 0.001)
+    check("CM-026", "8 of 14 pilots (%)", 100 * 8 / 14, xone("cockpit_alarm_missed"), 0.2)
+    for q, want in (("duration_jnd_divided_attention", (89, 131)), ("intensity_jnd_divided_attention", (1.55, 2.72)), ("f0_jnd_divided_attention", (0.88, 1.10)),
+                    ("duration_jnd_visual_nback", (117, 144)), ("intensity_jnd_visual_nback", (2.43, 3.01)), ("f0_jnd_visual_nback", (1.03, 1.16))):
+        check("CM-029", f"{q}: sum of the two figures of the entry", sum(xvals(q)), sum(want), 0.001)
+    check("CM-029", "the n-back figure of the entry is the mean of the easier and the harder task (ms)", (117 + 144) / 2, 131, 0.6)
+    check("CM-029", "the same for level (dB)", (2.43 + 3.01) / 2, 2.72, 0.005)
+    check("CM-044", "Michelson contrast 1/17", 1 / 17, xone("itu_hdr_michelson_contrast"), 0.0001)
+    check("CM-045", "1 in 4000 as a percentage", 100 / 4000, xone("photosensitive_epilepsy_prevalence"), 0)
+    check("CM-046", "area of 341 x 256 pixels", 341 * 256, xone("wcag_reference_area"), 0)
+    check("CM-051", "52 of 69 students (%)", 100 * 52 / 69, xone("identical_recordings_heard_as_different"), 0.01)
+    check("CM-052", "video only, novices and experts and three replications (sum of five figures, %)", sum(xvals("competition_winner_identified_video_only")), 52.5 + 46.6 + 38.7 + 51.1 + 45.2, 0.001)
+    check("CM-052", "sound only (sum of five figures, %)", sum(xvals("competition_winner_identified_audio_only")), 25.5 + 20.5 + 29.7 + 44.6 + 68.4, 0.001)
+    check("CM-060", "slowest of the twelve times is the tambourine in the scrolling layout", xvals("pan_change_detection_time")[-1], 66.41, 0)
+    for k, want in ((10, 76.9), (5, 38.4), (4, 30.7), (3, 23.0), (1, 7.6)):
+        check("CM-061", f"{k} of 13 people (%): the percentages of the six interfaces are multiples of 1/13", 100 * k / 13, want, 0.1)
+    check("CM-061", "stage view with filters (%)", xone("attenuation_6db_instrument_identified"), 76.9, 0)
+    check("CM-062", "errors with dials, the largest of four (%)", xvals("visual_comparison_error_rate")[-1], 20.2, 0)
+    check("CM-062", "7, 4 and 2 of 8 people (%), summed", 100 * (7 + 4 + 2) / 8, 87.5 + 50 + 25, 0)
+    check("CM-070", "narrowest and widest window (ms), summed", xvals("synchrony_window_width")[0] + xvals("synchrony_window_width")[-1], 222 + 271, 0)
+    check("CM-070", "smallest and largest point of simultaneity (ms), summed", xvals("point_of_subjective_simultaneity")[0] + xvals("point_of_subjective_simultaneity")[-1], 7 + 41, 0)
+    check("CM-073", "window before and after training with feedback (ms), summed", xone("audiovisual_window_before", stimulus="feedback") + xone("audiovisual_window_after_5_days", stimulus="feedback"), 294.6 + 194.9, 0.001)
+    check("CM-007", "mean rate of the fused percept (%)", xone("mcgurk_fusion_rate_mean"), 36.8, 0)
+    check("CM-009", "expected choices (%)", xone("bouba_kiki_congruent_choices"), 72, 0)
+    check("NE-007", "6.66 Hz as sixteenth notes: tempo (beats per minute)", 6.66 * 60 / 4, 99.9, 0.05)
+    check("NE-030", "2.4 Hz as beats per minute", 2.4 * 60, 144, 1e-9)
+    check("NE-030", "groups of two and of three at that tempo (Hz), summed", 2.4 / 2 + 2.4 / 3, 1.2 + 0.8, 1e-9)
+    for ms, want in ((390, 154), (585, 103), (780, 77)):
+        check("NE-032", f"onset interval {ms} ms as events per minute", 60000 / ms, want, 0.5)
+    for s, want in ((0.298, 201), (1.41, 43), (0.463, 130), (1.87, 32), (1.8, 33)):
+        check("NE-034", f"{s} s per event as events per minute", 60 / s, want, 0.5)
+    check("NE-040", "largest of the three amplitude peaks (nV)", xvals("assr_amplitude_by_modulation_rate")[-1], 441, 0)
+    check("NE-051", "254.7 beats per minute in Hz", 254.7 / 60, 4.2, 0.05)
+    # NE-055: the limits of NE-020 as plain arithmetic, the function and the two generated tables
+    for rate, want in ((0.05, "below delta"), (0.1, "delta"), (3.99, "delta"), (4.0, "theta"), (7.99, "theta"), (8.0, "alpha"), (13.0, "alpha"), (13.5, "between alpha and beta"),
+                       (14.0, "beta"), (30.0, "beta"), (30.01, "gamma"), (80.0, "gamma"), (80.01, "above gamma")):
+        check("NE-055", f"band of {rate} Hz is '{want}'", float(ppk.eeg_band(rate) == want), 1, 0)
+    for band, lo, hi in (("delta", 6, 240), ("theta", 240, 480), ("alpha", 480, 780), ("beta", 840, 1800), ("gamma", 1800, 4800)):
+        got = [d for d in xcat if d["quantity"] == "band_" + band][0]
+        check("NE-055", f"{band}: limits of the glossary as events per minute, summed", 60 * (float(got["value_low"]) + float(got["value_high"])), lo + hi, 1e-6)
+    check("NE-055", "rows of the tempo table (21 tempi, 8 note values)", len(tempo_tab), 168, 0)
+    check("NE-055", "rows of the pitch table (MIDI notes 0 to 40)", len(pitch_tab), 41, 0)
+
+    def tempo_row(bpm, note):
+        return [d for d in tempo_tab if d["tempo_bpm"] == str(bpm) and d["note_value"].startswith(note)][0]
+    for bpm, note, hz, band in ((120, "eighth note", 4, "theta"), (120, "sixteenth note", 8, "alpha"), (120, "thirty-second", 16, "beta"), (60, "quarter", 1, "delta"),
+                                (200, "quarter", 3.333, "delta"), (40, "quarter", 0.6667, "delta"), (240, "quarter", 4, "theta")):
+        check("NE-055", f"{note} at {bpm} per minute (Hz)", float(tempo_row(bpm, note)["rate_hz"]), hz, 0.001)
+        check("NE-055", f"its band by number is {band}", float(tempo_row(bpm, note)["band_by_number"] == band), 1, 0)
+    check("NE-055", "tempo table agrees with the function in every row", sum(1 for d in tempo_tab if ppk.eeg_band(round(float(d["events_per_beat"]) * float(d["tempo_bpm"]) / 60, 6)) != d["band_by_number"]), 0, 0)
+    for pitch, hz, band in (("C-1", 8.18, "alpha"), ("G#-1", 12.98, "alpha"), ("A-1", 13.75, "between alpha and beta"), ("A#-1", 14.57, "beta"), ("C0", 16.35, "beta"),
+                            ("A0", 27.50, "beta"), ("A#0", 29.14, "beta"), ("B0", 30.87, "gamma"), ("E1", 41.20, "gamma"), ("D#2", 77.78, "gamma"), ("E2", 82.41, "above gamma")):
+        got = [d for d in pitch_tab if d["pitch"] == pitch][0]
+        check("NE-055", f"{pitch} for A4 = 440 Hz (Hz)", float(got["hz_a440"]), hz, 0.005)
+        check("NE-055", f"its band by number is '{band}'", float(got["band_by_number_a440"] == band), 1, 0)
+    check("NE-055", "A4 itself from the note function (Hz)", ppk.note_hz("A4"), 440, 1e-9)
+    check("NE-055", "E1 for A4 = 432 Hz (Hz)", float([d for d in pitch_tab if d["pitch"] == "E1"][0]["hz_a432"]), 41.2034 * 432 / 440, 0.005)
+    check("NE-052", "432 Hz against 440 Hz in cents", 1200 * math.log2(440 / 432), 31.8, 0.05)
+    check("NE-052", "432 Hz against 443 Hz in cents", 1200 * math.log2(443 / 432), 43.5, 0.05)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

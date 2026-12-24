@@ -1,8 +1,8 @@
 # 10 — Design rules and plausibility of processes (engineering proposals)
 
-Last research run: 2026-12-22 (run 2). Grades: see README.md. Source keys: SOURCES.md.
+Last research run: 2026-12-22 (run 2); DR-015…019 were added on 2026-12-24 from the research on seeing and hearing of 2026-12-23 (file 07). Grades: see README.md. Source keys: SOURCES.md.
 Everything in this file is grade **E**: engineering proposals, taken over on 2026-12-22 from the owner's "Hörergonomie"
-knowledge base v1.1 (which had them reviewed by a critic agent) by the owner's decision to take over all of it.
+knowledge base v1.1 (which had them reviewed by a critic agent) by the owner's decision to take over all of it. DR-015…019 are not from that base: they are proposals drawn from this repository's own research.
 They are **not** facts and **not** binding project rules: which of them becomes a rule is decided in each project.
 The facts they lean on are cited by ID and carry their own grades.
 
@@ -41,6 +41,11 @@ The facts they lean on are cited by ID and carry their own grades.
 - **DR-012** [E] Bypass loudness matching is static or measured per section, not continuously adapting (that would pump and mislead); its range is bounded and the applied correction is displayed; it never applies positive gain without consent; test accuracy ±0.2 dB on reference signals (the package's figure; AU-200 asks for 0.1 dB between two compared versions, so a project may tighten it). K-weighted level is inaccurate for bass or treble changes and at low levels (HM-086), so matching by loudness in sone is an option (HM-060, HM-073).
 - **DR-013** [E] Meters: momentary, short-term and integrated loudness, true peak, optionally peak-to-loudness ratio and loudness range (HM-084, HM-085, AU-100). An SPL estimate is shown only after calibration (HM-087) and only where the plugin sees the signal that reaches the monitors and the monitor gain is known; a channel insert cannot know the listening level. A session-dose hint needs the same position (HH-005); on a channel only a time-based break hint is possible (HH-025). Either hint is opt-in and labelled as an estimate; on headphones a dose is uncertain without free-field conversion (LP-020).
 - **DR-014** [E] No headphone or crossfeed processing by default; a headphone correction always names its target curve (LP-024); presets do not drive loudness up.
+- **DR-015** [E] While something is judged by ear, the interface asks for no visual work at that moment: nothing to read, compare or search, and everything needed for one decision on one page without scrolling (CM-023, CM-029, CM-060, CM-061). Plausible from laboratory studies; the benefit in mixing has not been measured (CM-033).
+- **DR-016** [E] Nothing starts to move, grow, shake or flash by itself unless a look is wanted: motion that starts pulls the eye more than motion that goes on, and a change of colour at the edge of a large window is easily missed, so a warning that must be seen moves or sits near the place of work (CM-040, CM-041, CM-043; flashing: DR-010, CM-044, CM-046).
+- **DR-017** [E] Comparisons are blind and level-matched where possible: an A/B switch that can hide which variant is playing, names and labels hidden, loudness matched (DR-007, DR-012), and a way to hide curves, analysers and values while listening. That labels and sight change judgements is shown (CM-050, CM-051); whether a visible curve or analyser changes mixing decisions is untested (CM-062).
+- **DR-018** [E] Values that have to be compared are shown as position, as length or as numbers rather than as the angle of a dial (CM-062); timbre is coded by shape rather than by colour (CM-081); high = up and light, low = down and dark (CM-080); colour is not the only carrier of a judgement of level (CM-054).
+- **DR-019** [E] Displays that follow the sound (meters, animations, play cursors) stay inside the range in which picture and sound count as simultaneous. As an orientation from television pictures (CM-001): a display that lags the sound becomes noticeable from about 45 ms, one that runs ahead of the sound from about 125 ms; practised users notice smaller offsets than beginners (CM-072, CM-073).
 
 ## E. Deterministic failure cases
 

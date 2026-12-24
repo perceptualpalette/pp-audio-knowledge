@@ -50,18 +50,19 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | show a noise dose, a level warning or a break hint; quote an exposure limit | HH-001…011, HH-021, DR-013, LP-020, LP-046, HM-087, HM-090, BC-071, BC-102 (**limits only from the current legal text**) |
 | reason about listening fatigue, annoyance, risk groups, what the ear itself does to a signal | HH-020…025, HH-040…042, HM-180…184 |
 | compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…075, GD-004 · `data/headphone_spread.csv` |
-| choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…014, DR-020…027 |
+| choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…019, DR-020…027 |
 | classify a process as natural, plausible or DSP-only (proposal, grade E) | PL-001…021 |
 | work with instruments, voice, pickups, synthesis | IN-001…101 |
 | quote headphone/loudspeaker research, crossovers, REAPER facts | GD-001…048 |
 | touch bone conduction, own-voice sound, occlusion, haptics, infrasound | BC-010…071 |
 | touch ultrasound (airborne, transducers, parametric speakers, medical) | BC-100…212 · `data/tissue_acoustic.csv` |
 | need electrical properties of tissue or current thresholds | BC-300…306 · `data/tissue_electrical.csv` |
-| are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves) | NE-020…025, BC-063 |
+| are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves, "alpha tempo", 432 or 528 Hz, drumming and trance, notes or tempi that "stimulate" a brain region) | NE-020…025, NE-050…056, NE-030…035, NE-040…045, NE-060, BC-063 · `data/crossmodal_catalogue.csv` (groups `popular_claims`, `beat_rhythm`, `steady_state`, `bands_regions`), `data/eeg_band_tempo_rates.csv`, `data/eeg_band_low_pitches.csv` |
+| design an interface that does not get in the way of listening; decide what moves, flashes or is shown while the user judges by ear; plan a blind comparison | CM-020…033, CM-040…046, CM-050…055, CM-060…062, DR-015…019, DR-010 · `data/crossmodal_catalogue.csv` (groups `attention`, `capture`, `flashing`, `vision_bias`, `interface`) |
 | are tempted by a high-resolution, ultrasonic-hearing or jitter claim | HM-220…222, AU-120, AU-121 |
 | need background on the auditory pathway or on brain findings, or a figure of the body (latencies, reaction time, discomfort, age) | NE-001…010 · `data/perception_catalogue.csv` (group `body`) |
-| synchronise sound with picture or touch | CM-001…004, BC-062 |
-| touch other crossmodal effects (synaesthesia, speech and vision, sound and taste) | CM-005…011 |
+| synchronise sound with picture or touch, set the allowed lag of a display | CM-001…004, CM-070…073, DR-019, BC-062 · `data/crossmodal_catalogue.csv` (group `av_timing`) |
+| touch other crossmodal effects (synaesthesia, speech and vision, sound and taste); choose shapes, colours or positions that stand for sounds | CM-005…011, CM-080…083, DR-018 · `data/crossmodal_catalogue.csv` (group `correspondence`) |
 | need the current edition of a standard | `STANDARDS.md` |
 | work on a specific plugin or module of ours | the plugin map in the private project notes (not in this public repository) |
 | design a limiter or true-peak-safe clipper | AU-100…103, AU-122…126, AU-027, then `GAPS.md` section 5 (**partly covered**: release shaping, algorithms and thresholds for pumping are missing) |

@@ -435,6 +435,31 @@ def frequency_dl_model():
     write_csv("frequency_dl_model.csv", ["f_hz", "duration_ms", "level_db_sl", "dl_hz", "dl_percent", "dl_cents"], rows)
 
 
+def eeg_band_tempo_rates():
+    """Arithmetic only (NE-055): the rate in Hz of a note value at a tempo, and the EEG band of the glossary (NE-020) into whose limits that
+    number falls. Nothing here says that the sound drives that band (NE-056)."""
+    values = (("bar of four beats", 0.25), ("half note", 0.5), ("quarter note (beat)", 1), ("eighth note", 2), ("eighth-note triplet", 3),
+              ("sixteenth note", 4), ("sixteenth-note triplet", 6), ("thirty-second note", 8))
+    rows = []
+    for tempo in range(40, 241, 10):
+        for name, per_beat in values:
+            rate = round(per_beat * tempo / 60.0, 6)
+            rows.append([tempo, name, per_beat, f"{rate:.4g}", ppk.eeg_band(rate)])
+    write_csv("eeg_band_tempo_rates.csv", ["tempo_bpm", "note_value", "events_per_beat", "rate_hz", "band_by_number"], rows)
+
+
+def eeg_band_low_pitches():
+    """Arithmetic only (NE-055): the equal-tempered pitches from the lowest MIDI note to E2 with their frequency for A4 = 440 Hz and for
+    A4 = 432 Hz, and the EEG band (NE-020) into whose limits that number falls."""
+    names = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+    rows = []
+    for midi in range(0, 41):
+        name = f"{names[midi % 12]}{midi // 12 - 1}"
+        f440, f432 = ppk.note_hz(name), ppk.note_hz(name, 432.0)
+        rows.append([midi, name, f"{f440:.2f}", ppk.eeg_band(f440), f"{f432:.2f}", ppk.eeg_band(f432)])
+    write_csv("eeg_band_low_pitches.csv", ["midi_note", "pitch", "hz_a440", "band_by_number_a440", "hz_a432", "band_by_number_a432"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -453,3 +478,5 @@ if __name__ == "__main__":
     amp_tone_stack_curves()
     amp_preamp_tubes()
     amp_stage_check()
+    eeg_band_tempo_rates()
+    eeg_band_low_pitches()

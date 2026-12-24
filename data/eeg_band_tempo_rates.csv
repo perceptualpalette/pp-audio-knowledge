@@ -1,0 +1,169 @@
+tempo_bpm,note_value,events_per_beat,rate_hz,band_by_number
+40,bar of four beats,0.25,0.1667,delta
+40,half note,0.5,0.3333,delta
+40,quarter note (beat),1,0.6667,delta
+40,eighth note,2,1.333,delta
+40,eighth-note triplet,3,2,delta
+40,sixteenth note,4,2.667,delta
+40,sixteenth-note triplet,6,4,theta
+40,thirty-second note,8,5.333,theta
+50,bar of four beats,0.25,0.2083,delta
+50,half note,0.5,0.4167,delta
+50,quarter note (beat),1,0.8333,delta
+50,eighth note,2,1.667,delta
+50,eighth-note triplet,3,2.5,delta
+50,sixteenth note,4,3.333,delta
+50,sixteenth-note triplet,6,5,theta
+50,thirty-second note,8,6.667,theta
+60,bar of four beats,0.25,0.25,delta
+60,half note,0.5,0.5,delta
+60,quarter note (beat),1,1,delta
+60,eighth note,2,2,delta
+60,eighth-note triplet,3,3,delta
+60,sixteenth note,4,4,theta
+60,sixteenth-note triplet,6,6,theta
+60,thirty-second note,8,8,alpha
+70,bar of four beats,0.25,0.2917,delta
+70,half note,0.5,0.5833,delta
+70,quarter note (beat),1,1.167,delta
+70,eighth note,2,2.333,delta
+70,eighth-note triplet,3,3.5,delta
+70,sixteenth note,4,4.667,theta
+70,sixteenth-note triplet,6,7,theta
+70,thirty-second note,8,9.333,alpha
+80,bar of four beats,0.25,0.3333,delta
+80,half note,0.5,0.6667,delta
+80,quarter note (beat),1,1.333,delta
+80,eighth note,2,2.667,delta
+80,eighth-note triplet,3,4,theta
+80,sixteenth note,4,5.333,theta
+80,sixteenth-note triplet,6,8,alpha
+80,thirty-second note,8,10.67,alpha
+90,bar of four beats,0.25,0.375,delta
+90,half note,0.5,0.75,delta
+90,quarter note (beat),1,1.5,delta
+90,eighth note,2,3,delta
+90,eighth-note triplet,3,4.5,theta
+90,sixteenth note,4,6,theta
+90,sixteenth-note triplet,6,9,alpha
+90,thirty-second note,8,12,alpha
+100,bar of four beats,0.25,0.4167,delta
+100,half note,0.5,0.8333,delta
+100,quarter note (beat),1,1.667,delta
+100,eighth note,2,3.333,delta
+100,eighth-note triplet,3,5,theta
+100,sixteenth note,4,6.667,theta
+100,sixteenth-note triplet,6,10,alpha
+100,thirty-second note,8,13.33,between alpha and beta
+110,bar of four beats,0.25,0.4583,delta
+110,half note,0.5,0.9167,delta
+110,quarter note (beat),1,1.833,delta
+110,eighth note,2,3.667,delta
+110,eighth-note triplet,3,5.5,theta
+110,sixteenth note,4,7.333,theta
+110,sixteenth-note triplet,6,11,alpha
+110,thirty-second note,8,14.67,beta
+120,bar of four beats,0.25,0.5,delta
+120,half note,0.5,1,delta
+120,quarter note (beat),1,2,delta
+120,eighth note,2,4,theta
+120,eighth-note triplet,3,6,theta
+120,sixteenth note,4,8,alpha
+120,sixteenth-note triplet,6,12,alpha
+120,thirty-second note,8,16,beta
+130,bar of four beats,0.25,0.5417,delta
+130,half note,0.5,1.083,delta
+130,quarter note (beat),1,2.167,delta
+130,eighth note,2,4.333,theta
+130,eighth-note triplet,3,6.5,theta
+130,sixteenth note,4,8.667,alpha
+130,sixteenth-note triplet,6,13,alpha
+130,thirty-second note,8,17.33,beta
+140,bar of four beats,0.25,0.5833,delta
+140,half note,0.5,1.167,delta
+140,quarter note (beat),1,2.333,delta
+140,eighth note,2,4.667,theta
+140,eighth-note triplet,3,7,theta
+140,sixteenth note,4,9.333,alpha
+140,sixteenth-note triplet,6,14,beta
+140,thirty-second note,8,18.67,beta
+150,bar of four beats,0.25,0.625,delta
+150,half note,0.5,1.25,delta
+150,quarter note (beat),1,2.5,delta
+150,eighth note,2,5,theta
+150,eighth-note triplet,3,7.5,theta
+150,sixteenth note,4,10,alpha
+150,sixteenth-note triplet,6,15,beta
+150,thirty-second note,8,20,beta
+160,bar of four beats,0.25,0.6667,delta
+160,half note,0.5,1.333,delta
+160,quarter note (beat),1,2.667,delta
+160,eighth note,2,5.333,theta
+160,eighth-note triplet,3,8,alpha
+160,sixteenth note,4,10.67,alpha
+160,sixteenth-note triplet,6,16,beta
+160,thirty-second note,8,21.33,beta
+170,bar of four beats,0.25,0.7083,delta
+170,half note,0.5,1.417,delta
+170,quarter note (beat),1,2.833,delta
+170,eighth note,2,5.667,theta
+170,eighth-note triplet,3,8.5,alpha
+170,sixteenth note,4,11.33,alpha
+170,sixteenth-note triplet,6,17,beta
+170,thirty-second note,8,22.67,beta
+180,bar of four beats,0.25,0.75,delta
+180,half note,0.5,1.5,delta
+180,quarter note (beat),1,3,delta
+180,eighth note,2,6,theta
+180,eighth-note triplet,3,9,alpha
+180,sixteenth note,4,12,alpha
+180,sixteenth-note triplet,6,18,beta
+180,thirty-second note,8,24,beta
+190,bar of four beats,0.25,0.7917,delta
+190,half note,0.5,1.583,delta
+190,quarter note (beat),1,3.167,delta
+190,eighth note,2,6.333,theta
+190,eighth-note triplet,3,9.5,alpha
+190,sixteenth note,4,12.67,alpha
+190,sixteenth-note triplet,6,19,beta
+190,thirty-second note,8,25.33,beta
+200,bar of four beats,0.25,0.8333,delta
+200,half note,0.5,1.667,delta
+200,quarter note (beat),1,3.333,delta
+200,eighth note,2,6.667,theta
+200,eighth-note triplet,3,10,alpha
+200,sixteenth note,4,13.33,between alpha and beta
+200,sixteenth-note triplet,6,20,beta
+200,thirty-second note,8,26.67,beta
+210,bar of four beats,0.25,0.875,delta
+210,half note,0.5,1.75,delta
+210,quarter note (beat),1,3.5,delta
+210,eighth note,2,7,theta
+210,eighth-note triplet,3,10.5,alpha
+210,sixteenth note,4,14,beta
+210,sixteenth-note triplet,6,21,beta
+210,thirty-second note,8,28,beta
+220,bar of four beats,0.25,0.9167,delta
+220,half note,0.5,1.833,delta
+220,quarter note (beat),1,3.667,delta
+220,eighth note,2,7.333,theta
+220,eighth-note triplet,3,11,alpha
+220,sixteenth note,4,14.67,beta
+220,sixteenth-note triplet,6,22,beta
+220,thirty-second note,8,29.33,beta
+230,bar of four beats,0.25,0.9583,delta
+230,half note,0.5,1.917,delta
+230,quarter note (beat),1,3.833,delta
+230,eighth note,2,7.667,theta
+230,eighth-note triplet,3,11.5,alpha
+230,sixteenth note,4,15.33,beta
+230,sixteenth-note triplet,6,23,beta
+230,thirty-second note,8,30.67,gamma
+240,bar of four beats,0.25,1,delta
+240,half note,0.5,2,delta
+240,quarter note (beat),1,4,theta
+240,eighth note,2,8,alpha
+240,eighth-note triplet,3,12,alpha
+240,sixteenth note,4,16,beta
+240,sixteenth-note triplet,6,24,beta
+240,thirty-second note,8,32,gamma

@@ -556,3 +556,24 @@ def note_hz(name, a4_hz=440.0):   # equal temperament; name like C4, F#3 or Bb2 
     semitone = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[name[0]] + name.count("#") - name[1:].count("b")
     midi = 12 * (int(name.lstrip("ABCDEFG#b")) + 1) + semitone
     return a4_hz * 2.0 ** ((midi - 69) / 12.0)
+
+
+def eeg_band(rate_hz):
+    """Name of the EEG band of the IFCN glossary (NE-020) into whose limits a rate in Hz falls, as plain arithmetic (NE-055): delta 0.1 to under 4,
+    theta 4 to under 8, alpha 8-13, beta 14-30, gamma above 30 to 80 Hz. The glossary assigns the rates between 13 and 14 Hz to no band.
+    Nothing here says that a sound at that rate drives the band (NE-056)."""
+    if rate_hz < 0.1:
+        return "below delta"
+    if rate_hz < 4.0:
+        return "delta"
+    if rate_hz < 8.0:
+        return "theta"
+    if rate_hz <= 13.0:
+        return "alpha"
+    if rate_hz < 14.0:
+        return "between alpha and beta"
+    if rate_hz <= 30.0:
+        return "beta"
+    if rate_hz <= 80.0:
+        return "gamma"
+    return "above gamma"

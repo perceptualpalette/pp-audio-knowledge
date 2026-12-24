@@ -147,7 +147,7 @@ only the site is given here; re-find the page before quoting it.
 | CDC-207218 | Case study on low-frequency noise by NIOSH authors, Seminars in Hearing 2023. https://stacks.cdc.gov/view/cdc/207218/cdc_207218_DS1.pdf | fetched (short answers only) | BC-071 |
 | HC-SC24 | Health Canada, Safety Code 24 (1991): guidelines for the safe use of ultrasound, industrial and commercial applications, Table 5. https://www.canada.ca/en/health-canada/services/environmental-workplace-health/reports-publications/radiation/guidelines-safe-use-ultrasound-part-industrial-commercial-applications-safety-code-24.html | fetched | BC-102 |
 | LEIGHTON-PUBLIC | T. G. Leighton: "Public Exposure to Airborne Ultrasound and Very High Frequency Sound". https://eprints.soton.ac.uk/444416/1/Public_Exposure_to_Airborne_Ultrasound_and_Very_High_Frequency_Sound_Timothy_G._Leighton.pdf | fetched | BC-102 |
-| WCAG-231 | W3C: Understanding Success Criterion 2.3.1, three flashes or below threshold. https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html | fetched | DR-010 |
+| WCAG-231 | W3C: Understanding Success Criterion 2.3.1, three flashes or below threshold. https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html | fetched (read again by two research agents on 2026-12-23, see CM-046) | CM-046, DR-010 |
 
 LISKI2021 (listed under run 1) was fetched again in run 2 for AU-042 and AU-046; MOORE-HB was fetched twice (by the run itself and by its verifier).
 All fetches go through a summarising tool: no page was seen verbatim. Tables, signs and exponents taken from them are marked in `GAPS.md` section 2 where they matter.
@@ -482,3 +482,11 @@ Sources opened by the re-check agents of the follow-up (`GAPS.md` section 19); f
 |---|---|---|---|
 | JESTEADT1977 | Jesteadt, Wier, Green: "Intensity discrimination as a function of frequency and sensation level", J. Acoust. Soc. Am. 61, 169–177, 1977. Abstract as reproduced on an index page, https://scilit.com/publications/0f2a2362b3ed36eac542644f3b2826c5 | fetched (abstract only, by a re-check agent on 2026-12-23) | HM-160 |
 | KUHN1977 | Kuhn: "Model for the interaural time differences in the azimuthal plane", J. Acoust. Soc. Am. 62(1), 157–167, 1977. Abstract https://pubs.aip.org/asa/jasa/article-abstract/62/1/157/751577/Model-for-the-interaural-time-differences-in-the | fetched (abstract only, by a re-check agent on 2026-12-23) | SP-011 |
+
+## Seeing and hearing, attention, interfaces of audio software, brain rhythms (collected 2026-12-23, worked in on 2026-12-24)
+
+One collective key, as for the first catalogue: the single sources stand in the table with author, title, address, kind, mode and date. What was read a second time and what was not reached: `GAPS.md` section 20.
+
+| Key | Source | Mode | Used for |
+|---|---|---|---|
+| CROSSMODAL-CATALOGUE | Papers, reviews, theses, standards, press texts and web pages on attention between seeing and hearing, on the judgement of sound under what is seen or known, on interfaces of audio software, on the simultaneity of picture and sound, on correspondences between the senses and on brain rhythms (129 addresses); author, title, address, kind of source, mode and date per row in `data/crossmodal_catalogue.csv` | collected by three research agents on 2026-12-23; 362 rows fetched, 4 from search excerpts; the headline figures (39 items, 66 single checks) were compared with their sources by a verifying agent the same day; three pages were read again by the main session | NE-007, NE-008, NE-009, NE-020, NE-021, NE-022, NE-023, NE-030, NE-031, NE-032, NE-033, NE-034, NE-035, NE-040, NE-041, NE-042, NE-043, NE-044, NE-045, NE-050, NE-051, NE-052, NE-053, NE-054, NE-060, CM-002, CM-003, CM-004, CM-005, CM-006, CM-007, CM-008, CM-009, CM-020, CM-021, CM-022, CM-023, CM-024, CM-025, CM-026, CM-027, CM-028, CM-029, CM-030, CM-031, CM-032, CM-040, CM-041, CM-042, CM-043, CM-044, CM-045, CM-046, CM-050, CM-051, CM-052, CM-053, CM-054, CM-055, CM-060, CM-061, CM-062, CM-070, CM-071, CM-072, CM-073, CM-080, CM-081, CM-082, CM-083 |

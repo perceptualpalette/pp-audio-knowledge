@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-12-24 — seeing and hearing, attention, interfaces of audio software, brain rhythms
+
+Requested by the owner on 2026-12-23. Collected that day by three research agents and compared at the sources by a verifying agent (read-only;
+221 searches, 307 page reads); worked into the base on 2026-12-24 (`GAPS.md` section 20). State: 664 entries (A 118, B 288, P 5, E 78, L 39, C 108, X 28).
+
+### Added
+
+- File 07, brain: NE-030…035 (rhythm, beat and tempo), NE-040…045 (steady-state responses to sound, light and touch; earliest cortical activity
+  by sense), NE-050…056 (popular claims on tempo, drumming, 432 Hz, 528 Hz, 7.83 Hz; the plain arithmetic between band limits, tempo and pitch;
+  the claim that notes or tempi match bands or regions), NE-060 (music and dopamine).
+- File 07, seeing and hearing: CM-020…033 (attention between seeing and hearing, with a summary of what the evidence does and does not show),
+  CM-040…046 (what draws the eye; limits for flashing content), CM-050…055 (what is seen or known and the judgement of sound), CM-060…062
+  (interfaces of audio software), CM-070…073 (simultaneity of picture and sound), CM-080…083 (correspondences between seeing and hearing).
+- File 10: DR-015…019 (proposals for interfaces, grade E).
+- `data/crossmodal_catalogue.csv` (366 rows from 129 addresses, columns as in the first catalogue); `data/eeg_band_tempo_rates.csv` and
+  `data/eeg_band_low_pitches.csv` (generated; arithmetic only); `tools/ppk.py`: `eeg_band`; `tools/generate_tables.py`: the two tables;
+  `tools/verify.py`: the form of the new catalogue, the link between its rows and the entries that cite it, figures of the entries against
+  the table and against counts of the papers, the arithmetic of NE-055.
+
+### Changed (content, grade or both)
+
+- Entries rewritten from sources: CM-002, CM-003, CM-004, CM-005, CM-006, CM-007, CM-008, CM-009, NE-007, NE-008, NE-009, NE-020, NE-021, NE-022, NE-023.
+- Grades: CM-002 L to B; CM-003 L to B; CM-004 L to B; CM-005 L to B; CM-006 L to B; CM-007 C to A; CM-008 C to X; CM-009 C to A; NE-007 L to A; NE-008 L to B; NE-009 L to A; NE-020 C to A; NE-021 C to A.
+- Corrected against what the base said before: NE-020 (limits as the clinical glossary defines them: alpha 8–13, beta 14–30, gamma above 30 to
+  80 Hz), CM-009 (72 % across 25 languages, not about 95 %), CM-007 (the fused percept occurs in 37 % of trials on average), CM-008 (the optimal
+  weighting is contested), CM-004 (57 ms is the spacing that was used, not a threshold; the number of observers is not confirmed), CM-002 (the
+  ATSC figures apply at the encoder input; end-to-end figures added), NE-023 (the controlled trial missed its primary endpoint), NE-022 (the
+  review of EEG studies added).
+- `INDEX.md`: one new task row (interfaces that do not get in the way of listening), three rows extended. `README.md`, `data/README.md`:
+  descriptions. `SOURCES.md`: key CROSSMODAL-CATALOGUE; WCAG-231 completed. `STANDARDS.md`: ITU-R BT.1702-3 and WCAG 2.2 checked; EBU R37
+  and ATSC IS-191 moved from "recalled" to "checked" with what was and was not read. `GAPS.md`: section 20; additions to sections 2, 4 and 5.
+
 ## 2026-12-23 — follow-up of the open check points of research run 3, stage 3
 
 Requested by the owner on 2026-12-23. Three re-check agents (read-only; 109 searches, 165 page reads) went through what the verification of
