@@ -71,14 +71,14 @@ Search results of that day: the ECMA-418 page still names the 4th edition (June 
 |---|---|---|---|
 | ITU-R BT.1359 — Relative timing of sound and vision for broadcasting | BT.1359-1 (11/1998), read by a research agent in the ITU's own PDF; whether a later edition exists was not checked | free PDF | CM-001 |
 
-## Checked on 2026-12-23 (seeing and hearing; worked in on 2026-12-24)
+## Checked on 2026-12-23 and 2026-12-24 (seeing and hearing)
 
 | Standard | Edition and status | Access | Used by |
 |---|---|---|---|
 | ITU-R BT.1702 — limits for flashing images in television (title not recorded in this run) | BT.1702-3 (11/2023), read by a research agent and again by a verifying agent in the ITU's own PDF; whether a later edition exists was not checked | free PDF | CM-044 |
 | W3C WCAG, success criterion 2.3.1 (three flashes or below threshold) | WCAG 2.2 "Understanding" page read again, with the definitions of the general and the red flash | free | CM-046, DR-010 |
-| EBU R 037 — Relative timing of sound and vision components of a tv signal (title as on the catalogue page) | dated 28 February 2007 on the EBU's catalogue page, which was read and states no figures; the figures of CM-002 come from an encyclopaedia article; the PDF of the recommendation was not opened | free PDF | CM-002 |
-| ATSC IS-191 — Relative timing of sound and vision for broadcast operations (finding of the Implementation Subcommittee) | not reached: the address named in a trade article no longer answers; the figures of CM-002 come from two trade articles | — | CM-002 |
+| EBU R 037 — Relative timing of sound and vision components of a tv signal (title as on the catalogue page) | edition of February 2007 (first issued 1986, revised 1997, 2002 and 2006), read in the EBU's own PDF by a re-check agent on 2026-12-24 | free PDF | CM-002 |
+| ATSC IS-191 — Relative timing of sound and vision for broadcast operations (finding of the Implementation Subcommittee) | dated June 2003 by a government technical memorandum that cites it; the finding itself was not reached (the old address no longer answers, three searches on 2026-12-24 returned no copy); the figures of CM-002 come from two trade articles and that memorandum | — | CM-002 |
 
 ## Recalled, not yet confirmed
 

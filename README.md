@@ -71,6 +71,8 @@ Numbers that follow by arithmetic from graded statements carry the grade of thos
    verify them against a source before a number becomes a constant in a SPEC, a test threshold or code. Grade P is already our code.
    Grade E is advice. Grade X needs the owner's explicit decision. Files 05 (BC) and 06 (HH, LP) are exempt for exposure limits:
    no number there defines a safe exposure, and limits must be taken from the current legal text or standard before use.
+   The same holds for the flash limits of CM-044…046: take them from the current text of the guideline. The figures of the experiments in
+   file 07 (miss rates, reaction times, windows of synchrony) describe studies and are not thresholds for a product.
 3. A value in code and a value here must not diverge. If our code already holds a constant (for example the parameter table of
    ISO 226:2023), this repository **points to the code** instead of duplicating the table.
 4. New findings are added here (after the owner's OK), never into a plugin repository or account memory.

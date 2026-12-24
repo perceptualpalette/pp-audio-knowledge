@@ -20,7 +20,7 @@ A session that works on our code must read that list there; sections 2–9 below
 - No fetched page was seen verbatim (summarising tool). For every A or B number that becomes a constant or a test threshold, open the source yourself.
 - Moore's handbook chapter (MOORE-HB) and his textbook (MOORE-INTRO6, first 100 000 characters of a course copy) were read through a summarising fetch; re-read the page before a threshold becomes a test value.
 - Run 3, stage 1: the agents read their sources through a text-extraction tool that drops or garbles formulas and tables. Seen only in an equivalent form, in garbled form or as worked examples: the small-signal formulas of DP-SPK-001, the state equations of DP-SPK-024, the hysteresis equation of DP-XFMR-003, the resonator formula of DP-ROOM-005, the EBU part of DP-ROOM-021, the level tables behind DP-TAPE-004.
-- Seeing and hearing, brain rhythms (collected 2026-12-23): every row of `data/crossmodal_catalogue.csv` and every entry that cites it was read by research agents through the summarising tool, long pages only in their first part. Read once only, although graded A: CM-040, CM-042, CM-043, CM-080 and single clauses of NE-030, NE-033, CM-025, CM-028 and CM-052 (section 20). Figures that came from garbled tables: the six percentages behind CM-061 (they fit multiples of 1/13, which the check script tests) and the times behind CM-060 (no unit in the paper).
+- Seeing and hearing, brain rhythms (collected 2026-12-23): every row of `data/crossmodal_catalogue.csv` and every entry that cites it was read by research agents through the summarising tool, long pages only in their first part. The entries first graded A after one reading were read a second time on 2026-12-24 (section 21). Read once and graded A now: CM-065 and CM-068; the theses behind CM-063 and CM-064 were read in parts. Figures that came from garbled tables: the six percentages behind CM-061 (they fit multiples of 1/13, which the check script tests) and the times behind CM-060 (no unit in the paper).
 
 ## 3. Grade C numbers that a SPEC or a test would lean on (verify first, highest value first)
 
@@ -66,7 +66,7 @@ Marked X in the run on seeing and hearing (2026-12-23, section 20): the oscillat
 - Model-specific hardware data are not recorded here.
 - Conversion of headphone levels to free-field or diffuse-field equivalents (ISO 11904), needed for any dose display on headphones: only named (LP-020).
 - A measured comparison of minimum-phase and linear-phase impulse responses for narrow bass filters against backward masking (the demonstration that PL-021 and AU-060 ask for).
-- Seeing and hearing (section 20): what a spectrum analyser, a meter or a displayed number does to equaliser and level decisions; eye movements during mixing; whether the laboratory effect of inattentional deafness carries over to mixing with clearly audible material; controlled tests of price or brand labels on headphones; the size of the sighted bias in loudspeaker tests; isochronic tones; any tested mapping of notes or tempi onto brain rhythms or regions.
+- Seeing and hearing (sections 20 and 21): what a spectrum analyser alone, a gain-reduction meter, a waveform display or a displayed setting value does to decisions made by ear; eye movements during mixing; finding one's own tracks by name, symbol or colour; cutting music or editing notes by eye against by ear; whether the laboratory effect of inattentional deafness carries over to mixing with clearly audible material; controlled tests of price or brand labels on headphones; the size of the sighted bias in loudspeaker tests; isochronic tones; any tested mapping of notes or tempi onto brain rhythms or regions.
 
 ## 6. Sources that could not be read in run 1
 
@@ -502,34 +502,30 @@ Every page was read through the summarising tool, so "confirmed" means: as retur
   sound is weakened is disputed (CM-022), as is the idea of one attention capacity for all senses (CM-027); closing the eyes did not help
   (CM-030). Not tested anywhere we found: mixing or sound design with clearly audible material. The main effects come from one research group
   with brief, faint tones; no meta-analysis of the behavioural effect and no preregistered replication was found. CM-033 states this in the base.
-- **The second question.** The EEG shows the rate of a stimulus, whatever the rate (NE-030, NE-040, NE-041, NE-042, NE-043); whether that is an
-  oscillator in step or a series of evoked responses is contested (NE-031, NE-008); regions respond to features such as a regular beat or to
-  pleasure, not to a tempo or a note as such (NE-035, NE-009, NE-060). For the popular mappings no supporting study was found (NE-050…054,
+- **The second question.** The EEG shows the rate of a stimulus at every rate tested (NE-030, NE-040, NE-041, NE-042, NE-043); whether that is an
+  oscillator in step or a series of evoked responses is contested (NE-031, NE-008); outside the hearing pathway, regions respond to features such as a regular beat or to pleasure (NE-035, NE-009, NE-060), while the hearing pathway itself is ordered by frequency (NE-001). For the popular mappings no supporting study was found (NE-050…054,
   NE-056); NE-055 gives the plain arithmetic between band limits, tempo and pitch and says that it implies nothing.
-- **Second reading.** 39 headline items on two lists (66 single checks): none wrong. Corrected through it: the conditions behind CM-029 (the
+- **Second reading.** 39 headline items on two lists (66 single checks): no headline figure wrong; conditions, attributions and numbers of people were corrected: the conditions behind CM-029 (the
   lower figures are not listening alone), which interface the 76.9 % of CM-061 belongs to, the range of CM-081 (a single cell had been taken
   for a range), the number of people behind NE-034 (13, not 14), what Neher's paper of 1962 contains (NE-051), to whom a trade article
-  attributes the end-to-end figure of CM-002, and the remark that the level of the tone of CM-020 has no stated reference. Read twice with the
-  same result: NE-007, NE-009, NE-020, NE-030 (first study), NE-032, NE-034, NE-035, NE-040, NE-044, NE-050…054, NE-060, CM-007, CM-009,
+  attributes the end-to-end figure of CM-002, and the remark that the level of the tone of CM-020 has no stated reference. Read twice, with the same figures after these corrections: NE-007, NE-009, NE-020, NE-030 (first study), NE-032, NE-034, NE-035, NE-040, NE-044, NE-050…054, NE-060, CM-007, CM-009,
   CM-020, CM-021, CM-023, CM-024, CM-026 (first clause), CM-028 (first clause), CM-029, CM-030, CM-041, CM-044, CM-046, CM-051, CM-052
   (two of three studies), CM-060, CM-061, CM-070, CM-072, CM-073, CM-081, CM-082, and the three results of the thesis behind CM-062.
-  Graded A after one reading: CM-040, CM-042, CM-043, CM-080 and single clauses of NE-030, NE-033, CM-025, CM-028, CM-052.
-- **Searched and not found** (no hit is not proof of absence): a study of how a spectrum analyser, a meter or a displayed number shifts
+  Graded A after one reading: CM-040, CM-042, CM-043, CM-080 and single clauses of NE-030, NE-033, CM-025, CM-028, CM-052 (all read a second time on 2026-12-24, section 21).
+- **Searched and not found** (no hit is not proof of absence; the first two items were searched again on 2026-12-24 and partly found, section 21): a study of how a spectrum analyser, a meter or a displayed number shifts
   mixing decisions; eye tracking during mixing; a controlled test of price or brand labels on headphones; a figure for the size of the
   sighted bias in loudspeaker tests; measured rates of missed warning sounds in cars or hospitals; a meta-analysis or a preregistered
   replication of behavioural inattentional deafness; studies of isochronic tones; a test of the claim that 60 beats per minute bring about
   alpha; a replication of the drumming work of 1961/62; a systematic review of 432 Hz or of "solfeggio" frequencies; any mapping of notes
   or tempi onto brain regions (mappings note by note were searched only for 432 and 528 Hz).
-- **Not reached.** The originals of EBU R37 (its PDF is linked on the EBU's catalogue page and was not opened), of ATSC IS-191 (the old
+- **Not reached.** The originals of EBU R37 (read on 2026-12-24, section 21), of ATSC IS-191 (the old
   address no longer answers), of Dixon & Spitz 1980, of Simner et al. 2006, of Ernst & Banks 2002 and of Neher 1961; the full texts of
-  Koreimann et al. 2014 and of the study of 2026 on closed eyes; a second reading of the figures of Tellinghuisen & Nowak 2003 (only the
-  abstract answered; it states the direction); the peer-reviewed report of the 40 Hz trial (none seen); the titles of a few sources
+  Koreimann et al. 2014 and of the study of 2026 on closed eyes; a second reading of the figures of Tellinghuisen & Nowak 2003 (done on 2026-12-24, section 21); the peer-reviewed report of the 40 Hz trial (none seen); the titles of a few sources
   (marked in the table); the dependence of the 40 Hz response on the carrier; the laboratory rates and results of a dissertation on
   drumming of 1990.
 - **Collected and not entered** (each read once, weak, or beside the point): where the rhythms are generated (two reviews); a short review
   that puts pitch and timbre on the right and rhythm on the left side of the brain; regions where the senses converge; an informal study
-  with six engineers in which rapid changes of brightness and size drew unwanted attention; track labels as text (an abstract); a thesis on
-  live loudness meters (self-report); thresholds of touch with the eyes closed; studies of eye closure and memory in adults; a thesis on
+  with six engineers in which rapid changes of brightness and size drew unwanted attention; track labels as text (an abstract); a thesis on live loudness meters (entered on 2026-12-24 as CM-064); thresholds of touch with the eyes closed; studies of eye closure and memory in adults; a thesis on
   equalising with a control surface or a mouse (its one row stays in the table without an entry).
 - **Limits of the evidence.** The interface studies come from one research group, with 9 to 24 students or beginners, artificial double
   tasks, tests not corrected for their number; the studies on tuning and on single frequencies are small and none controls for a plain
@@ -538,3 +534,54 @@ Every page was read through the summarising tool, so "confirmed" means: as retur
 - **Slips, as reported.** One collecting agent fetched an address after a redirect before a search of its own had returned it; the
   verifying agent exceeded its budget of searches by five and met two bot-check pages (nothing was attempted there); the main session
   called one address that stood only in the text of a search result (it did not answer).
+
+## 21. Follow-up of section 20: second reading, two broadcast standards, displays and labels (2026-12-24)
+
+Chosen by the owner on 2026-12-24 after the report on section 20. Two agents on a smaller model, read-only: a re-check agent (32 searches,
+45 page reads) and a collecting agent with a targeted search (39 searches, 36 page reads); every page through the summarising tool.
+
+- **Second reading.** Confirmed without change: CM-043; CM-041 (both experiments); the mu rhythm of NE-021; the part of CM-025 on animal
+  sounds; the Japanese study of CM-052; the thresholds of CM-003 (in two more secondary sources). Confirmed with corrections: CM-040 (18 and
+  19 people in two of its conditions; the authors count sudden appearances among the things that capture attention although that difference
+  of slopes was not significant); CM-042 (the figures hold for the search for an exactly given target); CM-080 (the group sizes that do not
+  add up are those of the height task; the task of the second paper was not speeded); NE-030 (the second study used three speeds, and the
+  shift appears at four times the speed); CM-028 (the cost of an odd tone is 13–55 ms averaged over the trials of an experiment; 50 and
+  65 ms are trials without a target); NE-033 (the 14 % are the spread between the fastest and the slowest quarter of reactions, not a gain
+  between phases; the quantity in the table was renamed accordingly).
+- **EBU R37** was read in the EBU's own text (edition of February 2007): the figures of CM-002 hold, and that clause is grade A now.
+  **ATSC IS-191** was not reached in three searches; a government technical memorandum cites it as a document of June 2003 with the same figures.
+- **Targeted search** (CM-063…068; 64 rows): mixing with and without the screen has been studied three times, each time small and each time
+  changing more than one display, with no consistent difference (CM-063); the kind of loudness meter shifts the level that is set (CM-064);
+  a track whose name was given was found fastest by its text (CM-065), with general findings on labels, icons and colour (CM-066); no
+  eye-tracking study of mixing (CM-067); for speech, a transcript beats the waveform as a map for cutting (CM-068).
+- **Still not found.** A study that isolates a spectrum analyser, a gain-reduction meter, a waveform display or a displayed setting value;
+  a study of finding one's own tracks, in a session one knows, by name, symbol or colour; eye movements during mixing; cutting music or
+  editing drum notes by eye against by ear.
+- **Still not reached.** A master's thesis of 2016 from Graz on auditory and visual cues in mixing (only its catalogue page); the original
+  of Wiedenbeck 1999; the full text of the study on digits and judged loudness; the printed version of the banner study (read as the
+  manuscript of 2004); a corrigendum to the EEG glossary that a search returned; ATSC IS-191 and Dixon & Spitz 1980 in full.
+- **Bibliographic details** were completed in the table for ten sources; one year rests on a search label only and is marked.
+- **Read once and graded A:** CM-065 and CM-068. The theses behind CM-063 and CM-064 were read in parts (grade B); the times of CM-065 are
+  rounded values as the summarising tool returned them.
+- **Slips, as reported:** redirects and bot-check pages were met and not followed; nothing else.
+- **Critic** (an agent on the larger model without web access read the unpublished state): the table and its links to the entries were
+  found sound; in the prose it named 2 blockers, 25 points to fix and 20 minor ones. Corrected through it: CM-046 (the exempt area of
+  flashing is a quarter of the 10° field, not the rectangle that stands for the field: the first wording overstated it four times);
+  CM-065 (every style showed the name, so the study does not test names against no names; statistics from a thesis now behind an inner
+  B); CM-024 (which listeners the 55 % and the 35 % belong to); CM-033 and DR-015…018 (they leaned to one side); NE-056 and section 20
+  (the hearing pathway is ordered by frequency, NE-001); NE-008 (the review cited argues for entrained oscillators); NE-035, CM-022,
+  CM-055, CM-060, CM-063, CM-064 and CM-066 (brought into line with their rows); the openings of eight entries that stated a law where
+  one small study stands behind them; four remarks that said more than their fact. Clauses that no row held got a note or a row in the
+  table. New: DR-040 (a proposal on words about brain and health); starting points in two rows of INDEX; a sentence in README rule 2
+  that the figures of the experiments in file 07 and the flash limits are not thresholds for a product; the two tables of arithmetic
+  lost their 432 Hz columns and carry the disclaimer in every row.
+- **Named by the critic as missing** (from its own knowledge, not researched; candidates for a later run): the help that a matching
+  picture gives to hearing (seeing the talker; visual cues that lower detection thresholds) as the counterpart of distraction; visual
+  dominance when a light and a tone come together; whether the look of a plugin changes how its sound is rated; colour as the only
+  code, contrast and red-green weakness for meters and track colours; refresh rate, peak hold and the duration of warnings; whether a
+  visible position pulls the heard position; further popular claims (the "Mozart effect", noise colours for focus and sleep,
+  subliminal messages, other "solfeggio" frequencies); limits that advertising law sets for health wording (not researched; no
+  advice here). NE-023 should be read again when the trial is published.
+- **Left as it is, noted.** About ten addresses in the table point to copies on course pages or repositories and may break. The checks
+  of `tools/verify.py` compare the table with counts and with figures typed into the script; none reads the text of an entry (the
+  changelog block of the topic itself said more). Grades in file 07 say how a source was read, not how strong the evidence is.

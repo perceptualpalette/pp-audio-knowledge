@@ -1,42 +1,42 @@
-midi_note,pitch,hz_a440,band_by_number_a440,hz_a432,band_by_number_a432
-0,C-1,8.18,alpha,8.03,alpha
-1,C#-1,8.66,alpha,8.50,alpha
-2,D-1,9.18,alpha,9.01,alpha
-3,D#-1,9.72,alpha,9.55,alpha
-4,E-1,10.30,alpha,10.11,alpha
-5,F-1,10.91,alpha,10.71,alpha
-6,F#-1,11.56,alpha,11.35,alpha
-7,G-1,12.25,alpha,12.03,alpha
-8,G#-1,12.98,alpha,12.74,alpha
-9,A-1,13.75,between alpha and beta,13.50,between alpha and beta
-10,A#-1,14.57,beta,14.30,beta
-11,B-1,15.43,beta,15.15,beta
-12,C0,16.35,beta,16.05,beta
-13,C#0,17.32,beta,17.01,beta
-14,D0,18.35,beta,18.02,beta
-15,D#0,19.45,beta,19.09,beta
-16,E0,20.60,beta,20.23,beta
-17,F0,21.83,beta,21.43,beta
-18,F#0,23.12,beta,22.70,beta
-19,G0,24.50,beta,24.05,beta
-20,G#0,25.96,beta,25.48,beta
-21,A0,27.50,beta,27.00,beta
-22,A#0,29.14,beta,28.61,beta
-23,B0,30.87,gamma,30.31,gamma
-24,C1,32.70,gamma,32.11,gamma
-25,C#1,34.65,gamma,34.02,gamma
-26,D1,36.71,gamma,36.04,gamma
-27,D#1,38.89,gamma,38.18,gamma
-28,E1,41.20,gamma,40.45,gamma
-29,F1,43.65,gamma,42.86,gamma
-30,F#1,46.25,gamma,45.41,gamma
-31,G1,49.00,gamma,48.11,gamma
-32,G#1,51.91,gamma,50.97,gamma
-33,A1,55.00,gamma,54.00,gamma
-34,A#1,58.27,gamma,57.21,gamma
-35,B1,61.74,gamma,60.61,gamma
-36,C2,65.41,gamma,64.22,gamma
-37,C#2,69.30,gamma,68.04,gamma
-38,D2,73.42,gamma,72.08,gamma
-39,D#2,77.78,gamma,76.37,gamma
-40,E2,82.41,above gamma,80.91,above gamma
+midi_note,pitch,hz_a440,band_by_number,meaning
+0,C-1,8.18,alpha,a number inside the limits of a band: no effect implied (NE-056)
+1,C#-1,8.66,alpha,a number inside the limits of a band: no effect implied (NE-056)
+2,D-1,9.18,alpha,a number inside the limits of a band: no effect implied (NE-056)
+3,D#-1,9.72,alpha,a number inside the limits of a band: no effect implied (NE-056)
+4,E-1,10.30,alpha,a number inside the limits of a band: no effect implied (NE-056)
+5,F-1,10.91,alpha,a number inside the limits of a band: no effect implied (NE-056)
+6,F#-1,11.56,alpha,a number inside the limits of a band: no effect implied (NE-056)
+7,G-1,12.25,alpha,a number inside the limits of a band: no effect implied (NE-056)
+8,G#-1,12.98,alpha,a number inside the limits of a band: no effect implied (NE-056)
+9,A-1,13.75,between alpha and beta,a number inside the limits of a band: no effect implied (NE-056)
+10,A#-1,14.57,beta,a number inside the limits of a band: no effect implied (NE-056)
+11,B-1,15.43,beta,a number inside the limits of a band: no effect implied (NE-056)
+12,C0,16.35,beta,a number inside the limits of a band: no effect implied (NE-056)
+13,C#0,17.32,beta,a number inside the limits of a band: no effect implied (NE-056)
+14,D0,18.35,beta,a number inside the limits of a band: no effect implied (NE-056)
+15,D#0,19.45,beta,a number inside the limits of a band: no effect implied (NE-056)
+16,E0,20.60,beta,a number inside the limits of a band: no effect implied (NE-056)
+17,F0,21.83,beta,a number inside the limits of a band: no effect implied (NE-056)
+18,F#0,23.12,beta,a number inside the limits of a band: no effect implied (NE-056)
+19,G0,24.50,beta,a number inside the limits of a band: no effect implied (NE-056)
+20,G#0,25.96,beta,a number inside the limits of a band: no effect implied (NE-056)
+21,A0,27.50,beta,a number inside the limits of a band: no effect implied (NE-056)
+22,A#0,29.14,beta,a number inside the limits of a band: no effect implied (NE-056)
+23,B0,30.87,gamma,a number inside the limits of a band: no effect implied (NE-056)
+24,C1,32.70,gamma,a number inside the limits of a band: no effect implied (NE-056)
+25,C#1,34.65,gamma,a number inside the limits of a band: no effect implied (NE-056)
+26,D1,36.71,gamma,a number inside the limits of a band: no effect implied (NE-056)
+27,D#1,38.89,gamma,a number inside the limits of a band: no effect implied (NE-056)
+28,E1,41.20,gamma,a number inside the limits of a band: no effect implied (NE-056)
+29,F1,43.65,gamma,a number inside the limits of a band: no effect implied (NE-056)
+30,F#1,46.25,gamma,a number inside the limits of a band: no effect implied (NE-056)
+31,G1,49.00,gamma,a number inside the limits of a band: no effect implied (NE-056)
+32,G#1,51.91,gamma,a number inside the limits of a band: no effect implied (NE-056)
+33,A1,55.00,gamma,a number inside the limits of a band: no effect implied (NE-056)
+34,A#1,58.27,gamma,a number inside the limits of a band: no effect implied (NE-056)
+35,B1,61.74,gamma,a number inside the limits of a band: no effect implied (NE-056)
+36,C2,65.41,gamma,a number inside the limits of a band: no effect implied (NE-056)
+37,C#2,69.30,gamma,a number inside the limits of a band: no effect implied (NE-056)
+38,D2,73.42,gamma,a number inside the limits of a band: no effect implied (NE-056)
+39,D#2,77.78,gamma,a number inside the limits of a band: no effect implied (NE-056)
+40,E2,82.41,above gamma,a number inside the limits of a band: no effect implied (NE-056)

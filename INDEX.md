@@ -1,6 +1,6 @@
 # INDEX — start here
 
-Single source of audio knowledge for Perceptual Palette. Research runs 1 and 2 and an audit: 2026-12-22. This repository is public: general knowledge only.
+Single source of audio knowledge for Perceptual Palette. Research runs 1 and 2 and an audit: 2026-12-22; run 3 and the topic of seeing and hearing: 2026-12-22 to 2026-12-24 (see CHANGELOG.md). This repository is public: general knowledge only.
 **How to use it in a session:** find your task below, read only the listed entries (they are one line each), cite their IDs in
 your plan, SPEC text, commit message and code comments. Then check `GAPS.md` section 5 (topics this repository does not cover yet). Deviations between this knowledge and our own code, and the plugin map, are in the private project notes; their location is stated in the CLAUDE.md of the repository you work in. If it is not stated there, ask the owner before you rely on an entry for existing code.
 Explain the entries you rely on to the user in the language of their message, with an example.
@@ -50,15 +50,15 @@ A/B may go into SPEC and tests; for B entries with a `…-PKG` source key or MOO
 | show a noise dose, a level warning or a break hint; quote an exposure limit | HH-001…011, HH-021, DR-013, LP-020, LP-046, HM-087, HM-090, BC-071, BC-102 (**limits only from the current legal text**) |
 | reason about listening fatigue, annoyance, risk groups, what the ear itself does to a signal | HH-020…025, HH-040…042, HM-180…184 |
 | compare headphone and loudspeaker listening, choose a headphone target | LP-020…025, SP-070…075, GD-004 · `data/headphone_spread.csv` |
-| choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…019, DR-020…027 |
+| choose defaults, a safety stage or tests for a plugin (proposals, grade E) | DR-001…019, DR-020…027, DR-040 |
 | classify a process as natural, plausible or DSP-only (proposal, grade E) | PL-001…021 |
 | work with instruments, voice, pickups, synthesis | IN-001…101 |
 | quote headphone/loudspeaker research, crossovers, REAPER facts | GD-001…048 |
 | touch bone conduction, own-voice sound, occlusion, haptics, infrasound | BC-010…071 |
 | touch ultrasound (airborne, transducers, parametric speakers, medical) | BC-100…212 · `data/tissue_acoustic.csv` |
 | need electrical properties of tissue or current thresholds | BC-300…306 · `data/tissue_electrical.csv` |
-| are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves, "alpha tempo", 432 or 528 Hz, drumming and trance, notes or tempi that "stimulate" a brain region) | NE-020…025, NE-050…056, NE-030…035, NE-040…045, NE-060, BC-063 · `data/crossmodal_catalogue.csv` (groups `popular_claims`, `beat_rhythm`, `steady_state`, `bands_regions`), `data/eeg_band_tempo_rates.csv`, `data/eeg_band_low_pitches.csv` |
-| design an interface that does not get in the way of listening; decide what moves, flashes or is shown while the user judges by ear; plan a blind comparison | CM-020…033, CM-040…046, CM-050…055, CM-060…062, DR-015…019, DR-010 · `data/crossmodal_catalogue.csv` (groups `attention`, `capture`, `flashing`, `vision_bias`, `interface`) |
+| are tempted by a neuro or wellness claim (binaural beats, 40 Hz, brainwaves, "alpha tempo", 432 or 528 Hz, drumming and trance, notes or tempi that "stimulate" a brain region) | start with NE-056, NE-055 and DR-040; then NE-020…025, NE-050…054, NE-030…035, NE-040…045, NE-060, BC-063 · `data/crossmodal_catalogue.csv` (groups `popular_claims`, `beat_rhythm`, `steady_state`, `bands_regions`), `data/eeg_band_tempo_rates.csv`, `data/eeg_band_low_pitches.csv` |
+| design an interface that does not get in the way of listening; decide what moves, flashes or is shown while the user judges by ear; mark tracks by name, symbol or colour; choose a meter; plan a blind comparison | start with CM-033 and DR-015…019; tracks and labels: CM-065, CM-066, DR-018; meters and warnings: CM-041, CM-044…046, CM-064, DR-010, DR-013, DR-016; all of it: CM-020…033, CM-040…046, CM-050…055, CM-060…068 (figures of experiments, not thresholds for a product) · `data/crossmodal_catalogue.csv` (groups `attention`, `capture`, `flashing`, `vision_bias`, `interface`, `labels`) |
 | are tempted by a high-resolution, ultrasonic-hearing or jitter claim | HM-220…222, AU-120, AU-121 |
 | need background on the auditory pathway or on brain findings, or a figure of the body (latencies, reaction time, discomfort, age) | NE-001…010 · `data/perception_catalogue.csv` (group `body`) |
 | synchronise sound with picture or touch, set the allowed lag of a display | CM-001…004, CM-070…073, DR-019, BC-062 · `data/crossmodal_catalogue.csv` (group `av_timing`) |

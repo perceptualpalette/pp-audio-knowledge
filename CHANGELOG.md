@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026-12-24 — follow-up of seeing and hearing: second reading, EBU R37 in its own text, displays, meters and labels
+
+Chosen by the owner on 2026-12-24. A re-check agent read the entries that had been read once and looked for two broadcast standards; a
+collecting agent searched for studies on displays, meters, labels and eye movements in audio production (`GAPS.md` section 21).
+State: 671 entries (A 120, B 292, P 5, E 79, L 39, C 108, X 28).
+
+### Added
+
+- DR-040 (file 10, new section F): a proposal on words about brain and health in names, manuals and marketing.
+- CM-063…068 (file 07, interfaces of audio software): mixing with and without the screen; the kind of meter and the level that is set;
+  finding a named track by text, colour or symbol; labels, icons and colour in general; eye movements; editing speech by transcript or waveform.
+- `data/crossmodal_catalogue.csv`: 440 rows now (64 rows of the targeted search, group `labels` new; six rows with the mean cost per experiment
+  behind CM-028; one row for the second experiment behind CM-041; two rows of a third source for the ATSC limit).
+
+### Changed (content, grade or both)
+
+- Entries: CM-002, CM-003, CM-004, CM-006, CM-007, CM-022, CM-023, CM-024, CM-025, CM-028, CM-029, CM-030, CM-033, CM-040, CM-041, CM-042, CM-043, CM-046, CM-051, CM-052, CM-054, CM-055, CM-060, CM-061, CM-062, CM-063, CM-064, CM-065, CM-066, CM-070, CM-071, CM-072, CM-073, CM-080, CM-081, DR-015, DR-016, DR-017, DR-018, NE-008, NE-009, NE-021, NE-030, NE-033, NE-035, NE-040, NE-041, NE-042, NE-051, NE-052, NE-056, NE-060.
+- Grades: none; inside CM-002 the EBU clause is grade A now (read in the EBU's own text), and the clause of CM-028 on spoken letters as well.
+- Corrected after the second reading: CM-028 (cost of an odd tone 13–55 ms, not 38–65 ms), NE-033 (14 % is a spread of reaction times, not a
+  gain between phases; quantity `reaction_time_gain_at_favourable_delta_phase` renamed to `reaction_time_fast_against_slow_quarter`), NE-030
+  (three speeds in the second study), CM-040 (people per condition; sudden appearances), CM-042 (kind of search), CM-080 (which group sizes
+  do not add up; the task was not speeded).
+- Corrected after the targeted search: CM-062 and CM-033 no longer say that nothing exists on screens and meters in mixing (CM-063, CM-064);
+  DR-017 and DR-018 reworded accordingly (names of tracks stay visible, colour for groups, symbols in addition).
+- `data/crossmodal_catalogue.csv`: cells corrected in the rows of nine sources, the four rows of EBU R37 now rest on the recommendation itself,
+  authors and titles of ten sources completed.
+- After the critic (an agent without web access that read the unpublished state; `GAPS.md` section 21): CM-046 corrected (the exempt
+  area of flashing is a quarter of the 10° field); CM-065, CM-024, CM-033, NE-056, NE-008, NE-035 and DR-015…018 reworded; openings and
+  remarks of further entries narrowed to what their rows hold; `README.md` rule 2, two rows of `INDEX.md` and `LIESMICH.md` extended;
+  `data/eeg_band_tempo_rates.csv` and `data/eeg_band_low_pitches.csv` regenerated without the 432 Hz columns and with a column that
+  carries the disclaimer; in the catalogue one row added, the tiers of two press texts and of one paper set anew, notes added to rows
+  whose entries said more than the row.
+- `INDEX.md`, `data/README.md`, `SOURCES.md` (row of CROSSMODAL-CATALOGUE), `STANDARDS.md` (EBU R 037 read; ATSC IS-191 dated),
+  `GAPS.md` (section 21; sections 2, 5 and 20 updated), `tools/verify.py` (new counts and checks for the added rows and entries).
+
 ## 2026-12-24 — seeing and hearing, attention, interfaces of audio software, brain rhythms
 
 Requested by the owner on 2026-12-23. Collected that day by three research agents and compared at the sources by a verifying agent (read-only;

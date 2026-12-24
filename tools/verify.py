@@ -853,17 +853,17 @@ def main():
 
     # --- seeing and hearing, attention, interfaces, brain rhythms (collected 2026-12-23): the second catalogue and two tables of plain arithmetic
     xcat, tempo_tab, pitch_tab = table("crossmodal_catalogue.csv"), table("eeg_band_tempo_rates.csv"), table("eeg_band_low_pitches.csv")
-    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 366, 0)
-    for group, entry, want in (("attention", "CM-033", 116), ("capture", "CM-040", 26), ("flashing", "CM-044", 15), ("vision_bias", "CM-050", 30),
-                               ("interface", "CM-060", 34), ("av_timing", "CM-070", 39), ("correspondence", "CM-080", 27), ("beat_rhythm", "NE-030", 17),
-                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 24), ("bands_regions", "NE-020", 22)):
+    check("CM-033", "rows of the catalogue on seeing, hearing and the brain", len(xcat), 440, 0)
+    for group, entry, want in (("attention", "CM-033", 122), ("capture", "CM-040", 27), ("flashing", "CM-044", 15), ("vision_bias", "CM-050", 30),
+                               ("interface", "CM-060", 66), ("labels", "CM-065", 32), ("av_timing", "CM-070", 41), ("correspondence", "CM-080", 27), ("beat_rhythm", "NE-030", 17),
+                               ("steady_state", "NE-040", 16), ("popular_claims", "NE-056", 24), ("bands_regions", "NE-020", 23)):
         check(entry, f"its rows of group {group}", sum(1 for d in xcat if d["group"] == group), want, 0)
     check("CM-033", "its rows with a tier outside the four used there", sum(1 for d in xcat if d["tier"] not in ("primary", "secondary", "excerpt", "weak")), 0, 0)
     check("CM-033", "its rows from abstracts or search excerpts that are not marked excerpt or weak", sum(1 for d in xcat if d["mode"] == "snippet" and d["tier"] not in ("excerpt", "weak")), 0, 0)
     check("CM-033", "its rows without address, mode or date", sum(1 for d in xcat if not d["source_url"].startswith("http") or " " in d["source_url"] or d["mode"] not in ("fetched", "snippet") or not d["accessed"]), 0, 0)
     check("CM-033", "its rows with neither a figure nor a statement", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"] or d["statistic"] or d["note"])), 0, 0)
-    check("CM-033", "its rows without a figure (a finding in words only)", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"])), 13, 0)
-    check("CM-033", "its rows of tier weak (never for a constant)", sum(1 for d in xcat if d["tier"] == "weak"), 5, 0)
+    check("CM-033", "its rows without a figure (a finding in words only)", sum(1 for d in xcat if not (d["value"] or d["value_low"] or d["value_high"])), 23, 0)
+    check("CM-033", "its rows of tier weak (never for a constant)", sum(1 for d in xcat if d["tier"] == "weak"), 3, 0)
     xnamed = {i for d in xcat for i in re.findall(r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}", d["related_entry"])}
     check("CM-033", "entries named in it that do not exist", len(xnamed - known), 0, 0)
     citing = {}
@@ -872,7 +872,7 @@ def main():
         if m and "CROSSMODAL-CATALOGUE" in line:
             citing[m.group(1)] = set(re.findall(r"`([a-z0-9_]+)`", line.split("CROSSMODAL-CATALOGUE", 1)[1]))
     quantities = {d["quantity"] for d in xcat}
-    check("CM-033", "entries that cite the table", len(citing), 70, 0)
+    check("CM-033", "entries that cite the table", len(citing), 76, 0)
     check("CM-033", "quantities named in those entries that the table does not hold", sum(len(q - quantities) for q in citing.values()), 0, 0)
     check("CM-033", "entries that cite the table without a row that names them", len(set(citing) - xnamed), 0, 0)
     check("CM-033", "rows that name an entry which does not cite the table", len(xnamed - set(citing)), 0, 0)
@@ -901,7 +901,7 @@ def main():
     check("CM-025", "conference report: 15 of 29 non-musicians noticed it without a task (% missed)", 100 * 14 / 29, 48, 0.5)
     check("CM-025", "conference report: 11 of 29 musicians, counting (% missed)", 100 * 18 / 29, 62, 0.5)
     check("CM-025", "conference report: 19 of 28 musicians, no task (% missed)", 100 * 9 / 28, 32, 0.5)
-    check("CM-025", "animal sounds missed: 101 of 320 excerpts (%)", 100 * 101 / 320, xone("inserted_animal_sound_missed"), 0.4)
+    check("CM-025", "animal sounds missed: 101 of 320 excerpts (%); the count and the share printed in the paper do not fit exactly", 100 * 101 / 320, xone("inserted_animal_sound_missed"), 0.4)
     check("CM-026", "pilots: 100 minus the hit rate (%)", 100 - 61.9, xone("flight_tone_missed"), 0.001)
     check("CM-026", "8 of 14 pilots (%)", 100 * 8 / 14, xone("cockpit_alarm_missed"), 0.2)
     for q, want in (("duration_jnd_divided_attention", (89, 131)), ("intensity_jnd_divided_attention", (1.55, 2.72)), ("f0_jnd_divided_attention", (0.88, 1.10)),
@@ -912,6 +912,8 @@ def main():
     check("CM-044", "Michelson contrast 1/17", 1 / 17, xone("itu_hdr_michelson_contrast"), 0.0001)
     check("CM-045", "1 in 4000 as a percentage", 100 / 4000, xone("photosensitive_epilepsy_prevalence"), 0)
     check("CM-046", "area of 341 x 256 pixels", 341 * 256, xone("wcag_reference_area"), 0)
+    check("CM-046", "a quarter of a cone of 10 degrees (steradian): the exempt area", 0.25 * 2 * math.pi * (1 - math.cos(math.radians(5))), xone("wcag_flash_area"), 0.0001)
+    check("CM-046", "a quarter of the rectangle that stands for that field (pixels)", 341 * 256 / 4, 21800, 30)
     check("CM-051", "52 of 69 students (%)", 100 * 52 / 69, xone("identical_recordings_heard_as_different"), 0.01)
     check("CM-052", "video only, novices and experts and three replications (sum of five figures, %)", sum(xvals("competition_winner_identified_video_only")), 52.5 + 46.6 + 38.7 + 51.1 + 45.2, 0.001)
     check("CM-052", "sound only (sum of five figures, %)", sum(xvals("competition_winner_identified_audio_only")), 25.5 + 20.5 + 29.7 + 44.6 + 68.4, 0.001)
@@ -923,6 +925,20 @@ def main():
     check("CM-062", "7, 4 and 2 of 8 people (%), summed", 100 * (7 + 4 + 2) / 8, 87.5 + 50 + 25, 0)
     check("CM-070", "narrowest and widest window (ms), summed", xvals("synchrony_window_width")[0] + xvals("synchrony_window_width")[-1], 222 + 271, 0)
     check("CM-070", "smallest and largest point of simultaneity (ms), summed", xvals("point_of_subjective_simultaneity")[0] + xvals("point_of_subjective_simultaneity")[-1], 7 + 41, 0)
+    # follow-up of 2026-12-24: second reading, EBU R37 in its own text, targeted search on displays and labels
+    check("CM-002", "rows of the EBU recommendation that now rest on its own text", sum(1 for d in xcat if d["quantity"].startswith("ebu_r37_") and d["tier"] == "primary" and d["source_kind"] == "standard"), 4, 0)
+    check("CM-002", "sources for the ATSC limit at the encoder input (rows per direction)", sum(1 for d in xcat if d["quantity"] == "atsc_is191_encoder_input_sound_early"), 3, 0)
+    check("CM-028", "smallest and largest mean cost of an odd tone in eight experiments (ms), summed", min(xvals("auditory_singleton_capture_cost", statistic="mean over")) + max(xvals("auditory_singleton_capture_cost", statistic="mean over") + xvals("auditory_singleton_capture_cost", other_condition="exp 4")), 13 + 55, 0)
+    check("CM-028", "largest cost on trials without a target (ms)", max(xvals("auditory_singleton_capture_cost")), 65, 0)
+    check("CM-040", "people in the looming and the receding condition, summed", sum(float(d["listeners"]) for d in xcat if d["quantity"] in ("search_slope_looming", "search_slope_receding")) / 2, 18 + 19, 0)
+    check("NE-033", "spread between the fastest and the slowest quarter of reactions (%)", xone("reaction_time_fast_against_slow_quarter"), 14.3, 0)
+    check("CM-063", "pairs of mixes rated differently: for the monitor plus against it", xone("mix_pairs_rated_higher_screen_on") + xone("mix_pairs_rated_higher_screen_off"), xone("mix_pairs_with_significant_rating_difference"), 0)
+    check("CM-063", "shares of the ratings of the experienced half add up (%)", sum(xvals("blind_preference_share_eq_mixes", other_condition="by experienced")), 100, 0.01)
+    check("CM-063", "shares of the ratings of the less experienced half add up (%)", sum(xvals("blind_preference_share_eq_mixes", other_condition="less experienced")), 100, 0.01)
+    check("CM-064", "fader level with the three meters (dB), summed", sum(xvals("mean_fader_level_by_meter_type")), -1.3 - 1.9 - 2.1, 0.001)
+    check("CM-065", "fastest and slowest style with 32 tracks (s), summed", min(xvals("track_selection_time", other_condition="32 tracks")) + max(xvals("track_selection_time", other_condition="32 tracks")), 4.3 + 6.4, 0.001)
+    check("CM-066", "label added to an icon, gain in the older group (percentage points)", xvals("icon_identification_accuracy", listeners="65")[1] - xvals("icon_identification_accuracy", listeners="65")[0], 16, 0)
+    check("CM-068", "waveform against transcript editing, ratio of the times", xvals("speech_edit_time")[1] / xvals("speech_edit_time")[0], 1.47, 0.005)
     check("CM-073", "window before and after training with feedback (ms), summed", xone("audiovisual_window_before", stimulus="feedback") + xone("audiovisual_window_after_5_days", stimulus="feedback"), 294.6 + 194.9, 0.001)
     check("CM-007", "mean rate of the fused percept (%)", xone("mcgurk_fusion_rate_mean"), 36.8, 0)
     check("CM-009", "expected choices (%)", xone("bouba_kiki_congruent_choices"), 72, 0)
@@ -956,9 +972,9 @@ def main():
                             ("A0", 27.50, "beta"), ("A#0", 29.14, "beta"), ("B0", 30.87, "gamma"), ("E1", 41.20, "gamma"), ("D#2", 77.78, "gamma"), ("E2", 82.41, "above gamma")):
         got = [d for d in pitch_tab if d["pitch"] == pitch][0]
         check("NE-055", f"{pitch} for A4 = 440 Hz (Hz)", float(got["hz_a440"]), hz, 0.005)
-        check("NE-055", f"its band by number is '{band}'", float(got["band_by_number_a440"] == band), 1, 0)
+        check("NE-055", f"its band by number is '{band}'", float(got["band_by_number"] == band), 1, 0)
     check("NE-055", "A4 itself from the note function (Hz)", ppk.note_hz("A4"), 440, 1e-9)
-    check("NE-055", "E1 for A4 = 432 Hz (Hz)", float([d for d in pitch_tab if d["pitch"] == "E1"][0]["hz_a432"]), 41.2034 * 432 / 440, 0.005)
+    check("NE-055", "rows of the two tables that do not carry the disclaimer", sum(1 for d in tempo_tab + pitch_tab if "no effect" not in d["meaning"]), 0, 0)
     check("NE-052", "432 Hz against 440 Hz in cents", 1200 * math.log2(440 / 432), 31.8, 0.05)
     check("NE-052", "432 Hz against 443 Hz in cents", 1200 * math.log2(443 / 432), 43.5, 0.05)
 
