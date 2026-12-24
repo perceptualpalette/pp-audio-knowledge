@@ -3,10 +3,12 @@
 
 Tables that hold literature values (not formulas) are written by hand and listed in data/README.md.
 """
+import cmath
 import csv
 import json
 import math
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -277,6 +279,18 @@ def derived_point(d, tubes):
     return plate_v, screen_v, grid_v, recipe["basis"]
 
 
+def solved_plate_current(d, tubes, p, triode, scale):
+    """Plate current (mA, of all tubes of the sheet row) of a worked-out point when the stage is solved with the model's own currents:
+    the electrode voltages follow from the currents through the printed resistors (derived_point), the currents follow from the model
+    at these voltages. A damped fixed point that starts at the currents of the sheet."""
+    ia, ig2 = float(d["ia_ma"]), float(d["ig2_ma"] or 0.0)
+    for _ in range(3000):
+        va, vg2, vg1, _text = derived_point(dict(d, ia_ma=repr(ia), ig2_ma="" if triode else repr(ig2)), tubes)
+        m = ppk.koren_point(p, va, vg1, None if triode else vg2, scale)
+        ia, ig2 = ia + 0.05 * (m["ia_ma"] * tubes - ia), ig2 + 0.05 * (m.get("ig2_ma", 0.0) * tubes - ig2)
+    return ia
+
+
 def tube_model_check():
     """Evaluates every published Koren-type parameter set (data/tube_model_sets.csv) at the points that the data sheets of the same tube
     family print with their electrode voltages and plate current (data/tube_datasheet_points.csv) and lists model value against sheet
@@ -285,7 +299,9 @@ def tube_model_check():
     pentode-connected rows with a screen voltage; a triode set is used at triodes and at rows for the triode-connected tube.
     Rows that print a cathode resistor instead of a grid voltage, or a screen resistor instead of a screen voltage, are used where
     DERIVED_POINTS says how their electrode voltages follow from what is printed; these rows carry the derivation in the column
-    derived_from, and the voltages listed for them are worked out, not printed. Left out: other rows with a missing voltage,
+    derived_from, and the voltages listed for them are worked out, not printed; the model is evaluated at these voltages. For these
+    rows the last column, ia_solved_deviation_pct, gives the deviation of the plate current from the sheet when the stage is instead
+    solved with the model's own currents (solved_plate_current). Left out: other rows with a missing voltage,
     ultralinear rows, and sheets that are filed under a family without describing its type (DP-TUBE-015)."""
     not_of_the_family = {("6550", "6550C")}
     pts_path, sets_path = os.path.join(DATA, "tube_datasheet_points.csv"), os.path.join(DATA, "tube_model_sets.csv")
@@ -324,13 +340,14 @@ def tube_model_check():
             tubes = 2 if "two tubes" in d["operation"] or "currents are for two tubes" in d["note"] else 1
             if f(d, "vg1_v") is not None and (triode or f(d, "vg2_v") is not None):   # all voltages printed
                 va, vg2, vg1, derived = f(d, "va_v"), f(d, "vg2_v"), f(d, "vg1_v"), ""
-                va_text, vg2_text, vg1_text = d["va_v"], d["vg2_v"], d["vg1_v"]
+                va_text, vg2_text, vg1_text, solved = d["va_v"], d["vg2_v"], d["vg1_v"], ""
             else:                                                 # a resistor is printed instead of a voltage: worked out, if a recipe exists
                 point = derived_point(d, tubes)
                 if point is None or (not triode and point[1] is None):
                     continue
                 va, vg2, vg1, derived = point
                 va_text, vg2_text, vg1_text = f"{va:.4g}", "" if triode else f"{vg2:.4g}", f"{vg1:.4g}"
+                solved = f"{100.0 * (solved_plate_current(d, tubes, p, triode, scale) / f(d, 'ia_ma') - 1.0):+.1f}"
             ia, ig2 = per_tube(d, "ia_ma", tubes), per_tube(d, "ig2_ma", tubes)
             m = ppk.koren_point(p, va, vg1, None if triode else vg2, scale)
             rows.append([s["family"], s["tube"], s["author"], s["year"], s["model_family"], d["tube"], d["sheet_maker"], va_text, vg2_text, vg1_text,
@@ -338,12 +355,12 @@ def tube_model_check():
                          d["gm_ma_per_v"], f"{m['gm_ma_per_v']:.3g}", pct(m["gm_ma_per_v"], f(d, "gm_ma_per_v")),
                          d["mu"], f"{m['mu']:.3g}" if "mu" in m else "", pct(m.get("mu"), f(d, "mu")),
                          ig2, f"{m['ig2_ma']:.3g}" if "ig2_ma" in m else "", pct(m.get("ig2_ma"), float(ig2) if ig2 else None), d["doubt"],
-                         d["operation"], d["connection"], tubes, derived])
+                         d["operation"], d["connection"], tubes, derived, solved])
     write_csv("tube_model_check.csv",
               ["family", "set_for_tube", "set_author", "set_year", "model_family", "sheet_tube", "sheet_maker", "va_v", "vg2_v", "vg1_v",
                "ia_sheet_ma", "ia_model_ma", "ia_deviation_pct", "gm_sheet_ma_per_v", "gm_model_ma_per_v", "gm_deviation_pct",
                "mu_sheet", "mu_model", "mu_deviation_pct", "ig2_sheet_ma", "ig2_model_ma", "ig2_deviation_pct", "sheet_doubt",
-               "sheet_operation", "sheet_connection", "tubes_in_sheet_row", "derived_from"], rows)
+               "sheet_operation", "sheet_connection", "tubes_in_sheet_row", "derived_from", "ia_solved_deviation_pct"], rows)
 
 
 def tube_loads():
@@ -463,6 +480,83 @@ def eeg_band_low_pitches():
 NO_EFFECT = "a number inside the limits of a band: no effect implied (NE-056)"
 
 
+def sphere_near_field():
+    """SP-019: the rigid sphere (radius 8.75 cm, ears at +/-100 degrees) at 62.4 Hz, where mu = 0.1, for a distant source and for sources
+    100, 5, 2 and 1.5 radii from the centre (closer than 1.5 radii the series converges too slowly): the largest level difference of
+    the two ears over the azimuths 0 to 180 degrees in steps of 5, and the phase delay between the ears for a source at 90 degrees."""
+    a, f, ear = 0.0875, 62.4, 100.0
+    far = cmath.phase(ppk.sphere_interaural(f, 90, ear, a, None))
+    rows = []
+    for radii in (None, 100, 5, 2, 1.5):
+        r = None if radii is None else radii * a
+        ild, az = max((20 * math.log10(abs(ppk.sphere_interaural(f, az, ear, a, r))), az) for az in range(0, 181, 5))
+        phase = cmath.phase(ppk.sphere_interaural(f, 90, ear, a, r))
+        rows.append(["distant" if radii is None else f"{radii:g}", "" if radii is None else f"{r:.3f}", f"{ild:.2f}", az,
+                     f"{1e6 * phase / (2 * math.pi * f):.1f}", f"{phase / far:.3f}"])
+    write_csv("sphere_near_field.csv", ["distance_radii", "distance_m_a8.75cm", "ild_lf_max_db", "azimuth_of_max_deg", "itd_lf_90deg_us",
+                                        "itd_lf_90deg_re_distant"], rows)
+
+
+def dummy_head_summary():
+    """SP-036: the figures over bands and azimuths, worked out from the two tables that tools/evaluate_dummy_head.py wrote (those two are
+    not regenerated here): the rms of model minus manikin over groups of third-octave bands; the ITD formulas against the three
+    read-offs of the manikin over the azimuths 5 to 90 degrees, and the radius that fits each read-off best; the manikin's
+    low-frequency ITD relative to Woodworth's formula."""
+    paths = [os.path.join(DATA, name) for name in ("dummy_head_vs_sphere.csv", "dummy_head_vs_sphere_errors.csv")]
+    if not all(os.path.exists(p) for p in paths):
+        return
+    tables = []
+    for p in paths:
+        with open(p, encoding="utf-8", newline="") as fh:
+            tables.append(list(csv.DictReader(fh)))
+    dh, dhe = tables
+
+    def rms(values):
+        return math.sqrt(sum(v * v for v in values) / len(values))
+    span = {"front": "10-90", "rear": "90-170"}
+    model = {"sphere": "exact sphere", "filter": "ray delay and head-shadow filter with its phase", "rays": "ray delay alone"}
+    rows = []
+    for quadrant, column, lo, hi in (
+            ("front", "sphere90_itd_rms_us", 315, 2500), ("front", "sphere90_ild_rms_db", 315, 2500),
+            ("front", "sphere100_itd_rms_us", 315, 2500), ("front", "sphere100_ild_rms_db", 315, 2500),
+            ("rear", "sphere90_itd_rms_us", 315, 2500), ("rear", "sphere90_ild_rms_db", 315, 2500),
+            ("rear", "sphere100_itd_rms_us", 315, 2500), ("rear", "sphere100_ild_rms_db", 315, 2500),
+            ("front", "sphere90_ild_rms_db", 3150, 8000), ("front", "sphere100_ild_rms_db", 3150, 8000),
+            ("rear", "sphere90_ild_rms_db", 3150, 8000), ("rear", "sphere100_ild_rms_db", 3150, 8000),
+            ("front", "filter90_itd_rms_us", 315, 2500), ("front", "rays90_itd_rms_us", 315, 2500),
+            ("front", "filter90_itd_rms_us", 315, 500), ("front", "rays90_itd_rms_us", 315, 500),
+            ("front", "filter90_ild_rms_db", 315, 2500), ("front", "filter90_ild_rms_db", 3150, 8000),
+            ("front", "filter100_itd_rms_us", 315, 2500), ("front", "rays100_itd_rms_us", 315, 2500),
+            ("front", "filter100_ild_rms_db", 315, 2500), ("front", "filter100_ild_rms_db", 3150, 8000)):
+        name, ears, kind, unit = re.fullmatch(r"(sphere|filter|rays)(90|100)_(itd|ild)_rms_(us|db)", column).groups()
+        value = rms([float(d[column]) for d in dhe if d["quadrant"] == quadrant and lo <= int(d["band_hz"]) <= hi])
+        rows.append([f"{kind}_rms_error", span[quadrant], f"{lo}-{hi}", model[name], ears, "", f"{value:.1f}" if unit == "us" else f"{value:.2f}",
+                     "us" if unit == "us" else "dB", f"rms over the bands of the column {column}, quadrant {quadrant}, of the table of errors"])
+    front = [d for d in dh if 0 < int(d["azimuth_deg"]) <= 90]
+    read_off = {"itd_onset_head_us": "onset at -20 dB of the peak", "itd_xcorr_head_us": "lag of the largest cross-correlation below 1.5 kHz",
+                "itd_lf_head_us": "low-frequency phase delay (200-500 Hz)"}
+    woodworth, low = ("Woodworth's formula", ppk.itd_woodworth), ("3(a/c)sin", ppk.itd_low_frequency)
+    for (label, formula), column in ((woodworth, "itd_onset_head_us"), (woodworth, "itd_xcorr_head_us"), (woodworth, "itd_lf_head_us"), (low, "itd_lf_head_us")):
+        unit = [formula(int(d["azimuth_deg"]), 1.0) for d in front]      # the formulas are proportional to the radius
+        fit = 100 * sum(u * 1e-6 * float(d[column]) for u, d in zip(unit, front)) / sum(u * u for u in unit)
+        rows.append(["best_fitting_radius", "5-90", "", label, "", read_off[column], f"{fit:.2f}", "cm", f"least squares against the column {column}"])
+    for (label, formula), column in ((low, "itd_lf_head_us"), (woodworth, "itd_lf_head_us"), (woodworth, "itd_xcorr_head_us"), (woodworth, "itd_onset_head_us")):
+        value = rms([1e6 * formula(int(d["azimuth_deg"]), 0.0875) - float(d[column]) for d in front])
+        rows.append(["itd_rms_difference", "5-90", "", label + " with a = 8.75 cm", "", read_off[column], f"{value:.1f}", "us", f"formula minus the column {column}"])
+    value = rms([float(d["itd_lf_sphere_us"]) - float(d["itd_lf_head_us"]) for d in front])
+    rows.append(["itd_rms_difference", "5-90", "", model["sphere"], "90", read_off["itd_lf_head_us"], f"{value:.1f}", "us", "column itd_lf_sphere_us minus the column itd_lf_head_us"])
+    for az in (15, 30, 90):
+        d = dh[az // 5]
+        rows.append(["itd_lf_over_woodworth", az, "", "manikin", "", read_off["itd_lf_head_us"], f"{float(d['itd_lf_head_us']) / float(d['itd_woodworth_us']):.2f}", "ratio",
+                     "column itd_lf_head_us over the column itd_woodworth_us"])
+    target = 1e6 * ppk.itd_woodworth(90)
+    below = max(i for i in range(19) if float(dh[i]["itd_lf_head_us"]) <= target)       # the two rows that bracket Woodworth's value for 90 degrees
+    lo, hi = float(dh[below]["itd_lf_head_us"]), float(dh[below + 1]["itd_lf_head_us"])
+    rows.append(["azimuth_where_itd_lf_reaches_woodworth_at_90", "", "", "manikin", "", read_off["itd_lf_head_us"], f"{5 * below + 5 * (target - lo) / (hi - lo):.1f}", "deg",
+                 "interpolated between two rows of the column itd_lf_head_us"])
+    write_csv("dummy_head_vs_sphere_summary.csv", ["quantity", "azimuth_deg", "bands_hz", "model", "ears_deg", "read_off_of_the_manikin", "value", "unit", "worked_out_from"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -472,6 +566,8 @@ if __name__ == "__main__":
     k_weighting_json()
     air_absorption()
     itd_table()
+    sphere_near_field()
+    dummy_head_summary()
     speaker_drivers_derived()
     cabinets_derived()
     cabinets_estimated()

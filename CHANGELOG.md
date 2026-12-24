@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-24 — the longest entries shortened, their figures moved into tables (decision of the owner)
+
+State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no ID and no grade changed.
+
+### Changed
+
+- Shortened (33984 characters before, 26755 after; no number added; 188 numbers left the texts, 164 of them
+  stand literally in the tables behind the entries, the other 24 were looked up one by one: `GAPS.md` section 22):
+  DP-TUBE-016, SP-036, DP-SPK-013, DP-SPK-034, SP-075, SP-019, SP-115, HM-149, AU-010, HM-089, SP-011, DP-SPK-010, SP-035, DP-TUBE-015, HM-168. The statements are the same; SP-011 and SP-019 no longer repeat each other's figures.
+- `data/tube_model_check.csv`: new last column `ia_solved_deviation_pct`: for the twelve worked-out points the deviation of the plate
+  current when the stage is solved with the model's own currents (DP-TUBE-016 printed the range; `tools/verify.py` worked it out).
+- `data/perception_catalogue.csv`, row `synchronisation_ioi_range`: the doubt about its lower limit, which HM-149 carried, stands in
+  the column `doubt`.
+
+### Added
+
+- `data/sphere_near_field.csv` (generated, 5 rows): the series of SP-019 for a distant source and for
+  sources 100, 5, 2 and 1.5 radii away (largest low-frequency level difference, delay at 90°).
+- `data/dummy_head_vs_sphere_summary.csv` (generated from the two tables of the evaluation, 35
+  rows): the figures of SP-036 over bands and azimuths, each with the columns it was worked out from.
+- `tools/verify.py`: the new column and the two tables are held against the values that the checks work out themselves.
+
 ## 2026-12-24 — rule of use for own computations (decision of the owner)
 
 State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no entry changed.

@@ -1,0 +1,36 @@
+quantity,azimuth_deg,bands_hz,model,ears_deg,read_off_of_the_manikin,value,unit,worked_out_from
+itd_rms_error,10-90,315-2500,exact sphere,90,,19.8,us,"rms over the bands of the column sphere90_itd_rms_us, quadrant front, of the table of errors"
+ild_rms_error,10-90,315-2500,exact sphere,90,,2.08,dB,"rms over the bands of the column sphere90_ild_rms_db, quadrant front, of the table of errors"
+itd_rms_error,10-90,315-2500,exact sphere,100,,32.8,us,"rms over the bands of the column sphere100_itd_rms_us, quadrant front, of the table of errors"
+ild_rms_error,10-90,315-2500,exact sphere,100,,2.94,dB,"rms over the bands of the column sphere100_ild_rms_db, quadrant front, of the table of errors"
+itd_rms_error,90-170,315-2500,exact sphere,90,,39.4,us,"rms over the bands of the column sphere90_itd_rms_us, quadrant rear, of the table of errors"
+ild_rms_error,90-170,315-2500,exact sphere,90,,2.76,dB,"rms over the bands of the column sphere90_ild_rms_db, quadrant rear, of the table of errors"
+itd_rms_error,90-170,315-2500,exact sphere,100,,41.3,us,"rms over the bands of the column sphere100_itd_rms_us, quadrant rear, of the table of errors"
+ild_rms_error,90-170,315-2500,exact sphere,100,,2.26,dB,"rms over the bands of the column sphere100_ild_rms_db, quadrant rear, of the table of errors"
+ild_rms_error,10-90,3150-8000,exact sphere,90,,5.31,dB,"rms over the bands of the column sphere90_ild_rms_db, quadrant front, of the table of errors"
+ild_rms_error,10-90,3150-8000,exact sphere,100,,5.95,dB,"rms over the bands of the column sphere100_ild_rms_db, quadrant front, of the table of errors"
+ild_rms_error,90-170,3150-8000,exact sphere,90,,5.49,dB,"rms over the bands of the column sphere90_ild_rms_db, quadrant rear, of the table of errors"
+ild_rms_error,90-170,3150-8000,exact sphere,100,,4.64,dB,"rms over the bands of the column sphere100_ild_rms_db, quadrant rear, of the table of errors"
+itd_rms_error,10-90,315-2500,ray delay and head-shadow filter with its phase,90,,38.5,us,"rms over the bands of the column filter90_itd_rms_us, quadrant front, of the table of errors"
+itd_rms_error,10-90,315-2500,ray delay alone,90,,104.9,us,"rms over the bands of the column rays90_itd_rms_us, quadrant front, of the table of errors"
+itd_rms_error,10-90,315-500,ray delay and head-shadow filter with its phase,90,,24.6,us,"rms over the bands of the column filter90_itd_rms_us, quadrant front, of the table of errors"
+itd_rms_error,10-90,315-500,ray delay alone,90,,148.3,us,"rms over the bands of the column rays90_itd_rms_us, quadrant front, of the table of errors"
+ild_rms_error,10-90,315-2500,ray delay and head-shadow filter with its phase,90,,2.68,dB,"rms over the bands of the column filter90_ild_rms_db, quadrant front, of the table of errors"
+ild_rms_error,10-90,3150-8000,ray delay and head-shadow filter with its phase,90,,3.00,dB,"rms over the bands of the column filter90_ild_rms_db, quadrant front, of the table of errors"
+itd_rms_error,10-90,315-2500,ray delay and head-shadow filter with its phase,100,,42.4,us,"rms over the bands of the column filter100_itd_rms_us, quadrant front, of the table of errors"
+itd_rms_error,10-90,315-2500,ray delay alone,100,,96.9,us,"rms over the bands of the column rays100_itd_rms_us, quadrant front, of the table of errors"
+ild_rms_error,10-90,315-2500,ray delay and head-shadow filter with its phase,100,,2.97,dB,"rms over the bands of the column filter100_ild_rms_db, quadrant front, of the table of errors"
+ild_rms_error,10-90,3150-8000,ray delay and head-shadow filter with its phase,100,,3.48,dB,"rms over the bands of the column filter100_ild_rms_db, quadrant front, of the table of errors"
+best_fitting_radius,5-90,,Woodworth's formula,,onset at -20 dB of the peak,8.48,cm,least squares against the column itd_onset_head_us
+best_fitting_radius,5-90,,Woodworth's formula,,lag of the largest cross-correlation below 1.5 kHz,10.02,cm,least squares against the column itd_xcorr_head_us
+best_fitting_radius,5-90,,Woodworth's formula,,low-frequency phase delay (200-500 Hz),11.87,cm,least squares against the column itd_lf_head_us
+best_fitting_radius,5-90,,3(a/c)sin,,low-frequency phase delay (200-500 Hz),9.10,cm,least squares against the column itd_lf_head_us
+itd_rms_difference,5-90,,3(a/c)sin with a = 8.75 cm,,low-frequency phase delay (200-500 Hz),22.8,us,formula minus the column itd_lf_head_us
+itd_rms_difference,5-90,,Woodworth's formula with a = 8.75 cm,,low-frequency phase delay (200-500 Hz),156.6,us,formula minus the column itd_lf_head_us
+itd_rms_difference,5-90,,Woodworth's formula with a = 8.75 cm,,lag of the largest cross-correlation below 1.5 kHz,65.5,us,formula minus the column itd_xcorr_head_us
+itd_rms_difference,5-90,,Woodworth's formula with a = 8.75 cm,,onset at -20 dB of the peak,16.8,us,formula minus the column itd_onset_head_us
+itd_rms_difference,5-90,,exact sphere,90,low-frequency phase delay (200-500 Hz),13.7,us,column itd_lf_sphere_us minus the column itd_lf_head_us
+itd_lf_over_woodworth,15,,manikin,,low-frequency phase delay (200-500 Hz),1.53,ratio,column itd_lf_head_us over the column itd_woodworth_us
+itd_lf_over_woodworth,30,,manikin,,low-frequency phase delay (200-500 Hz),1.51,ratio,column itd_lf_head_us over the column itd_woodworth_us
+itd_lf_over_woodworth,90,,manikin,,low-frequency phase delay (200-500 Hz),1.23,ratio,column itd_lf_head_us over the column itd_woodworth_us
+azimuth_where_itd_lf_reaches_woodworth_at_90,,,manikin,,low-frequency phase delay (200-500 Hz),55.8,deg,interpolated between two rows of the column itd_lf_head_us

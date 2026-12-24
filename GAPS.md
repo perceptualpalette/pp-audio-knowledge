@@ -865,3 +865,18 @@ arithmetic, for the stated model and signals) and that such figures are regressi
 This file stays one file. To follow as separate work: the long entries of the other files are shortened in the way of the
 restructuring above (figures move into tables, with a comparison of all numbers), and the numbers recorded in
 `tools/text_table_baseline.csv` are reviewed one by one.
+
+**The longest entries shortened, their figures moved into tables (decision of the owner, 2026-12-24).** Of the sixteen entries over
+1700 characters, fifteen were shortened (DP-TUBE-016, SP-036, DP-SPK-013, DP-SPK-034, SP-075, SP-019, SP-115, HM-149, AU-010, HM-089, SP-011, DP-SPK-010, SP-035, DP-TUBE-015, HM-168): together 33984 characters before and 26755 after. No number was
+added to an entry. 188 numbers left the texts: 164 stand literally in the tables behind their entries; the other
+24 were looked up one by one and are rounded forms of table values (33 µs for 32.8 µs), a count of rows, a band limit,
+or figures that now stand in one entry instead of two (the figures printed by AARONSON2014 in SP-019, the comparison at 12 kHz in SP-011).
+Three kinds of figures stood in no table and got one: the worked-out points of DP-TUBE-016 solved with the model's own currents (new
+last column `ia_solved_deviation_pct` of `data/tube_model_check.csv`; until now only `tools/verify.py` worked them out), the series of
+SP-019 for near sources (`data/sphere_near_field.csv`, 5 rows) and the figures of SP-036 over bands and
+azimuths (`data/dummy_head_vs_sphere_summary.csv`, 35 rows, generated from the two tables of
+the evaluation). The doubt about the lower limit of the tapping range moved from HM-149 into the row of the catalogue
+(`synchronisation_ioi_range`, column `doubt`). DP-COMP-023, the sixteenth, stays as it is: its figures for a release of 3 to 5 periods
+are printed by the script and stand in no table, and without them about 50 characters could go. What left the texts besides numbers:
+lists that the tables hold (makes, tube types, flagged rows), second and third conditions of comparisons, and remarks on how an entry
+was corrected earlier (the changelog has them).

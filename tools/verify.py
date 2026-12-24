@@ -558,6 +558,10 @@ def main():
     check("DP-TUBE-016", "the one with a screen resistor of 0 ohm stays where the table has it (%)", with_screen_resistor[0], 15.2, 0.1)
     check("DP-TUBE-016", "the three whose resistor carries current: smallest deviation (%)", with_screen_resistor[1], 28.8, 0.1)
     check("DP-TUBE-016", "the same: largest deviation (%)", with_screen_resistor[3], 31.4, 0.1)
+    solved_column, solved_here = sorted(float(d["ia_solved_deviation_pct"]) for d in chk if d["ia_solved_deviation_pct"]), sorted(settled["cathode bias"] + settled["screen resistor"])
+    check("DP-TUBE-016", "column ia_solved_deviation_pct: rows with a value", len(solved_column), len(solved_here), 0)
+    check("DP-TUBE-016", "the same column against the values solved here: largest difference (%)", max(abs(x - y) for x, y in zip(solved_column, solved_here)), 0.0, 0.051)
+    check("DP-TUBE-016", "rows with a worked-out point that carry no solved value, or the reverse", sum(1 for d in chk if bool(d["derived_from"]) != bool(d["ia_solved_deviation_pct"])), 0, 0)
     el34 = ppk.model_parameters([x for x in table("tube_model_sets.csv") if x["family"] == "EL34" and x["model_family"] == "koren_pentode"][0]["parameters"])
     shared_v = 130.0 * (150.0 + 23.0) / 1000.0            # one cathode resistor of 130 ohm for both tubes of that row
     plate_side = ppk.koren_point(el34, 355.0 - shared_v, -shared_v, 355.0 - 470.0 * 23.0 / 1000.0 - shared_v)["ia_ma"]
@@ -804,6 +808,12 @@ def main():
     near = cmath.phase(ppk.sphere_interaural(62.4, 90, 100.0, a_head, 1.5 * a_head))
     far = cmath.phase(ppk.sphere_interaural(62.4, 90, 100.0, a_head, None))
     check("SP-019", "low-frequency phase delay at 90 deg: source at 1.5 radii over distant source", near / far, 1.032, 0.001)
+    near_rows = {d["distance_radii"]: d for d in table("sphere_near_field.csv")}
+    check("SP-019", "table of near sources: rows", len(near_rows), 5, 0)
+    for radii, want in ((100, 0.26), (5, 5.19), (2, 13.80)):
+        check("SP-019", f"the same table, {radii} radii: largest low-frequency ILD (dB)", float(near_rows[str(radii)]["ild_lf_max_db"]), want, 0.006)
+    check("SP-019", "the same table: delay at 90 deg, source at 1.5 radii over distant source", float(near_rows["1.5"]["itd_lf_90deg_re_distant"]), 1.032, 0.001)
+    check("SP-019", "the same table: that ratio from its two delays", float(near_rows["1.5"]["itd_lf_90deg_us"]) / float(near_rows["distant"]["itd_lf_90deg_us"]), 1.032, 0.001)
 
     # SP-036: the two tables of the evaluation; every figure quoted in the entry is worked out again from them
     dh, dhe = table("dummy_head_vs_sphere.csv"), table("dummy_head_vs_sphere_errors.csv")
@@ -828,6 +838,7 @@ def main():
           octave_ild(lambda f, inc: ppk.sphere_pressure(f, inc, a_head, 1.4), 60, 90.0, 1000), float(dh[12]["ild_sphere_1000hz_db"]), 0.006)
     check("SP-036", "ILD of the filter model at 60 deg, octave at 2 kHz, worked out again (dB)",
           octave_ild(lambda f, inc: ppk.head_shadow_filter(f, inc), 60, 100.0, 2000), float(dh[12]["ild_filter_model_2000hz_db"]), 0.006)
+    summary_want = []      # (unit, value) of every figure that data/dummy_head_vs_sphere_summary.csv must hold
     def band_rms(quadrant, column, lo, hi):      # rms over the third-octave bands lo..hi of one column of the table of errors
         values = [float(d[column]) for d in dhe if d["quadrant"] == quadrant and lo <= int(d["band_hz"]) <= hi]
         return math.sqrt(sum(v * v for v in values) / len(values))
@@ -845,6 +856,7 @@ def main():
             ("front", "filter100_itd_rms_us", 315, 2500, 42.4), ("front", "rays100_itd_rms_us", 315, 2500, 96.9),
             ("front", "filter100_ild_rms_db", 315, 2500, 2.97), ("front", "filter100_ild_rms_db", 3150, 8000, 3.48)):
         check("SP-036", f"{quadrant}, {column}, bands {lo}-{hi} Hz (rms)", band_rms(quadrant, column, lo, hi), want, 0.05 if column.endswith("_us") else 0.005)
+        summary_want.append(("us" if column.endswith("_us") else "dB", want))
     check("SP-036", "sphere against manikin here over the published ITD error (SP-035)", band_rms("front", "sphere90_itd_rms_us", 315, 2500) / one("itd_rms_error_sphere"), 0.68, 0.01)
     check("SP-036", "ILD error here minus the published one (dB)", band_rms("front", "sphere90_ild_rms_db", 315, 2500) - one("ild_rms_error_sphere"), 0.15, 0.01)
     at90 = dh[18]
@@ -854,6 +866,7 @@ def main():
           float(at90["itd_onset_10db_head_us"]) + float(at90["itd_onset_30db_head_us"]), 851.8 + 608.0, 1e-6)
     for az, want in ((15, 1.53), (30, 1.51), (90, 1.23)):
         check("SP-036", f"low-frequency ITD of the manikin over Woodworth at {az} deg", float(dh[az // 5]["itd_lf_head_us"]) / float(dh[az // 5]["itd_woodworth_us"]), want, 0.006)
+        summary_want.append(("ratio", want))
     front = [d for d in dh if 0 < int(d["azimuth_deg"]) <= 90]
 
     def woodworth_front(az, a):
@@ -870,15 +883,24 @@ def main():
     for formula, column, want in ((woodworth_front, "itd_onset_head_us", 8.48), (woodworth_front, "itd_xcorr_head_us", 10.02),
                                   (woodworth_front, "itd_lf_head_us", 11.87), (ppk.itd_low_frequency, "itd_lf_head_us", 9.10)):
         check("SP-036", f"best-fitting radius, {formula.__name__} to {column} (cm)", fit_cm(formula, column), want, 0.006)
+        summary_want.append(("cm", want))
     for formula, column, want in ((ppk.itd_low_frequency, "itd_lf_head_us", 22.8), (woodworth_front, "itd_lf_head_us", 156.6),
                                   (woodworth_front, "itd_xcorr_head_us", 65.5), (woodworth_front, "itd_onset_head_us", 16.8)):
         check("SP-036", f"{formula.__name__} minus {column}, front quadrant (us rms)", rms_us(formula, column), want, 0.06)
+        summary_want.append(("us", want))
     diffs = [float(d["itd_lf_sphere_us"]) - float(d["itd_lf_head_us"]) for d in front]
     check("SP-036", "exact sphere minus low-frequency ITD of the manikin, front quadrant (us rms)", math.sqrt(sum(v * v for v in diffs) / len(diffs)), 13.7, 0.06)
     target = 1e6 * ppk.itd_woodworth(90)
     below = max(i for i in range(19) if float(dh[i]["itd_lf_head_us"]) <= target)   # the two rows that bracket Woodworth's value for 90 deg
     lo, hi = float(dh[below]["itd_lf_head_us"]), float(dh[below + 1]["itd_lf_head_us"])
     check("SP-036", "azimuth at which the manikin's low-frequency ITD equals Woodworth's value for 90 deg", 5 * below + 5 * (target - lo) / (hi - lo), 55.8, 0.06)
+    summary_want += [("us", 13.7), ("deg", 55.8)]
+    summary = table("dummy_head_vs_sphere_summary.csv")
+    check("SP-036", "rows of the summary table", len(summary), len(summary_want), 0)
+    for unit, tolerance in (("us", 0.06), ("dB", 0.006), ("cm", 0.006), ("ratio", 0.006), ("deg", 0.06)):
+        in_table, wanted = sorted(float(d["value"]) for d in summary if d["unit"] == unit), sorted(w for u, w in summary_want if u == unit)
+        worst = max(abs(x - y) for x, y in zip(in_table, wanted)) if len(in_table) == len(wanted) else float("nan")
+        check("SP-036", f"summary table, its {len(wanted)} figures in {unit}: largest difference from the values worked out above", worst, 0.0, tolerance)
 
     # SP-075: the two tables of the evaluation
     hs, hm = table("headphone_spread.csv"), table("headphone_models.csv")
