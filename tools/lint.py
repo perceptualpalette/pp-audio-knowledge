@@ -60,7 +60,7 @@ def main():
                 last = first[:-3] + m.group(2)
                 if last not in defined:
                     problems.append(f"{name}: range {m.group(0)} ends at missing entry {last}")
-        for m in re.finditer(r"\b((?:AU|HM|SP|BC|NE|CM|IN|GD|DP|HH|LP|DR|PL|EF)-[A-Z]{2,5})\b(?!-\d)", text):
+        for m in re.finditer(r"\b((?:AU|HM|SP|BC|NE|CM|IN|GD|DP|HH|LP|DR|PL|EF|ST)-[A-Z]{2,5})\b(?!-\d)", text):
             problems.append(f"{name}: generic reference {m.group(1)} without number")
         if "knowledge" in name:
             for m in re.finditer(r"Src: ([^\n\[]+?)(?:\. |\.$|$)", text, flags=re.M):

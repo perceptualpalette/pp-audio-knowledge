@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-25 — run 4, part 2: brain rhythms, brain regions and their stimulation; teachings and products
+
+State: 1010 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 68, F 31).
+
+### Added
+
+- 166 entries: EF-042, EF-070…074, EF-100…103, EF-130…132, NE-100…111, NE-140…155, NE-180…190, ST-001…012, ST-040…058, ST-080…090, ST-120…134, ST-160…170, ST-200…208, ST-240…252, ST-280…292, ST-320…330. New file `knowledge/14-stimulation-other-routes-substances.md` (prefix `ST-`); three new sections in
+  file 07; sections H to J in file 13.
+- 232 source keys in `SOURCES.md`; `GAPS.md` section 24; routing rows in `INDEX.md`; file 14 in `README.md` and `LIESMICH.md`.
+- EF-042 (whether the formula of a molecule can be turned into tones). Table `data/ir_bands_collected.csv` (11 sourced bands of caffeine and nicotine); `data/molecule_octave_tones.csv` now holds 35 rows.
+
+### Changed (a clause was added; no existing statement and no grade was changed)
+
+- EF-021, EF-041, NE-022, NE-023, NE-054.
+
 ## 2026-12-25 — run 4, part 1b: the website sengpielaudio.com (lecture sheets of E. Sengpiel)
 
 State: 844 entries (A 143, B 535, P 5, E 79, L 4, C 23, X 34, F 21).

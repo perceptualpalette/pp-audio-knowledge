@@ -949,3 +949,42 @@ readable values.
 - Advice of the author that is recorded as his ("according to Sengpiel") and not tested here: rules of thumb for spacings, panning of
   spaced pairs, spot microphones, loudness controls, equaliser regions (IN-190, IN-191).
 - One drafting agent re-read no sheet and left doubtful numbers out instead; one re-read a table once, not twice.
+
+## 24. Research run 4, part 2 (2026-12-25): brain rhythms, brain regions and their stimulation; teachings and products
+
+### How this part was made
+
+- Four research agents and one continuation collected with the PubMed tools and web search and wrote drafts; the main session read all
+  174 drafts, dropped 5, moved 2 and edited 8. Two agents were stopped by a permission prompt for a web page that nobody could answer;
+  their tasks were finished by a restart and by a continuation that fetched no pages. Consequence: almost everything rests on abstracts
+  (grade B at most); three entries rest on full texts read by an agent (ST-281, ST-283, ST-286); pages of vendors and of teachings were
+  not opened in this part.
+
+### Open, by topic
+
+- Sound (file 07): no source read in full; many abstracts give no number of participants; no behavioural meta-analysis of isochronic or
+  of monaural beats was found; the waking EEG under pink or white noise is not covered; the very large pooled effects of one meta-analysis
+  of gamma stimulation (NE-108) stand against the large trial in NE-023, and its single trials were not checked; the scan findings under
+  infrasound (NE-183, NE-184) are unreplicated; loud low-frequency music and the balance organs were not researched.
+- Light, current, magnetic field, ultrasound, vibration (file 14, A to C): contradictions kept with both figures: the field needed to
+  change firing (ST-040); whether gamma follows flicker (ST-003 against NE-042); the best flicker rate for gamma (ST-004, ST-005);
+  direct current and cognition (ST-046); the after-effect of alternating current on alpha (ST-042); slowly oscillating current in
+  sleep (ST-057); blue light and alertness (ST-010). Not covered: how many people show photic driving; bright-light therapy;
+  radio-frequency fields of phones and the sleep EEG; temporal-interference and deep stimulation; a Cochrane review on lenses that filter
+  blue light, whose result part was cut off. No replication was searched for the weak pulsed fields (ST-053) and for the rotating field
+  of Earth strength (ST-054).
+- Breathing, meditation, hypnosis, senses, everyday substances, messengers (file 14, D to G): not found or not read: breath-holding;
+  stimulants as a class in the resting EEG of healthy people; band definitions of the sleep stages; antihistamines and antidepressants as
+  classes; glutamate beyond one null finding; oxytocin or endorphins in blood with music; taste beyond one study. Contradictions kept:
+  GABA and gamma (ST-242); brain structure and meditation (ST-131); sugar (ST-204); lowered serotonin (ST-251). Eight citations
+  were not rebuilt from the saved database records.
+- Psychoactive substances (file 14, H and I): no human EEG or fMRI study of mescaline was found (ST-290).
+- Infrared bands for the octave computation (EF-041, EF-042): looked for as text for fifteen substances; found only for caffeine (an
+  abstract) and nicotine (approximate literature values). Not available as text: DMT, LSD, psilocybin, psilocin, mescaline, MDMA, THC,
+  CBD, ketamine, ethanol, serotonin, dopamine, melatonin. A web search named sources that hold an infrared spectrum of DMT and were not
+  opened: an article of a forensic journal, a paper on its characterisation from a plant, a spectral database behind a login and a paper
+  on DMT in acid solution. Opening one of them is the next step.
+- Teachings and products (file 13, H to J): web search gave titles only, so pages of vendors were not read; no second complete table of
+  chakra notes and no vowel or mantra system could be read (EF-100); 528 Hz beyond NE-053: 143 database hits not screened; cymatics: no
+  critical review read; mind machines and apps: no sham-controlled trial of a named product found (EF-132); the direction of the result
+  of one study on tuning and performance is unclear from its abstract (EF-072); no test of planetary tones was found (EF-021).

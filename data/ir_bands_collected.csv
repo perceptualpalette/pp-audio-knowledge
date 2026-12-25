@@ -1,0 +1,12 @@
+substance,wavenumber_per_cm,strength_as_stated,sample_form,source_key,how_read
+caffeine,1698,"characteristic peak, strength not stated",solid mixtures with sodium benzoate,SU-2021-ANNACA,abstract
+caffeine,1650,"characteristic peak, strength not stated",solid mixtures with sodium benzoate,SU-2021-ANNACA,abstract
+caffeine,1237,"characteristic peak, strength not stated",solid mixtures with sodium benzoate,SU-2021-ANNACA,abstract
+caffeine,972,"characteristic peak, strength not stated",solid mixtures with sodium benzoate,SU-2021-ANNACA,abstract
+caffeine,743,"characteristic peak, strength not stated",solid mixtures with sodium benzoate,SU-2021-ANNACA,abstract
+caffeine,609,"characteristic peak, strength not stated",solid mixtures with sodium benzoate,SU-2021-ANNACA,abstract
+nicotine,1653,"approximate literature value, aromatic C=C stretch",literature values printed in a data paper on e-liquids,ELIQ-2025-DATASET,full text table
+nicotine,1585,"approximate literature value, C=N stretch",literature values printed in a data paper on e-liquids,ELIQ-2025-DATASET,full text table
+nicotine,1316,"approximate literature value, C-N stretch",literature values printed in a data paper on e-liquids,ELIQ-2025-DATASET,full text table
+nicotine,904,"approximate literature value, C-H bend",literature values printed in a data paper on e-liquids,ELIQ-2025-DATASET,full text table
+nicotine,712,"approximate literature value, C-H bend",literature values printed in a data paper on e-liquids,ELIQ-2025-DATASET,full text table

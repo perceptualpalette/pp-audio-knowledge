@@ -56,8 +56,8 @@ IN-083,perception_catalogue + modulation_thresholds,numbers,1; 250; 300; 350; 37
 LP-024,perception_catalogue,numbers,3,other_source
 NE-006,perception_catalogue,numbers,7.4 (7.35); 99 (99.1); 107 (107.2); 108 (107.6),rounded; rounded; rounded; rounded
 NE-010,perception_catalogue,numbers_any_row,"101 (100.9); 104 (103.5, 103.9); 122",rounded; rounded; label
-NE-022,crossmodal_catalogue,numbers,4.5 (4.53); 57 (57.3),rounded; rounded
-NE-023,crossmodal_catalogue,numbers,3,rounded
+NE-022,crossmodal_catalogue,numbers,0.4; 4.5 (4.53); 15; 28; 30; 31; 57 (57.3); 2022; 2024,other_source; rounded; other_source; other_source; other_source; other_source; rounded; label; label
+NE-023,crossmodal_catalogue,numbers,3; 8; 38; 2024,rounded; other_source; other_source; label
 NE-030,crossmodal_catalogue,numbers,1.67; 1.7; 50; 333 (333.3),derived; derived; condition; rounded
 NE-032,crossmodal_catalogue,numbers,200,open
 NE-033,crossmodal_catalogue,numbers,14 (14.3),rounded

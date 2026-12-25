@@ -637,6 +637,12 @@ def molecule_octave_tones():
             hz = ppk.wavenumber_hz(value) if unit == "1/cm" else ppk.C_LIGHT_M_S / (value * 1e-9)
             rows.append([substance, f"{value:g}", unit, strength, "PLANETWARE-MOLECULES", "none named by the pages read", f"{hz:.5g}"]
                         + octave_row(hz) + [NO_OCTAVE_EFFECT])
+    collected = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ir_bands_collected.csv")   # sourced bands, collected by hand
+    with open(collected, encoding="utf-8", newline="") as fh:
+        for band in csv.DictReader(fh):
+            hz = ppk.wavenumber_hz(float(band["wavenumber_per_cm"]))
+            rows.append([band["substance"], f"{float(band['wavenumber_per_cm']):g}", "1/cm", band["strength_as_stated"], band["source_key"],
+                         band["sample_form"] + "; " + band["how_read"], f"{hz:.5g}"] + octave_row(hz) + [NO_OCTAVE_EFFECT])
     write_csv("molecule_octave_tones.csv", ["substance", "band", "unit", "strength_as_printed", "band_source", "spectrum_source", "frequency_hz"]
               + OCTAVE_COLUMNS + ["meaning"], rows)
 

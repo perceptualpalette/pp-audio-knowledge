@@ -20,6 +20,9 @@ privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Noti
     12 Sehen und Hören, Oberflächen von Audio-Software (am 24.12.2026 aus Datei 07 herausgelöst, Nummern unverändert).
     13 Esoterische Lehren und Rand-Behauptungen (Stufe F): Töne, Tempi und Farben „von“ Planeten, Atomen und Molekülen. Nur was die Lehre sagt
        und unsere eigene Rechnung dazu, nie eine Tatsache über Hören, Körper oder Gehirn.
+    14 Welche Hirnrhythmen und Hirnregionen auf Licht, Strom, Magnetfeld, Ultraschall, Vibration, Atmung, Meditation, Hypnose, Geruch, Geschmack
+       und Berührung ansprechen, und was EEG und Bildgebung unter Alltagsstoffen, körpereigenen Botenstoffen und psychoaktiven Stoffen zeigen.
+       Nur Messungen aus Studien: keine Dosen, keine Anleitungen, keine sichere Einstellung.
 - `GAPS.md`: was noch fehlt oder ungeprüft ist; Abschnitt 9 zeigt, wo deine beiden Pakete und der Bestand sich widersprochen haben und wie entschieden wurde.
 - `STANDARDS.md`: Normen mit Ausgabe; getrennt nach „geprüft" und „nur erinnert".
 - `tools/ledger/`: Tabelle, welcher Wert aus deinen Paketen in welchem Eintrag gelandet ist.

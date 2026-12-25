@@ -1455,6 +1455,12 @@ def main():
     check("DP-COMP-021", "514 against 250 nWb/m (dB)", 20 * math.log10(514 / 250), 6.3, 0.05)
     check("DP-COMP-022", "+6 dBu at -9 dBFS: full scale (dBu)", 6 + 9, 15, 0)
 
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "molecule_octave_tones.csv"), encoding="utf-8", newline="") as fh:
+        molecule_rows = list(csv.DictReader(fh))
+    check("EF-041", "rows of the table of molecule bands (24 printed by a website, 11 collected)", len(molecule_rows), 35, 0)
+    caffeine = [row for row in molecule_rows if row["substance"] == "caffeine" and row["band"] == "1698"][0]
+    check("EF-041", "caffeine band at 1698 per cm lowered by octaves: the row of the table (Hz)", float(caffeine["tone_hz"]), ppk.octave_shift(ppk.wavenumber_hz(1698.0), 125.0)[0], 0.005)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))
