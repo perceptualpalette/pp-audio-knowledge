@@ -635,3 +635,46 @@ def eeg_band(rate_hz):
     if rate_hz <= 80.0:
         return "gamma"
     return "above gamma"
+
+
+C_LIGHT_M_S = 299792458.0   # speed of light, defined value
+
+
+def octave_shift(value, low):
+    """EF-001: the value times the power of two that brings it into [low, 2*low); returns (shifted value, exponent n), shifted = value * 2**n.
+    This is the arithmetic of the "law of the octave" of an esoteric teaching (grade F). Nothing here says that the shifted value means or
+    does anything: a tone, a tempo and a colour that share a number share nothing else."""
+    n = math.ceil(math.log2(low / value))
+    shifted = value * 2.0 ** n
+    if shifted >= 2.0 * low:      # rounding at the upper edge
+        n, shifted = n - 1, shifted / 2.0
+    if shifted < low:             # rounding at the lower edge
+        n, shifted = n + 1, shifted * 2.0
+    return shifted, n
+
+
+def cycle_tone(period_s, low_hz=125.0):          # EF-001: 1/period, raised by octaves into 125 Hz to under 250 Hz
+    return octave_shift(1.0 / period_s, low_hz)
+
+
+def tone_tempo_bpm(hz, low_bpm=60.0):            # EF-001: the same frequency as beats per minute, 60 to under 120
+    return octave_shift(hz * 60.0, low_bpm)
+
+
+def tone_colour_nm(hz, low_nm=380.0):            # EF-030: wavelength of the octave of hz that falls into 380 nm to under 760 nm; (nm, octaves up)
+    nm, n = octave_shift(C_LIGHT_M_S / hz * 1e9, low_nm)
+    return nm, -n
+
+
+def nearest_note(hz, a4_hz=440.0):               # nearest note of equal temperament (named as in note_hz) and the deviation of hz from it in cents
+    midi = 69.0 + 12.0 * math.log2(hz / a4_hz)
+    near = int(round(midi))
+    return ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"][near % 12] + str(near // 12 - 1), 100.0 * (midi - near)
+
+
+def concert_pitch_for(hz):                       # EF-002: the A4 nearest to 440 Hz for which hz is a note of equal temperament
+    return 440.0 * 2.0 ** (nearest_note(hz)[1] / 1200.0)
+
+
+def wavenumber_hz(per_cm):                       # EF-041: frequency of a spectral band given as a wavenumber in 1/cm
+    return per_cm * 100.0 * C_LIGHT_M_S

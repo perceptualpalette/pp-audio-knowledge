@@ -18,6 +18,8 @@ privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Noti
     11 Anleitung vom Werksschaltplan zum Amp in DSP (Klang, Spielgefühl, Latenz),
        dazu ein Baukasten aus Vorstufenröhren, Klangregelungen, Phasendrehern und Endstufen mit Rezepten für gängige Amps.
     12 Sehen und Hören, Oberflächen von Audio-Software (am 24.12.2026 aus Datei 07 herausgelöst, Nummern unverändert).
+    13 Esoterische Lehren und Rand-Behauptungen (Stufe F): Töne, Tempi und Farben „von“ Planeten, Atomen und Molekülen. Nur was die Lehre sagt
+       und unsere eigene Rechnung dazu, nie eine Tatsache über Hören, Körper oder Gehirn.
 - `GAPS.md`: was noch fehlt oder ungeprüft ist; Abschnitt 9 zeigt, wo deine beiden Pakete und der Bestand sich widersprochen haben und wie entschieden wurde.
 - `STANDARDS.md`: Normen mit Ausgabe; getrennt nach „geprüft" und „nur erinnert".
 - `tools/ledger/`: Tabelle, welcher Wert aus deinen Paketen in welchem Eintrag gelandet ist.

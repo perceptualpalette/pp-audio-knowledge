@@ -1,0 +1,13 @@
+note,hz_a440,octaves_to_colour,light_hz,colour_nm,meaning
+C4,261.63,41,5.753e+14,521,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+C#4,277.18,41,6.095e+14,492,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+D4,293.66,41,6.458e+14,464,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+D#4,311.13,41,6.842e+14,438,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+E4,329.63,41,7.249e+14,414,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+F4,349.23,41,7.68e+14,390,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+F#4,369.99,40,4.068e+14,737,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+G4,392.00,40,4.31e+14,696,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+G#4,415.30,40,4.566e+14,657,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+A4,440.00,40,4.838e+14,620,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+A#4,466.16,40,5.126e+14,585,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+B4,493.88,40,5.43e+14,552,"arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"

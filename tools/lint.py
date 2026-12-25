@@ -11,6 +11,7 @@
 - a few known patterns of private identifiers (this repository is public); product names only through an optional deny list
   kept outside the repository (environment variable PPK_DENYLIST)
 """
+import csv
 import glob
 import os
 import re
@@ -59,7 +60,7 @@ def main():
                 last = first[:-3] + m.group(2)
                 if last not in defined:
                     problems.append(f"{name}: range {m.group(0)} ends at missing entry {last}")
-        for m in re.finditer(r"\b((?:AU|HM|SP|BC|NE|CM|IN|GD|DP|HH|LP|DR|PL)-[A-Z]{2,5})\b(?!-\d)", text):
+        for m in re.finditer(r"\b((?:AU|HM|SP|BC|NE|CM|IN|GD|DP|HH|LP|DR|PL|EF)-[A-Z]{2,5})\b(?!-\d)", text):
             problems.append(f"{name}: generic reference {m.group(1)} without number")
         if "knowledge" in name:
             for m in re.finditer(r"Src: ([^\n\[]+?)(?:\. |\.$|$)", text, flags=re.M):
@@ -114,10 +115,27 @@ def main():
         for k in sorted(listed - citing):
             problems.append(f"SOURCES.md: {key} lists {k}, which does not mention the key")
 
+    # tools/inventory/*.csv: for a website that was read in full, which address was read and which entries use it
+    for path in sorted(glob.glob(os.path.join(ROOT, "tools", "inventory", "*.csv"))):
+        name = os.path.relpath(path, ROOT)
+        with open(path, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        if not rows or list(rows[0].keys()) != ["address", "keyword", "decision", "entries"]:
+            problems.append(f"{name}: the columns must be address, keyword, decision, entries")
+            continue
+        for n, row in enumerate(rows, 2):
+            if row["decision"] not in ("used", "read, nothing taken", "not read"):
+                problems.append(f"{name}:{n}: unknown decision '{row['decision']}'")
+            if (row["decision"] == "used") != bool(row["entries"].strip()):
+                problems.append(f"{name}:{n}: 'used' needs entries, the other decisions have none")
+            for key in row["entries"].split():
+                if key not in defined:
+                    problems.append(f"{name}:{n}: entry {key} does not exist")
+
     # this repository is public: private identifiers must not come back
     private = re.compile(r"\bpp-(?!audio-knowledge\b)[a-z]+(?:-[a-z]+)+|\bPP[A-Z][A-Za-z]+\.h\b|\bpp::|core-\d\.\d\.\d`|[A-Z]+_RAHMEN|\bE\d{2,3} \(")
     tracked = files + [p for p in others if os.path.exists(p)] + sorted(glob.glob(os.path.join(ROOT, "tools", "*.py"))) \
-        + sorted(glob.glob(os.path.join(ROOT, "tools", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "tools", "ledger", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "data", "*")))
+        + sorted(glob.glob(os.path.join(ROOT, "tools", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "tools", "ledger", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "tools", "inventory", "*.csv"))) + sorted(glob.glob(os.path.join(ROOT, "data", "*")))
     # Optional deny list kept OUTSIDE this repository (one term per line, case-insensitive): PPK_DENYLIST=/path/to/file
     deny = []
     deny_path = os.environ.get("PPK_DENYLIST", "")

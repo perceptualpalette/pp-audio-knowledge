@@ -1,6 +1,6 @@
 # 08 — Instruments, voice and synthesis methods
 
-Last research run: 2026-12-24 (run 3, stage 4: every entry checked clause by clause at sources by a research agent; before that the legacy
+Last research run: 2026-12-25 (run 4, part 1: entries from two websites and IN-120 added, listed in `CHANGELOG.md`). Before that: 2026-12-24 (run 3, stage 4: every entry checked clause by clause at sources by a research agent; before that the legacy
 digest of 2026-10-30, migrated 2026-12-22, and two sourced clauses of 2026-12-23).
 Grades: **A** and **B** as checked on 2026-12-24 (every page through a summarising tool: open the source before a number becomes a
 constant); a clause tagged **L** or **C** inside an entry was looked for and not found; **X** = contested. IN-042, IN-062 and the
@@ -52,3 +52,7 @@ Known thin spot: wind/brass physics (see GAPS.md).
 
 - **IN-100** [B] 3:1 rule: the distance between two microphones should be at least three times the distance from the first microphone to its source, to keep comb filtering low; a rule of thumb, some cancellation remains (DP-MIC-004). Another maker states it with distances from the source: the other microphones about three times as far from that source as the nearest one, which makes their pickup of it about 10 dB weaker for equal sensitivity and gain (20·log10(3) = 9.5 dB, computed). Src: SHURE-31, DPA-3TO1.
 - **IN-101** [B] Proximity effect: bass boost, most noticeable below 200 Hz, when a directional (pressure-gradient) microphone is close to the source; strongest for figure-of-eight, less for cardioid, none for omni. See DP-MIC-002. Src: NEUMANN-PROXIMITY.
+
+## Tuning and reference pitch
+
+- **IN-120** [B] The reference pitch A4 was not fixed before the 20th century. The tuning fork dates from 1711; surviving forks give A = 422.5 Hz (1740, associated with Handel), 409 Hz (1780), 423 Hz (Paris Opera, 1810), 432 Hz (1822) and 449 Hz (1855). A French law of 16 February 1859 set A = 435 Hz ("diapason normal"), confirmed by a conference in Vienna in 1885; a conference in London in May 1939 adopted 440 Hz, the present international standard. A "scientific" pitch in which every C is a power of two (C4 = 256 Hz, which puts A4 at 430.54 Hz in equal temperament) never had the same official recognition. Read in search excerpts of encyclopaedia articles, not in the standards themselves. What is claimed for 432 Hz: NE-052, EF-002. Src: WIKI-CONCERT-PITCH.

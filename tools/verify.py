@@ -1366,6 +1366,67 @@ def main():
     check("CM-095", "trials with both signals reported when attention was biased towards seeing (%)", 100 - 55.5, 44.5, 1e-9)
     check("NE-079", "effect of meaning in the later study, from its two response times (ms)", 1153 - 1105, xone("quiet_prime_semantic_effect"), 1e-9)
 
+    # EF-001...050 (file 13): octave arithmetic of an esoteric teaching. The wanted figures are those that the website of the teaching prints: a weak
+    # reference, the same doubling evaluated by others. It guards the coding and says nothing about a meaning of the numbers.
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "cosmic_octave_tones.csv"), encoding="utf-8", newline="") as fh:
+        cosmic_rows = list(csv.DictReader(fh))
+
+    def cosmic(body, cycle_starts):
+        hit = [row for row in cosmic_rows if row["body"] == body and row["cycle"].startswith(cycle_starts)]
+        assert len(hit) == 1, (body, cycle_starts)
+        return hit[0]
+    for body, cycle, entry, want in (("Earth", "mean solar day", "EF-010", 194.18), ("Earth", "sidereal rotation", "EF-010", 194.71), ("Earth", "tropical year", "EF-010", 136.10),
+                                     ("Earth", "precession as the teaching", "EF-010", 172.06), ("Moon", "synodic month", "EF-011", 210.42), ("Moon", "sidereal month", "EF-011", 227.43),
+                                     ("Moon", "Saros", "EF-011", 241.56), ("Moon", "interval between two culminations", "EF-011", 187.61), ("Moon", "Metonic", "EF-011", 229.22),
+                                     ("Moon", "regression of the nodes", "EF-011", 234.16), ("Moon", "rotation of the line of apsides", "EF-011", 246.04),
+                                     ("Mercury", "sidereal orbit", "EF-012", 141.27), ("Venus", "sidereal orbit", "EF-012", 221.23), ("Mars", "sidereal orbit", "EF-012", 144.72),
+                                     ("Jupiter", "sidereal orbit", "EF-012", 183.58), ("Uranus", "sidereal orbit", "EF-012", 207.36), ("Sun", "construction", "EF-012", 126.22)):
+        row = cosmic(body, cycle)
+        tone = ppk.cycle_tone(float(row["period_s"]))[0]
+        published("octave_shift cycle_tone", entry, f"{body}, {cycle}: tone from the period of the table (Hz)", tone, want, 0.011)
+        check(entry, f"{body}, {cycle}: the row of the table holds that tone (Hz)", float(row["tone_hz"]), tone, 0.005)
+    for body, cycle, entry, ours in (("Earth", "precession of the equinoxes", "EF-010", 173.04), ("Moon", "anomalistic", "EF-011", 225.51), ("Moon", "draconic", "EF-011", 228.35),
+                                     ("Saturn", "sidereal orbit", "EF-012", 147.90), ("Neptune", "sidereal orbit", "EF-012", 211.43), ("Pluto", "sidereal orbit", "EF-012", 140.52),
+                                     ("Sun", "sidereal rotation", "EF-012", 244.83)):
+        check(entry, f"{body}, {cycle}: tone stated in the entry (Hz)", ppk.cycle_tone(float(cosmic(body, cycle)["period_s"]))[0], ours, 0.005)
+    check("EF-001", "number of rows of the table of cycles", len(cosmic_rows), 41, 0)
+    day, year = float(cosmic("Earth", "mean solar day")["period_s"]), float(cosmic("Earth", "tropical year")["period_s"])
+    check("EF-001", "octaves from the day to its tone, to its tempo and to its colour, summed", ppk.cycle_tone(day)[1] + ppk.tone_tempo_bpm(1 / day)[1] + ppk.tone_colour_nm(1 / day)[1], 24 + 17 + 65, 0)
+    check("EF-001", "the day 65 octaves up (10^14 Hz)", 2.0 ** 65 / day / 1e14, 4.27, 0.005)
+    published("tone_tempo_bpm", "EF-010", "tempo of the year (beats per minute)", ppk.tone_tempo_bpm(1 / year)[0], 63.80, 0.005)
+    published("tone_tempo_bpm", "EF-001", "tempo of the day (beats per minute)", ppk.tone_tempo_bpm(1 / day)[0], 91.02, 0.005)
+    published("tone_colour_nm", "EF-010", "colour of the year (nm)", ppk.tone_colour_nm(1 / year)[0], 501, 0.5)
+    published("tone_colour_nm", "EF-001", "colour of the day (nm)", ppk.tone_colour_nm(1 / day)[0], 702, 0.5)
+    published("nearest_note", "EF-002", "year tone against the nearest note at A4 = 440 Hz (cents)", ppk.nearest_note(ppk.cycle_tone(year)[0])[1], -31.38, 0.05)
+    published("concert_pitch_for", "EF-002", "A4 for which the year tone is a note (Hz)", ppk.concert_pitch_for(ppk.cycle_tone(year)[0]), 432.10, 0.005)
+    check("EF-002", "A4 for which the day tone is a note (Hz)", ppk.concert_pitch_for(ppk.cycle_tone(day)[0]), 435.92, 0.005)
+    check("EF-010", "tone of the precession at the present rate above the teaching's (cents)", 1200 * math.log2(173.04 / 172.06), 10, 0.5)
+    published("", "EF-012", "frequency of the teaching's construction for the Sun (Hz)", 1 / float(cosmic("Sun", "construction")["period_s"]), 32312.52, 0.2)
+    check("EF-012", "the same, as stated in the entry (Hz)", ppk.C_LIGHT_M_S ** 3 / (2 * math.pi * 1.32712e20), 32312.6, 0.05)
+    check("EF-012", "GM/c^2 for the Sun (km)", 1.32712e20 / ppk.C_LIGHT_M_S ** 2 / 1000, 1.48, 0.005)
+    for (name, octaves_up), want_nm in zip((("C4", 41), ("C#4", 41), ("D4", 41), ("D#4", 41), ("E4", 41), ("F4", 41), ("F#4", 40), ("G4", 40), ("G#4", 40), ("A4", 40), ("A#4", 40), ("B4", 40)),
+                                           (521, 492, 464, 438, 414, 390, 737, 696, 657, 620, 585, 552)):
+        nm, n = ppk.tone_colour_nm(ppk.note_hz(name))
+        check("EF-030", f"{name}: wavelength of its octave in the visible range (nm) and the count of octaves", nm + 1000 * n, want_nm + 1000 * octaves_up, 0.5)
+    published("", "EF-030", "A4 = 440 Hz, 40 octaves up (10^14 Hz)", 440 * 2.0 ** 40 / 1e14, 4.84, 0.005)
+    check("EF-040", "H-alpha tone of the website against our Uranus tone (cents)", 1200 * math.log2(207.67 / 207.36), 3, 0.5)
+    check("EF-040", "our Pluto tone against the H-beta tone of the website (cents)", 1200 * math.log2(140.52 / 140.18), 4, 0.5)
+    check("EF-040", "pairs expected within 4 cents among 41 x 5 pairs spread at random over an octave", 41 * 5 * 8 / 1200, 1.4, 0.05)
+    published("wavenumber_hz", "EF-041", "750 per cm as a frequency (10^13 Hz)", ppk.wavenumber_hz(750.0) / 1e13, 2.248, 0.001)
+    for per_cm, want in ((750, 163.6), (776, 169.3), (850, 185.4), (937, 204.4), (996, 217.3)):
+        published("wavenumber_hz octave_shift", "EF-041", f"{per_cm} per cm, lowered by octaves (Hz)", ppk.octave_shift(ppk.wavenumber_hz(per_cm), 125.0)[0], want, 0.06)
+    for per_cm, want in ((752, 164.03), (789, 172.10), (806, 175.81), (858, 187.15), (925, 201.77), (1580, 172.32), (1620, 176.68), (1180, 128.70)):
+        published("wavenumber_hz octave_shift", "EF-041", f"{per_cm} per cm, lowered by octaves (Hz)", ppk.octave_shift(ppk.wavenumber_hz(per_cm), 125.0)[0], want, 0.006)
+    published("tone_colour_nm wavenumber_hz", "EF-041", "750 per cm: its octave in the visible range (nm)", ppk.tone_colour_nm(ppk.wavenumber_hz(750.0))[0], 417, 0.5)
+    for nm, want in ((234, 145.7), (285, 239.2), (274, 248.8)):
+        published("octave_shift", "EF-041", f"ultraviolet maximum at {nm} nm, lowered by octaves (Hz)", ppk.octave_shift(ppk.C_LIGHT_M_S / (nm * 1e-9), 125.0)[0], want, 0.06)
+    published("", "EF-050", "7.83 Hz five octaves up (Hz)", 7.83 * 32, 250.56, 1e-9)
+    check("EF-050", "9.36 Hz four octaves up (Hz)", 9.36 * 16, 149.76, 1e-9)
+    published("", "EF-050", "A4 in equal temperament when C4 = 256 Hz (Hz)", 256 * 2 ** (9 / 12), 430.54, 0.005)
+    check("EF-050", "that A4 below 440 Hz (cents)", -1200 * math.log2(256 * 2 ** (9 / 12) / 440), 38, 0.5)
+    for arc, ratio in ((180, 2 / 1), (240, 3 / 2), (270, 4 / 3), (288, 5 / 4), (300, 6 / 5), (216, 5 / 3), (225, 8 / 5), (320, 9 / 8), (200, 9 / 5)):
+        check("EF-051", f"arc of {arc} degrees as a frequency ratio", 360 / arc, ratio, 1e-12)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))

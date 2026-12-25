@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-25 — run 4, part 1a: the website planetware.de (esoteric teaching "Cosmic Octave")
+
+State: 722 entries (A 143, B 417, P 5, E 79, L 4, C 23, X 30, F 21).
+
+### Added
+
+- New file `knowledge/13-esoteric-teachings-fringe-claims.md` with the prefix `EF-`: EF-001, EF-002, EF-010, EF-011, EF-012, EF-020, EF-021,
+  EF-030, EF-031, EF-040, EF-041, EF-050, EF-051, EF-060, EF-061. The claims carry grade F; the arithmetic on them is our own.
+- IN-120 (history of the reference pitch), in a new section of file 08.
+- Tables `data/cosmic_octave_tones.csv` (41 cycles), `data/octave_note_colours.csv` (12 notes) and `data/molecule_octave_tones.csv`
+  (24 bands), generated; seven functions in `tools/ppk.py` with their rows in `tools/formula_checks.csv` and checks in `tools/verify.py`.
+- `tools/inventory/planetware.csv`: the 117 addresses that were read and the entries that use them; `tools/lint.py` checks the file.
+- `GAPS.md` section 23; eight source keys in `SOURCES.md`; routing rows in `INDEX.md`; file 13 in `README.md`, `LIESMICH.md`.
+
 ## 2026-12-25 — grade F for esoteric teachings and fringe claims (decision of the owner)
 
 State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 30, F 9).

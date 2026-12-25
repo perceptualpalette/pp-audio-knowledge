@@ -67,6 +67,8 @@ A/B may go into SPEC and tests (figures of our own computations, such as AU-010 
 | need background on the auditory pathway or on brain findings, or a figure of the body (latencies, reaction time, discomfort, age) | NE-001…010 · `data/perception_catalogue.csv` (group `body`) |
 | synchronise sound with picture or touch, set the allowed lag of a display | CM-001…004, CM-070…073, DR-019, BC-062 · `data/crossmodal_catalogue.csv` (group `av_timing`) |
 | touch other crossmodal effects (synaesthesia, speech and vision, sound and taste); choose shapes, colours or positions that stand for sounds | CM-005…011, CM-080…083, DR-018 · `data/crossmodal_catalogue.csv` (group `correspondence`) |
+| want to name a preset, a tuning, a tempo or a colour after a planet, the Moon, a chakra, a molecule or another esoteric teaching, or are asked what such a teaching says | EF-001…061 in file 13 (all claims carry grade F: never facts; our own arithmetic is in `data/cosmic_octave_tones.csv`, `data/octave_note_colours.csv` and `data/molecule_octave_tones.csv`), then DR-040 (what a name and a text may say) and NE-052…054, NE-056, NE-081 (what studies found) |
+| need the history of the reference pitch (435, 440 and 432 Hz, C = 256 Hz) | IN-120, then NE-052 and EF-002 |
 | need the current edition of a standard | `STANDARDS.md` |
 | work on a specific plugin or module of ours | the plugin map in the private project notes (not in this public repository) |
 | design a limiter or true-peak-safe clipper | AU-100…103, AU-122…126, AU-027, then `GAPS.md` section 5 (**partly covered**: release shaping, algorithms and thresholds for pumping are missing) |
@@ -75,7 +77,7 @@ A/B may go into SPEC and tests (figures of our own computations, such as AU-010 
 ## Files
 
 `knowledge/01-hearing-models-scales.md` (HM) · `02-spatial-hearing.md` (SP) · `03-device-physics.md` (DP) · `04-dsp-artifact-audibility.md` (AU) ·
-`05-body-conduction-ultrasound-tissue.md` (BC) · `06-hearing-health-listening-practice.md` (HH, LP) · `07-auditory-neuroscience-crossmodal.md` (NE, four CM) · `12-interfaces-seeing-hearing.md` (CM) ·
+`05-body-conduction-ultrasound-tissue.md` (BC) · `06-hearing-health-listening-practice.md` (HH, LP) · `07-auditory-neuroscience-crossmodal.md` (NE, four CM) · `12-interfaces-seeing-hearing.md` (CM) · `13-esoteric-teachings-fringe-claims.md` (EF; grade F: claims, never facts) ·
 `08-instruments-synthesis.md` (IN) · `09-transducers-gear-daw.md` (GD) · `10-design-rules-process-plausibility.md` (PL, DR; proposals) · `11-amp-modelling-guide.md` (DP-AMP-001…085; mostly proposals) ·
 `data/` (tables) · `tools/ppk.py` (the formulas as code) · `tools/verify.py` (numeric self-checks).
 

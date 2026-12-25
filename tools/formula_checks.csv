@@ -79,3 +79,10 @@ linkwitz_riley_edge,GD-028,published,GD-028,figures of a maker's note; also agai
 power_law_delay_ms,NE-010,arithmetic,,the table values it is compared with were computed with the same formula
 note_hz,NE-010 IN-020 IN-040 NE-055,published,"IN-020, IN-040",note frequencies printed by the sources
 eeg_band,NE-020 NE-055,arithmetic,,the expected names follow from the limits written into the function; the limits are those of the glossary (NE-020)
+octave_shift,EF-001 EF-010 EF-011 EF-012 EF-041,published,PLANETWARE-OCTAVE,"weak source: the tables of the teaching evaluate the same doubling; this guards the coding, and says nothing about a meaning of the numbers"
+cycle_tone,EF-001 EF-010 EF-011 EF-012,published,PLANETWARE-OCTAVE,"as octave_shift; periods from NASA, tones against the figures printed by the teaching where both use the same period"
+tone_tempo_bpm,EF-001 EF-010,published,PLANETWARE-OCTAVE,tempo printed by the teaching for the year and the day
+tone_colour_nm,EF-030 EF-041,published,PLANETWARE-OCTAVE,wavelength printed by the teaching for the year and the day
+nearest_note,EF-002,published,PLANETWARE-OCTAVE,cents printed by the teaching for the year tone and for one band of LSD
+concert_pitch_for,EF-002,published,PLANETWARE-OCTAVE,the concert pitch printed by the teaching for the year tone
+wavenumber_hz,EF-041,published,PLANETWARE-MOLECULES,frequency printed by the teaching for the band at 750 per centimetre

@@ -899,3 +899,25 @@ is recorded as `unreviewed` until it gets its mark. Open:
 - Not read again: the notes in which rows of the catalogues compare themselves with an entry (about 40 say that they differ, about
   80 that they agree). They were written when the rows were collected, and some describe a wording that the entry no longer has (one
   row still says that SP-054 gives 10–15 dB, the entry now says 15–20 dB).
+
+## 23. Research run 4, part 1 (2026-12-25): two websites read in full
+
+### planetware.de (file 13)
+
+- No search for independent tests of the claims of file 13 has been made yet. "Fringe" there means only that the teaching names no
+  controlled test. Planned for the next part of this run (teachings, "healing" frequencies, chakras, cymatics, entrainment products).
+- Support that the website names and that was not opened: a blind listening comparison of two recordings in Amsterdam, a report on the
+  growth of a fungus under a tuning fork and light, pictures of water crystals, older animal experiments with coloured light, single
+  reports of users (EF-021, EF-041).
+- Spectra of the molecules (EF-041): no page names the measurement or its source; the footnotes of the book that might do so were not
+  shown by the tool. Sourced infrared spectra, also for DMT and further substances, are still to be looked for; "not available" is a
+  possible result.
+- Hydrogen (EF-040): the lines were not recomputed from a line list; the two figures are the website's.
+- Periods: NASA's fact sheets were read once through a summarising tool; the periods of the Moon's nodes and apsides and the present
+  rate of precession come from search excerpts of encyclopaedia articles. Good enough for tones to 0.01 Hz, not for astronomy.
+- Pictures not read: the website's overview tables of tones, its tables of molecule and hydrogen tones, its scores.
+- Chakra tones of other teachings (EF-020) and the mapping of a wavelength to a colour on a screen (EF-030) are not collected.
+- Not taken over although read: pendulum lengths for the tempi, tones of dwarf planets, of moons and of the planets of another star,
+  tones of single stars and of longer cycles, "ellipse tones", the tone from Planck units. Listed in `tools/inventory/planetware.csv`.
+- Contradictions inside the website: EF-061.
+- IN-120 (history of the reference pitch) rests on search excerpts; the texts of 1859, 1885 and 1939 were not opened.

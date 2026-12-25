@@ -478,6 +478,36 @@ def eeg_band_low_pitches():
 
 
 NO_EFFECT = "a number inside the limits of a band: no effect implied (NE-056)"
+NO_OCTAVE_EFFECT = "arithmetic on a number: no effect of the tone, the tempo or the colour is implied (README, grade F)"
+SECONDS = {"s": 1.0, "h": 3600.0, "d": 86400.0}
+# Periods as NASA prints them (NASA-FACTSHEETS: fact sheets of the planets; NASA-ECLIPSE: pages on the orbit of the Moon and on eclipse cycles).
+CYCLES = [("Earth", "mean solar day", 24.0, "h", "NASA-FACTSHEETS", ""), ("Earth", "sidereal rotation", 23.9345, "h", "NASA-FACTSHEETS", ""),
+          ("Earth", "tropical year", 365.242, "d", "NASA-FACTSHEETS", ""), ("Earth", "sidereal year", 365.256, "d", "NASA-FACTSHEETS", ""),
+          ("Earth", "precession as the teaching counts it (25 920 tropical years)", 25920 * 365.242, "d", "PLANETWARE-OCTAVE",
+           "round number of the teaching, 12 times 2160 years"),
+          ("Earth", "precession of the equinoxes at the present rate (25 772 years of 365.25 days)", 25772 * 365.25, "d", "WIKI-PRECESSION",
+           "the rate changes with time, so this is the present rate written as a period"),
+          ("Moon", "synodic month", 29.530589, "d", "NASA-ECLIPSE", ""), ("Moon", "sidereal month", 27.32166, "d", "NASA-ECLIPSE", ""),
+          ("Moon", "anomalistic month", 27.554550, "d", "NASA-ECLIPSE", ""), ("Moon", "draconic month", 27.212221, "d", "NASA-ECLIPSE", ""),
+          ("Moon", "Saros of 223 synodic months", 6585.3223, "d", "NASA-ECLIPSE", "the book of the teaching prints 231.56 Hz in one chapter and 241.56 Hz elsewhere"),
+          ("Moon", "interval between two culminations, from the sidereal rotation of the Earth and the sidereal month", 1.0 / (1.0 / 23.9345 - 1.0 / (27.32166 * 24.0)), "h",
+           "NASA-FACTSHEETS NASA-ECLIPSE", "computed here from the two periods"),
+          ("Moon", "Metonic cycle taken as 235 synodic months", 235 * 29.530589, "d", "NASA-ECLIPSE", "the count of 235 months is the one the teaching uses"),
+          ("Moon", "regression of the nodes (18.5996 years of 365.25 days)", 18.5996 * 365.25, "d", "WIKI-MOON-ORBIT", "the teaching uses 6793.3951 d"),
+          ("Moon", "rotation of the line of apsides", 3232.6054, "d", "WIKI-MOON-ORBIT", ""),
+          ("Sun", "sidereal rotation at 16 degrees of latitude", 609.12, "h", "NASA-FACTSHEETS", "not used by the teaching; the Sun does not rotate as a rigid body"),
+          ("Sun", "construction of the teaching: light circling a point of one solar mass at the distance GM/c^2", 2 * math.pi * 1.32712e20 / ppk.C_LIGHT_M_S ** 3, "s",
+           "NASA-FACTSHEETS", "not a cycle of the Sun; GM = 132 712 x 10^6 km^3/s^2")]
+PLANETS = [("Mercury", 87.969, 115.88, 1407.6, ""), ("Venus", 224.701, 583.92, 5832.6, ""), ("Mars", 686.980, 779.94, 24.6229, ""),
+           ("Jupiter", 4332.589, 398.88, 9.9250, ""), ("Saturn", 10755.699, 378.09, 10.656, "the teaching prints 147.85 Hz from a period of 10 759.21 d"),
+           ("Uranus", 30685.400, 369.66, 17.24, ""), ("Neptune", 60189.018, 367.49, 16.11, "the teaching prints 211.44 Hz from a period of 60 187.64 d"),
+           ("Pluto", 90560.0, 366.73, 153.2928, "the teaching prints 140.64 Hz from a period of 90 487.277 d, and 140.25 Hz in its book")]
+# Bands as the pages of the teaching print them (PLANETWARE-MOLECULES); none of the pages read names the source of its spectrum.
+MOLECULE_BANDS = [("LSD", "1/cm", [(750, "very strong"), (776, "strong"), (850, "medium"), (937, "weak"), (996, "medium")]),
+                  ("THC", "1/cm", [(1580, "rank 1"), (1040, "rank 2"), (1620, "rank 3"), (1180, "rank 4"), (1130, "rank 5"), (1050, "rank 6")]),
+                  ("CBD", "1/cm", [(3521.42, ""), (2924.54, ""), (1581.65, ""), (1443.75, ""), (1215.06, "")]),
+                  ("psilocybin", "1/cm", [(752, ""), (789, ""), (806, ""), (858, ""), (925, "")]),
+                  ("MDMA", "nm", [(234, ""), (285, ""), (274, "")])]
 
 
 def sphere_near_field():
@@ -557,6 +587,60 @@ def dummy_head_summary():
     write_csv("dummy_head_vs_sphere_summary.csv", ["quantity", "azimuth_deg", "bands_hz", "model", "ears_deg", "read_off_of_the_manikin", "value", "unit", "worked_out_from"], rows)
 
 
+def octave_row(hz):   # the three octaves of one frequency under the fixed rules of EF-001
+    tone, n_tone = ppk.octave_shift(hz, 125.0)
+    note, cents = ppk.nearest_note(tone)
+    bpm, n_bpm = ppk.tone_tempo_bpm(hz)
+    nm, n_col = ppk.tone_colour_nm(hz)
+    return [n_tone, f"{tone:.2f}", note, f"{cents:+.1f}", f"{ppk.concert_pitch_for(tone):.2f}", n_bpm, f"{bpm:.2f}", n_col, f"{nm:.0f}"]
+
+
+OCTAVE_COLUMNS = ["octaves_to_tone", "tone_hz", "nearest_note_a440", "cents_from_note", "a4_for_this_tone_hz", "octaves_to_tempo", "tempo_bpm",
+                  "octaves_to_colour", "colour_nm"]
+
+
+def cosmic_octave_tones():
+    """EF-010...012: periods of Earth, Moon and planets as NASA prints them, raised by octaves under three fixed rules: tone 125 Hz to under
+    250 Hz, tempo 60 to under 120 beats per minute, colour 380 nm to under 760 nm. Own computation; the teaching's tables are not copied."""
+    cycles = list(CYCLES)
+    for name, orbit_d, synodic_d, rotation_h, remark in PLANETS:
+        cycles.append((name, "sidereal orbit", orbit_d, "d", "NASA-FACTSHEETS", remark))
+    for name, orbit_d, synodic_d, rotation_h, remark in PLANETS:
+        cycles.append((name, "synodic period", synodic_d, "d", "NASA-FACTSHEETS", ""))
+    for name, orbit_d, synodic_d, rotation_h, remark in PLANETS:
+        cycles.append((name, "sidereal rotation (sense of rotation left out)", rotation_h, "h", "NASA-FACTSHEETS", ""))
+    rows = []
+    for body, cycle, value, unit, source, remark in cycles:
+        seconds = value * SECONDS[unit]
+        rows.append([body, cycle, f"{value:.10g}", unit, source, f"{seconds:.10g}"] + octave_row(1.0 / seconds) + [remark, NO_OCTAVE_EFFECT])
+    write_csv("cosmic_octave_tones.csv", ["body", "cycle", "period", "unit", "period_source", "period_s"] + OCTAVE_COLUMNS + ["remark", "meaning"], rows)
+
+
+def octave_note_colours():
+    """EF-030: the twelve notes of the octave above middle C at A4 = 440 Hz and the wavelength of the octave of each that falls into 380 nm to
+    under 760 nm. Own computation; colour names and colour values of the teaching are not copied."""
+    rows = []
+    for name in ("C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4"):
+        hz = ppk.note_hz(name)
+        nm, n = ppk.tone_colour_nm(hz)
+        rows.append([name, f"{hz:.2f}", n, f"{hz * 2.0 ** n:.4g}", f"{nm:.0f}", NO_OCTAVE_EFFECT])
+    write_csv("octave_note_colours.csv", ["note", "hz_a440", "octaves_to_colour", "light_hz", "colour_nm", "meaning"], rows)
+
+
+def molecule_octave_tones():
+    """EF-041: absorption bands of substances, lowered by octaves under the fixed rules of EF-001. A band says at which frequency a bond of the
+    molecule vibrates or an electron is excited; it says nothing about what the substance does in a body, and a tone at an octave of it
+    does not act like the substance. The choice of bands is the source's, not ours; another choice gives other tones."""
+    rows = []
+    for substance, unit, bands in MOLECULE_BANDS:
+        for value, strength in bands:
+            hz = ppk.wavenumber_hz(value) if unit == "1/cm" else ppk.C_LIGHT_M_S / (value * 1e-9)
+            rows.append([substance, f"{value:g}", unit, strength, "PLANETWARE-MOLECULES", "none named by the pages read", f"{hz:.5g}"]
+                        + octave_row(hz) + [NO_OCTAVE_EFFECT])
+    write_csv("molecule_octave_tones.csv", ["substance", "band", "unit", "strength_as_printed", "band_source", "spectrum_source", "frequency_hz"]
+              + OCTAVE_COLUMNS + ["meaning"], rows)
+
+
 if __name__ == "__main__":
     os.makedirs(DATA, exist_ok=True)
     erb_bands()
@@ -579,3 +663,6 @@ if __name__ == "__main__":
     amp_stage_check()
     eeg_band_tempo_rates()
     eeg_band_low_pitches()
+    cosmic_octave_tones()
+    octave_note_colours()
+    molecule_octave_tones()
