@@ -33,6 +33,7 @@ privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Noti
 | L | Altbestand vom 30.10.2026, Quelle damals nicht notiert | erst nach Prüfung |
 | C | Lehrbuchwissen aus dem Modell, nicht gegen eine Quelle geprüft | erst nach Prüfung |
 | X | strittig oder nur Herstellerangabe | nur mit deiner ausdrücklichen Entscheidung |
+| F | Esoterik oder Rand-Wissenschaft: Aussage einer Lehre oder ungeprüfte Behauptung, festgehalten als das, was ihre Vertreter sagen | nie als Tatsache; Werte und Namen daraus nur mit deiner ausdrücklichen Entscheidung und ohne Aussage über eine Wirkung |
 
 Die meisten Einträge sind inzwischen A oder B; wie viele je Stufe, steht oben im `CHANGELOG.md`. Eine Stufe sagt, wie eine Quelle gelesen wurde, nicht wie stark der Beleg ist: ein A über einer einzelnen kleinen Studie bleibt eine einzelne kleine Studie.
 Die Zeile „DSP:" in einem Eintrag ist eine technische Empfehlung, kein Beleg.

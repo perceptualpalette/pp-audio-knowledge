@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-25 — grade F for esoteric teachings and fringe claims (decision of the owner)
+
+State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 30, F 9).
+
+### Changed
+
+- `README.md`: new grade **F** (fringe or esoteric: a statement recorded as what its proponents say, never evidence; the entry begins with
+  `Esoteric:` or `Fringe:`), how F and X differ, how inner tags work in an F entry, and the rule of use. `INDEX.md`, `LIESMICH.md` and
+  `CLAUDE.md` rule 2 name the grade; `tools/lint.py` accepts it and rejects an F entry without one of the two words.
+- Re-tagged, without new research and without a changed number: NE-050, NE-051, NE-052, NE-053, NE-054, NE-056, NE-079, NE-081, NE-082.
+  The popular claim now stands first with grade F; the studies and the arithmetic behind it carry inner [X] and [B].
+- DR-040 reworded: the name of a band of brain rhythms, of a planet or of a teaching may serve as a name where the owner decides so;
+  no name or text states or implies an effect. The DSP remarks of NE-050, NE-056 and NE-081 follow it.
+
+IDs whose content or grade changed: NE-050, NE-051, NE-052, NE-053, NE-054, NE-056, NE-079, NE-081, NE-082 (first grade X → F), DR-040.
+
 ## 2026-12-24 — the baseline of the check of text against tables reviewed (decision of the owner)
 
 State: 706 entries (A 143, B 413, P 5, E 79, L 4, C 23, X 39); no entry changed.

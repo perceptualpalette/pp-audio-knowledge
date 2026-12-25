@@ -1,6 +1,6 @@
 # 10 — Design rules and plausibility of processes (engineering proposals)
 
-Last research run: 2026-12-22 (run 2); DR-015…019 and DR-040 were added on 2026-12-24 from the research on seeing and hearing of 2026-12-23 (file 12 since 2026-12-24); DR-005, DR-012, DR-016 and DR-018 got pointers to newer entries on 2026-12-24. Grades: see README.md. Source keys: SOURCES.md.
+Last research run: 2026-12-22 (run 2); DR-015…019 and DR-040 were added on 2026-12-24 from the research on seeing and hearing of 2026-12-23 (file 12 since 2026-12-24); DR-005, DR-012, DR-016 and DR-018 got pointers to newer entries on 2026-12-24; DR-040 was reworded on 2026-12-25 (the name of a band of brain rhythms may serve as a name; no statement of an effect). Grades: see README.md. Source keys: SOURCES.md.
 Everything in this file is grade **E**: engineering proposals, taken over on 2026-12-22 from the owner's "Hörergonomie"
 knowledge base v1.1 (which had them reviewed by a critic agent) by the owner's decision to take over all of it. DR-015…019 are not from that base: they are proposals drawn from this repository's own research.
 They are **not** facts and **not** binding project rules: which of them becomes a rule is decided in each project.
@@ -60,4 +60,4 @@ The facts they lean on are cited by ID and carry their own grades.
 
 ## F. Words about brain and health (proposal)
 
-- **DR-040** [E] Names of products, presets and controls, manuals and marketing carry no words of brain state, health or healing (alpha, theta, entrainment, focus, sleep, learning, intelligence, healing, therapy, dopamine, subliminal): the facts behind such words are contested or absent (NE-022, NE-023, NE-031, NE-050…054, NE-056, NE-060, NE-070…082). What may be written is what a feature does to the sound: a tempo in beats per minute, a reference pitch in hertz and cents, a beat rate between the ears.
+- **DR-040** [E] Names of products, presets and controls may use the name of a band of brain rhythms (delta, theta, alpha, beta, gamma; limits in NE-020), of a planet, of a teaching or of one of its tones (grade F) where the owner decides so for a feature: such a name labels a rate, a tuning or a colour and states no effect. No name, manual or marketing text states or implies an effect on a state of mind, on health or on healing (entrainment, focus, sleep, learning, intelligence, healing, therapy, dopamine, subliminal), also not as a quotation or as "according to …": the facts behind such words are contested or absent (NE-022, NE-023, NE-031, NE-050…054, NE-056, NE-060, NE-070…082). What may be written is what a feature does to the sound (a tempo in beats per minute, a reference pitch in hertz and cents, a beat rate between the ears) and where a name comes from.

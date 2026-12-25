@@ -7,6 +7,8 @@ format and the evidence grades. These rules apply to any session that **edits** 
 2. **Never state a number you did not check.** Grade A only when you fetched and read the full primary source in this run;
    grade B for secondary sources, abstracts and search excerpts (record every source in `SOURCES.md` with date and mode).
    Facts taken from our own code or measurements are grade P, design advice is grade E, everything else is grade C.
+   A statement of an esoteric teaching or a claim from the fringe of science is grade F in its opening statement, whatever the source
+   (README says how F and X differ); what was measured or computed about it follows with its own tag.
    Never upgrade a grade without opening a source (one exception: rule 13).
 3. **One fact, one place.** Before adding, `grep` for the topic. Cross-reference by ID instead of repeating.
 4. **IDs are permanent.** Append new IDs at the end of a section's range; never renumber.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Structural checks of the knowledge base. Must pass before every commit: python3 tools/lint.py
 
-- every entry ID is unique and carries exactly one leading grade from the README
+- every entry ID is unique and carries exactly one leading grade from the README; an entry of grade F begins with
+  "Esoteric:" or "Fringe:"
 - every referenced entry ID exists (also both ends of a range like HM-020…030)
 - every source key used after 'Src:' is defined in SOURCES.md
 - the 'Used for' column of SOURCES.md names exactly the entries that mention the key
@@ -16,7 +17,7 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-GRADES = set("ABPELCX")
+GRADES = set("ABPELCXF")
 ID = r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}"
 NOT_IDS = {"IS-191", "AG-440", "TC-260", "TR-338"}   # names that look like entry IDs: ATSC IS-191 (a standard), Ampex AG-440 and Sony TC-260 (tape machines),
                                                      # TR-338 (a technical report, in the address of a source)
@@ -38,6 +39,8 @@ def main():
                     problems.append(f"{os.path.basename(path)}:{n}: duplicate ID {m.group(1)}")
                 if m.group(2) not in GRADES:
                     problems.append(f"{os.path.basename(path)}:{n}: unknown grade {m.group(2)}")
+                if m.group(2) == "F" and not re.match(r" (?:Esoteric|Fringe): ", line[m.end():]):
+                    problems.append(f"{os.path.basename(path)}:{n}: entry of grade F must begin with 'Esoteric:' or 'Fringe:'")
                 defined[m.group(1)] = m.group(2)
 
     sources = open(os.path.join(ROOT, "SOURCES.md"), encoding="utf-8").read()
@@ -136,7 +139,7 @@ def main():
     counts = {}
     for g in defined.values():
         counts[g] = counts.get(g, 0) + 1
-    print(f"{len(defined)} entries: " + ", ".join(f"{g} {counts.get(g, 0)}" for g in "ABPELCX"))
+    print(f"{len(defined)} entries: " + ", ".join(f"{g} {counts.get(g, 0)}" for g in "ABPELCXF"))
     lengths = {}                         # a note, not a problem: entries are meant to be read as one line
     for path in files:
         for line in open(path, encoding="utf-8"):

@@ -56,14 +56,22 @@ to the few entries that matter. Do not read the whole repository.
 | **L** | Legacy: read in *some* source on 2026-10-30, but the source was not recorded. Plausible; verify before relying on the exact number |
 | **C** | Textbook background from the model's training, not checked against any source. The consistent working default for design reasoning; not evidence |
 | **X** | Contested, weak, single small study, or vendor claim only. May be used for *character*, never presented as established |
+| **F** | Fringe or esoteric. A statement of an esoteric teaching or a claim from the fringe of science, recorded as what its proponents say. Never evidence, however well the source was read. The entry begins with `Esoteric:` (belongs to a belief or symbol system; cannot be tested as stated, or was never tested) or `Fringe:` (can be tested; no test of it was found) |
 
 The first tag grades the entry. A second tag inside an entry grades only the clause that follows it.
+In an entry of grade F only the opening statement is F: what follows it carries its own tags, and each of those holds up to the next tag.
+F and X are told apart by the exact statement, not by the topic: X if at least one study or controlled test of that statement was found
+(weak, small or contradictory); F if none was found or the statement cannot be tested; what is established keeps its normal grade.
+Example (NE-052): that 432 Hz lies 32 cents below 440 Hz is arithmetic [B]; that two small studies report differences in favour of 432 Hz
+is [X]; that this tuning is healthier is [F].
 A range such as `HM-020…030` means "every existing ID in that span".
 Numbers that follow by arithmetic from graded statements carry the grade of those statements and are checked in `tools/verify.py`
 (grade P numbers that need constants of our own code are checked privately). A check proves only as much as its reference: `tools/formula_checks.csv` says for every function of `tools/ppk.py` whether it was compared with a number that a source outside this repository prints.
 Own computations that are published here with their script and their table (at present AU-010, AU-066, DP-COMP-023, HM-089, SP-036 and SP-075) carry
 grade B for the arithmetic only. They hold for the stated model and the stated signals; a figure from them may serve as a regression value in a test,
 not as a threshold of audibility.
+An inner [B] in an F entry grades the arithmetic only: the figure is right for the stated inputs, and the tag does not grade those inputs
+or what the teaching says the figure means.
 
 - **Src** keys resolve in `SOURCES.md`.
 - A trailing **DSP:** remark is our own engineering advice derived from the fact. It is opinion (like grade E), not evidence.
@@ -73,7 +81,11 @@ not as a threshold of audibility.
 1. Cite the entry IDs you relied on in plans, SPEC drafts, commit messages and code comments (`// HM-081`).
 2. Grade A/B numbers may go into a SPEC and into tests (figures of our own computations: as regression values only, see above). Grade C/L entries are the working default for reasoning and first designs;
    verify them against a source before a number becomes a constant in a SPEC, a test threshold or code. Grade P is already our code.
-   Grade E is advice. Grade X needs the owner's explicit decision. Files 05 (BC) and 06 (HH, LP) are exempt for exposure limits:
+   Grade E is advice. Grade X needs the owner's explicit decision.
+   Grade F is never a fact about hearing, the body or the brain, in a SPEC, a test, code or any text of ours. A value or a name from an
+   F entry (a tuning, a tempo, a rate, a colour, the name of a planet, of a teaching or of a band of brain rhythms) may be used in a product
+   on the owner's explicit decision for that feature; no text then states or implies an effect on health or on a state of mind, also not
+   as a quotation (DR-040). Files 05 (BC) and 06 (HH, LP) are exempt for exposure limits:
    no number there defines a safe exposure, and limits must be taken from the current legal text or standard before use.
    The same holds for the flash limits of CM-044…046: take them from the current text of the guideline. The figures of the experiments in
    files 07 and 12 (miss rates, reaction times, windows of synchrony) describe studies and are not thresholds for a product.
