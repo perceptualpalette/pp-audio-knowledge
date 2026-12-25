@@ -1,0 +1,13 @@
+system,pattern,axis_angle_deg,spacing_cm,recording_angle_deg,share_level_pct,share_time_pct,dL_at_edge_dB,dt_at_edge_ms
+XY60,cardioid,60,0,242,100,0,18,0
+XY90,cardioid,90,0,196,100,0,18,0
+XY120,cardioid,120,0,158,100,0,18,0
+Blumlein,figure-eight,90,0,76,100,0,18,0
+NOS,cardioid,90,30,81,42,58,5.35,0.568
+EBS,cardioid,90,25,90,47,53,6.02,0.515
+RAI,cardioid,100,21,93,53,47,7.04,0.443
+ORTF,cardioid,110,17,96,61,39,8.23,0.369
+DIN,cardioid,90,20,101,53,47,6.91,0.451
+AB60,omni,0,60,118,0,100,0,1.5
+AB90,omni,0,90,68,0,100,0,1.5
+AB120,omni,0,120,50,0,100,0,1.5

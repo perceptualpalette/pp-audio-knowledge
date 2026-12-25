@@ -1,0 +1,717 @@
+address,keyword,decision,entries
+http://www.sengpielaudio.com/AlleMikrofonRichtcharakteristiken.pdf,sheet not selected by its title,not read,
+http://www.sengpielaudio.com/AufnahmebereichMikrofonsystem.htm,"page not selected (calculator, overview or English version)",not read,
+http://www.sengpielaudio.com/Rechner-VerstaerkerLautsprecherUndOhm.htm,"page not selected (calculator, overview or English version)",not read,
+http://www.sengpielaudio.com/Stereo-Mikrofonsysteme.pdf,sheet not selected by its title,not read,
+http://www.sengpielaudio.com/WichtigeSignaldifferenzwerte.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/70FragenUndAntwortenTontechnik.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/AES-EBU.htm,"AES3, digital interface, standards list","read, nothing taken",
+https://sengpielaudio.com/AES-papers.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/AbbNichtlinear.pdf,"AB, imaging nonlinearity, spacing 80 cm",used,IN-137 IN-138
+https://sengpielaudio.com/AbbildungsbreiteAufnahmebereichLaufzeit.pdf,"AB spacing, recording angle, image width",used,IN-137
+https://sengpielaudio.com/AbbildungsbreiteAufnahmebereichPegel.pdf,"XY, axis angle, recording angle, image width",used,IN-134
+https://sengpielaudio.com/AbsorptionsgradGroesserEins.pdf,"absorption coefficient, diffraction, Sabine",used,DP-ROOM-042
+https://sengpielaudio.com/AbsorptionsgradGroesserEinsBild.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AbstandsgesetzFuerSchallgroessen.pdf,"distance law, field and energy quantities",used,DP-AIR-004
+https://sengpielaudio.com/AbstimmungVonMikrofonen.pdf,diaphragm resonance tuning,used,DP-MIC-021
+https://sengpielaudio.com/AcousticKnowledge01English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AcousticKnowledge01EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AcousticKnowledge02English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AcousticKnowledge02EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Acoustics226-2003.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AdditionVonAmplitudenUndPegeln.pdf,"level addition, coherent, incoherent",used,HM-006
+https://sengpielaudio.com/AdditionVonPegelnInDerTontechnik.pdf,"level addition, nomogram",used,HM-006
+https://sengpielaudio.com/AdditionVonSignalenBeiKoinzidenzmikrofonen.pdf,"coincident addition, panpot, constant power","read, nothing taken",
+https://sengpielaudio.com/AenderungDesGrenzschalldruckpegelsBeiMikrofonen.pdf,"condenser microphone, maximum SPL, attenuation",used,DP-MIC-026
+https://sengpielaudio.com/Aequivalenz-Kurve4.pdf,equivalence factor curve,used,SP-204 SP-210
+https://sengpielaudio.com/AequivalenzStereofonieMitKugeln.pdf,"two omnis, angled, parallel",used,IN-143 IN-149 SP-210
+https://sengpielaudio.com/AequivalenzUndTradingKrohn.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AequivalenzstereofonieMitNierenUndKugeln.pdf,"cardioid vs omni pairs, spectral differences",used,IN-143
+https://sengpielaudio.com/AkustischesAequivalentOhm.pdf,"Ohm analogy, impedance, intensity",used,DP-AIR-024
+https://sengpielaudio.com/AllgemeineSchallausbreitung.pdf,"absorption, reflection, free field",used,DP-ROOM-042
+https://sengpielaudio.com/Ambience-EinRaeumlichkeitsprogramm.pdf,"Lexicon, ambience, early reflections",used,DP-ROOM-047
+https://sengpielaudio.com/Amplitudenstatistiken.pdf,"amplitude statistics, spectrum, tape EQ","read, nothing taken",
+https://sengpielaudio.com/AnfangszeitlueckeUndPredelay.pdf,"pre-delay, initial time delay gap, reverb level",used,SP-103
+https://sengpielaudio.com/AnpassenVonLautsprechern.pdf,"link list, impedance matching","read, nothing taken",
+https://sengpielaudio.com/AnpassungInDerTonstudiotechnik.pdf,"impedance matching types, damping factor",used,DP-ELEC-009
+https://sengpielaudio.com/Anschluss-SteckerBeiMikrofonen.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ArbeitenMitSengpielaudio.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ArtenDerSchallumwandlungDurchMikr.pdf,"transducer principles, carbon, dynamic, condenser",used,DP-MIC-018 DP-MIC-020
+https://sengpielaudio.com/AuchDasGibtEs01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AudiotabellenDPA.pdf,"wavelength, speed of sound, maximum SPL",used,DP-AIR-001 DP-AIR-003 DP-MIC-029
+https://sengpielaudio.com/AufgabenObereSemester.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/AufnBereichKleinerAlsBerechnet.pdf,"AB, source distance, near field",used,IN-131 IN-139
+https://sengpielaudio.com/Aufnahme-Philosophien.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Aufnahmebereich01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Aufnahmebereich02.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Aufnahmebereich03.pdf,"mixed stereo, two cardioids, pickup range curves",used,IN-141
+https://sengpielaudio.com/Aufnahmebereich04.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Aufnahmebereich05.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Aufnahmebereich06.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AufnahmebereichMikrofonsystem.htm,"stereo recording angle rules, link index",used,IN-130
+https://sengpielaudio.com/AufnahmebereichVonXYMikrofonenNiere.pdf,"XY, recording angle, 18 dB",used,IN-134
+https://sengpielaudio.com/AufnahmebereichWichtigeWerte.pdf,pickup range table XY MS AB ORTF,used,IN-133 IN-135 IN-136 IN-137
+https://sengpielaudio.com/AufnahmetechnikPfleidrecording.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AufnahmevorbereitungFuerZweiKlaviere.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/AusdehnungsbereichDesKlangkoerpers.pdf,"recording angle, localisation thresholds",used,IN-130 IN-131 IN-135 SP-204
+https://sengpielaudio.com/AusgangsspannungPanpotUndBlumlein.pdf,"panpot, Blumlein, XY figure-eight",used,IN-136
+https://sengpielaudio.com/AussteuerungUndAnzeigeskalen.pdf,"meter scales, percent, dB",used,DP-COMP-021
+https://sengpielaudio.com/AuswirkungAufnahmeber.pdf,"recording angle, stereo image",used,IN-130
+https://sengpielaudio.com/AuswirkungVonMikrofonpositionen.pdf,"mic position, orchestra balance, level sum",used,IN-152
+https://sengpielaudio.com/BaendchenmikrofonUndUebertrager.pdf,"ribbon, transformer",used,DP-MIC-022
+https://sengpielaudio.com/BasicsOfSound01English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/BasicsOfSound01EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/BasisUndUeberbasis.pdf,"over-base, out of phase, mono compatibility",used,SP-211
+https://sengpielaudio.com/BegriffeDerTontechnikNichtInWikipedia.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/BeimORTF-System17-5EinIrrtum.pdf,"ORTF, Dickreiter error",used,IN-133
+https://sengpielaudio.com/Beispiel-ListeCD.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/BeispielCd01.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/BeispielCd08.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/BeispielCd21.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/BekannteStereoMikrofonsystemeUndIhreWinkel.pdf,system table angles spacing pickup range,used,IN-133 IN-136
+https://sengpielaudio.com/BerechnungDerBewertungsfilter.pdf,"A B C weighting, formulas",used,HM-090
+https://sengpielaudio.com/Berechnungsprogramme-Links.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/BereichDesGesetzesDerWellenfront.pdf,precedence effect,"read, nothing taken",
+https://sengpielaudio.com/BestHoerereignLaufz1Linear.pdf,"AB 30 cm, localisation calculation, linear","read, nothing taken",
+https://sengpielaudio.com/BestHoerereignLaufz2Kreis.pdf,"AB 30 cm, localisation calculation, circle","read, nothing taken",
+https://sengpielaudio.com/BestHoerereignLaufz3Parallel.pdf,"AB 30 cm, plane wave, localisation","read, nothing taken",
+https://sengpielaudio.com/BestimmenVonAufnahmebereich.pdf,"pickup range rules, calculation assumptions",used,IN-130 IN-132
+https://sengpielaudio.com/Bewertungsfilter.pdf,"weighting filters, dBA, CCIR 468, noise",used,HM-092
+https://sengpielaudio.com/Bewertungsfiltervergleich.pdf,"weighting filters, CCIR 468, equal loudness",used,HM-092
+https://sengpielaudio.com/BezeichnungDerNotenlaengen.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Bi-Wiring.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/BlaetterZurLaufzeitstereofonie.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung01.pdf,lecture link list,used,SP-218
+https://sengpielaudio.com/BlaetterZurVorlesung02.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung03.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung04.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung05.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung06.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung07.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung08.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung09.pdf,lecture link list,"read, nothing taken",
+https://sengpielaudio.com/BlaetterZurVorlesung10.pdf,lecture link list,used,IN-131
+https://sengpielaudio.com/Blauert-Filter.pdf,"directional band filter, presence, diffuseness",used,SP-102
+https://sengpielaudio.com/BrauchenUnsereLautsprecherOhrsignale.pdf,"virtual surround, HRTF, panning","read, nothing taken",
+https://sengpielaudio.com/BrauchenWirLeistungsanpassungBeiLautsprechern.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/BuendelungsgradBuendelungsmassMikro.pdf,"directivity factor, distance factor",used,DP-MIC-007
+https://sengpielaudio.com/Center-Lautsprsign.pdf,"surround, piano recording, center microphone","read, nothing taken",
+https://sengpielaudio.com/Choraufstellungen01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Choraufstellungen02.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Cinch.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Claves.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/DasLautheitsrennen.pdf,"loudness war, mastering","read, nothing taken",
+https://sengpielaudio.com/DasMaerchenVonDerLeistungsanpassung.pdf,"impedance bridging, matching",used,DP-ELEC-009
+https://sengpielaudio.com/DasMysteriumDerAkustik.pdf,"room acoustics, essay","read, nothing taken",
+https://sengpielaudio.com/DasPrinzipVonHuygens.pdf,"Huygens principle, wave field synthesis","read, nothing taken",
+https://sengpielaudio.com/DasProblemDenKlang.pdf,"microphone EQ, spot mics","read, nothing taken",
+https://sengpielaudio.com/DasStereo-MikrofonsystemORTF.pdf,"ORTF, cardioid, recording angle",used,IN-133
+https://sengpielaudio.com/DasStereomikrofonNT4.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/DasStraus-Paket.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/DasTheoretischeIdealePanpot-Werte.pdf,"panpot law, sine cosine, level difference",used,SP-052
+https://sengpielaudio.com/DasUnmoeglicheHauptmikrofonFuerIntensitaet.pdf,"XY 90, recording angle, image width",used,IN-134
+https://sengpielaudio.com/DasUnmoeglicheHauptmikrofonFuerLaufzeit.pdf,"AB 17.5 cm, image width",used,IN-137
+https://sengpielaudio.com/DasVerstaendnisVomSchall.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Decca-Tree-Tutorium.pdf,"Decca Tree, microphone array",used,IN-144 IN-145
+https://sengpielaudio.com/DeccaTreeRecordingM50.pdf,"Decca tree, M50, setup",used,IN-144 IN-145
+https://sengpielaudio.com/DerHaaseffektUndDieAuslegung.pdf,"Haas effect, Katz, mixing delays",used,SP-051 SP-061
+https://sengpielaudio.com/DerOhrabstand-Welcher.pdf,"ear spacing, ITD, interaural phase",used,SP-008 SP-020 SP-021 SP-076
+https://sengpielaudio.com/DerReizDerBigBand.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/DerUnverstandeneDeccaTree.pdf,"Decca Tree, choir recording",used,IN-144
+https://sengpielaudio.com/DickreiterHandbuch1997TextanmerkungenSengpiel.pdf,"textbook notes, Dickreiter","read, nothing taken",
+https://sengpielaudio.com/Die3zu1Regel.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Die3zu1RegelAntworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/DieAnfangszeitlueckeNaeheeindruck.pdf,"initial time delay gap, distance impression, pre-delay",used,SP-101
+https://sengpielaudio.com/DieBedeutungDerBlauertschenBaender.pdf,"Blauert bands, presence filter, EQ audibility",used,AU-150 SP-102
+https://sengpielaudio.com/DieDreiHaupt-Aufnahmetechniken.pdf,stereo main microphone techniques,used,IN-133 IN-142 IN-154
+https://sengpielaudio.com/DieDreiMesswerteEinerSinusschwingung.pdf,"RMS, peak, peak-to-peak",used,HM-008
+https://sengpielaudio.com/DiePegelUndLaufzeitdifferenzwerteVonSimonsen.pdf,Simonsen versus Sengpiel values,used,SP-200 SP-201
+https://sengpielaudio.com/DieQuelleUndIhreLast.pdf,"source, load, bridging",used,DP-ELEC-013
+https://sengpielaudio.com/DieRichtungswahrnehmungMedianebene.pdf,"median plane, Blauert bands, narrowband",used,SP-008
+https://sengpielaudio.com/DieSchallgeschwindigkeitLuftdruck.pdf,"speed of sound, temperature, air pressure",used,DP-AIR-001
+https://sengpielaudio.com/DieTeiltondichte.pdf,"partial density, saxophone, roughness",used,IN-180
+https://sengpielaudio.com/DirektfeldUndRaumfeld.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/DirektschallAmPlatzDesDirigenten.pdf,"conductor, direct sound, string desks, balance",used,IN-152
+https://sengpielaudio.com/Direktsignal-FrueheReflexionenNachhall.pdf,"initial time delay gap, reflections, reverb",used,SP-101
+https://sengpielaudio.com/DoppelmembranKondensatormikrofon.pdf,"dual diaphragm, switchable pattern",used,DP-MIC-010 DP-MIC-018
+https://sengpielaudio.com/DreiNachhallkurven.pdf,"reverberation curves, questions","read, nothing taken",
+https://sengpielaudio.com/DruckgradientUndPhase.htm,"pressure gradient phase, M/S",used,DP-MIC-011
+https://sengpielaudio.com/DruckstauBeiMikrofonenMitKugelcharakteristik.pdf,"pressure build-up, omni, diffuse field",used,DP-MIC-013
+https://sengpielaudio.com/Duplex-Theorie.pdf,"duplex theory, ITD, ILD",used,SP-001 SP-021
+https://sengpielaudio.com/EBS-AlleCharLinLog.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Audiorechner.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-BestHoerereignLaufz1Linear.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-BestHoerereignLaufz2Kreis.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-BestHoerereignLaufz3Parallel.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Daempfungsglieder.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-FarbcodeFuerWiderstaende.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Guetefaktor-in-Bandbreite-Oktave.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Hoerereignisrichtung-Aequivalenzmikrofone.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Hoerereignisrichtung-Koinzidenzmikrofon138.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Hoerereignisrichtung-Koinzidenzmikrofone.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Hoerereignisrichtung-Laufzeitmikrofone.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-InterpolationDerDL-undDt-Kurven.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Intervalle-Frequenzverhaeltnis.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Lautspr-Impedanz-Berechnung.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-RaumModen.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Richtcharakteristik-lin.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Richtcharakteristik-log.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Schalldruck-in-Schalldruckpegel.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Schalldruck-in-Schallintensitaet.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Schalldruckpegel-in-Schallintensitaetspegel.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Schallintensitaet-in-Schallintensitaetspegel.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-Stereosystem.htm,EBS equivalence system,used,IN-133
+https://sengpielaudio.com/EBS-XY-Richtcharakteristik.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-XY-Superniere-Aufnahmebereich-Leistungssumme.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-XY-Superniere-Hoerereignisrichtung.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-dB-Tabelle.xls,spreadsheet,not read,
+https://sengpielaudio.com/EBS-wav-File-Speicherplatzbedarf.xls,spreadsheet,not read,
+https://sengpielaudio.com/EQ-TippsFuerFOH-Mischpult01.pdf,"EQ, live sound, instruments",used,IN-190 IN-191
+https://sengpielaudio.com/EQ-TippsFuerFOH-Mischpult02.pdf,"EQ, live sound, instruments",used,IN-190 IN-191
+https://sengpielaudio.com/EcholotUndOrtung.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Echoschwelle.pdf,"echo threshold, delay, signal type",used,SP-060
+https://sengpielaudio.com/Eierkartons.pdf,"egg cartons, absorption, acoustic treatment",used,DP-ROOM-043
+https://sengpielaudio.com/EigenartigeKoinzidenzMikrofonaufstellung.pdf,"XY, pickup range, critique","read, nothing taken",
+https://sengpielaudio.com/EinPaarFormelnUndAufgaben01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/EinPaarFormelnUndAufgaben02.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/EinigeKriterienBeurteilungMusikaufnahmen.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ElektrischeSpannungUndDieDB.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ElektrodynamischeSchallwandler.pdf,"moving coil, ribbon",used,DP-MIC-020 DP-MIC-022
+https://sengpielaudio.com/ErfahrungenMitDemStrausPaket.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ErklaerungZuMikrofondaten.pdf,"random energy efficiency, directivity",used,DP-MIC-007
+https://sengpielaudio.com/FalscheAbnahmeDesSchalldrucks.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/FalscheAbnahmeDesSchalldrucksMitEntfernung.pdf,"distance law, sound pressure, intensity",used,DP-AIR-004
+https://sengpielaudio.com/FarbcodeFuerWiderstaende.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Farbcodewiderstaende02.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende03.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende04.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende05.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende06.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende07.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende08.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende09.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende10.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende11.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende12.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende13.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende14.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende15.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Farbcodewiderstaende16.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/FeststellungPanpotNeumannMP.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/FeststellungPanpotSSL-MP.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Filter20dBproDekade.pdf,"filter slope, order, decade",used,DP-ELEC-007
+https://sengpielaudio.com/FilterEqualizerDiskussion.htm,"EQ, links, terminology","read, nothing taken",
+https://sengpielaudio.com/FilterMit6dBproOktave.pdf,"first-order filter, phase, attenuation",used,DP-ELEC-010
+https://sengpielaudio.com/Flankensteilheit.pdf,"filter slope, Q, peaking filter",used,DP-ELEC-014
+https://sengpielaudio.com/Fletcher-MunsonIstNichtRobinson-Dadson.pdf,"equal-loudness contours, ISO 226",used,HM-019
+https://sengpielaudio.com/FormantenPraegenDieKlangfarbe.pdf,"formants, vowels, instruments",used,IN-024 IN-086
+https://sengpielaudio.com/FormelnZumPolardiagramm.pdf,"polar formulas, pickup angle",used,DP-MIC-005
+https://sengpielaudio.com/FotoMitEbs.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Fouque-Rauminformation.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/FragenlisteZumGrundwissen.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/FrequenzDerFormanten.pdf,"formants, Blauert bands, comparison chart","read, nothing taken",
+https://sengpielaudio.com/FrequenzabhHoerereignisrichtung.pdf,"frequency dependence, Blauert bands, shuffler",used,SP-207 SP-208
+https://sengpielaudio.com/FrequenzabhUebersprechen.pdf,"crosstalk, channel separation, stereo","read, nothing taken",
+https://sengpielaudio.com/FrequenzabhUndUnabhPegel.pdf,"KFM 6, ORTF, level differences",used,DP-MIC-028
+https://sengpielaudio.com/FrequenzabhaengigeNachhallzeitPegel.pdf,"reverberation time, level, EMT",used,DP-ROOM-046
+https://sengpielaudio.com/FrequenzabhaengigesUebersprechenLP.pdf,"channel separation, stereo, LP",used,SP-063
+https://sengpielaudio.com/FrequenzbereichMusikinstrumente.pdf,instrument frequency ranges,"read, nothing taken",
+https://sengpielaudio.com/Frequenzverhaeltnisse.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/FrueheReflexionenUnter15.pdf,"early reflections, pre-delay, Lexicon 480L presets",used,SP-103
+https://sengpielaudio.com/Gaffer.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/GedankenZumKorrelationsgrad.pdf,"correlation meter, mono compatibility",used,SP-062
+https://sengpielaudio.com/GedankenZurLaufzeit-Stereofonie.pdf,"time stereo, spacing rules, disputed beliefs",used,IN-142
+https://sengpielaudio.com/GedankenZurTonmeisterausbildungStraus.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/GedankenZurVorlesungMusikuebertr.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/GedankenloseLaufzeitMikrofonaufstellungen.pdf,"AB setups, omni, angling",used,IN-143
+https://sengpielaudio.com/GegenelektrodeOderMembranAmEingang.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/GegenkopplungBeiVerstaerkern.pdf,"negative feedback, TIM",used,DP-TUBE-012
+https://sengpielaudio.com/GegenkopplungFrequenzabhaengig.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/GegensaetzlicheStereo-Verfahren.pdf,"loudspeaker stereo, natural hearing, ITD, ILD",used,SP-219
+https://sengpielaudio.com/GehoerenOhrsignaleInLautsprecher.pdf,"binaural, stereo microphones, ORTF","read, nothing taken",
+https://sengpielaudio.com/GehoerrichtigeLautstaerkeregelung.pdf,"loudness compensation, contour, equal loudness",used,HM-018
+https://sengpielaudio.com/GeometrischeKonstruktionDerNieren.pdf,cardioid construction,"read, nothing taken",
+https://sengpielaudio.com/Geraeteverbindungen.pdf,"balanced, unbalanced, wiring","read, nothing taken",
+https://sengpielaudio.com/GeschichteDerSpannungsanpassung.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/GleichungenDLundDt.pdf,"localisation curve polynomials, Lagrange",used,SP-203
+https://sengpielaudio.com/Grammy2003.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Griesinger.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/GroesseDerImpedanzen.pdf,input and output impedance,used,DP-ELEC-013
+https://sengpielaudio.com/GrossmembranmikrofonKleinmembranDaten.pdf,large vs small diaphragm data,used,DP-MIC-027
+https://sengpielaudio.com/GrundlagenHauptmikrofon.pdf,"main microphone, stereo localisation, assumptions",used,IN-132 SP-200 SP-204
+https://sengpielaudio.com/Haas-Effekt.pdf,"Haas effect, delay, PA",used,SP-051 SP-061
+https://sengpielaudio.com/Harmonische-Partialtoene-Obertoene.pdf,"harmonics, overtones, distortion",used,IN-180
+https://sengpielaudio.com/HauptmikrofonUndStuetzmikrofone.pdf,"spot microphones, delay",used,IN-149
+https://sengpielaudio.com/HeadroomUndAussteuerung.htm,"headroom, true peak, loudness",used,AU-102 DP-COMP-022
+https://sengpielaudio.com/Hejia.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/HejiaD.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/HoerempfindlichkeitKurvenGleiSchalldruck.pdf,"hearing sensitivity, equal loudness, measurement",used,HM-092
+https://sengpielaudio.com/HoerereignRichtungDL.pdf,level difference localisation curve,used,SP-200
+https://sengpielaudio.com/HoerereignRichtungDt.pdf,time difference localisation curve,used,SP-200
+https://sengpielaudio.com/HoerereignisrichtungBeiGleichsinnigen.pdf,"equivalence, trading",used,SP-204
+https://sengpielaudio.com/HoerereignisrichtungDurchPegelBzwLaufzeit.pdf,"localisation curve, level difference, time difference, table",used,SP-203
+https://sengpielaudio.com/HoerereignisrichtungskurvenSysteme.pdf,"direction lines, near field, XY ORTF AB",used,IN-136 IN-139
+https://sengpielaudio.com/HystereseEffekt.pdf,"hearing threshold, hysteresis, spot microphone",used,HM-170
+https://sengpielaudio.com/IEC-NAB-StudiotonbandWiedergabe.pdf,"tape equalisation, IEC, NAB",used,DP-TAPE-002
+https://sengpielaudio.com/ImpedanzenWiderstaendeSchnittstelle.pdf,"input resistance, output resistance, naming",used,DP-ELEC-013
+https://sengpielaudio.com/ImpulsverhaltenVonMikrofonen-Manger.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/IntensitaetsSt-XY.pdf,"XY, cardioid, level difference formula",used,IN-132
+https://sengpielaudio.com/IntensitaetsStereofonieIstKeine1.pdf,"intensity versus pressure, terminology","read, nothing taken",
+https://sengpielaudio.com/IntensitaetsStereofonieIstKeine2.pdf,"intensity versus pressure, terminology","read, nothing taken",
+https://sengpielaudio.com/InterchannelLevelDifferenceTimeDifference1.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/InterchannelLevelDifferenceTimeDifference2.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/InterchannelLevelDifferencesAndInterchannelTimeDifferences1.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/InterchannelLevelDifferencesAndInterchannelTimeDifferences2.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/InternationaleBenennungSchallwiedergabe.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/InterviewSurround-Sound.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Jecklinscheibe.pdf,"Jecklin disc, OSS",used,IN-146
+https://sengpielaudio.com/KammfiltereffektBeiDerAufnahme.pdf,"comb filter, notch Q, 3:1 rule",used,IN-142 IN-147
+https://sengpielaudio.com/KammfiltereffektBeiDerMikrofonmischung.pdf,"comb filter, spaced mics, mono sum",used,IN-147
+https://sengpielaudio.com/KammfiltereffektBeiEntfernungVonWand.pdf,"wall reflection, boundary microphone",used,IN-148
+https://sengpielaudio.com/KannEinUebertragerVerstaerken.pdf,"transformer, voltage gain",used,DP-XFMR-010
+https://sengpielaudio.com/KaoticaEyeball.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/KennenSieDenFrequenzgangGehoer.pdf,"hearing sensitivity, curves, questions",used,HM-018
+https://sengpielaudio.com/KlangverbindungZweiKlaviereAchtermikrofon.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Klavier1.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Klavier2.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Klavier3.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Klavieraufnahme.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/KlensteckerUndXLRsteckerSymmetrisch.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/KlirrverzerrungenUndDB.pdf,"THD, distortion attenuation, dB",used,AU-028
+https://sengpielaudio.com/Koinzidenz1XYNiere-Niere.pdf,"XY, cardioid, coincident, power sum","read, nothing taken",
+https://sengpielaudio.com/Koinzidenz2XYAcht-Acht.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Koinzidenz3MSKugel-Acht.pdf,"MS, omni, figure-eight, power sum","read, nothing taken",
+https://sengpielaudio.com/Koinzidenz4MSNiere-Acht.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Koinzidenz5XY90.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Koinzidenz6XY120.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/KombinationVonDtUndDL.pdf,"precedence, trading, equivalence",used,SP-051
+https://sengpielaudio.com/KondensatormikrofonDatenImVergleich.pdf,"condenser microphones, data table, noise",used,DP-MIC-025
+https://sengpielaudio.com/KondensatormikrofonSpannungsteilerprinzip.pdf,"condenser, charge, cutoff",used,DP-MIC-018
+https://sengpielaudio.com/KondensatormikrofoneHochfrequenzschaltung.pdf,"RF condenser, push-pull",used,DP-MIC-019
+https://sengpielaudio.com/KopfbezogeneUebertragungsfunktionHRTF.pdf,"HRTF, localisation, averaging",used,SP-037
+https://sengpielaudio.com/KritikBrucknerSymph3.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/KugelaufsaetzeAufMikrofonen.pdf,"sphere attachments, omni",used,DP-MIC-014
+https://sengpielaudio.com/KurvenGleiHoerereignis.pdf,equivalence curves,"read, nothing taken",
+https://sengpielaudio.com/LargeVsSmallDiaphragms-TwoParts.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/LaufzStereoProbleme.pdf,"AB spacing, nonlinearity, 2/3 factor",used,IN-138
+https://sengpielaudio.com/LaufzeitSt-AB.pdf,"AB, time difference formula",used,IN-132
+https://sengpielaudio.com/LaufzeitStHaupthoerScheinfMikrbasis.pdf,"AB, mic spacing, hole in middle",used,IN-155
+https://sengpielaudio.com/LaufzeitdifferenzUndPhasenverschiebung.pdf,"time difference, phase shift, ITD",used,SP-020 SP-021
+https://sengpielaudio.com/LaufzeitdifferenzenBeiRaummikrofonen.pdf,"room microphones, parallel incidence approximation","read, nothing taken",
+https://sengpielaudio.com/LaufzeitdifferenzenBeimNatuerlichenHoeren.pdf,"ITD, head model, table","read, nothing taken",
+https://sengpielaudio.com/LaufzeitstereofonieInAbhMikrofonbasis.pdf,"AB spacing, hole in middle",used,IN-155
+https://sengpielaudio.com/Lautsprecherweiche-Frequenzweiche.pdf,"crossover, three-way","read, nothing taken",
+https://sengpielaudio.com/LesenswerteTontechnik-Artikel.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/LinearOderBogenfoermig.pdf,"coincident mics, orchestra arrangement","read, nothing taken",
+https://sengpielaudio.com/LineareUndNichtlineareVerzerrung.pdf,"distortion, THD",used,AU-029
+https://sengpielaudio.com/LiteraturZuMikrofonierungstechniken.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/LiveEndDeadEndAndTheReflexionFilter.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/LiveEndDeadEndUndDasReflexionFilter.pdf,"LEDE, early reflections, reflection filter",used,DP-ROOM-048
+https://sengpielaudio.com/LokalisationDerLautsprechersignale.pdf,"Franssen, trading, equivalence, localisation curves",used,SP-205
+https://sengpielaudio.com/LokalisationUndOrtung.pdf,"localisation terminology, duplex theory","read, nothing taken",
+https://sengpielaudio.com/Lokalisationskurven3.pdf,equivalence curves chart,used,SP-204
+https://sengpielaudio.com/Lokalisationsschaerfe.pdf,"localisation blur, stereo techniques",used,SP-210
+https://sengpielaudio.com/LokalisationstestsEinteilungStLS.pdf,"percent versus degree scale, localisation curves",used,SP-206
+https://sengpielaudio.com/LokalisationswinkelUmrechnung.pdf,angle to percent conversion tables,used,SP-206
+https://sengpielaudio.com/LoudspeakerAndEarSignalsEnglish.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/LoudspeakerAndEarSignalsEnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/LupenEffektUndLoch.pdf,"magnifier effect, hole in middle, AB",used,IN-131 IN-139 IN-155
+https://sengpielaudio.com/MechanischeAbstimmungDruckgradient.pdf,"diaphragm tuning, gradient mics","read, nothing taken",
+https://sengpielaudio.com/MechanischeAbstimmungSchalldruck.pdf,"diaphragm tuning, pressure mics",used,DP-MIC-021
+https://sengpielaudio.com/MembranUndGegenelektrode.pdf,"condenser circuit, counter-electrode","read, nothing taken",
+https://sengpielaudio.com/Mikrofonabstand-Ohrabstand.pdf,"artificial head, ear spacing, loudspeaker stereo","read, nothing taken",
+https://sengpielaudio.com/MikrofonbasisFuerABHauptmikrofon.pdf,"AB spacing table, distance",used,IN-140
+https://sengpielaudio.com/MikrofoncharHypernAcht.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/MikrofoncharKugelBrNiere.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/MikrofoncharNiereSupern.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Mikrofondaempfungswerte.pdf,"attenuation table, polar angles",used,DP-MIC-005 DP-MIC-006
+https://sengpielaudio.com/MikrofoneImSchallfeld.pdf,"near field, proximity, pressure build-up",used,DP-MIC-012 DP-MIC-013
+https://sengpielaudio.com/MikrofoneMitKugelcharakteristik.pdf,omni comparison,"read, nothing taken",
+https://sengpielaudio.com/MikrofoneMitSymmetrischemAusgang.pdf,"balanced output, transformer",used,DP-MIC-023
+https://sengpielaudio.com/MikrofonieAusWikipedia.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/MikrofonpegelUndIhreBezugswerte.pdf,"levels, reference values, microphone data",used,DP-MIC-025
+https://sengpielaudio.com/MischpultkanaeleAlsM-S-Decoder.pdf,"M/S decoding, pseudo stereo, delay",used,IN-135 SP-214
+https://sengpielaudio.com/MonoAufnahmebereichMikrofon.pdf,"pickup angle, -3 dB, polar patterns",used,DP-MIC-006
+https://sengpielaudio.com/MonoAufnahmebereichUebertragungsbereich.pdf,"-3 dB, pickup angle, bandwidth",used,DP-MIC-006
+https://sengpielaudio.com/MusikKommtAusDenSaiten-Oder.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Musikbegriffe.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Nahbesprechungseffekt-Mariano.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/NahbesprechungseffektDiskussion.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/NahbesprechungseffektLitauer.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/NahbesprechungseffektUndSchalleinfall.pdf,"proximity effect, incidence angle",used,DP-MIC-002
+https://sengpielaudio.com/NaheMikrofonierungBeiLaufzeit.pdf,"spaced microphones, close miking, magnifier effect",used,IN-136 IN-137 IN-139
+https://sengpielaudio.com/NeumannMikrofonM50.pdf,"M50, spherical capsule",used,IN-145
+https://sengpielaudio.com/Nicht_gefunden0.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/NichtlinearitaetDerStereoabbildungBeiXY.pdf,"XY, image distortion, seating","read, nothing taken",
+https://sengpielaudio.com/NotwendigeKorrekturenInTontechnikbuechern01.pdf,"textbook errors, XY, phantom power","read, nothing taken",
+https://sengpielaudio.com/NotwendigeKorrekturenInTontechnikbuechern02.pdf,"textbook errors, AB spacing, reverberation","read, nothing taken",
+https://sengpielaudio.com/NotwendigeKorrekturenInTontechnikbuechern03.pdf,"textbook errors, ORTF, Williams diagram","read, nothing taken",
+https://sengpielaudio.com/OffeneFragenZumSurround-Sound.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/OhrtestsignaleUeberKopfhoererLateralisation.pdf,"lateralisation, headphones, ILD",used,SP-076
+https://sengpielaudio.com/Panoramaregler-Panpot.pdf,"panpot, intensity stereo, constant power",used,SP-052
+https://sengpielaudio.com/PanpotkurvenNichtKorrektDargestellt.pdf,"panpot, localisation, level difference","read, nothing taken",
+https://sengpielaudio.com/PassiveDI-Box.pdf,"DI box, impedance, guitar",used,DP-MIC-024
+https://sengpielaudio.com/PegelabnahmeVonSchalldruckUndIntensitaet.pdf,"distance law, level drop, intensity",used,DP-AIR-004
+https://sengpielaudio.com/PegeladditionVonStuetzmikrofonUndHauptmikrofon.pdf,"level addition, spot microphone","read, nothing taken",
+https://sengpielaudio.com/PegeldifferenzenBeimNatHoerenFrequenzabhaengig.pdf,"ILD, frequency dependence",used,SP-001
+https://sengpielaudio.com/PegeldifferenzenBeimNatuerlichenHoeren.pdf,"ILD, natural hearing",used,SP-218
+https://sengpielaudio.com/PhantomschallquellenabbildungLautsprecherbasis.pdf,"localisation table, combination",used,SP-200 SP-204
+https://sengpielaudio.com/Phase4.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Phasenpruefer.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/PhasenverschiebungGegensatzVerpolung.pdf,"phase shift, polarity",used,DP-ELEC-012
+https://sengpielaudio.com/PhonoMax.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/PolardiagrammeLin.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/PolardiagrammeLog.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Praesenz-Absenz-FilterZweiGedankenschulen.pdf,"presence filter, notch definition",used,DP-ELEC-014
+https://sengpielaudio.com/PraesenzUndAbsenzfilter.pdf,"peaking filter, Q, bandwidth",used,DP-ELEC-006
+https://sengpielaudio.com/PraktischeDatenZurStereo-Lokalisation.pdf,"stereo triangle, delta L and delta t scales",used,SP-200 SP-206
+https://sengpielaudio.com/PrinzipDerElektro-AkustischenWandlung.pdf,"levels, reference values, transducers","read, nothing taken",
+https://sengpielaudio.com/PrinzipDerLautsprecher-Schalluebertragung.pdf,"wave field synthesis, three loudspeakers, stereo principle","read, nothing taken",
+https://sengpielaudio.com/ProblemeDerBoostUndCutFilter.pdf,"peaking filter symmetry, constant Q",used,DP-ELEC-014
+https://sengpielaudio.com/ProblemeMitPegelwerten.pdf,"dB, pressure, intensity",used,HM-007
+https://sengpielaudio.com/Pseudostereofonie.pdf,"pseudo stereo methods, history",used,SP-214
+https://sengpielaudio.com/PsychoakustikUndDerKreis.pdf,"psychoacoustics, method, lateralization",used,SP-076
+https://sengpielaudio.com/QualitaetskriterienFuerDieBeurteilungVonMusikaufnahmen.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/RaeumlicheEntzerrungVerbreiterung.pdf,"spatial EQ, low frequencies, Lexicon 480",used,SP-209
+https://sengpielaudio.com/RaumModen.htm,"room modes, standing waves",used,DP-ROOM-041
+https://sengpielaudio.com/RaummodenUndSaitenschwingungen.pdf,"room modes, strings",used,DP-ROOM-041
+https://sengpielaudio.com/Rechner-ALcons-STI.htm,"speech intelligibility, ALcons, STI",used,DP-ROOM-044
+https://sengpielaudio.com/Rechner-AufnahmebereichUndAchsenwinkel.htm,"XY cardioid calculator, recording area",used,IN-134 SP-203
+https://sengpielaudio.com/Rechner-EingangsAusgangsWiderstand.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-FaktorVerhaeltnisPegelDezibel.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-LaufzeitPhase.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-Lautheit.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-Lpad.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-RC.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-RCglied.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-RT60.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-RT60Koeff.htm,"absorption coefficients, materials, table","read, nothing taken",
+https://sengpielaudio.com/Rechner-Radiofrequenz.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-SchallUndEntfernung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-TeilerUnbelastet.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-VerstaerkerLautsprecherUndOhm.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-XLC.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-abstandsgesetz.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-ak-ohm.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-amplitude.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-anpassungsdaempfung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-ausdehnungsbereich.htm,ensemble angle calculator,used,IN-131
+https://sengpielaudio.com/Rechner-aussteuerungsanzeigen.htm,"level meters, dBu scales","read, nothing taken",
+https://sengpielaudio.com/Rechner-bandbreite.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-basis.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-bogenmass.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-bpm.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-bpmtempotime.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-centfrequenz.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-db-volt.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-db-zahlen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-db.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-dba-spl.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-decayrate.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-einheiten.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-entfernung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-fahrenheit.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-farbcode.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-filter.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-formelzeichen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-gain.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-gainloss.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-geommittel.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-grenzfrequenzen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-harmonische.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-kabel.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-kammfilter.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-klirr.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-kohquellen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-lokalisationskurven.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-luft.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-luftdruck.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-magnetischerFluss.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-naturkonstanten.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-neper.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-notennamen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-ohm.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-ohmschesgesetz.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-pad-Z.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-pads.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-parallel.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-parawid.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-pegeladdition.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-pegelaenderung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-periodendauer.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-quadratgesetz.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-querschnitt.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-raum-moden.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-rauschen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-schallgeschw.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-schallgroessen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-schallleistung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-schallpegel.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-schallweg.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-sensitivity.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-spannungsanpassung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-spannungssumme.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-spannungsteiler.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-spl.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-spl30.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-tonhoehenaenderung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-uebertragung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-verstaerkung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-volt.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-wellen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-wellendarstellungen.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-wellenlaenge.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-wirkungsgrad.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Rechner-zeitkonstante.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/RechnerBits.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/RechnerDruck.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/RechnerEinheitenumrechnung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/RechnerSonephon.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/RechnerSpannungLeistung.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/ReflektorenHinterDerFloete.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/RegelunterschiedeBeiPanpots.pdf,"panpot law, level difference",used,SP-216
+https://sengpielaudio.com/RelativerAbstandsfaktor.pdf,"distance factor, critical distance, reverberation",used,DP-MIC-007 DP-ROOM-004
+https://sengpielaudio.com/RelativerPegelTabelle.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/RichtcharStrauspaketHilfe.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/RichtcharakteristikBreiteNiere.pdf,"wide cardioid, rear attenuation",used,DP-MIC-001
+https://sengpielaudio.com/RichtungsbestimmendeBaenderKurvenGleiLautst.pdf,"Blauert bands, equal loudness, presence",used,SP-008
+https://sengpielaudio.com/RichtungshoerenInDreiEbenen.pdf,"directional hearing, planes",used,SP-007
+https://sengpielaudio.com/RichtungslokalisationBeiStereo1.pdf,XY cardioid 120 degrees,used,IN-133
+https://sengpielaudio.com/RichtungslokalisationBeiStereo2.pdf,ORTF,used,IN-133
+https://sengpielaudio.com/RichtungslokalisationBeiStereo3.pdf,NOS,used,IN-133
+https://sengpielaudio.com/RichtungslokalisationBeiStereo4.pdf,AB spaced omnis,used,IN-133
+https://sengpielaudio.com/RichtungslokalisationBeiStereo5.pdf,EBS,used,IN-133
+https://sengpielaudio.com/RichtungslokalisationBeiStereo6.pdf,"Blumlein, XY figure-eight, patent",used,IN-133
+https://sengpielaudio.com/SRAflash.swf,animation,not read,
+https://sengpielaudio.com/SchallabstrahlungBeiBlechblasinstrumenten.pdf,"brass, radiation, dynamics",used,IN-025
+https://sengpielaudio.com/SchallabstrahlungDerFloete.pdf,"flute, radiation, dipole",used,IN-027
+https://sengpielaudio.com/SchalldruckInSchallintensitaetFormel.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SchalldruckIstNichtSchallintensitaet.pdf,"sound pressure, intensity, terminology","read, nothing taken",
+https://sengpielaudio.com/SchalldruckUndSchallleistung.pdf,"sound power, sound pressure, cause effect",used,DP-AIR-025
+https://sengpielaudio.com/SchalldruckpegelSindNichtSchallleistungspegel.pdf,"sound pressure level, sound power level, tables",used,DP-AIR-025
+https://sengpielaudio.com/SchalldruckpegelUndQuadrat.pdf,"inverse square law, field quantity, textbook errors",used,DP-AIR-004
+https://sengpielaudio.com/SchallfeldgroessenEinerEbenenWelle.pdf,"sound field, amplitude, particle velocity","read, nothing taken",
+https://sengpielaudio.com/Schallgroessen-TU.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Schallgroessen-TUAntworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SchallgroessenUndIhrePegel.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Schallgrundlagen01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Schallgrundlagen01Antworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Schallintensitaet-BK.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Schallschnelle-Veit.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SchallschnelleDruckgradientMikrofone-HibbingMails.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SchallschnelleIstNichtDruckgradient.pdf,"particle velocity, pressure gradient",used,DP-MIC-011
+https://sengpielaudio.com/Schallwelle-Wasserwelle-Amplitude.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/SchallwellenUndAmplituden-FragenUndAntworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Schneidfrequenzgaenge.pdf,"disc cutting curves, shellac, LP","read, nothing taken",
+https://sengpielaudio.com/SeienSieKritischZurWerbung.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SeitlichePhantomschallquellen.pdf,"surround, lateral phantom source, localisation",used,SP-217
+https://sengpielaudio.com/SelektivesHoerenOderIntelligentesHoeren.pdf,"cocktail party effect, masking, recording",used,SP-083
+https://sengpielaudio.com/Seltsam-SeltsamWasImInternet.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Sengpiel-Interview.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Shuffler.pdf,"shuffler, stereo width, M/S",used,SP-208
+https://sengpielaudio.com/SichtbarmachungDerStereorichtung.pdf,"goniometer, S/M, panpot, Blumlein",used,IN-136 SP-211 SP-212
+https://sengpielaudio.com/SindStereoUndSurroundNatuerlich.pdf,"naturalness, stereo, surround","read, nothing taken",
+https://sengpielaudio.com/SingendeElche.swf,animation,not read,
+https://sengpielaudio.com/Smilies.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Sonder01.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Sonder02.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Sonder03.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/SoundPressureToSoundIntensityFormula.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SoundValues-TU.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SoundValues-TUAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Soundwave-waterwave-amplitude.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/SpannungsverstaerkungUndDaempfung.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/StaendigeVerbesserungDerLautsprecherStereofonie.pdf,"Jecklin disc, sphere mic, transaural",used,IN-146
+https://sengpielaudio.com/SteckerTuchel.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/SteckerXLR.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/StehendeWellen.htm,"standing waves, strings, pipes, room modes",used,DP-ROOM-041
+https://sengpielaudio.com/Stereo-LautlokEines120.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Stereo-LautlokEines60.pdf,"localisation of 60 degree ensemble, mic configurations","read, nothing taken",
+https://sengpielaudio.com/Stereo-LautlokEines90.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Stereo-Lautspr-Loka.pdf,pickup range matching ensemble width,used,IN-131
+https://sengpielaudio.com/Stereo-Matrix01.pdf,"M/S matrix, XY, normalisation",used,SP-056
+https://sengpielaudio.com/Stereo-Matrix02.pdf,"M/S, level ratio, panpot table",used,SP-211 SP-212
+https://sengpielaudio.com/Stereo-Matrix03.pdf,"matrix circuit, differential transformer, bridge",used,SP-056
+https://sengpielaudio.com/Stereo-MikrofonanordnungenUndDasKlangbild.pdf,"stereo setups, sound image",used,IN-146 IN-154
+https://sengpielaudio.com/Stereo-Mikrofonierungstechniken.pdf,"loudspeaker stereo, spectral differences",used,SP-219
+https://sengpielaudio.com/Stereo-Mikrofonsysteme.pdf,"localisation values, recording angle, spacing table",used,IN-130 IN-138 IN-141
+https://sengpielaudio.com/StereoAbbildungLokalisationsschaerfe.pdf,stereo localisation blur,used,SP-210
+https://sengpielaudio.com/StereoFuerLautsprUndKopfhoerer1.pdf,loudspeaker versus headphone stereo,used,SP-219
+https://sengpielaudio.com/StereoFuerLautsprUndKopfhoerer2.pdf,headphone versus loudspeaker signals,used,SP-219
+https://sengpielaudio.com/StereoLautsprecherInTonfilm01.pdf,"loudspeaker localisation, listening distance, Webers",used,SP-202
+https://sengpielaudio.com/StereoLautsprecherInTonfilm02.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/StereoLautsprecherlokalisationMitPegelUndLaufzeit.pdf,"Franssen, trading, Haas curve",used,SP-205
+https://sengpielaudio.com/StereoRichtungsmischer.pdf,"direction mixer, panpot, M/S","read, nothing taken",
+https://sengpielaudio.com/StereoVeraenderungDurchAddition.pdf,"stereo width, M signal, polarity",used,SP-213
+https://sengpielaudio.com/Stereofonie-AufnahmesystemeMitZweiMiks.pdf,"stereo systems, mono compatibility, baffle stereo",used,IN-146
+https://sengpielaudio.com/Stereofonie-Welche.pdf,interchannel vs interaural differences,used,SP-219
+https://sengpielaudio.com/StereowiedergabeBeiMaximal30Grad.pdf,interaural vs interchannel at 30,used,SP-218
+https://sengpielaudio.com/StereowiedergabeUndPsychoAkustik.pdf,"interchannel vs interaural, crosstalk",used,SP-218
+https://sengpielaudio.com/StoerquelleMusikinstrument.pdf,instrument sound power,used,DP-AIR-025 DP-AIR-026
+https://sengpielaudio.com/SubjektivEmpfundeneEigenschaftenDesSchalls.pdf,"loudness, pitch, timbre, duration","read, nothing taken",
+https://sengpielaudio.com/SubjektiveAkustischeBewertungTonqualitaet.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Surround-Hauptmikrofone.pdf,"surround microphone arrays, products","read, nothing taken",
+https://sengpielaudio.com/SymmetrischeUndUnsymmetrischeSignaluebertragung.pdf,"balanced line, interference",used,DP-ELEC-011
+https://sengpielaudio.com/SyntheseVonGradientenRichtcharakteristiken01.pdf,"gradient synthesis, patterns table",used,DP-MIC-005 DP-MIC-009
+https://sengpielaudio.com/SyntheseVonGradientenRichtcharakteristiken02.pdf,"two cardioids, omni plus eight mixing",used,DP-MIC-009
+https://sengpielaudio.com/TabellenFilter.pdf,"exercise, test tones","read, nothing taken",
+https://sengpielaudio.com/TaschenlampeUndAufnahmebereich.pdf,"recording angle, spacing, axis angle, cardioid",used,IN-130
+https://sengpielaudio.com/TechnDatenStuderpult961.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen01English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen01EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen02English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen02EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen03English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen03EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen04English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TestForQuickAudioMen04EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ThemaStuetzmikrofon.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TheoretischeMikrofondaten.pdf,"polar patterns, directivity table",used,DP-MIC-007 DP-MIC-008
+https://sengpielaudio.com/TheorieGrundlaAequivalenz.pdf,"mixed stereo, level and time difference, EBS",used,SP-204
+https://sengpielaudio.com/TheorieGrundlaIntensitaet.pdf,"XY, level difference, pickup angle, polar patterns",used,IN-132 IN-134 SP-200
+https://sengpielaudio.com/TheorieGrundlaLaufzeit.pdf,"AB, time difference, mic spacing, pickup angle",used,IN-132 IN-137 SP-200 SP-201
+https://sengpielaudio.com/TonhoeheInAbhaengigkeitVomSchallpegel01.pdf,"pitch, level, Stevens, Terhardt",used,HM-163
+https://sengpielaudio.com/TonhoeheInAbhaengigkeitVomSchallpegel02.pdf,"pitch, level, pure tones",used,HM-163
+https://sengpielaudio.com/TonhoehenaenderungVonOrgel.pdf,"organ pipe, temperature, pitch",used,IN-028
+https://sengpielaudio.com/Tonmeister68English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Tonmeister68EnglishAnswers.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Tonmeister73Antworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Tonmeister73English.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Tontechnik-Abschluss-Test-SAE-Quizlet.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Tontechnik-Abschluss-Test-SAE-QuizletAntworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Tontechnik-Literatur-Deutsch.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TontechnikInChina.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray01Engl.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray02.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray03.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray04.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray05.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/TonyFaulknerPhasedArray06.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Trading-Kurve5.pdf,trading factor curve,used,SP-205
+https://sengpielaudio.com/TransauralStereo.pdf,crosstalk cancellation,used,SP-219
+https://sengpielaudio.com/TraueKeinemGeradenFrequenzgang.pdf,"microphone response, measurement distance, proximity effect",used,DP-MIC-030
+https://sengpielaudio.com/TrennkoerperMikrofonsysteme.pdf,"Jecklin disc, sphere microphone, baffle stereo",used,IN-146
+https://sengpielaudio.com/TrennkoerperUndFrequenzgang.pdf,"baffles, sphere microphone","read, nothing taken",
+https://sengpielaudio.com/TrennungAequivalenzTrading.pdf,"Franssen curve, trading factor, Theile",used,SP-204 SP-205
+https://sengpielaudio.com/TypischeLautsprecherImpedanzKurven.pdf,"loudspeaker impedance, efficiency",used,DP-ELEC-013 DP-SPK-041
+https://sengpielaudio.com/Ueberraschung-DerKlangKommtNichtAusDenSaiten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/UmrechnungAmerikEnglInInternational.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/UmrechnungstabelleZurParametrischenFilter.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/UnhoerbareRegelwirkung.pdf,"parallel compression, limiter, sidechain",used,DP-COMP-024
+https://sengpielaudio.com/UnnoetigeLeistungsanpassungBeiMikrofonanschluss.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/UnsichtbareAufnahmebereich.pdf,"pickup range, ensemble width, hole in middle",used,IN-130 IN-131
+https://sengpielaudio.com/UnsymmetrischeWellenformWieKommtDennDas.pdf,"waveform asymmetry, even harmonics, brass",used,AU-029
+https://sengpielaudio.com/UntereGrenzfrequenzbeimGrenzflaechenmikrofon.pdf,"boundary microphone, cutoff frequency",used,DP-MIC-017
+https://sengpielaudio.com/UnterscheideAequivalenzVonTrading.pdf,"equivalence factor, trading ratio",used,SP-204 SP-205
+https://sengpielaudio.com/UnterscheideHarmonische.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/UnterscheideLokalisationVonLateralisation.pdf,"localisation, lateralisation, terminology",used,SP-076
+https://sengpielaudio.com/UnterscheideNachhallzeitMitNachhallpegel.pdf,"Lexicon 480L parameters, reverb",used,DP-ROOM-047 SP-103
+https://sengpielaudio.com/UnterscheideSchalldruckUndSchall-Leistung.pdf,"sound pressure, sound power, reference values",used,DP-AIR-025
+https://sengpielaudio.com/UnterschiedHyperniereSuperniere.pdf,"hypercardioid, supercardioid",used,DP-MIC-008
+https://sengpielaudio.com/UnterschiedZwischenBass-Stuetze.pdf,"spot microphones, double bass, strings",used,IN-150
+https://sengpielaudio.com/UnterschiedeZwischenDemHoeren.pdf,"natural hearing, headphones, loudspeakers","read, nothing taken",
+https://sengpielaudio.com/UnterschiedlicheAufgabenABMikrofonsysteme.pdf,AB main vs spot,used,IN-143 IN-149
+https://sengpielaudio.com/VU-MeterEinmessen.pdf,"VU meter, lead, calibration",used,DP-COMP-021
+https://sengpielaudio.com/VeraendernDesAufnahmebereichs.pdf,"pickup range versus spacing, angle, pattern",used,IN-130 IN-141
+https://sengpielaudio.com/VerglDerWinkellinearen.pdf,angle-linear versus distance-linear scale,used,SP-206
+https://sengpielaudio.com/VergleichAequivalenzMikrofonSyst.pdf,"NOS EBS RAI ORTF DIN, pickup range table",used,IN-132 IN-133
+https://sengpielaudio.com/VergleichAufnahmebereichORTFUndNOS.pdf,"ORTF, NOS, pickup range",used,IN-133
+https://sengpielaudio.com/VergleichDL-DtAequivalenzkurven.pdf,"trading, equivalence",used,SP-200
+https://sengpielaudio.com/VergleichDerRichtcharDerMikKugelAcht.pdf,"polar equations, patterns",used,DP-MIC-001
+https://sengpielaudio.com/VergleichDesKompensationsfaktors.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VergleichDesSpektrumsBeiOboe.pdf,"oboe, radiation, close miking",used,IN-026
+https://sengpielaudio.com/VergleichLaufzeitdifferenzkurven.pdf,"localisation curves, time difference",used,SP-200
+https://sengpielaudio.com/VergleichPegeldifferenzkurven.pdf,"localisation curves, level difference",used,SP-200
+https://sengpielaudio.com/VergleichRichtcharakteristikNiereGrossKleinmembran.pdf,"cardioid patterns, diaphragm size","read, nothing taken",
+https://sengpielaudio.com/VergleichendeDarstellungVonSchall.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VergleichendeDarstellungVonSchallf.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VerhaltenDerMikrofoneImSchallfeld.pdf,"direct and diffuse field, frequency response",used,DP-MIC-015
+https://sengpielaudio.com/VerpolungIstDasVertauschenDerAdern.pdf,"polarity reversal, phase",used,DP-ELEC-012
+https://sengpielaudio.com/VerpolungPhasenverschiebungVerschiedeneBegriffe.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VerstaerkerUndDB.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VerteilenVonFuenfPhantomschallquellen.pdf,"panpot placement, microphone curtain, Decca",used,IN-144 SP-215
+https://sengpielaudio.com/VerteilenVonVierPhantomschallquellen.pdf,"panpot placement, crosstalk",used,SP-215
+https://sengpielaudio.com/Visualization-AB.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-AB120.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-AB30.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-AB60.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-Blumlein.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-EBS.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-Faulkner.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-NOS.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-ORTF.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-XY.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-XY120.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Visualization-XY90.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Vokaldreieck.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/Vokaldreieck.pdf,"vowels, formants, speech fundamental",used,IN-086
+https://sengpielaudio.com/VomHoerenUndHohenSchalldruecken.pdf,"hearing damage, thresholds, hair cells","read, nothing taken",
+https://sengpielaudio.com/VomSpektrumUndDemKlangDerGeigen.pdf,"violin, harmonics, bowing point",used,IN-020
+https://sengpielaudio.com/VonDerSchallquelleZumTrommelfell.pdf,"transfer path, HRTF, eardrum","read, nothing taken",
+https://sengpielaudio.com/VonWemIstDasMusikstueck.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VorteilDer100VoltTechnik1.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VorteilDer100VoltTechnik2.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/VorteilhafteFilterungDerRaumsignale.pdf,surround ambience filtering,used,IN-153
+https://sengpielaudio.com/WaermeLichtstrahlungUndSchall.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WarumSollenBeiLaufzeitstereofonieDieMikrofoneParallelAusgerichtetSein.pdf,"AB stereo, parallel axes",used,IN-142 IN-143
+https://sengpielaudio.com/WasBedeutetAnfangszeitluecke.pdf,"initial time delay gap, concert halls, reverberation time",used,DP-ROOM-045 SP-101
+https://sengpielaudio.com/WasHatAequivalenzStereoMitTrading.pdf,"equivalence vs trading, worked example",used,SP-205
+https://sengpielaudio.com/WasHeisstHierFrequenzgangNachhall.pdf,"reverberation time, reverberation level, frequency response",used,DP-ROOM-046
+https://sengpielaudio.com/WasIstEinJellyFish.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WasIstSchallInDerTonaufnahmetechnik.pdf,"sound basics, SPL","read, nothing taken",
+https://sengpielaudio.com/WasSagtDieLiteraturZumTrading.pdf,"trading, equivalence, time-intensity",used,SP-054
+https://sengpielaudio.com/WechselwirkungZwischenLaufzeitdifferenzenUnd.pdf,trading versus equivalence slopes,used,SP-205
+https://sengpielaudio.com/WelcheMikRichtcharSeitlSchalleinf.pdf,off-axis response,used,DP-MIC-008
+https://sengpielaudio.com/WelcheMikrofonbasisRaummikros1.pdf,"room microphones, spacing, correlation, spaciousness",used,IN-151
+https://sengpielaudio.com/WelcheMikrofonbasisRaummikros2.pdf,"room microphones, spacing, mono sum, correlation meter",used,IN-151
+https://sengpielaudio.com/WerbeaussagenKritischBetrachtet.pdf,"dummy head, diffuse-field equalisation","read, nothing taken",
+https://sengpielaudio.com/WhyDoesProximityEffectOccur.htm,"proximity effect, pressure gradient",used,DP-MIC-011
+https://sengpielaudio.com/WichtigePegelUndLaufzeitKurvenFuerLautspr.pdf,"localisation curves, Haas, fusion",used,SP-051
+https://sengpielaudio.com/WichtigeSignaldifferenzwerte.pdf,"ITD, ILD, interchannel, ear distance",used,SP-200 SP-218
+https://sengpielaudio.com/WieAddierenSichSchalldruckpegel.pdf,"level addition, exercise","read, nothing taken",
+https://sengpielaudio.com/WieIstEsRichtig01.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig02.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig03.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig04.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig05.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig06.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig07.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig08.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig09.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieIstEsRichtig10.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieKannManSichObertoeneMerken.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/WieLautHoerenWirDenSchall.pdf,"loudness, phon, sone","read, nothing taken",
+https://sengpielaudio.com/WirkungEinerSeitenreflexionBeiSprache.pdf,"side reflection, thresholds, Haas","read, nothing taken",
+https://sengpielaudio.com/WirkungGegensinnigerUndGleichsinniger.pdf,"trading example, precedence, equivalence",used,SP-205
+https://sengpielaudio.com/WirkungGleichsinniger.pdf,"equivalence, level and time difference table",used,SP-204
+https://sengpielaudio.com/WirkungVonZuGeringenEingangsimpedanzen.pdf,"guitar pickup, input impedance","read, nothing taken",
+https://sengpielaudio.com/WoLiegtDieEchowahrnehmungsschwelle.pdf,"echo threshold, delay, level",used,SP-060
+https://sengpielaudio.com/WoerterbuchDerKlassik-Gemeinplaetze.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/XY-Intensitaets-StereoAchtAchtAufnahmebereich.pdf,"Blumlein, figure-eight, pickup range",used,IN-136
+https://sengpielaudio.com/ZeitkonstanteUndUebergangsfrequenz.pdf,"time constant, corner frequency, emphasis",used,DP-ELEC-008
+https://sengpielaudio.com/ZoomH4AudioRecorder.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ZoomH4AudioRecorderAntworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ZulassungspruefungUfMWien.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ZulassungspruefungUfMWienAntworten.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ZumVerstaendnisDerSummenlokalisation.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/Zumischmikrofonsystem.pdf,"spot AB system, time difference",used,IN-149 IN-150
+https://sengpielaudio.com/ZusammenhangAufnahmebereichMikrofonsystem.pdf,"ORTF, pickup range, ensemble width",used,IN-130
+https://sengpielaudio.com/ZusammenhangBandbreiteGuetefaktor.pdf,"bandwidth, Q, octave table",used,DP-ELEC-006
+https://sengpielaudio.com/ZusammenhangDerAkustischenGroessen.pdf,sheet not selected by its title,not read,
+https://sengpielaudio.com/ZusammenhangDerSchallfeldgroessen.pdf,"sound field quantities, displacement, velocity",used,DP-AIR-024
+https://sengpielaudio.com/ZusammenhangMikrofonRicht.pdf,"first-order microphone, polar patterns",used,DP-MIC-001 DP-MIC-005 DP-MIC-015
+https://sengpielaudio.com/ZusammenwirkenVonDt-DL.pdf,four cases equivalence trading,used,SP-205
+https://sengpielaudio.com/ZweiVerschiedeneGrenzflaechenmikrofone.pdf,"boundary microphone, PZM",used,DP-MIC-016
+https://sengpielaudio.com/aktives-hoeren-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/audacity-forum-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/audio-ergo-sum-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/calculator-colorcode.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/calculator-radians.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/hifi-forum-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/hififorum-at-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/musiker-board-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/physik-lab-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/recording-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/tonthemen-de-postings.htm,"page not selected (calculator, overview or English version)",not read,
+https://sengpielaudio.com/uni-protokolle-postings.htm,"page not selected (calculator, overview or English version)",not read,

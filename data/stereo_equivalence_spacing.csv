@@ -1,0 +1,53 @@
+pattern,half_recording_angle_deg,axis_angle_deg,spacing_cm
+wide cardioid (10 dB rear rejection),30,45,78
+wide cardioid (10 dB rear rejection),30,90,62
+wide cardioid (10 dB rear rejection),30,120,55
+wide cardioid (10 dB rear rejection),30,160,47
+wide cardioid (10 dB rear rejection),45,45,49
+wide cardioid (10 dB rear rejection),45,90,36
+wide cardioid (10 dB rear rejection),45,120,31
+wide cardioid (10 dB rear rejection),45,160,25
+wide cardioid (10 dB rear rejection),60,45,36
+wide cardioid (10 dB rear rejection),60,90,25
+wide cardioid (10 dB rear rejection),60,120,20
+wide cardioid (10 dB rear rejection),60,160,16
+wide cardioid (10 dB rear rejection),70,45,29
+wide cardioid (10 dB rear rejection),70,90,19
+wide cardioid (10 dB rear rejection),70,120,15
+wide cardioid (10 dB rear rejection),70,160,12
+wide cardioid (10 dB rear rejection),90,45,26
+wide cardioid (10 dB rear rejection),90,90,17
+wide cardioid (10 dB rear rejection),90,120,13
+wide cardioid (10 dB rear rejection),90,160,11
+cardioid,30,60,60
+cardioid,30,90,49
+cardioid,30,110,42
+cardioid,30,135,34
+cardioid,45,60,34
+cardioid,45,90,25
+cardioid,45,110,20
+cardioid,45,135,14
+cardioid,60,60,22
+cardioid,60,90,14
+cardioid,60,110,10
+cardioid,60,135,4
+cardioid,75,60,15
+cardioid,75,90,8
+cardioid,90,60,10
+hypercardioid (6 dB rear rejection),30,30,67
+hypercardioid (6 dB rear rejection),30,60,47
+hypercardioid (6 dB rear rejection),30,90,31
+hypercardioid (6 dB rear rejection),30,120,15
+hypercardioid (6 dB rear rejection),45,30,38
+hypercardioid (6 dB rear rejection),45,60,22
+hypercardioid (6 dB rear rejection),45,90,9
+hypercardioid (6 dB rear rejection),60,30,24
+hypercardioid (6 dB rear rejection),60,60,9
+hypercardioid (6 dB rear rejection),75,30,14
+figure-eight,30,30,58
+figure-eight,30,45,46
+figure-eight,30,60,35
+figure-eight,30,75,25
+figure-eight,45,30,30
+figure-eight,45,45,20
+figure-eight,45,60,10

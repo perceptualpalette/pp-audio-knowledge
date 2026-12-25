@@ -1,0 +1,17 @@
+source,max_sound_power_W,max_sound_power_level_dB_re_1pW
+clarinet,0.050,107.0
+piccolo,0.084,109.2
+double bass,0.156,112.0
+bass tuba,0.206,113.1
+bass saxophone,0.288,114.6
+trumpet,0.314,115.0
+piano,0.437,116.4
+triangle,0.500,117.0
+horn,0.550,117.4
+trombone,6.400,128.0
+chamber orchestra,9.000,129.5
+cymbal,9.500,129.8
+snare drum,11.900,130.7
+timpani,12.000,130.8
+organ,12.600,131.0
+symphony orchestra,66.500,138.2

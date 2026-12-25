@@ -1,0 +1,23 @@
+method,pattern,setting,half_angle_25pct_deg,half_angle_50pct_deg,half_angle_75pct_deg,half_angle_100pct_18dB_deg,half_angle_infinite_dL_deg
+XY,cardioid/cardioid,axis 60 deg,35.7,69.2,97.7,121.3,
+XY,cardioid/cardioid,axis 70 deg,30.6,60.8,88.4,113.0,
+XY,cardioid/cardioid,axis 80 deg,26.6,53.9,80.2,105.2,
+XY,cardioid/cardioid,axis 90 deg,23.5,48.1,73.0,98.0,
+XY,cardioid/cardioid,axis 100 deg,21.0,43.3,66.6,91.2,
+XY,cardioid/cardioid,axis 110 deg,18.8,39.1,61.0,84.9,
+XY,cardioid/cardioid,axis 120 deg,17.0,35.5,55.9,79.0,
+XY,cardioid/cardioid,axis 130 deg,15.4,32.4,51.4,73.6,
+XY,cardioid/cardioid,axis 140 deg,14.0,29.6,47.3,68.5,
+XY,cardioid/cardioid,axis 150 deg,12.8,27.1,43.6,63.7,
+XY,cardioid/cardioid,axis 160 deg,11.7,24.9,40.1,59.2,
+XY,cardioid/cardioid,axis 180 deg,9.8,21.0,34.1,51.0,
+MS,cardioid/figure-eight,S/M -9 dB,,,,95,109
+MS,cardioid/figure-eight,S/M -6 dB,,,,76,90
+MS,cardioid/figure-eight,S/M -3 dB,,,,58,71
+MS,cardioid/figure-eight,S/M 0 dB,,,,43,53
+MS,cardioid/figure-eight,S/M +3 dB,,,,31,39
+MS,cardioid/figure-eight,S/M +6 dB,,,,22,28
+MS,omni/figure-eight,S/M -3 dB,,,,,90
+MS,omni/figure-eight,S/M 0 dB,,,,51,90
+MS,omni/figure-eight,S/M +3 dB,,,,33,45
+MS,omni/figure-eight,S/M +6 dB,,,,23,30

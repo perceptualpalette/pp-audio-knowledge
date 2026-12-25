@@ -921,3 +921,31 @@ is recorded as `unreviewed` until it gets its mark. Open:
   tones of single stars and of longer cycles, "ellipse tones", the tone from Planck units. Listed in `tools/inventory/planetware.csv`.
 - Contradictions inside the website: EF-061.
 - IN-120 (history of the reference pitch) rests on search excerpts; the texts of 1859, 1885 and 1939 were not opened.
+
+### sengpielaudio.com (lecture sheets of E. Sengpiel)
+
+How it was read: 355 documents chosen by title, each read once by an agent through a summarising tool; three further agents wrote the
+entries from the notes; the main session read every draft, dropped 15 and compared twelve sheets with the drafts again (all agreed).
+Not read on purpose: about 550 exercise sheets, the calculators, the glossary of links. About 45 of the 355 are drawings without
+readable values.
+
+- Sheet against sheet: level difference between the ears at 90°, about 7 dB or 9 dB (SP-218); equivalence factor 73 µs/dB
+  against 60 µs/dB quoted from another author (SP-204); axes of spaced omnis parallel or not (IN-143); capsule
+  spacing of the 30 cm baffle disc 16.5 or 17.5 cm (IN-146); level of spot microphones (IN-149); height of a
+  three-microphone tree (IN-144); rear rejection of the wide cardioid 10 or 11.7 dB (IN-141, DP-MIC-001); lower
+  limit of a boundary microphone c/d or c/(2d) (DP-MIC-017); fusion and echo ranges (SP-051).
+- Sheet against this repository (the existing entry stands, the sheet's figure is added with [X]): directional bands SP-008; trading
+  ratios SP-054; pitch against level HM-163; speed of sound in water DP-AIR-003. Not a contradiction but another convention: the
+  German broadcast alignment in DP-COMP-022.
+- Numbers left out because the tool garbled them: the 101-row table of direction against level and time difference (the fitted
+  curves of SP-203 give the same); a table of angles against percent of the base; several tables of recording angles; the
+  absorption coefficients of a calculator page; formulas for the −3 dB angle of a pattern, for the tuning of gradient capsules and
+  for the transition distance of the near field; the main formulas for speech intelligibility (pictures).
+- Tables not taken over: data-sheet figures of 26 condenser microphones of 1996 (several cells do not add up as printed; makers'
+  current sheets are the source to use) and a list of everyday sound levels without sources.
+- Curves that exist only as drawings and were not read: localisation curves with their tolerance fields, recording angle over
+  spacing and axis angle, lateral phantom sources, directional bands, echo threshold against delay, thresholds of a side
+  reflection, level differences between the ears against frequency, equal-loudness curves.
+- Advice of the author that is recorded as his ("according to Sengpiel") and not tested here: rules of thumb for spacings, panning of
+  spaced pairs, spot microphones, loudness controls, equaliser regions (IN-190, IN-191).
+- One drafting agent re-read no sheet and left doubtful numbers out instead; one re-read a table once, not twice.

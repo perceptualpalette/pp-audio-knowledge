@@ -1,0 +1,9 @@
+hall,volume_m3,seats,initial_time_delay_gap_ms,RT_unoccupied_s,RT_occupied_s
+Symphony Hall Boston,18740,2631,15,2.65,1.95
+Orchestra Hall Chicago,27000,2530,36,1.9,1.7
+Eastman Theater Rochester,25490,3347,22,1.8,1.65
+Carnegie Hall New York,24270,2804,23,2.05,1.8
+Musikverein large hall Vienna,15000,1680,12,3.05,2.05
+Royal Albert Hall London,80000,5222,15,2.8,2.4
+Festival Hall London,22000,2901,34,1.8,1.5
+Neues Gewandhaus Leipzig,21000,1900,27,2.2,2.0

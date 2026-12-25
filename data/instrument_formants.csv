@@ -1,0 +1,16 @@
+group,source_name,main_Hz,secondary_Hz
+woodwind,flute,810,
+woodwind,oboe,1400,2960
+woodwind,cor anglais,950,1350
+woodwind,clarinet,1180,2700
+woodwind,bassoon,440,1180
+woodwind,contrabassoon,250,450
+brass,horn,340,750
+brass,trumpet,1200,2200
+brass,trombone,520,1500
+brass,bass trombone,370,720
+brass,tuba,230,400
+strings,violin,400,1000
+strings,viola,220/350,600/1600
+strings,cello,250/400,600/900
+strings,double bass,70-250,400

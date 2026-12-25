@@ -23,6 +23,7 @@ privaten Code oder deine Produkte beschreibt, liegt in den privaten Projekt-Noti
 - `GAPS.md`: was noch fehlt oder ungeprüft ist; Abschnitt 9 zeigt, wo deine beiden Pakete und der Bestand sich widersprochen haben und wie entschieden wurde.
 - `STANDARDS.md`: Normen mit Ausgabe; getrennt nach „geprüft" und „nur erinnert".
 - `tools/ledger/`: Tabelle, welcher Wert aus deinen Paketen in welchem Eintrag gelandet ist.
+- `tools/inventory/`: für Websites, die ganz gelesen wurden (planetware.de, sengpielaudio.com): welche Adresse gelesen wurde und welche Einträge darauf beruhen.
 
 ## Wie lese ich die Belegstufen?
 

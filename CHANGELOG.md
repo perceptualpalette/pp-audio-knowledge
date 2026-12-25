@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-25 — run 4, part 1b: the website sengpielaudio.com (lecture sheets of E. Sengpiel)
+
+State: 844 entries (A 143, B 535, P 5, E 79, L 4, C 23, X 34, F 21).
+
+### Added
+
+- 122 entries from 355 lecture sheets and pages: AU-028…029, DP-AIR-024…026, DP-COMP-024, DP-ELEC-006…014, DP-MIC-005…030, DP-ROOM-041…048, DP-SPK-041, DP-XFMR-010, HM-006…008, HM-018…019, HM-170, IN-024…028, IN-086, IN-130…155, IN-180, IN-190…191, SP-020…021, SP-037, SP-061…063, SP-076, SP-083, SP-102…103, SP-200…219. New sections: "I. Loudspeaker stereo and stereo recording: level and time differences" in file 02; "Stereo recording: microphone set-ups, recording angle, spot microphones",
+  "Harmonics, overtones and partials" and "Equaliser regions of instruments (advice from lecture sheets)" in file 08.
+- Eight collected tables in `data/`: `stereo_mic_systems.csv`, `stereo_coincident_recording_angle.csv`, `stereo_equivalence_spacing.csv`,
+  `mic_first_order_patterns.csv`, `instrument_formants.csv`, `concert_halls.csv`, `instrument_sound_power.csv`, `q_bandwidth.csv`.
+- `tools/inventory/sengpielaudio.csv`: 716 addresses (278 used, 77 read without a take-over, 361 not read).
+- Checks of the formulas of these entries in `tools/verify.py`; source key SENGPIEL-SHEETS; three routing rows in `INDEX.md`; `GAPS.md` section 23.
+
+### Changed (a clause was added; no existing statement and no grade was changed)
+
+- AU-102, AU-150, DP-AIR-001, DP-AIR-003, DP-AIR-004, DP-COMP-021, DP-COMP-022, DP-MIC-001, DP-MIC-002, DP-ROOM-004, DP-TAPE-002, DP-TUBE-012, HM-090, HM-092, HM-163, IN-020, SP-001, SP-007, SP-008, SP-051, SP-052, SP-053, SP-054, SP-056, SP-060, SP-101.
+
 ## 2026-12-25 — run 4, part 1a: the website planetware.de (esoteric teaching "Cosmic Octave")
 
 State: 722 entries (A 143, B 417, P 5, E 79, L 4, C 23, X 30, F 21).

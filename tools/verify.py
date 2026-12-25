@@ -1427,6 +1427,34 @@ def main():
     for arc, ratio in ((180, 2 / 1), (240, 3 / 2), (270, 4 / 3), (288, 5 / 4), (300, 6 / 5), (216, 5 / 3), (225, 8 / 5), (320, 9 / 8), (200, 9 / 5)):
         check("EF-051", f"arc of {arc} degrees as a frequency ratio", 360 / arc, ratio, 1e-12)
 
+    # Entries from lecture sheets of E. Sengpiel (run 4): the formulas of the entries against the values that the sheets print
+    for d_l, want in ((3, 25), (6.5, 50), (11, 75), (18, 100)):
+        check("SP-203", f"direction from a level difference of {d_l} dB (% of the half base)", 1.729350e-4 * d_l ** 4 - 4.932668e-3 * d_l ** 3 - 0.148525 * d_l ** 2 + 8.818633 * d_l, want, 0.05)
+        check("SP-203", f"level difference for {want} % (dB)", 1.066667e-7 * want ** 4 - 1.066667e-5 * want ** 3 + 7.333333e-4 * want ** 2 + 0.106667 * want, d_l, 0.01)
+    for d_t, want in ((0.23, 25), (0.48, 50), (0.81, 75), (1.5, 100)):
+        check("SP-203", f"direction from a time difference of {d_t} ms (% of the half base)", 21.090084 * d_t ** 4 - 61.293151 * d_t ** 3 + 17.099029 * d_t ** 2 + 107.748680 * d_t, want, 0.05)
+        check("SP-203", f"time difference for {want} % (ms)", 2.346667e-8 * want ** 4 - 2.88e-6 * want ** 3 + 1.293333e-4 * want ** 2 + 7.4e-3 * want, d_t, 0.001)
+    check("SP-206", "50 % of the half base of loudspeakers at 30 degrees, as an angle (degrees)", math.degrees(math.atan(0.5 * math.tan(math.radians(30)))), 16.1, 0.05)
+    check("SP-212", "side signal below the mid for a level ratio of 6.5 dB (dB)", -20 * math.log10((10 ** (6.5 / 20) - 1) / (10 ** (6.5 / 20) + 1)), 8.9, 0.05)
+    for spacing_cm, want in ((60, 118), (80, 80), (90, 70), (100, 62)):
+        check("IN-137", f"recording angle of parallel omnis {spacing_cm} cm apart (degrees)", 2 * math.degrees(math.asin(343 * 0.0015 / (spacing_cm / 100))), want, 0.6)
+    for distance_m, want_cm in ((2, 53), (8, 73), (14, 104)):
+        check("IN-140", f"spacing for 1.5 ms at the edge of a stage 16 m wide, {distance_m} m away (cm)", 100 * 343 * 0.0015 / math.sin(math.atan(8 / distance_m)), want_cm, 0.6)
+    check("IN-147", "first notch of a pair 17 cm apart for sound from 60 degrees, with the rounded delay of 0.4 ms (Hz)", 1 / (2 * 0.0004), 1250, 1e-6)
+    for b, want_gamma in ((0.0, 1), (0.5, 3), (0.633975, 3.73), (0.75, 4), (1.0, 3)):
+        check("DP-MIC-007", f"directivity factor of the pattern with gradient part {b}", 1 / (1 - 2 * b + 4 / 3 * b * b), want_gamma, 0.005)
+    check("DP-MIC-018", "corner frequency of 50 pF and 1 gigaohm (Hz)", 1 / (2 * math.pi * 1e9 * 50e-12), 3.18, 0.005)
+    for kelvin, want in ((5, 14.65), (10, 29.05), (20, 57.16)):
+        check("IN-028", f"pitch of a flue pipe {kelvin} K above 20 degrees Celsius (cents)", 1200 * math.log2(math.sqrt((293.15 + kelvin) / 293.15)), want, 0.05)
+    for octaves, want_q in ((1 / 3, 4.318), (1, 1.414), (2, 0.667), (3, 0.404)):
+        check("DP-ELEC-006", f"Q of a band {octaves:.3g} octaves wide", math.sqrt(2 ** octaves) / (2 ** octaves - 1), want_q, 0.0006)
+    for micro_s, want_hz in ((3183, 50), (318, 500.5), (75, 2122), (50, 3183), (15, 10610)):
+        check("DP-ELEC-008", f"corner frequency of a time constant of {micro_s} microseconds (Hz)", 159155 / micro_s, want_hz, 0.6)
+    for percent, want_db in ((10, 20), (2, 34), (1, 40), (0.5, 46), (0.1, 60)):
+        check("AU-028", f"distortion of {percent} % as an attenuation (dB)", -20 * math.log10(percent / 100), want_db, 0.05)
+    check("DP-COMP-021", "514 against 250 nWb/m (dB)", 20 * math.log10(514 / 250), 6.3, 0.05)
+    check("DP-COMP-022", "+6 dBu at -9 dBFS: full scale (dBu)", 6 + 9, 15, 0)
+
     print()
     if FAILS:
         print("FAILED:", sorted(set(FAILS)))
