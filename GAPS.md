@@ -717,7 +717,7 @@ reads; every page through the summarising tool, each source read once). 31 new e
   be noticed (only the 150 ms of one Recommendation, CM-103) · how reliably colour-deficient people read colour codes · the share of
   people with a blue-yellow deficiency · a study that varies the look of a plug-in, a control that does nothing or a brand name
   (CM-056) · a study of listening and intelligence in infants (NE-073) · a study of brown noise and concentration (NE-078) · a
-  controlled study of isochronic tones (NE-022, second attempt) · a test that isolates 60 beats per minute (NE-082).
+  controlled study of isochronic tones (NE-022, second attempt; the EEG study found in run 4 is in NE-112) · a test that isolates 60 beats per minute (NE-082).
 - **Not reached (originals):** the early papers on seeing the talker, on visual dominance and on ventriloquism that reviews cite
   (CM-090, CM-096, CM-098) · IEC 60268-18 (CM-103) · the first study of the "Mozart effect", the abstract of the meta-analysis of 2010
   and the two sleep studies behind NE-074 and NE-075 · the publication that made the "solfeggio" series popular.
@@ -979,12 +979,28 @@ readable values.
   GABA and gamma (ST-242); brain structure and meditation (ST-131); sugar (ST-204); lowered serotonin (ST-251). Eight citations
   were not rebuilt from the saved database records.
 - Psychoactive substances (file 14, H and I): no human EEG or fMRI study of mescaline was found (ST-290).
-- Infrared bands for the octave computation (EF-041, EF-042): looked for as text for fifteen substances; found only for caffeine (an
-  abstract) and nicotine (approximate literature values). Not available as text: DMT, LSD, psilocybin, psilocin, mescaline, MDMA, THC,
-  CBD, ketamine, ethanol, serotonin, dopamine, melatonin. A web search named sources that hold an infrared spectrum of DMT and were not
-  opened: an article of a forensic journal, a paper on its characterisation from a plant, a spectral database behind a login and a paper
-  on DMT in acid solution. Opening one of them is the next step.
+- Infrared bands for the octave computation (EF-041, EF-042): looked for as text for fifteen substances; found for caffeine (an
+  abstract), nicotine (approximate literature values) and, in the final check, DMT (six infrared bands and three ultraviolet maxima in
+  the full text of one analytical study of crystals isolated from a plant; the earlier study that it quotes was not opened, and no second,
+  independent spectrum was read). Not available as text: LSD, psilocybin, psilocin, mescaline, MDMA, THC, CBD, ketamine, ethanol,
+  serotonin, dopamine, melatonin.
 - Teachings and products (file 13, H to J): web search gave titles only, so pages of vendors were not read; no second complete table of
   chakra notes and no vowel or mantra system could be read (EF-100); 528 Hz beyond NE-053: 143 database hits not screened; cymatics: no
-  critical review read; mind machines and apps: no sham-controlled trial of a named product found (EF-132); the direction of the result
-  of one study on tuning and performance is unclear from its abstract (EF-072); no test of planetary tones was found (EF-021).
+  critical review read; mind machines and apps: no sham-controlled trial of a named product found (EF-132); one sentence in the abstract of the second study on tuning and performance is ambiguous in direction, and its published
+  correction was not read (EF-072); no test of planetary tones was found (EF-021).
+
+### Final check (2026-12-25)
+
+- One checking agent (PubMed records and web search, no web pages) ran the five checks and compared 52 entries of part 2
+  with their PubMed records, some with the full text (42 of file 14, 7 of file 07, 3 of file 13; its own summary counts 49
+  because it counts some rows together): no wrong number and no wrong direction. It recomputed about 15 figures of file 13 and 14 items
+  of the entries from the lecture sheets with its own code: all agree. The main session then read the abstracts behind every change that
+  followed (ST-048, ST-252, ST-330, NE-184, EF-072, EF-131, NE-022) and the sentences on alpha power in the full text behind ST-286.
+- Not checked in the final check: the lecture sheets themselves (the main session compared twelve of them with the drafts in part 1b); the
+  pages of the two websites; the entries of part 2 outside the sample, about two thirds of them.
+- Left open from its critique: NE-022 lost the clause on isochronic tones (now NE-112) and is still long; the single trials behind the
+  pooled analysis in NE-108 were not opened; several entries of grade B hold details that were read in a full text (the column Mode of
+  `SOURCES.md` says how each source was read); the example and the slope of the trading curve do not agree (SP-205); the critique asked
+  for a sentence that says outright whether 40 Hz sound was tested for attention in healthy adults, and none was added, because no search
+  for exactly that was run. `data/stimulation_index.csv` is an index of words, not a table of results: a table with direction and size
+  per stimulus would need every entry to be coded by hand.

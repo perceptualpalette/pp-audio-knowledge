@@ -643,8 +643,76 @@ def molecule_octave_tones():
             hz = ppk.wavenumber_hz(float(band["wavenumber_per_cm"]))
             rows.append([band["substance"], f"{float(band['wavenumber_per_cm']):g}", "1/cm", band["strength_as_stated"], band["source_key"],
                          band["sample_form"] + "; " + band["how_read"], f"{hz:.5g}"] + octave_row(hz) + [NO_OCTAVE_EFFECT])
+    collected_uv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "uv_bands_collected.csv")   # sourced ultraviolet maxima
+    with open(collected_uv, encoding="utf-8", newline="") as fh:
+        for band in csv.DictReader(fh):
+            hz = ppk.C_LIGHT_M_S / (float(band["wavelength_nm"]) * 1e-9)
+            rows.append([band["substance"], f"{float(band['wavelength_nm']):g}", "nm", band["strength_as_stated"], band["source_key"],
+                         band["sample_form"] + "; " + band["how_read"], f"{hz:.5g}"] + octave_row(hz) + [NO_OCTAVE_EFFECT])
     write_csv("molecule_octave_tones.csv", ["substance", "band", "unit", "strength_as_printed", "band_source", "spectrum_source", "frequency_hz"]
               + OCTAVE_COLUMNS + ["meaning"], rows)
+
+
+STIMULATION_SECTIONS_07 = ("## Sound stimulation: beats and steady-state responses", "## Sound stimulation: rhythm, music and brain regions",
+                           "## Sound in sleep, low-frequency sound and infrasound")
+RHYTHM_WORDS = (("slow oscillations", r"slow[- ]oscillat|slow[- ]wave"), ("delta", r"\bdelta\b(?![- ]?9)"), ("theta", r"\btheta\b(?![- ]burst)"),
+                ("alpha", r"\balpha\b(?!-syn)"), ("mu", r"\bmu rhythm"), ("spindles", r"spindle|\bsigma\b"),
+                ("beta", r"(?<!amyloid )\bbeta\b(?!-endorphin|-amyloid| ?block)"), ("gamma", r"\bgamma\b(?!-amino)"),
+                ("steady-state or following response", r"steady-state|\bSSVEP|photic driving|entrain|phase[- ]lock"),
+                ("signal diversity", r"diversity|Lempel|entropy"), ("connectivity or synchrony", r"connectivity|synchron|coherence"),
+                ("evoked potentials", r"evoked|event-related|mismatch"))
+REGION_WORDS = (("brainstem", r"brain ?stem|midbrain|collicul|coeruleus|raphe|olivary"), ("thalamus", r"(?<!hypo)(?<!sub)thalam"),
+                ("hypothalamus", r"hypothalam"), ("auditory cortex or temporal lobe", r"auditory cort|Heschl|temporal (lobe|cort|gyr)|superior temporal"),
+                ("frontal", r"frontal"), ("parietal", r"parietal|precuneus|angular gyrus"), ("occipital or visual cortex", r"occipital|visual cort"),
+                ("motor or somatosensory", r"motor cort|sensorimotor|somatosensory|motor area"), ("cingulate", r"cingulate"), ("insula", r"\binsula"),
+                ("hippocampus", r"hippocamp"), ("amygdala", r"amygdal"), ("basal ganglia", r"striat|putamen|caudate|accumbens|basal ganglia|subthalamic"),
+                ("cerebellum", r"cerebell"), ("olfactory areas", r"olfactory (bulb|cort|area)|piriform"), ("default-mode network", r"default[- ]mode"))
+METHOD_WORDS = (("EEG", r"\bEEG\b|electroencephal"), ("MEG", r"\bMEG\b"), ("MRI", r"\bf?MRI\b|\bASL\b|grey[- ]matter|white matter"),
+                ("PET or SPECT", r"\bPET\b|\bSPECT\b"), ("animals", r"(?i:\bmice\b|\bmouse\b|\brats?\b|\bmonkeys?\b|\banimals?\b)"))
+STIMULATION_INDEX_NOTE = ("index of the words in the entry: a rhythm or region named here may be reported as raised, lowered or unchanged, "
+                          "or only as claimed (first tag F); read the entry")
+
+
+def plain(text):   # write_csv writes in the encoding of the platform: keep this table to ASCII
+    for a, b in (("–", "-"), ("—", "-"), ("−", "-"), ("…", "..."), ("’", "'"), ("“", '"'), ("”", '"'), ("µ", "u"), ("≈", "about "), ("·", "*"),
+                 ("°", " deg"), ("×", "x"), ("é", "e"), ("è", "e"), ("ö", "o"), ("ü", "u"), ("ä", "a"), ("ß", "ss"), ("±", "+/-"), ("≥", ">="),
+                 ("≤", "<="), ("→", "->"), ("²", "2"), ("‘", "'")):
+        text = text.replace(a, b)
+    return text.encode("ascii", "ignore").decode("ascii")
+
+
+def words_named(words, text, flags):
+    return "; ".join(label for label, pattern in words if re.search(pattern, text, flags))
+
+
+def stimulation_index():
+    """NE-100 and following, ST-…: which entry on stimulation names which EEG rhythm, which brain region and which method. Made from the
+    text of the knowledge files, so that a session can find the entries for a rhythm or a region; it states no result of its own."""
+    know = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "knowledge")
+    rows = []
+    for name, wanted in (("07-auditory-neuroscience-crossmodal.md", STIMULATION_SECTIONS_07), ("14-stimulation-other-routes-substances.md", None)):
+        route = None
+        with open(os.path.join(know, name), encoding="utf-8") as fh:
+            for line in fh:
+                line = line.rstrip("\n")
+                if line.startswith("## "):
+                    route = None
+                    if wanted is None:
+                        route = re.sub(r"^## [A-Z]\. ", "", line).lower()
+                    elif line in wanted:
+                        route = line[3:].lower()
+                    continue
+                m = re.match(r"- \*\*([A-Z]{2}-\d{3})\*\* \[([A-Z])\] (.*)$", line)
+                if not m or route is None:
+                    continue
+                text = re.sub(r"`[^`]*`", " ", m.group(3))                           # names of rows and files are not words of the entry
+                text = re.sub(r"[A-Z][A-Z0-9']*(?:-[A-Z0-9']+)+", " ", text)          # nor are source keys and entry numbers
+                about = re.sub(r"^(Fringe|Esoteric): ", "", m.group(3))
+                if len(about) > 100:
+                    about = about[:100].rsplit(" ", 1)[0] + " ..."
+                rows.append([m.group(1), m.group(2), name[:2], route, plain(about), words_named(RHYTHM_WORDS, text, re.I),
+                             words_named(REGION_WORDS, text, re.I), words_named(METHOD_WORDS, text, 0), STIMULATION_INDEX_NOTE])
+    write_csv("stimulation_index.csv", ["id", "first_tag", "file", "route", "about", "rhythms_named", "regions_named", "methods_named", "meaning"], rows)
 
 
 if __name__ == "__main__":
@@ -672,3 +740,4 @@ if __name__ == "__main__":
     cosmic_octave_tones()
     octave_note_colours()
     molecule_octave_tones()
+    stimulation_index()

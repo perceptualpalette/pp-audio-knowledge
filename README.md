@@ -67,6 +67,8 @@ F and X are told apart by the exact statement, not by the topic: X if at least o
 (weak, small or contradictory); F if none was found or the statement cannot be tested; what is established keeps its normal grade.
 Example (NE-052): that 432 Hz lies 32 cents below 440 Hz is arithmetic [B]; that two small studies report differences in favour of 432 Hz
 is [X]; that this tuning is healthier is [F].
+A sentence such as "no study was found" records a search of our research runs (what was searched stands in `GAPS.md`). It is no evidence
+that none exists, whatever tag stands before it; as a clause of its own it is tagged X.
 A range such as `HM-020…030` means "every existing ID in that span".
 Numbers that follow by arithmetic from graded statements carry the grade of those statements and are checked in `tools/verify.py`
 (grade P numbers that need constants of our own code are checked privately). A check proves only as much as its reference: `tools/formula_checks.csv` says for every function of `tools/ppk.py` whether it was compared with a number that a source outside this repository prints.

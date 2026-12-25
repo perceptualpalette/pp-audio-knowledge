@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-25 — run 4, final check: corrections after verification and critique; measured bands of DMT; index of the stimulation entries
+
+State: 1011 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 69, F 31).
+
+### Added
+
+- NE-112 (isochronic tones: the clause that stood in NE-022, as an entry of its own).
+- Measured bands of DMT: six rows in `data/ir_bands_collected.csv`, the new `data/uv_bands_collected.csv` (three rows), source key
+  DEOLIVEIRA-2025-DMT; `data/molecule_octave_tones.csv` now holds 44 rows.
+- `data/stimulation_index.csv`, generated from files 07 and 14: which entry on stimulation names which rhythm, region and method.
+- `README.md`: how a sentence such as "no study was found" is to be read. `INDEX.md`: a row for substances and for molecules as tones.
+
+### Changed
+
+- Content: EF-042 (the measured infrared and ultraviolet bands of DMT and their octave values replace the statement that no bands could be
+  read), EF-041 (DMT added), NE-022 (clause on isochronic tones moved to NE-112, a sentence that had become wrong removed, the pilot named),
+  ST-252 (what the abstract reports, in full), ST-048 (interval, people in the pooled analysis, subgroups), ST-330 (single-blind), NE-184
+  (exploratory trend added), EF-072 (what the abstract of the second study concludes), EF-131 (the review's own statement on efficacy).
+- Pointers and remarks only: EF-001, EF-012, EF-030, NE-023, SP-053, SP-205.
+- No grade of an entry was changed. The modes of three sources in `SOURCES.md` now name the full text that the checking agent or the main
+  session read.
+
+### Verification
+
+- A checking agent compared 52 entries of part 2 with their PubMed records and found no wrong number and no wrong direction;
+  details in `GAPS.md` section 24, "Final check".
+
 ## 2026-12-25 — run 4, part 2: brain rhythms, brain regions and their stimulation; teachings and products
 
 State: 1010 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 68, F 31).

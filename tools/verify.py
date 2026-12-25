@@ -1457,9 +1457,24 @@ def main():
 
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "molecule_octave_tones.csv"), encoding="utf-8", newline="") as fh:
         molecule_rows = list(csv.DictReader(fh))
-    check("EF-041", "rows of the table of molecule bands (24 printed by a website, 11 collected)", len(molecule_rows), 35, 0)
+    check("EF-041", "rows of the table of molecule bands (24 printed by a website, 17 collected infrared, 3 collected ultraviolet)", len(molecule_rows), 44, 0)
+    dmt_rows = [row for row in molecule_rows if row["substance"] == "DMT"]
+    check("EF-042", "rows of DMT in the table of molecule bands (6 infrared, 3 ultraviolet)", len(dmt_rows), 9, 0)
+    dmt_738 = [row for row in dmt_rows if row["band"] == "738.27"][0]
+    check("EF-042", "DMT band at 738.27 per cm, 37 octaves lower, straight from the speed of light (Hz)", float(dmt_738["tone_hz"]), 299792458.0 * 73827.0 / 2 ** 37, 0.005)
+    dmt_275 = [row for row in dmt_rows if row["band"] == "275"][0]
+    check("EF-042", "DMT ultraviolet band at 275 nm, one octave lower in frequency (nm)", float(dmt_275["colour_nm"]), 550.0, 0.5)
     caffeine = [row for row in molecule_rows if row["substance"] == "caffeine" and row["band"] == "1698"][0]
     check("EF-041", "caffeine band at 1698 per cm lowered by octaves: the row of the table (Hz)", float(caffeine["tone_hz"]), ppk.octave_shift(ppk.wavenumber_hz(1698.0), 125.0)[0], 0.005)
+
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "stimulation_index.csv"), encoding="utf-8", newline="") as fh:
+        index_rows = list(csv.DictReader(fh))
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "knowledge", "14-stimulation-other-routes-substances.md"), encoding="utf-8") as fh:
+        st_entries = sum(1 for line in fh if line.startswith("- **ST-"))
+    check("ST-001", "index of the stimulation entries: every entry stands in it once", len({row["id"] for row in index_rows}), len(index_rows), 0)
+    check("ST-001", "index of the stimulation entries: one row for every entry of file 14", len([row for row in index_rows if row["id"].startswith("ST-")]), st_entries, 0)
+    index_dmt = [row for row in index_rows if row["id"] == "ST-281"][0]
+    check("ST-281", "index row of the entry: alpha, delta and gamma are named", sum(word in index_dmt["rhythms_named"].split("; ") for word in ("alpha", "delta", "gamma")), 3, 0)
 
     print()
     if FAILS:
