@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-26 — second reading at the source
+
+State: 1057 entries (A 146, B 685, P 5, E 79, L 4, C 23, X 84, F 31); no entry added, no grade changed.
+
+### Changed
+
+- Content, after 121 statements of 23 entries were read again in a browser (page text, page images of PDF files, abstracts) and every
+  difference was read by a second reader: SP-006 (the article's own wording; the review's count of six works against, six for and two
+  mixed), SP-022 (opening statement: the review's count instead of "mostly"), SP-025 (reverberation time at 30 Hz; all three stimuli
+  above the background noise up to 400–600 Hz), SP-064 (listening tests in the room only), SP-069 (Yamaha: full level at the centre,
+  up to +3 dB at the sides), LP-052 (what the authors attribute to compression; the largest rise was in spectral flux), AU-227 (the
+  author's caveat on fast updating), AU-244 (random access and its exception).
+- `GAPS.md` section 25 and the Mode column of `SOURCES.md` say what was read again and how.
+
 ## 2026-12-26 — filters near half the sample rate, mixing and meters, low-frequency direction, spectra, gamma reviews
 
 State: 1057 entries (A 146, B 685, P 5, E 79, L 4, C 23, X 84, F 31).

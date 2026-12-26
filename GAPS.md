@@ -1051,12 +1051,16 @@ readable values.
 ## 25. Gaps of the research of 2026-12-26 (filters, mixing, meters, low-frequency direction, spectra, gamma reviews)
 
 Several agents searched; part of them saw search results with titles and addresses only and opened no page, others read pages through a
-summarising tool. Entries from such readings should be read again at the source before a figure becomes a constant: LP-048…052,
-SP-022…027, SP-064…066, SP-069, CM-109, CM-110, AU-227, AU-228, AU-243, AU-244, DP-COMP-026.
+summarising tool. The entries from such readings (LP-048…052, SP-022…027, SP-064…066, SP-069, CM-109, CM-110, AU-227, AU-228,
+AU-243, AU-244, DP-COMP-026) and the sourced clauses of SP-006 were read a second time on the same day in a browser: in the page text or,
+for PDF files, as page images. Of 121 statements 109 agreed with the source, 11 were corrected (in SP-006, SP-022, SP-025, SP-064,
+SP-069, LP-052, AU-227 and AU-244; each difference was read by a second reader) and one was not reached: the Orfanidis part of AU-227
+(the library page timed out). Hove et al. and Massberg were again seen as abstracts only. No grade was changed.
 
-- Contested (SP-006): an encyclopaedia article says that sound below about 80 Hz has no usable direction; a review reports about 20° down
-  to the 63 Hz octave band (Griesinger) and an anechoic study detectable changes from 31.5 Hz. The originals of the room studies in
-  SP-022 and of Griesinger were not read.
+- Contested (SP-006): an encyclopaedia article says that below 80 Hz a direction from ITD or ILD becomes difficult or impossible; a
+  review counts six works against, six for and two mixed and reports about 20° down to the 63 Hz octave band (Griesinger); an anechoic
+  study reports detectable changes from 31.5 Hz (one reader notes that the paper cited for it reports its authors' earlier study). The
+  originals of the room studies in SP-022 and of Griesinger were not read.
 - Interaural time differences below 80 Hz under headphones (the [C] clause of SP-006): searches found no study.
 - Left out because no checker could confirm it: Rakerd and Hartmann 2010 on coherence in rooms and time-difference sensitivity (only one
   agent read the abstract, PMID 21110600).
