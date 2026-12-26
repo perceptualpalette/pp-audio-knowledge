@@ -1023,3 +1023,7 @@ readable values.
   chemistry by the same first author as the quoted name (seen in search results only; the attribution of the six quoted values to it is
   not confirmed, and no text with band positions could be read without opening its page). No second, independent list of infrared or
   Raman bands of DMT was found in PubMed Central. A monograph of a forensic working group may hold one; it was not opened.
+- `data/stimulation_findings.csv` (408 rows) is coded from the entries, not from their sources: an error of an entry is repeated
+  there. The words for the direction are a coarse scheme: `follows the stimulus` says that a recording shows the rate of the stimulus, not
+  that a state changed, and `up` or `down` say nothing about size unless the entry gives one. Coded by two agents; every row was read
+  once by the main session, which changed three rows, added one and coded NE-108 and NE-113 itself.

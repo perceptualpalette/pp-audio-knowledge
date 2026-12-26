@@ -19,6 +19,8 @@ entries stand as the main session read them in the drafts.
 
 Finding things. `data/stimulation_index.csv` lists for every entry of this file, and of the three sections on sound stimulation in file 07,
 which rhythms, regions and methods its text names. It is an index of words: whether a rhythm rose, fell or stayed is in the entry.
+`data/stimulation_findings.csv` holds one row per finding (stimulus, people, kind of study, rhythm, region, direction, size as stated)
+with the words of the entry it was coded from. It repeats the entries and adds nothing to them.
 
 Limits of this file. It holds no doses, no amounts, no instructions and no advice. No figure here is a safe setting for flicker,
 current, magnetic pulses, ultrasound or vibration, and nothing here says that a stimulus or a substance heals, improves or is harmless.

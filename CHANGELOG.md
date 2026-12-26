@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-26 — follow-up to run 4: table of the findings of the stimulation entries
+
+No entry changed.
+
+### Added
+
+- `data/stimulation_findings.csv`: 408 rows, one per finding of the 155 entries on stimulation (file 14 and three sections of
+  file 07), coded from the entries, with the quoted words of the entry in every row. `data/README.md` says how it is coded and kept.
+- `tools/lint.py`: every row must still quote its entry, carry its tags and state only figures of the entry.
+
 ## 2026-12-26 — follow-up to run 4: pooled analyses around NE-108, 40 Hz and thinking in healthy adults, the second study of EF-072
 
 State: 1012 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 70, F 31).

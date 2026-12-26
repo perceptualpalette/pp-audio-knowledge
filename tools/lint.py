@@ -8,6 +8,7 @@
 - the 'Used for' column of SOURCES.md names exactly the entries that mention the key
 - every entry can be reached from a task row of INDEX.md
 - no generic references such as 'DP-MIC' without a number
+- every row of data/stimulation_findings.csv still quotes its entry, carries its tags and uses the words of the lists below
 - a few known patterns of private identifiers (this repository is public); product names only through an optional deny list
   kept outside the repository (environment variable PPK_DENYLIST)
 """
@@ -22,6 +23,16 @@ GRADES = set("ABPELCXF")
 ID = r"[A-Z]{2}(?:-[A-Z]{2,5})?-\d{3}"
 NOT_IDS = {"IS-191", "AG-440", "TC-260", "TR-338"}   # names that look like entry IDs: ATSC IS-191 (a standard), Ampex AG-440 and Sony TC-260 (tape machines),
                                                      # TR-338 (a technical report, in the address of a source)
+# data/stimulation_findings.csv (coded by hand from the entries on stimulation; data/README.md says how)
+FINDING_COLUMNS = ["id", "row", "first_tag", "clause_tag", "route", "stimulus", "subjects", "n", "study_kind", "method", "quantity", "rhythm",
+                   "hz_in_entry", "region", "direction", "size", "words", "meaning"]
+FINDING_SUBJECTS = ("healthy adults", "older adults", "children", "patients: ", "animals: ", "mixed", "not stated")
+FINDING_KINDS = ("meta-analysis", "systematic review", "review", "controlled study", "uncontrolled study", "single study", "animal study",
+                 "consensus or guideline", "claim")
+FINDING_METHODS = {"EEG", "MEG", "fMRI", "MRI", "PET", "SPECT", "intracranial recording", "source model", "sleep recording", "behaviour",
+                   "questionnaire", "blood or saliva sample", "heart or breathing measure", "not stated"}
+FINDING_RHYTHMS = {"slow oscillation", "delta", "theta", "alpha", "mu", "spindles", "beta", "gamma", "stimulus rate", "broadband", "none"}
+FINDING_DIRECTIONS = {"up", "down", "no change", "mixed", "follows the stimulus", "correlates", "differs", "claimed only", "no finding"}
 
 
 def main():
@@ -131,6 +142,51 @@ def main():
             for key in row["entries"].split():
                 if key not in defined:
                     problems.append(f"{name}:{n}: entry {key} does not exist")
+
+    # data/stimulation_findings.csv: every row must still quote its entry; a changed entry makes its rows fail until they are coded again
+    findings = os.path.join(ROOT, "data", "stimulation_findings.csv")
+    if os.path.exists(findings):
+        with open(os.path.join(ROOT, "data", "stimulation_index.csv"), encoding="utf-8", newline="") as fh:
+            scope = [row["id"] for row in csv.DictReader(fh)]
+        text_of = {}
+        for path in files:
+            for line in open(path, encoding="utf-8"):
+                m = re.match(r"- \*\*(" + ID + r")\*\* (.*)$", line.rstrip("\n"))
+                if m:
+                    text_of[m.group(1)] = m.group(2)
+        with open(findings, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        if not rows or list(rows[0].keys()) != FINDING_COLUMNS:
+            problems.append("data/stimulation_findings.csv: the columns must be " + ", ".join(FINDING_COLUMNS))
+            rows = []
+        seen = set()
+        for n, row in enumerate(rows, 2):
+            where = f"data/stimulation_findings.csv:{n} ({row['id']})"
+            text = text_of.get(row["id"])
+            if text is None or row["id"] not in scope:
+                problems.append(f"{where}: not an entry on stimulation")
+                continue
+            seen.add(row["id"])
+            at = text.find(row["words"])
+            if at < 0 or len(row["words"]) < 20:
+                problems.append(f"{where}: the quoted words do not stand in the entry (any more): code the rows of this entry again")
+                continue
+            tags = [m.group(1) for m in re.finditer(r"\[([ABPELCXF])\]", text) if m.start() <= at]
+            if row["first_tag"] != defined[row["id"]] or not tags or row["clause_tag"] != tags[-1]:
+                problems.append(f"{where}: first_tag or clause_tag differs from the entry")
+            flat = re.sub(r"(?<=\d),(?=\d{3})", "", text)
+            for field in ("n", "size", "hz_in_entry"):
+                for number in re.findall(r"\d+(?:\.\d+)?", row[field]):
+                    if number not in text and number not in flat:
+                        problems.append(f"{where}: number {number} of {field} is not in the entry")
+            if not row["subjects"].startswith(FINDING_SUBJECTS) or not row["study_kind"].startswith(FINDING_KINDS) \
+                    or row["direction"] not in FINDING_DIRECTIONS or not row["stimulus"] or not row["quantity"] \
+                    or any(x not in FINDING_METHODS for x in row["method"].split("; ")) \
+                    or any(x not in FINDING_RHYTHMS for x in row["rhythm"].split("; ")):
+                problems.append(f"{where}: a field holds a word outside its list (lists at the top of tools/lint.py)")
+        for key in scope:
+            if key not in seen:
+                problems.append(f"data/stimulation_findings.csv: entry {key} has no row")
 
     # this repository is public: private identifiers must not come back
     private = re.compile(r"\bpp-(?!audio-knowledge\b)[a-z]+(?:-[a-z]+)+|\bPP[A-Z][A-Za-z]+\.h\b|\bpp::|core-\d\.\d\.\d`|[A-Z]+_RAHMEN|\bE\d{2,3} \(")
