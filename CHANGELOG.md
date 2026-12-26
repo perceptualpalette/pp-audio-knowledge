@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-26 — follow-up to run 4: pooled analyses around NE-108, 40 Hz and thinking in healthy adults, the second study of EF-072
+
+State: 1012 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 70, F 31).
+
+### Added
+
+- NE-113 (40 Hz stimulation and thinking in healthy adults: controlled studies, mixed results). Nine source keys.
+
+### Changed
+
+- Content: NE-108 (the figures of the pooled analysis in full; two narrower pooled analyses, one of them with more tinnitus under
+  stimulation and no effect on cognition; no grade changed), EF-072 (direction of the second study from its tables; what its correction
+  concerns).
+- Pointers only: NE-022, NE-023.
+- `GAPS.md` section 24: follow-up with the search record. `SOURCES.md`: mode of JEBABLI-2025-ATHL and WU-2025-GAMMAMETA.
+
 ## 2026-12-25 — run 4, final check: corrections after verification and critique; measured bands of DMT; index of the stimulation entries
 
 State: 1011 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 69, F 31).

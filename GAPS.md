@@ -999,8 +999,27 @@ readable values.
 - Not checked in the final check: the lecture sheets themselves (the main session compared twelve of them with the drafts in part 1b); the
   pages of the two websites; the entries of part 2 outside the sample, about two thirds of them.
 - Left open from its critique: NE-022 lost the clause on isochronic tones (now NE-112) and is still long; the single trials behind the
-  pooled analysis in NE-108 were not opened; several entries of grade B hold details that were read in a full text (the column Mode of
+  pooled analysis in NE-108 were not opened (see the follow-up below); several entries of grade B hold details that were read in a full text (the column Mode of
   `SOURCES.md` says how each source was read); the example and the slope of the trading curve do not agree (SP-205); the critique asked
-  for a sentence that says outright whether 40 Hz sound was tested for attention in healthy adults, and none was added, because no search
-  for exactly that was run. `data/stimulation_index.csv` is an index of words, not a table of results: a table with direction and size
+  for a sentence that says outright whether 40 Hz sound was tested for attention in healthy adults: done in the follow-up below (NE-113). `data/stimulation_index.csv` is an index of words, not a table of results: a table with direction and size
   per stimulus would need every entry to be coded by hand.
+
+### Follow-up of 2026-12-26 (one research agent with the PubMed tools and web search; the main session compared every number)
+
+- NE-108: the meta-analysis with the very large effects is not free to read, and its abstract names none of its 8 trials, no risk of
+  bias and no figure for the sensory trials alone; which trials carry the effects is therefore still unknown (two sham-controlled
+  cross-over studies of alternating current with face-name scores were seen as candidates; their membership is not confirmed). Two
+  narrower pooled analyses were added to the entry instead.
+- 40 Hz and thinking in healthy adults (NE-113), PubMed queries of 2026-12-26 with their hit counts: "40 Hz auditory stimulation
+  working memory healthy" 12 · "40 Hz auditory stimulation attention healthy adults" 16 · "gamma music 40 Hz cognition healthy" 7 ·
+  "(40 Hz[Title/Abstract] OR 40-Hz[Title/Abstract]) AND (amplitude-modulated OR click trains OR binaural OR flicker) AND (memory OR
+  attention OR vigilance) AND healthy" 28 · "(40 Hz[Title]) AND (sound OR auditory OR music OR audiovisual) AND (cognition OR cognitive OR
+  memory OR attention)" 85 · seven further queries with 0 to 2 hits; four web searches. Mostly titles were screened, abstracts of the
+  likely ones read. Open: whether the working-memory result of the study with 74 people holds for sound alone (full text not read); a
+  systematic review of gamma sensory entrainment in healthy adults (2026) was not read in full, its abstract names no cognitive outcome;
+  further 40 Hz binaural-beat studies exist and were not taken in; uncontrolled before-and-after studies were left out on purpose.
+- EF-072: closed. The tables of the second study state the direction; the correction concerns an author's name and affiliations.
+- Infrared bands of DMT (EF-042): the earlier study that the source quotes is probably one of 2013 in a journal of analytical
+  chemistry by the same first author as the quoted name (seen in search results only; the attribution of the six quoted values to it is
+  not confirmed, and no text with band positions could be read without opening its page). No second, independent list of infrared or
+  Raman bands of DMT was found in PubMed Central. A monograph of a forensic working group may hold one; it was not opened.
