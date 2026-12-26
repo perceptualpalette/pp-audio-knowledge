@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-26 — filters near half the sample rate, mixing and meters, low-frequency direction, spectra, gamma reviews
+
+State: 1057 entries (A 146, B 685, P 5, E 79, L 4, C 23, X 84, F 31).
+
+### Added
+
+- `01-hearing-models-scales.md`: HM-009
+- `02-spatial-hearing.md`: SP-022, SP-023, SP-024, SP-025, SP-026, SP-027, SP-064, SP-065, SP-066, SP-067, SP-068, SP-069
+- `03-device-physics.md`: DP-COMP-025, DP-COMP-026
+- `04-dsp-artifact-audibility.md`: AU-143, AU-144, AU-145, AU-220, AU-221, AU-222, AU-223, AU-224, AU-225, AU-226, AU-227, AU-228, AU-240, AU-241, AU-242, AU-243, AU-244
+- `06-hearing-health-listening-practice.md`: LP-048, LP-049, LP-050, LP-051, LP-052
+- `07-auditory-neuroscience-crossmodal.md`: NE-114, NE-115, NE-116, NE-117
+- `12-interfaces-seeing-hearing.md`: CM-107, CM-108, CM-109, CM-110
+- 29 source keys; 12 rows in `data/stimulation_findings.csv` (now 578 rows for 198 entries);
+  checks of the computed figures in `tools/verify.py`.
+
+### Changed
+
+- Content: SP-006 (now contested, grade B → X), SP-058 (wording follows SP-006), AU-151 (notches without delay).
+- Pointers only: NE-023, NE-108, NE-113.
+- `GAPS.md` section 25; rows added to `INDEX.md`.
+
 ## 2026-12-26 — table of findings extended to the older entries on brain rhythms and popular claims
 
 No entry changed.

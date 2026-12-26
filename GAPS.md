@@ -1047,3 +1047,27 @@ readable values.
   and added 2. No second reader: by the rate of the first round's sample some rows may still need a correction. New in
   `tools/lint.py`: `subjects` may say `healthy adults` only if the entry says healthy; a sentence that a search found no study is coded
   `own search` with the direction `no finding`.
+
+## 25. Gaps of the research of 2026-12-26 (filters, mixing, meters, low-frequency direction, spectra, gamma reviews)
+
+Several agents searched; part of them saw search results with titles and addresses only and opened no page, others read pages through a
+summarising tool. Entries from such readings should be read again at the source before a figure becomes a constant: LP-048…052,
+SP-022…027, SP-064…066, SP-069, CM-109, CM-110, AU-227, AU-228, AU-243, AU-244, DP-COMP-026.
+
+- Contested (SP-006): an encyclopaedia article says that sound below about 80 Hz has no usable direction; a review reports about 20° down
+  to the 63 Hz octave band (Griesinger) and an anechoic study detectable changes from 31.5 Hz. The originals of the room studies in
+  SP-022 and of Griesinger were not read.
+- Interaural time differences below 80 Hz under headphones (the [C] clause of SP-006): searches found no study.
+- Left out because no checker could confirm it: Rakerd and Hartmann 2010 on coherence in rooms and time-difference sensitivity (only one
+  agent read the abstract, PMID 21110600).
+- Left out, only titles seen or the page not reached: the Audio EQ Cookbook (W3C note) and its bandwidth correction; Laakso et al. 1996
+  on fractional-delay design; Fink, Holters and Zölzer 2016 on signal-matched crossfades.
+- How 80 Hz became the usual bass-management figure, and any Dolby document: nothing read. No manual of a disc-cutting system.
+- Pan law: no maker manual of a desk or workstation reached. Peak meters: IEC 60268-10 and -18 not read, no broadcast guideline with a
+  peak-hold time. Analyser tilt: origin of the 3 and 4.5 dB per octave settings not found.
+- Long-term spectrum: no study of classical or non-Western music; per-decade slopes only in graphs that were not read.
+- Filter design: Orfanidis and Massberg as abstracts only; their designs were not implemented. Interpolators: suppression of images and
+  aliases not computed.
+- Gamma reviews: Longo et al. 2026 as abstract only; supplements of Bolland et al. 2025 not read, single studies not opened.
+- The computed figures of AU-143…145, AU-220…226, AU-240…242, SP-067, SP-068, CM-107, CM-108, DP-COMP-025 and HM-009 hold for the
+  stated models; none is a threshold of audibility.

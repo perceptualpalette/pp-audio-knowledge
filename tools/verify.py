@@ -141,8 +141,124 @@ def check_inventory():
     print("inventory of the formula checks passed")
 
 
+def signal_checks():
+    """Own computations of 2026-12-26: at least one printed figure of each entry that states one (analogue prototypes and textbook
+    filters only; no function of ppk.py)."""
+    def db(x):
+        return 20.0 * math.log10(abs(x))
+
+    def proto(kind, x, q=math.sqrt(0.5)):
+        s, a = 1j * x, 10 ** (6 / 40)
+        if kind == "lp":
+            return 1 / (s * s + s / q + 1)
+        if kind == "hp":
+            return s * s / (s * s + s / q + 1)
+        return (s * s + s * a / q + 1) / (s * s + s / (a * q) + 1)
+
+    def blt_error(kind, f0, f, fs=48000.0, q=math.sqrt(0.5)):
+        return db(proto(kind, math.tan(math.pi * f / fs) / math.tan(math.pi * f0 / fs), q)) - db(proto(kind, f / f0, q))
+
+    grid = range(20, 20001, 10)
+    fs = 48000.0
+    z = cmath.exp(-2j * math.pi * 10000 / fs)
+    k = math.tan(math.pi * 5000 / fs)
+    biquad = k * k * (1 + z) ** 2 / ((1 - z) ** 2 + math.sqrt(2) * k * (1 - z) * (1 + z) + k * k * (1 + z) ** 2)
+    check("AU-220", "bilinear biquad against the prototype at the warped frequency (dB)",
+          db(biquad) - db(proto("lp", math.tan(math.pi * 10000 / fs) / k)), 0.0, 1e-9)
+    check("AU-221", "Butterworth low-pass, corner 1 kHz, error at 10 kHz (dB)", blt_error("lp", 1000, 10000), -2.7, 0.05)
+    check("AU-222", "Butterworth high-pass, corner 10 kHz, error at 5 kHz (dB)", blt_error("hp", 10000, 5000), -2.0, 0.05)
+    check("AU-223", "bell Q 0.7, centre 10 kHz, largest error (dB)", max(abs(blt_error("bell", 10000, f, q=0.7)) for f in grid), 2.3, 0.05)
+    check("AU-224", "low-pass at twice the rate, largest error over the corners (dB)",
+          max(abs(blt_error("lp", f0, f, 96000.0)) for f0 in (1000, 5000, 10000, 15000, 18000) for f in grid), 2.8, 0.05)
+
+    def poles(f0, q):
+        w = 2 * math.pi * f0 / fs
+        p = [w * complex(-1 / (2 * q), sign * math.sqrt(1 - 1 / (4 * q * q))) for sign in (1, -1)]
+        r1, r2 = cmath.exp(p[0]), cmath.exp(p[1])
+        return 1.0, -(r1 + r2).real, (r1 * r2).real
+
+    def poly(a, f):
+        z1 = cmath.exp(-2j * math.pi * f / fs)
+        return a[0] + a[1] * z1 + a[2] * z1 * z1
+
+    errors = []
+    for f0 in (1000, 5000, 10000, 15000, 18000):
+        a = poles(f0, math.sqrt(0.5))
+        errors.append(db(sum(a) / poly(a, 20000)) - db(proto("lp", 20000 / f0)))
+    check("AU-225", "matched-Z low-pass, smallest excess at 20 kHz over the corners (dB)", min(errors), 4.7, 0.05)
+    check("AU-225", "matched-Z low-pass, largest excess at 20 kHz over the corners (dB)", max(errors), 5.3, 0.05)
+
+    worst = 0.0
+    for f0 in (1000, 5000, 10000, 15000, 18000):
+        a = poles(f0, math.sqrt(0.5))
+        points = (0.0, float(f0), fs / 2)
+        x = [math.cos(2 * math.pi * f / fs) for f in points]
+        y = [abs(proto("lp", f / f0)) ** 2 * abs(poly(a, f)) ** 2 for f in points]
+        for f in grid:
+            c = math.cos(2 * math.pi * f / fs)
+            num = sum(y[i] * math.prod((c - x[j]) / (x[i] - x[j]) for j in range(3) if j != i) for i in range(3))
+            worst = max(worst, abs(10 * math.log10(num / abs(poly(a, f)) ** 2) - db(proto("lp", f / f0))))
+    check("AU-226", "three-point matched low-pass, largest error (dB)", worst, 1.1, 0.05)
+
+    def response(weights, position, f):
+        return abs(sum(h * cmath.exp(1j * 2 * math.pi * f / fs * (n - position)) for n, h in weights))
+
+    nodes = (-1, 0, 1, 2)
+    cubic = [(n, math.prod((0.5 - m) / (n - m) for m in nodes if m != n)) for n in nodes]
+    check("AU-240", "4-point Lagrange, half sample, 10 kHz (dB)", db(response(cubic, 0.5, 10000)), -0.53, 0.006)
+
+    def bessel_i0(v):
+        return sum((v / 2) ** (2 * n) / math.factorial(n) ** 2 for n in range(30))
+
+    sinc = []
+    for n in range(-3, 5):
+        t = n - 0.5
+        sinc.append((n, math.sin(math.pi * t) / (math.pi * t) * bessel_i0(6 * math.sqrt(1 - (t / 4) ** 2))))
+    total = sum(h for _, h in sinc)
+    check("AU-241", "8-tap Kaiser sinc, beta 6, half sample, 15 kHz (dB)", db(response([(n, h / total) for n, h in sinc], 0.5, 15000)), -0.34, 0.006)
+    top = 100
+    while all(abs(db(response([(0, 1 - d / 20), (1, d / 20)], d / 20, top + 10))) < 0.1 for d in range(1, 20)):
+        top += 10
+    check("AU-242", "linear interpolation, 0.1 dB limit over positions 0.05 to 0.95 (kHz)", top / 1000, 2.3, 0.05)
+
+    def butterworth(order, x):
+        value = 1 + 0j
+        for n in range(order):
+            value /= 1j * x - cmath.exp(1j * math.pi * (2 * n + order + 1) / (2 * order))
+        return value
+
+    check("AU-143", "1st and 2nd order, linear midpoint at the corner (dB re pass band)", db((butterworth(1, 1) + butterworth(2, 1)) / 2), -3.7, 0.05)
+    check("AU-144", "sine/cosine law at m = 0.25, identical signals (dB)", db(math.cos(math.pi / 8) + math.sin(math.pi / 8)), 2.3, 0.05)
+    check("AU-145", "linear 50:50 mix, r = -0.5 (dB)", 10 * math.log10(0.25 + 0.25 - 0.25), -6.0, 0.05)
+    check("AU-151", "dry plus 4th-order low-pass at the corner (dB)", db((1 + butterworth(4, 1)) / 2), -16.7, 0.05)
+    check("HM-009", "level per octave band of white noise, change per octave (dB)", 10 * math.log10(2), 3.01, 0.005)
+    side = butterworth(2, 1) ** 2 * 1j ** 4
+    mid = side + (butterworth(2, 1) ** 2)
+    check("SP-067", "LR4 side high-pass with matched mid, separation at the corner (dB)", db((mid + side) / (mid - side)), 9.5, 0.05)
+    check("SP-068", "-4.5 dB pan law at p = 0.25, near channel (dB)", db(math.sqrt(0.75 * math.cos(math.pi / 8))), -1.6, 0.05)
+    check("CM-107", "fall rate of 20 dB in 1.7 s (dB/s)", 20 / 1.7, 11.8, 0.05)
+    check("CM-107", "time constant of that fall (s)", 1.7 / math.log(10 ** (20 / 20)), 0.74, 0.005)
+    check("CM-108", "tilt 4.5 dB per octave, change per octave band (dB)", 10 * math.log10(2) - 4.5, -1.49, 0.005)
+
+    def reading(tau, burst, f=5000, rate=192000):
+        keep = math.exp(-1 / (tau * rate))
+
+        def peak(count):
+            y = 0.0
+            for n in range(count):
+                v = abs(math.sin(2 * math.pi * f * n / rate))
+                if v > y:
+                    y = keep * y + (1 - keep) * v
+            return y
+        return db(peak(round(burst * rate)) / peak(round(0.3 * rate)))
+
+    check("DP-COMP-025", "attack 1.28 ms, 5 ms burst, reading (dB)", reading(1.28e-3, 0.005), -2.0, 0.02)
+    check("DP-COMP-025", "envelope step: time constant for -2 dB at 5 ms (ms)", -5 / math.log(1 - 10 ** (-2 / 20)), 3.16, 0.005)
+
+
 def main():
     published_checks()
+    signal_checks()
 
     # --- HM: scales
     check("HM-020", "ERB at 1 kHz (Hz)", ppk.erb_hz(1000), 132.6, 0.05)
