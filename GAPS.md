@@ -1027,3 +1027,17 @@ readable values.
   there. The words for the direction are a coarse scheme: `follows the stimulus` says that a recording shows the rate of the stimulus, not
   that a state changed, and `up` or `down` say nothing about size unless the entry gives one. Coded by two agents; every row was read
   once by the main session, which changed three rows, added one and coded NE-108 and NE-113 itself.
+
+### Final check of the follow-up (2026-12-26; one checking agent; the main session compared each of its corrections with the source)
+
+- Table of findings: the agent compared 103 of the 408 rows with their entries (all rows of 14 entries and 40 drawn at random): 88 right,
+  9 wrong, 6 misleading; four findings of the 14 entries had no row. All of that is corrected, and 61 rows that said "healthy
+  adults" without the entry saying healthy were recoded by rule. The other three quarters of the rows were read once by the main session
+  only: at the rate of the sample, about one row in seven may still need a correction, most likely in `subjects`.
+- Research: one statement of NE-113 was wrong (how many of five experiments added sound; written by the main session from the abstract, the
+  full text says three) and is corrected; NE-108 now states the population and the methods as its sources do; EF-072 no longer says that
+  432 Hz was better than no music on every test. All other figures were confirmed at the PubMed records.
+- Found by the agent and not read: two systematic reviews of 2025 and 2026 on auditory and on sensory gamma stimulation that include
+  healthy adults. Whether a controlled test of music modulated at 40 Hz exists was not searched again.
+- HM-017: +12 dB instead of +13 dB for 100 Hz at 80 phon (12.46 from the table that the entry is computed from; found in a check of our own
+  code).

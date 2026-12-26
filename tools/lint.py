@@ -26,7 +26,7 @@ NOT_IDS = {"IS-191", "AG-440", "TC-260", "TR-338"}   # names that look like entr
 # data/stimulation_findings.csv (coded by hand from the entries on stimulation; data/README.md says how)
 FINDING_COLUMNS = ["id", "row", "first_tag", "clause_tag", "route", "stimulus", "subjects", "n", "study_kind", "method", "quantity", "rhythm",
                    "hz_in_entry", "region", "direction", "size", "words", "meaning"]
-FINDING_SUBJECTS = ("healthy adults", "older adults", "children", "patients: ", "animals: ", "mixed", "not stated")
+FINDING_SUBJECTS = ("healthy adults", "adults", "older adults", "children", "patients: ", "animals: ", "mixed", "not stated")
 FINDING_KINDS = ("meta-analysis", "systematic review", "review", "controlled study", "uncontrolled study", "single study", "animal study",
                  "consensus or guideline", "claim")
 FINDING_METHODS = {"EEG", "MEG", "fMRI", "MRI", "PET", "SPECT", "intracranial recording", "source model", "sleep recording", "behaviour",

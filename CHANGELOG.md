@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-26 — follow-up to run 4, final check: corrections
+
+State: 1012 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 70, F 31).
+
+### Changed
+
+- Content: NE-113 (three of the five experiments of one study added a binaural beat, not one; a result at 60 Hz added), NE-108 (population
+  and methods as the sources state them), EF-072 (at 432 Hz two of the tests did not differ from no music), HM-017 (+12 dB, not +13 dB,
+  for 100 Hz at 80 phon).
+- `data/stimulation_findings.csv`: 415 rows. 61 rows recoded in `subjects` (new word `adults` for entries that do not say
+  healthy), 14 rows corrected and 7 added after the check of a sample of 103 rows. `data/README.md` and `INDEX.md` now say that the table
+  has no rows for NE-020…082.
+- No grade changed.
+
 ## 2026-12-26 — follow-up to run 4: table of the findings of the stimulation entries
 
 No entry changed.

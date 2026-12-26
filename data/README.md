@@ -63,7 +63,7 @@
 | `ir_bands_collected.csv` | collected by a research agent and, for DMT, by the main session: infrared absorption bands that could be read as text in a source of run 4: six characteristic peaks of caffeine (abstract of a study of solid mixtures), five approximate literature values for nicotine (table in a data paper) and six measured bands of DMT crystals (full text of an analytical study). For twelve further substances no list of bands was available as text | EF-041, EF-042 |
 | `uv_bands_collected.csv` | collected by the main session in the final check of run 4: three ultraviolet absorption bands of DMT as an analytical study prints them (275, 280 and 288 nm; in solution, read off a diode-array detector) | EF-042 |
 | `stimulation_index.csv` | generated from the text of the knowledge files: one row for every entry of file 14 and of the three sections on sound stimulation in file 07, with the EEG rhythms, the brain regions and the methods that its text names. An index of words for finding entries: a rhythm named may be reported as raised, lowered or unchanged, and a row whose first tag is F or X is a claim or a weak finding | NE-100…113, NE-140…155, NE-180…190, ST-001…330 |
-| `stimulation_findings.csv` | coded by hand from the entries (two research agents, every row read by the main session, 2026-12-26): 408 rows, one per finding of the 155 entries on stimulation: stimulus, people, kind of study, method, rhythm, region, direction, size as the entry states it, and the words of the entry that the row was coded from. It repeats the entries and adds nothing to them; how it is coded and kept: section below | NE-100…113, NE-140…155, NE-180…190, ST-001…330 |
+| `stimulation_findings.csv` | coded by hand from the entries (two research agents, every row read by the main session, 2026-12-26): 415 rows, one per finding of the 155 entries on stimulation: stimulus, people, kind of study, method, rhythm, region, direction, size as the entry states it, and the words of the entry that the row was coded from. It repeats the entries and adds nothing to them; how it is coded and kept: section below | NE-100…113, NE-140…155, NE-180…190, ST-001…330 |
 
 Constants that already live in our own code (ISO 226:2023 parameter table) or in a free standard (ECMA-418-2 ear-filter coefficients) are deliberately **not** copied here.
 
@@ -80,5 +80,11 @@ two go together. Every entry of `stimulation_index.csv` has at least one row; an
   (two things go together, no intervention), `differs` (a difference whose direction the entry does not state).
 - `n`, `size`, `hz_in_entry`: only figures that the entry states for this finding; `hz_in_entry` is the rate of the stimulus or the limits
   of the rhythm in Hz.
+- `subjects` is `healthy adults` only where the entry says healthy, `adults` where it names adults, men or women without saying so, and
+  `not stated` otherwise. It is the least reliable column: in the final check it was the field that was wrong most often.
+- A response at a stimulus rate that lies inside a band (40 Hz sound, for instance) is coded `stimulus rate` with the rate in
+  `hz_in_entry`, not `gamma`: a search for a band has to look at both columns.
+- Scope: only the entries listed in `stimulation_index.csv`. The older entries on brain rhythms, steady-state responses and popular claims
+  (NE-020…082, among them binaural beats in NE-022 and 40 Hz against Alzheimer's disease in NE-023) have no rows.
 - `words`: one continuous stretch of the entry. `tools/lint.py` fails when it no longer stands there, when a figure is not in the entry or
   when a tag differs: then code the rows of that entry again from its new text.
