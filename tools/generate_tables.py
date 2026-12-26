@@ -653,7 +653,10 @@ def molecule_octave_tones():
               + OCTAVE_COLUMNS + ["meaning"], rows)
 
 
-STIMULATION_SECTIONS_07 = ("## Sound stimulation: beats and steady-state responses", "## Sound stimulation: rhythm, music and brain regions",
+STIMULATION_SECTIONS_07 = ('## Brain rhythms ("brainwaves")', "## Rhythm, beat and tempo in the brain",
+                           "## Steady-state responses to sound, light and touch", "## Popular claims on tempo, tuning and brain states",
+                           "## Popular claims on music, noise and hidden messages", "## Music and reward",
+                           "## Sound stimulation: beats and steady-state responses", "## Sound stimulation: rhythm, music and brain regions",
                            "## Sound in sleep, low-frequency sound and infrasound")
 RHYTHM_WORDS = (("slow oscillations", r"slow[- ]oscillat|slow[- ]wave"), ("delta", r"\bdelta\b(?![- ]?9)"), ("theta", r"\btheta\b(?![- ]burst)"),
                 ("alpha", r"\balpha\b(?!-syn)"), ("mu", r"\bmu rhythm"), ("spindles", r"spindle|\bsigma\b"),
@@ -686,7 +689,8 @@ def words_named(words, text, flags):
 
 
 def stimulation_index():
-    """NE-100 and following, ST-…: which entry on stimulation names which EEG rhythm, which brain region and which method. Made from the
+    """NE-020 and following, ST-…: which entry on brain rhythms, popular claims and stimulation names which EEG rhythm, which brain
+    region and which method (of file 07 every section but the hearing pathway and the two on other senses). Made from the
     text of the knowledge files, so that a session can find the entries for a rhythm or a region; it states no result of its own."""
     know = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "knowledge")
     rows = []

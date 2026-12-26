@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-26 — table of findings extended to the older entries on brain rhythms and popular claims
+
+No entry changed.
+
+### Changed
+
+- `data/stimulation_findings.csv`: 566 rows for 194 entries (before: 415 rows for 155). New: 151 rows for NE-020…082
+  (brain rhythms, rhythm and tempo, steady-state responses, popular claims, music and reward), coded from the entries by one agent and read
+  row by row by the main session. The existing rows are unchanged.
+- `data/stimulation_index.csv` (generated): 39 more rows, for the same entries; `tools/generate_tables.py` names the six sections.
+- `tools/lint.py`: two more words for `study_kind` (`own search`, `own computation`); `healthy adults` is accepted only where the entry
+  says healthy. `data/README.md`, `INDEX.md` and the header of file 14 say what the table covers now.
+
 ## 2026-12-26 — follow-up to run 4, final check: corrections
 
 State: 1012 entries (A 146, B 654, P 5, E 79, L 4, C 23, X 70, F 31).

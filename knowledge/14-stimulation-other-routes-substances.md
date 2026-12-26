@@ -17,7 +17,7 @@ Checked. In the final check of the run a checking agent compared 42 entries of t
 text, and found no wrong number and no wrong direction; the wording of three entries was sharpened (ST-048, ST-252, ST-330). The other
 entries stand as the main session read them in the drafts.
 
-Finding things. `data/stimulation_index.csv` lists for every entry of this file, and of the three sections on sound stimulation in file 07,
+Finding things. `data/stimulation_index.csv` lists for every entry of this file, and of file 07 from NE-020 on (brain rhythms, popular claims, sound stimulation),
 which rhythms, regions and methods its text names. It is an index of words: whether a rhythm rose, fell or stayed is in the entry.
 `data/stimulation_findings.csv` holds one row per finding (stimulus, people, kind of study, rhythm, region, direction, size as stated)
 with the words of the entry it was coded from. It repeats the entries and adds nothing to them.

@@ -28,7 +28,7 @@ FINDING_COLUMNS = ["id", "row", "first_tag", "clause_tag", "route", "stimulus", 
                    "hz_in_entry", "region", "direction", "size", "words", "meaning"]
 FINDING_SUBJECTS = ("healthy adults", "adults", "older adults", "children", "patients: ", "animals: ", "mixed", "not stated")
 FINDING_KINDS = ("meta-analysis", "systematic review", "review", "controlled study", "uncontrolled study", "single study", "animal study",
-                 "consensus or guideline", "claim")
+                 "consensus or guideline", "claim", "own search", "own computation")
 FINDING_METHODS = {"EEG", "MEG", "fMRI", "MRI", "PET", "SPECT", "intracranial recording", "source model", "sleep recording", "behaviour",
                    "questionnaire", "blood or saliva sample", "heart or breathing measure", "not stated"}
 FINDING_RHYTHMS = {"slow oscillation", "delta", "theta", "alpha", "mu", "spindles", "beta", "gamma", "stimulus rate", "broadband", "none"}
@@ -184,6 +184,10 @@ def main():
                     or any(x not in FINDING_METHODS for x in row["method"].split("; ")) \
                     or any(x not in FINDING_RHYTHMS for x in row["rhythm"].split("; ")):
                 problems.append(f"{where}: a field holds a word outside its list (lists at the top of tools/lint.py)")
+            if row["subjects"] == "healthy adults" and "health" not in text.lower():
+                problems.append(f"{where}: subjects says healthy adults, the entry does not say healthy")
+            if row["study_kind"].startswith(("own search", "own computation")) and row["direction"] != "no finding":
+                problems.append(f"{where}: a search or a computation of our own is no finding of a study")
         for key in scope:
             if key not in seen:
                 problems.append(f"data/stimulation_findings.csv: entry {key} has no row")

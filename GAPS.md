@@ -1041,3 +1041,9 @@ readable values.
   healthy adults. Whether a controlled test of music modulated at 40 Hz exists was not searched again.
 - HM-017: +12 dB instead of +13 dB for 100 Hz at 80 phon (12.46 from the table that the entry is computed from; found in a check of our own
   code).
+- Table of findings, second round (2026-12-26): rows for NE-020…082 (151 rows for 39 entries; before that these entries had none,
+  so that a question about binaural beats or about 40 Hz against Alzheimer's disease missed NE-022 and NE-023). Coded by one agent from the
+  entries with the rules of the first round plus its lessons; the main session read every row against its entry, changed 19 rows
+  and added 2. No second reader: by the rate of the first round's sample some rows may still need a correction. New in
+  `tools/lint.py`: `subjects` may say `healthy adults` only if the entry says healthy; a sentence that a search found no study is coded
+  `own search` with the direction `no finding`.
